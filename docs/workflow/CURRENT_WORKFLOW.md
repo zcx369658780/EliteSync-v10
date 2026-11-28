@@ -1,3 +1,10 @@
+# 2026-11-29｜首个正式 Android 发布前置条件 R1 停点
+
+- 本轮只读盘点、顾问复审索引和 Owner 决策材料已形成。网页 GPT 需对固定发布准备源码独立复核。Owner 须另行决定生产只读目标与访问范围、签名谱系和版本/渠道参数。 [复审索引](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r1-20261129/V2_RELEASE_SOURCE_REVIEW_INDEX.md) · [决策表](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r1-20261129/V2_FIRST_ANDROID_RELEASE_OWNER_PARAMETERS_R1.md)
+- APK `NOT_BUILT`。目标后端兼容、当前 HTTPS/WSS、正式签名及 Owner 参数确认后方可具名执行本地构建。原位升级、内部制品访问控制及首次 stable 激活的回滚锚点待单独闭合。生产访问、部署和各发布动作须分别授权，UI-S5 未启动。 [生产预检计划](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r1-20261129/V2_PRODUCTION_ENDPOINT_AND_BACKEND_PREFLIGHT_PLAN.md)
+
+---
+
 # 2026-11-28｜首个正式 Android 发布准备停点
 
 - 独立 Production Release 及 Plan、Build、Verify、Upload、Stage、Activate、Rollback、Cleanup 路径已形成。各阶段按 Owner 具名批准执行。
