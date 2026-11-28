@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -370,9 +371,8 @@ class _LifestylePageState extends ConsumerState<LifestyleDiscoveryPage>
                                             onPressed: enabled
                                                 ? () async {
                                                     final next =
-                                                        const bool.fromEnvironment(
-                                                              'ELITESYNC_V1017_LOCAL_BUILD',
-                                                            ) &&
+                                                        V2ProductBuild
+                                                                .integratedNavigation &&
                                                             data['status'] ==
                                                                 'completed'
                                                         ? scenes.length
@@ -454,9 +454,7 @@ class _LifestylePageState extends ConsumerState<LifestyleDiscoveryPage>
                                     FilledButton(
                                       onPressed: _exit,
                                       child: Text(
-                                        const bool.fromEnvironment(
-                                              'ELITESYNC_V1017_LOCAL_BUILD',
-                                            )
+                                        V2ProductBuild.integratedNavigation
                                             ? '完成并返回'
                                             : '完成，进入社区',
                                       ),

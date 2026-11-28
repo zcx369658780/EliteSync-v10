@@ -16,7 +16,12 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
     private const val FALLBACK_BASE_URL = "https://slowdate.top/"
-    private val baseUrl = if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD) {
+    private val baseUrl = if (BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) {
+        BuildConfig.API_BASE_URL.also { value ->
+            val url = value.toHttpUrl()
+            check(url.isHttps && url.port == 443 && value == "https://${url.host}/")
+        }
+    } else if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD) {
         if (BuildConfig.ELITESYNC_V2_REMOTE_STAGING_BUILD) {
             BuildConfig.API_BASE_URL.also { value ->
                 val url = value.toHttpUrl()
@@ -41,9 +46,9 @@ object ApiClient {
 
     val service: ApiService by lazy {
         val builder = OkHttpClient.Builder()
-        if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD) {
+        if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD || BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) {
             val origin = baseUrl.toHttpUrl()
-            if (!BuildConfig.ELITESYNC_V2_REMOTE_STAGING_BUILD) {
+            if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD && !BuildConfig.ELITESYNC_V2_REMOTE_STAGING_BUILD) {
                 val der = Base64.decode(BuildConfig.ELITESYNC_V2_FUNCTION_CERTIFICATE, Base64.DEFAULT)
                 val certificate = CertificateFactory.getInstance("X.509").generateCertificate(der.inputStream())
                 val keys = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
@@ -62,7 +67,7 @@ object ApiClient {
                 .addInterceptor { chain ->
                     val url = chain.request().url
                     if (url.scheme != origin.scheme || url.host != origin.host || url.port != origin.port) {
-                        throw IOException("Untrusted V2 function endpoint")
+                        throw IOException("Untrusted V2 endpoint")
                     }
                     chain.proceed(chain.request())
                 }

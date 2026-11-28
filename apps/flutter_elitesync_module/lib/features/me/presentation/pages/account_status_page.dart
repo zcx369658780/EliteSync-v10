@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_elitesync_module/design_system/theme/app_theme_extensions.dart';
 import 'package:flutter_elitesync_module/features/platform_v1014/safety_cases_page.dart';
@@ -22,7 +23,7 @@ class AccountStatusPage extends StatelessWidget {
             const OperatingApplicationCard(),
             SizedBox(height: t.spacing.md),
           ],
-          if (const bool.fromEnvironment('ELITESYNC_V1014_LOCAL_BUILD') ||
+          if (V2ProductBuild.liveProgress ||
               const bool.fromEnvironment('ELITESYNC_V1015_R1_LOCAL_BUILD')) ...[
             ListTile(
               leading: const Icon(Icons.shield_outlined),

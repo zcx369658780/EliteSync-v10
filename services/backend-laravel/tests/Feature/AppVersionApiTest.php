@@ -74,6 +74,7 @@ class AppVersionApiTest extends TestCase
             'version_code' => 102,
             'min_supported_version_name' => '0.01.01',
             'download_url' => 'https://slowdate.top/downloads/elitesync-0.01.02.apk',
+            'sha256' => str_repeat('a', 64),
             'force_update' => false,
             'is_active' => true,
         ]);
@@ -94,6 +95,7 @@ class AppVersionApiTest extends TestCase
             'version_code' => 110,
             'min_supported_version_name' => '0.01.05',
             'download_url' => 'https://slowdate.top/downloads/elitesync-0.01.10.apk',
+            'sha256' => str_repeat('a', 64),
             'force_update' => false,
             'is_active' => true,
         ]);
@@ -113,6 +115,7 @@ class AppVersionApiTest extends TestCase
             'version_code' => 30201,
             'min_supported_version_name' => '0.03.01',
             'download_url' => 'https://slowdate.top/downloads/elitesync-0.03.02a.apk',
+            'sha256' => str_repeat('a', 64),
             'force_update' => false,
             'is_active' => true,
         ]);
@@ -132,6 +135,7 @@ class AppVersionApiTest extends TestCase
             'version_code' => 704,
             'min_supported_version_name' => '0.07.04',
             'download_url' => 'https://example.invalid/old-release.apk',
+            'sha256' => str_repeat('a', 64),
             'force_update' => true,
             'is_active' => true,
         ]);
@@ -151,6 +155,7 @@ class AppVersionApiTest extends TestCase
             'version_code' => 1010501,
             'min_supported_version_name' => '10.1.4',
             'download_url' => 'https://example.invalid/stable-release.apk',
+            'sha256' => str_repeat('a', 64),
             'force_update' => false,
             'is_active' => true,
         ]);
@@ -170,6 +175,7 @@ class AppVersionApiTest extends TestCase
             'version_code' => 1010501,
             'min_supported_version_name' => '10.1.5',
             'download_url' => 'https://example.invalid/stable-release.apk',
+            'sha256' => str_repeat('a', 64),
             'force_update' => true,
             'is_active' => true,
         ]);
@@ -200,6 +206,7 @@ class AppVersionApiTest extends TestCase
                 'version_code' => 1010501,
                 'min_supported_version_name' => '10.1.4',
                 'download_url' => 'https://example.invalid/preview-release.apk',
+                'sha256' => str_repeat('a', 64),
                 'force_update' => false,
                 'is_active' => true,
             ]);

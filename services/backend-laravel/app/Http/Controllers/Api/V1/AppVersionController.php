@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\AppReleaseVersion;
+use App\Services\Admin\ReleaseManagement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -83,7 +84,15 @@ class AppVersionController extends Controller
         $minSupported = (string) ($release->min_supported_version_name ?? ($default['min_supported_version_name'] ?? $latestVersionName));
         $forceFlag = (bool) ($release->force_update ?? ($default['force_update'] ?? false));
 
-        $hasUpdate = $this->compareVersion($latestVersionName, $clientVersion) > 0;
+        $allowLocal = ReleaseManagement::allowsLocalDownload($platform, $channel);
+        $verifiedMetadata = $allowLocal || (ReleaseManagement::validDownloadUrl($downloadUrl)
+            && ReleaseManagement::validSha256($sha256)
+            && $this->compareVersion($minSupported, $latestVersionName) <= 0);
+        if (! $verifiedMetadata) {
+            $downloadUrl = '';
+            $sha256 = '';
+        }
+        $hasUpdate = $verifiedMetadata && $this->compareVersion($latestVersionName, $clientVersion) > 0;
         $belowMin = $this->compareVersion($minSupported, $clientVersion) > 0;
         $forceUpdate = $hasUpdate && ($forceFlag || $belowMin);
 

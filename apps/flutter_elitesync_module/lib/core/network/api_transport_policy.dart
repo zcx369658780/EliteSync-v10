@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter_elitesync_module/app/config/app_env.dart';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 
 const functionApiOrigin =
     bool.fromEnvironment('ELITESYNC_V2_STAGING_LOGIN_BUILD')
@@ -48,6 +49,7 @@ String validateApiBaseUrl(String raw, {bool allowLocalInsecure = false}) {
   }
   final localHost = uri.host.toLowerCase().replaceAll(RegExp(r'[\[\]]'), '');
   final localHttp =
+      !V2ProductBuild.production &&
       allowLocalInsecure &&
       uri.scheme == 'http' &&
       const {'127.0.0.1', 'localhost', '::1', '10.0.2.2'}.contains(localHost);

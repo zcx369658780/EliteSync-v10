@@ -1,5 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.File
+import java.net.URI
+import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
@@ -60,6 +62,73 @@ val isFunctionCandidateBuild = functionCertificatePath != null || isRemoteStagin
 val isFunctionR1CandidateBuild = providers.gradleProperty("elitesyncFunctionR1Candidate").orNull == "true"
 val isUiS3RBuild = providers.gradleProperty("elitesyncUiS3RQaCandidate").orNull == "true"
 val isUiS4Build = providers.gradleProperty("elitesyncUiS4QaCandidate").orNull == "true"
+val isV2ProductionRelease = providers.gradleProperty("elitesyncV2ProductionRelease").orNull == "true"
+fun releaseInput(name: String): String =
+    System.getenv(name)?.takeIf { it.isNotBlank() } ?: error("Missing approved release input: $name")
+
+fun releaseOrigin(name: String, scheme: String): String {
+    val origin = releaseInput(name)
+    val parts = runCatching { URI(origin) }.getOrNull()
+    val host = parts?.host.orEmpty()
+    val dns = Regex("""(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}""")
+    require(host.length <= 253 && dns.matches(host) &&
+        listOf(".localhost", ".local", ".internal").none { host.endsWith(it) } &&
+        origin == "$scheme://$host/") { "$name must be a canonical public DNS origin on port 443" }
+    return origin
+}
+
+val productionApi = if (isV2ProductionRelease) releaseOrigin("ELITESYNC_RELEASE_API_ORIGIN", "https") else ""
+val productionWs = if (isV2ProductionRelease) releaseOrigin("ELITESYNC_RELEASE_WS_ORIGIN", "wss") else ""
+val productionChannel = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_CHANNEL") else "stable"
+val productionVersionName = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_VERSION_NAME") else ""
+val productionVersionCode = if (isV2ProductionRelease) {
+    releaseInput("ELITESYNC_RELEASE_APPROVAL_REFERENCE")
+    releaseInput("ELITESYNC_RELEASE_ENDPOINT_EVIDENCE_REFERENCE")
+    require(!isFunctionCandidateBuild && !isFunctionR1CandidateBuild && !isUiS3RBuild && !isUiS4Build &&
+        providers.gradleProperty("elitesyncUiS3QaCandidate").orNull != "true" &&
+        providers.gradleProperty("elitesyncStagingLoginCandidate").orNull != "true" &&
+        !flutterSourceDebug && requestedDartDefineValues.isEmpty() &&
+        listOf("v1009DualDeviceBuild", "relationshipDualDeviceBuild").none {
+            providers.gradleProperty(it).orNull == "true"
+        }) { "V2 Production Release cannot be mixed with QA, Staging or custom Dart defines" }
+    require(Regex("[a-z][a-z0-9-]{0,31}").matches(productionChannel) && productionChannel != "development") {
+        "Use an approved formal update channel"
+    }
+    require(URI(productionApi).host == URI(productionWs).host) { "Production API and WSS must share the approved host" }
+    require(Regex("""\d+\.\d+\.\d+[a-z]*""").matches(productionVersionName) && productionVersionName.length <= 32) {
+        "Invalid approved release version name"
+    }
+    val value = releaseInput("ELITESYNC_RELEASE_VERSION_CODE").toIntOrNull()
+    require(value != null && value > 0) { "Invalid approved release version code" }
+    value
+} else 0
+
+val releaseStore = if (isV2ProductionRelease) {
+    val file = File(releaseInput("ELITESYNC_RELEASE_KEYSTORE")).canonicalFile
+    require(file.isFile && !file.name.equals("debug.keystore", ignoreCase = true) &&
+        !file.toPath().startsWith(rootProject.projectDir.parentFile.parentFile.canonicalFile.toPath()) &&
+        generateSequence(file.parentFile) { it.parentFile }.none { File(it, ".git").exists() }) {
+        "Release keystore must exist outside a repository and must not be debug.keystore"
+    }
+    file
+} else null
+val releaseAlias = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_KEY_ALIAS") else ""
+val releaseStorePassword = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_STORE_PASSWORD") else ""
+val releaseKeyPassword = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_KEY_PASSWORD") else ""
+if (releaseStore != null) {
+    val approvedSigner = releaseInput("ELITESYNC_RELEASE_SIGNER_SHA256").lowercase()
+    val signingStore = runCatching { KeyStore.getInstance(releaseStore, releaseStorePassword.toCharArray()) }
+        .getOrElse { error("Release keystore could not be opened") }
+    val certificate = signingStore.getCertificate(releaseAlias) as? X509Certificate
+    require(certificate != null && signingStore.isKeyEntry(releaseAlias) &&
+        !certificate.subjectX500Principal.name.contains("CN=Android Debug", ignoreCase = true)) {
+        "Release keystore must contain a non-debug private signing entry"
+    }
+    certificate.checkValidity()
+    val digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(certificate.encoded))
+    require(digest == approvedSigner) { "Release signing certificate does not match the approved SHA-256" }
+}
+
 val isIsolatedUiQaBuild = isUiS4Build || isUiS3RBuild || providers.gradleProperty("elitesyncUiS3QaCandidate").orNull == "true"
 require(!isIsolatedUiQaBuild || (isFunctionR1CandidateBuild && functionCertificatePath != null && !isRemoteStagingBuild)) {
     "The isolated UI QA candidate needs the local V2 function certificate"
@@ -131,7 +200,8 @@ val functionCertificate = functionCertificatePath?.let { path ->
     Base64.getEncoder().encodeToString(certificate.encoded)
 }.orEmpty()
 require(requestedDartDefineValues.none {
-    it.startsWith("ELITESYNC_V2_FUNCTION_BUILD=") || it.startsWith("ELITESYNC_V2_STAGING_LOGIN_BUILD=")
+    it.startsWith("ELITESYNC_RELEASE_CHANNEL=") || it.startsWith("ELITESYNC_V2_PRODUCTION_RELEASE=") || it.startsWith("ELITESYNC_V2_FUNCTION_BUILD=")
+        || it.startsWith("ELITESYNC_V2_STAGING_LOGIN_BUILD=")
         || it.startsWith("ELITESYNC_V2_REMOTE_STAGING_BUILD=") || it.startsWith("ELITESYNC_REMOTE_STAGING_HOST=")
         || it.startsWith("ELITESYNC_REMOTE_STAGING_IP=")
 }) {
@@ -163,7 +233,9 @@ val integratedDartDefines = if (isV1015LocalBuild) {
 } else {
     requestedFlutterDartDefines
 }
-val flutterDartDefines = if (isFunctionCandidateBuild) {
+val flutterDartDefines = if (isV2ProductionRelease) {
+    "ELITESYNC_V2_PRODUCTION_RELEASE=true;ELITESYNC_API_BASE_URL=$productionApi;ELITESYNC_WS_BASE_URL=$productionWs;ELITESYNC_RELEASE_CHANNEL=$productionChannel"
+} else if (isFunctionCandidateBuild) {
     "$integratedDartDefines;ELITESYNC_V2_FUNCTION_BUILD=true;" +
         "ELITESYNC_V2_STAGING_LOGIN_BUILD=$isStagingLoginBuild;ELITESYNC_API_BASE_URL=$functionOrigin;" +
         "ELITESYNC_V2_REMOTE_STAGING_BUILD=$isRemoteStagingBuild;ELITESYNC_REMOTE_STAGING_HOST=${remoteStagingHost.orEmpty()};" +
@@ -221,7 +293,7 @@ val syncFlutterAar by tasks.registering(Exec::class) {
     onlyIf {
         if (flutterSourceDebug) {
             false
-        } else if (isCiBuild && flutterReleaseAarRepo.exists()) {
+        } else if (!isV2ProductionRelease && isCiBuild && flutterReleaseAarRepo.exists()) {
             logger.lifecycle("Skipping syncFlutterAar because CI prebuilt Flutter release AAR at $flutterReleaseAarRepo")
             false
         } else {
@@ -237,7 +309,7 @@ val syncFlutterAar by tasks.registering(Exec::class) {
             "--no-debug",
             "--no-profile",
         ) + (if (dualDeviceBuild) listOf("--target-platform=android-x64,android-arm64")
-            else if (isV1015LocalBuild) listOf("--target-platform=android-arm64")
+            else if (isV2ProductionRelease || isV1015LocalBuild) listOf("--target-platform=android-arm64")
             else if (isV1006LocalBuild) listOf("--target-platform=android-x64") else emptyList()) + flutterDartDefineArgs
     )
     inputs.dir(File(flutterModuleDir, "lib"))
@@ -258,11 +330,24 @@ android {
     namespace = "com.elitesync"
     compileSdk = 36
 
+    signingConfigs {
+        if (releaseStore != null) {
+            create("v2Production") {
+                storeFile = releaseStore
+                storePassword = releaseStorePassword
+                keyAlias = releaseAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     defaultConfig {
         applicationId = "com.elitesync"
         buildConfigField("boolean", "ELITESYNC_SYNTHETIC_DEMO", "false")
         buildConfigField("boolean", "ELITESYNC_V1006_LOCAL_BUILD", "false")
         buildConfigField("boolean", "ELITESYNC_V1015_LOCAL_BUILD", "false")
+        buildConfigField("boolean", "ELITESYNC_V2_PRODUCTION_RELEASE", isV2ProductionRelease.toString())
+        buildConfigField("String", "ELITESYNC_RELEASE_CHANNEL", "\"$productionChannel\"")
         buildConfigField("boolean", "ELITESYNC_V2_FUNCTION_BUILD", "false")
         buildConfigField("boolean", "ELITESYNC_V2_STAGING_LOGIN_BUILD", "false")
         buildConfigField("boolean", "ELITESYNC_V2_REMOTE_STAGING_BUILD", "false")
@@ -294,6 +379,10 @@ android {
             versionCode = 1011815
             versionName = "10.1.18-v2-remote-staging"
         }
+        if (isV2ProductionRelease) {
+            versionCode = productionVersionCode
+            versionName = productionVersionName
+        }
         manifestPlaceholders["appLabel"] = when {
             isUiS4Build -> "EliteSync UI-S4 QA"
             isUiS3RBuild -> "EliteSync UI-S3-R QA"
@@ -302,8 +391,8 @@ android {
             isStagingLoginBuild -> "EliteSync Staging"
             else -> "EliteSync"
         }
-        manifestPlaceholders["allowAppBackup"] = (!isIsolatedUiQaBuild && !isStagingLoginBuild && !isRemoteStagingBuild).toString()
-        manifestPlaceholders["flutterPlatformDeepLinks"] = if (isFunctionCandidateBuild) "false" else "true"
+        manifestPlaceholders["allowAppBackup"] = (!isV2ProductionRelease && !isIsolatedUiQaBuild && !isStagingLoginBuild && !isRemoteStagingBuild).toString()
+        manifestPlaceholders["flutterPlatformDeepLinks"] = if (isFunctionCandidateBuild || isV2ProductionRelease) "false" else "true"
         ndk {
             // Google Play 16KB page-size compliance: avoid x86_64 native libs from third-party SDKs.
             // Keep ARM ABIs for real-device testing and release publishing.
@@ -322,7 +411,7 @@ android {
         buildConfigField("String", "BAIDU_MAP_AK", "\"$baiduAkFromProp\"")
         buildConfigField("String", "BAIDU_MAP_SECURITY_CODE", "\"$baiduSecurityCodeFromProp\"")
         buildConfigField("boolean", "ENABLE_BAIDU_NATIVE_SDK", "false")
-        manifestPlaceholders["BAIDU_MAP_AK"] = baiduAkFromProp
+        manifestPlaceholders["BAIDU_MAP_AK"] = if (isV2ProductionRelease) "" else baiduAkFromProp
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -376,11 +465,13 @@ android {
             matchingFallbacks += listOf("debug")
         }
         release {
-            isMinifyEnabled = false
-            buildConfigField("String", "API_BASE_URL", "\"https://slowdate.top/\"")
-            buildConfigField("String", "WS_BASE_URL", "\"wss://slowdate.top/\"")
-            buildConfigField("String", "BAIDU_MAP_AK", "\"$baiduAkFromProp\"")
-            buildConfigField("String", "BAIDU_MAP_SECURITY_CODE", "\"$baiduSecurityCodeFromProp\"")
+            isDebuggable = false
+            isMinifyEnabled = isV2ProductionRelease
+            if (isV2ProductionRelease) signingConfig = signingConfigs.getByName("v2Production")
+            buildConfigField("String", "API_BASE_URL", "\"${if (isV2ProductionRelease) productionApi else "https://slowdate.top/"}\"")
+            buildConfigField("String", "WS_BASE_URL", "\"${if (isV2ProductionRelease) productionWs else "wss://slowdate.top/"}\"")
+            buildConfigField("String", "BAIDU_MAP_AK", "\"${if (isV2ProductionRelease) "" else baiduAkFromProp}\"")
+            buildConfigField("String", "BAIDU_MAP_SECURITY_CODE", "\"${if (isV2ProductionRelease) "" else baiduSecurityCodeFromProp}\"")
             buildConfigField("boolean", "ENABLE_BAIDU_NATIVE_SDK", "false")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -415,6 +506,7 @@ android {
 androidComponents {
     beforeVariants(selector().all()) {
         if (isFunctionCandidateBuild && it.buildType != "debug") it.enable = false
+        if (isV2ProductionRelease && it.buildType != "release") it.enable = false
     }
 }
 
@@ -450,7 +542,7 @@ dependencies {
 
 configurations.all {
     resolutionStrategy {
-        if (isFunctionCandidateBuild) {
+        if (isFunctionCandidateBuild || isV2ProductionRelease) {
             // Activity 1.12 already contains the formerly KTX-only classes.
             force("androidx.activity:activity-ktx:1.12.4")
         }

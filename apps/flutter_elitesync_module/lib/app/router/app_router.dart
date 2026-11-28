@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import '../../features/user_automation/user_state_page.dart';
 import '../../features/platform_v1014/platform_events_page.dart';
 import '../../features/lifestyle_discovery/lifestyle_page.dart';
@@ -575,9 +576,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             const bool.fromEnvironment(
                               'ELITESYNC_V1013_LOCAL_BUILD',
                             ) ||
-                            const bool.fromEnvironment(
-                              'ELITESYNC_V1014_LOCAL_BUILD',
-                            ))
+                            V2ProductBuild.liveProgress)
                         ? const SlowDatingJourneyPage()
                         : const ReadinessPurposePage(),
                   ),

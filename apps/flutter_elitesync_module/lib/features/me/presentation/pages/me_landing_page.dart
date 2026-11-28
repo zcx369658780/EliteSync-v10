@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_elitesync_module/features/auth/presentation/confirm_account_logout.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
@@ -25,7 +26,7 @@ class MeLandingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD')) {
+    if (V2ProductBuild.integratedNavigation) {
       return _B3MeLandingPage(restorationLocalBuild: restorationLocalBuild);
     }
     final t = context.appTokens;
@@ -108,7 +109,7 @@ class MeLandingPage extends StatelessWidget {
                 route: AppRouteNames.mePrivacySettings,
               ),
               if (restorationLocalBuild ||
-                  const bool.fromEnvironment('ELITESYNC_V1014_LOCAL_BUILD') ||
+                  V2ProductBuild.liveProgress ||
                   const bool.fromEnvironment('ELITESYNC_V1015_R1_LOCAL_BUILD'))
                 SettingsItemTile(
                   key: accountStatusKey,

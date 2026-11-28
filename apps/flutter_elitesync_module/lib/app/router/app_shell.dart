@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -226,8 +227,7 @@ class SplashPage extends ConsumerWidget {
         return;
       }
 
-      if (!const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD') &&
-          !nav.isReadinessEstablished) {
+      if (!V2ProductBuild.integratedNavigation && !nav.isReadinessEstablished) {
         context.go(AppRouteNames.meReadiness);
         return;
       }

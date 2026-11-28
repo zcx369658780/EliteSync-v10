@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -78,7 +79,7 @@ class _UserStatePageState extends SessionBoundPage<UserStatePage>
     final ready =
         readiness['eligible'] == true && lifestyle['code'] == 'completed';
     final code = authorization['code'];
-    const b3 = bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD');
+    const b3 = V2ProductBuild.integratedNavigation;
     return frame(b3 ? '持续参与与自动化' : '状态与自动化', [
       if (data != null) ...[
         if (!b3) ...[
@@ -195,10 +196,7 @@ class _UserStatePageState extends SessionBoundPage<UserStatePage>
                       ),
                   ],
                 ),
-                Text(
-                  '当前授权说明',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                Text('当前授权说明', style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),

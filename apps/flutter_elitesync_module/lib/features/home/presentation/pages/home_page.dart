@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/features/platform_v1014/platform_home_page.dart';
 import '../widgets/home_content_channels.dart';
 import '../../../journey_integration/journey_overview_page.dart';
@@ -16,10 +17,10 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD')) {
+    if (V2ProductBuild.integratedNavigation) {
       return const JourneyOverviewPage(homeContent: HomeContentChannels());
     }
-    if (const bool.fromEnvironment('ELITESYNC_V1014_LOCAL_BUILD')) {
+    if (V2ProductBuild.liveProgress) {
       return const PlatformHomePage();
     }
     if (const bool.fromEnvironment('ELITESYNC_V1012_LOCAL_BUILD') ||

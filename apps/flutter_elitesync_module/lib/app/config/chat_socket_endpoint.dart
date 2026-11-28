@@ -1,3 +1,5 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
+
 /// Only the API authority (or an explicit port on that authority) may receive
 /// the chat bearer. Plain WS is restricted to controlled development loopback.
 String resolveChatSocketBaseUrl({
@@ -14,12 +16,14 @@ String resolveChatSocketBaseUrl({
       api.hasFragment) {
     throw StateError('Invalid API authority for websocket');
   }
-  final local = const {
-    '127.0.0.1',
-    'localhost',
-    '::1',
-    '10.0.2.2',
-  }.contains(api.host.toLowerCase());
+  final local =
+      !V2ProductBuild.production &&
+      const {
+        '127.0.0.1',
+        'localhost',
+        '::1',
+        '10.0.2.2',
+      }.contains(api.host.toLowerCase());
   final value = override.trim();
   if (value.isNotEmpty) {
     final ws = Uri.tryParse(value);

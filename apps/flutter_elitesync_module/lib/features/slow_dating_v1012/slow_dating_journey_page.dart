@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import '../user_automation/user_state_page.dart';
 import '../lifestyle_discovery/lifestyle_page.dart';
@@ -138,7 +139,7 @@ class _JourneyState extends SessionBoundPage<SlowDatingJourneyPage>
             ),
             child: const Text('匹配记录'),
           ),
-          if (!const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD')) ...[
+          if (!V2ProductBuild.integratedNavigation) ...[
             OutlinedButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const BuddyPage()),

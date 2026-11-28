@@ -4,6 +4,7 @@ import 'package:flutter_elitesync_module/app/bootstrap/app_bootstrap.dart';
 import 'package:flutter_elitesync_module/app/config/app_env.dart';
 import 'package:flutter_elitesync_module/app/config/chat_socket_endpoint.dart';
 import 'package:flutter_elitesync_module/app/config/app_flavor.dart';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/core/network/api_transport_policy.dart';
 
 @immutable
@@ -224,6 +225,19 @@ Future<void> main() async {
   const remoteStagingBuild = bool.fromEnvironment(
     'ELITESYNC_V2_REMOTE_STAGING_BUILD',
   );
+  ({String api, String ws})? productionOrigins;
+  if (V2ProductBuild.production) {
+    try {
+      productionOrigins = resolveV2ProductionOrigins(
+        api: const String.fromEnvironment('ELITESYNC_API_BASE_URL'),
+        ws: const String.fromEnvironment('ELITESYNC_WS_BASE_URL'),
+        hostBootstrap: hostBootstrap,
+      );
+    } on StateError {
+      _showConfigurationError('正式安装包的服务配置不一致。');
+      return;
+    }
+  }
   String? functionCertificate;
   if (functionBuild || remoteStagingBuild) {
     try {
@@ -241,10 +255,10 @@ Future<void> main() async {
         functionCertificate = certificate;
       }
     } on Exception {
-      _showFunctionConfigurationError();
+      _showConfigurationError('测试包的服务地址或证书不匹配。请使用同一次构建的安装包。');
       return;
     } on StateError {
-      _showFunctionConfigurationError();
+      _showConfigurationError('测试包的服务地址或证书不匹配。请使用同一次构建的安装包。');
       return;
     }
   }
@@ -275,10 +289,12 @@ Future<void> main() async {
       bool.fromEnvironment('ELITESYNC_V1010_LOCAL_BUILD') ||
       bool.fromEnvironment('ELITESYNC_V1011_LOCAL_BUILD');
   final flavor = restoration ? AppFlavor.dev : internalFeatures.flavor;
-  final initialRoute = _firstNonEmpty([
-    String.fromEnvironment('ELITESYNC_INITIAL_ROUTE'),
-    hostBootstrap['initialRoute'] ?? '',
-  ]);
+  final initialRoute = V2ProductBuild.production
+      ? ''
+      : _firstNonEmpty([
+          String.fromEnvironment('ELITESYNC_INITIAL_ROUTE'),
+          hostBootstrap['initialRoute'] ?? '',
+        ]);
 
   // ignore: avoid_print
   print(
@@ -289,10 +305,12 @@ Future<void> main() async {
       bool.fromEnvironment('ELITESYNC_V1015_LOCAL_BUILD') ||
       bool.fromEnvironment('ELITESYNC_V1009_LOCAL_BUILD') ||
       bool.fromEnvironment('ELITESYNC_RELATIONSHIP_DEV_BUILD');
-  final apiBaseUrl = resolveApiBaseUrl(
-    hostBootstrap: hostBootstrap,
-    allowLocalInsecure: flavor == AppFlavor.dev,
-  );
+  final apiBaseUrl =
+      productionOrigins?.api ??
+      resolveApiBaseUrl(
+        hostBootstrap: hostBootstrap,
+        allowLocalInsecure: flavor == AppFlavor.dev,
+      );
   await runEliteSyncApp(
     AppEnv(
       flavor: flavor,
@@ -300,17 +318,22 @@ Future<void> main() async {
       // Match the host's existing secure default; endpoint availability and
       // production deployment remain separate from URL validation.
       apiBaseUrl: apiBaseUrl,
-      wsBaseUrl: functionBuild
-          ? ''
-          : resolveWsBaseUrl(
-              apiBaseUrl: apiBaseUrl,
-              hostBootstrap: hostBootstrap,
-              flavor: flavor,
-            ),
+      wsBaseUrl:
+          productionOrigins?.ws ??
+          (functionBuild
+              ? ''
+              : resolveWsBaseUrl(
+                  apiBaseUrl: apiBaseUrl,
+                  hostBootstrap: hostBootstrap,
+                  flavor: flavor,
+                )),
       useMockData: false,
-      useLiveKitRtc: !functionBuild && (rtcRestoration || !restoration),
+      useLiveKitRtc:
+          !V2ProductBuild.production &&
+          !functionBuild &&
+          (rtcRestoration || !restoration),
       disableChatSocket: functionBuild,
-      restorationLocalBuild: restoration,
+      restorationLocalBuild: V2ProductBuild.production || restoration,
       useMockAuth: false,
       useMockQuestionnaire: false,
       useMockHome: false,
@@ -326,13 +349,11 @@ Future<void> main() async {
   );
 }
 
-void _showFunctionConfigurationError() {
+void _showConfigurationError(String message) {
   runApp(
-    const MaterialApp(
+    MaterialApp(
       home: Scaffold(
-        body: SafeArea(
-          child: Center(child: Text('测试包的服务地址或证书不匹配。请使用同一次构建的安装包。')),
-        ),
+        body: SafeArea(child: Center(child: Text(message))),
       ),
     ),
   );

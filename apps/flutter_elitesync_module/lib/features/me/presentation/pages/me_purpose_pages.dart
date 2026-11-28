@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import '../../../slow_dating_v1012/matching_input_page.dart';
 import '../../../slow_dating_v1012/slow_dating_journey_page.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +12,7 @@ class PrivateIdentityPurposePage extends StatelessWidget {
   const PrivateIdentityPurposePage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD')
+  Widget build(BuildContext context) => V2ProductBuild.integratedNavigation
       ? const EditProfilePage()
       : const _CompatibilityPurposePage(
           title: '私密资料',
@@ -40,8 +40,7 @@ class ShowcasePurposePage extends StatelessWidget {
   const ShowcasePurposePage({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD')
+  Widget build(BuildContext context) => V2ProductBuild.integratedNavigation
       ? const PersonalShowcasePage()
       : const _CompatibilityPurposePage(
           title: '展示资料',

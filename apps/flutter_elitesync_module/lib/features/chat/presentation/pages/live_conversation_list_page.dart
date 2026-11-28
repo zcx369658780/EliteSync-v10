@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -445,7 +446,7 @@ class _LiveConversationListPageState
       appBar: AppBar(
         title: const Text('消息'),
         actions: [
-          if (const bool.fromEnvironment('ELITESYNC_V1017_LOCAL_BUILD'))
+          if (V2ProductBuild.integratedNavigation)
             IconButton(
               tooltip: '站内通知',
               onPressed: () => context.push('/notifications'),

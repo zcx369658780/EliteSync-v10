@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -34,7 +35,7 @@ enum UiS3Backdrop {
 }
 
 abstract final class UiS3Design {
-  static const enabled = bool.fromEnvironment('ELITESYNC_V2_FUNCTION_BUILD');
+  static const enabled = V2ProductBuild.currentDesign;
   static const ink = Color(0xff153c3d);
   static const accent = Color(0xff1b5958);
   static const secondary = Color(0xff4e696f);

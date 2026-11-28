@@ -25,7 +25,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         voiceMemo?.discard()
-        voiceMemo = if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD) null else NativeVoiceMemo(this)
+        voiceMemo = if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD || BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) null else NativeVoiceMemo(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "elitesync/voice_memo")
             .setMethodCallHandler(voiceMemo)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "elitesync/bootstrap")
@@ -40,7 +40,8 @@ class MainActivity : FlutterActivity() {
                         } else {
                             null
                         }
-                        val fileBootstrap = readBootstrapFile(includeEndpoints = BuildConfig.DEBUG && !synthetic)
+                        val fileBootstrap = if (BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) emptyMap()
+                            else readBootstrapFile(includeEndpoints = BuildConfig.DEBUG && !synthetic)
                         val endpoints = if (restoration) BootstrapEndpointPolicy.Endpoints(
                             BuildConfig.API_BASE_URL,
                             if (BuildConfig.ELITESYNC_V1015_LOCAL_BUILD) BuildConfig.WS_BASE_URL else "",
@@ -58,7 +59,7 @@ class MainActivity : FlutterActivity() {
                             mapOf(
                                 "apiBaseUrl" to endpoints.apiBaseUrl,
                                 "wsBaseUrl" to endpoints.wsBaseUrl,
-                                "initialRoute" to if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD) "" else
+                                "initialRoute" to if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD || BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) "" else
                                     firstNonBlank(
                                         extras?.getString("elitesync_initial_route"),
                                         fileBootstrap["elitesync_initial_route"],
@@ -93,6 +94,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun ensureBootstrapDefaults() {
+        if (BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) return
         val syntheticEndpoints = if (BuildConfig.ELITESYNC_SYNTHETIC_DEMO) {
             BootstrapEndpointPolicy.resolve(synthetic = true, debug = BuildConfig.DEBUG)
         } else {
