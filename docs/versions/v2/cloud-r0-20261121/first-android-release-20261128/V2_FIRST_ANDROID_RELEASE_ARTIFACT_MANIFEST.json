@@ -1,0 +1,72 @@
+{
+  "taskId": "V2-FIRST-ANDROID-APK-RELEASE-READINESS-20261128",
+  "date": "2026-11-28",
+  "readiness": "V2_RELEASE_READINESS_PREPARED",
+  "publishAuthorization": "PRODUCTION_PUBLISH_NOT_AUTHORIZED",
+  "artifactStatus": "NOT_BUILT",
+  "repo": "zcx369658780/EliteSync-v10",
+  "branch": "codex/v2-function-completion-20261121",
+  "sourceCommit": "30e8162acc9bc05ef0009d92544b67aa842bbc59",
+  "sourceTree": "2ede724373034d9e1ea44688a4f9f3328e5e79b9",
+  "baselineDeliveryCommit": "1a02568169440c6aebade435e7edc64a6b7b267f",
+  "baselineProductCommit": "0ca97a15c35e9730a3c1c68a03fbdc5c09afd0f9",
+  "expectedAndroidIdentity": {
+    "applicationId": "com.elitesync",
+    "variant": "release",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "abi": ["arm64-v8a"],
+    "debuggable": false
+  },
+  "ownerParameters": {
+    "versionName": null,
+    "versionCode": null,
+    "minSupportedVersionName": null,
+    "changelog": null,
+    "channel": null,
+    "forceUpdate": null,
+    "downloadUrl": null,
+    "apkSha256": null
+  },
+  "productionEndpoints": {
+    "api": null,
+    "wss": null,
+    "downloadOrigin": null,
+    "tlsEvidence": null,
+    "status": "UNVERIFIED"
+  },
+  "formalApk": {
+    "fileName": null,
+    "sizeBytes": null,
+    "sha256": null,
+    "certificateSha256": null,
+    "identityVerified": false
+  },
+  "toolchainObserved": {
+    "java": "Temurin 17.0.18",
+    "dart": "3.11.5",
+    "gradle": "8.14",
+    "androidBuildTools": "36.1.0",
+    "python": "3.11.9",
+    "php": "8.5.3",
+    "phpunit": "12.5.42"
+  },
+  "verification": {
+    "phpunitScoped": {"tests": 20, "assertions": 157, "status": "PASS"},
+    "dartProductionTests": {"tests": 3, "status": "PASS"},
+    "pythonReleaseTool": {"tests": 5, "status": "PASS"},
+    "qaGradleVariant": "DEBUG_ONLY_CONFIRMED",
+    "unsignedProductionGuard": "REJECTED_AS_EXPECTED",
+    "mixedQaProductionGuard": "REJECTED_AS_EXPECTED",
+    "qaApkAtProductionGate": "REJECTED_AS_EXPECTED",
+    "signedBuild": "NOT_RUN",
+    "formalApkVerify": "NOT_RUN",
+    "isolatedEmulator": "NOT_RUN",
+    "remote": "NOT_RUN"
+  },
+  "qaReferenceOnly": {
+    "applicationId": "com.elitesync.v2uis4qa",
+    "versionCode": 1011818,
+    "sha256": "6154f28708cfe4d232a8615ee757b64cb994cfa3d2dcefb00fbcea878e5be927"
+  }
+}

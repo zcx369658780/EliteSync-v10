@@ -1,3 +1,10 @@
+# 2026-11-28｜首个正式 Android 发布准备停点
+
+- 独立 Production Release 及 Plan、Build、Verify、Upload、Stage、Activate、Rollback、Cleanup 路径已形成。各阶段按 Owner 具名批准执行。
+- 正式签名构建、实体或隔离设备验证和生产操作本轮均为 `NOT_RUN`。当前 `V2_RELEASE_READINESS_PREPARED / PRODUCTION_PUBLISH_NOT_AUTHORIZED`，等待顾问独立复审及 Owner 决定。 [准备报告](../versions/v2/cloud-r0-20261121/first-android-release-20261128/V2_FIRST_ANDROID_RELEASE_READINESS_REPORT.md)
+
+---
+
 # 2026-11-28｜UI-S4 补充复审及 Owner 体验停点
 
 - Owner 接受阶段性交付并授权材料修订、以固定 QA 1011818 做隔离补测、对 D01 和 D10 作诊断。补充报告和新矩阵承接原验收。产品修复由 Owner 分别授权。

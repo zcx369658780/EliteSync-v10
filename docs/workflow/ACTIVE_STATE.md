@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-11-28｜V2 首个正式 Android APK 发布准备
+
+**V2_RELEASE_READINESS_PREPARED / PRODUCTION_PUBLISH_NOT_AUTHORIZED**
+
+- Owner 已亲自体验 UI-S4 并确认阶段性交付。UI-S4 保持 `UI_S4_QUANTITATIVE_ACCEPTANCE_PARTIAL`，原固定候选 1011818 和原验收记录按原身份保留。
+- 正式 Release 模式、独立发布阶段和后端保护已在开发分支本地实现并定向验证。正式 APK 未构建，生产 API/WSS、TLS、正式签名和 Owner 参数仍待确认。
+- 当前进入网页 GPT 顾问独立复审停点。生产发布状态仍按既有 `R1_PARTIAL / CLOSED_BETA_NO_GO / PRODUCTION_NO_GO`。 [准备报告](../versions/v2/cloud-r0-20261121/first-android-release-20261128/V2_FIRST_ANDROID_RELEASE_READINESS_REPORT.md)
+
+---
+
 # CURRENT ENTRY 2026-11-28｜UI-S4 顾问补充复审已交付
 
 **UI_S4_QUANTITATIVE_ACCEPTANCE_PARTIAL / R1_PARTIAL / CLOSED_BETA_NO_GO / PRODUCTION_NO_GO**
