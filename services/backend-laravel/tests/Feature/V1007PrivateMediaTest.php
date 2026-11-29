@@ -57,6 +57,18 @@ final class V1007PrivateMediaTest extends TestCase
         return MediaAsset::findOrFail($response->json('asset.id'));
     }
 
+    public function test_relationship_private_image_uses_authenticated_content_url(): void
+    {
+        config(['media.disk' => 'v1011_relationship']);
+        Storage::fake('v1011_relationship');
+        $response = $this->post('/api/v1/media', [
+            'media_type' => 'image',
+            'file' => $this->image(),
+        ], ['Accept' => 'application/json'])->assertOk();
+        $id = $response->json('asset.id');
+        $this->assertSame('/api/v1/media/'.$id.'/content', parse_url($response->json('asset.public_url'), PHP_URL_PATH));
+    }
+
     public function test_private_image_retries_are_bound_to_owner_and_original_bytes(): void
     {
         $authenticate = function (User $actor): void {
