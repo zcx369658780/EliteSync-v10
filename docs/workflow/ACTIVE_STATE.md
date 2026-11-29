@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-11-29｜V2 10.1.18 发布工具与签名准备
+
+- 路线版本为 `10.1.18`，正式 applicationId 为 `com.elitesync`。Owner 确认采用新的正式签名谱系，并要求暂缓 APK 发布。签名库已在本机生成，Owner 指定的本机加密副本已通过字节摘要和证书复核。正式 versionCode 仍待线上历史和兼容核对。
+- [V2 发布入口](../../tools/android-release/release_android_update_aliyun.ps1)和[发布工具](../../tools/android-release/release_v2_android.py)已更新。隔离环境依次生成 Flutter ARM64 AAR 和非调试 Android Release APK，验证签名、优化后网络安全资源和编译入口。该次验证使用一次性测试签名及测试地址。
+- 阿里云公网 HTTPS 复测通过系统 TLS 校验，健康与版本接口均返回 `403`。本轮已冻结后端源码身份。生产切换仍等待当前数据库和私有媒体同一恢复点、隔离复原证据及具名切换窗口。阿里云隔离通信验收保留在下方。
+
 # CURRENT ENTRY 2026-11-29｜V2 阿里云隔离通信验收
 
 - **通信开发基线。** Owner 确认本轮验收限阿里云隔离 HTTPS 接口。固定源码 `c65911a64adcc8f02f1b82d661ffb08e8542ca4f` 验证双账号登录、双向文字和私有图片、原编号重试、会话退出及撤权拒绝。已修复关系私图的内容 URL，隔离服务验收后停止并保留数据卷。公网 App 直连、实体机和 WSS 待另行验收，`MEETING_DEMO_BLOCKED` 继续有效。 [工程报告](../versions/v2/cloud-r0-20261121/V2_SWAS_COMMUNICATION_QA_REPORT_20261129.md)

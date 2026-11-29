@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -15,6 +16,50 @@ spec.loader.exec_module(release)
 
 
 class ReleaseSafetyTest(unittest.TestCase):
+    def test_optimized_network_xml_is_resolved_from_the_manifest_resource(self):
+        manifest = b"A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f120002"
+        resources = (b"    resource 0x7f120001 xml/other\n        () (file) res/a.xml type=XML\n"
+                     b"    resource 0x7f120002 xml/network_security_config\n        () (file) res/8G.xml type=XML\n"
+                     b"    resource 0x7f120003 xml/another\n        () (file) res/b.xml type=XML\n")
+        with patch.object(release, "cmd", side_effect=[manifest, resources, b"cleartextTrafficPermitted=false"]) as command:
+            release.verify_network_policy(Path("aapt2"), Path("fixture.apk"))
+        self.assertEqual([call.args[0][-1] for call in command.call_args_list],
+                         ["AndroidManifest.xml", Path("fixture.apk"), "res/8G.xml"])
+        with patch.object(release, "cmd", side_effect=[manifest, resources, b"cleartextTrafficPermitted=true"]):
+            with self.assertRaisesRegex(ValueError, "disable cleartext"):
+                release.verify_network_policy(Path("aapt2"), Path("fixture.apk"))
+
+    def test_apk_check_distinguishes_transport_guard_literals_from_actual_local_urls(self):
+        scan = release.FORBIDDEN_APK_CONTENT.search
+        self.assertIsNone(scan(b"\x92127.0.0.1\x16\x9010.0.2.2\x05localhost\x00"))
+        for literal in (b"https://127.0.0.1:18444/", b"https://10.0.2.2/", b"https://localhost/",
+                        b"wss://[::1]/", b"ws://example.com/", b"ELITESYNC_V2_FUNCTION_BUILD=true"):
+            with self.subTest(literal=literal):
+                self.assertIsNotNone(scan(literal))
+
+    def test_fresh_release_build_publishes_aar_before_assembling_host(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            apps = Path(scratch) / "apps"
+            publication = apps / ("flutter_elitesync_module/build/host/outputs/repo/"
+                                  "com/elitesync/flutter_elitesync_module/flutter_release/1.0")
+            env = {"ELITESYNC_RELEASE_KEY_PASSWORD": "fixture", "ANDROID_HOME": "sdk"}
+            with patch.object(release, "cmd") as command:
+                with self.assertRaisesRegex(ValueError, "AAR and POM"):
+                    release.build_release_apk(apps, "flutter", env)
+                self.assertNotIn(":app:assembleRelease", [call.args[0][-1] for call in command.call_args_list])
+                command.reset_mock()
+                publication.mkdir(parents=True)
+                for suffix in ("aar", "pom"):
+                    (publication / f"flutter_release-1.0.{suffix}").touch()
+                self.assertEqual(release.build_release_apk(apps, "flutter", env),
+                                 apps / "android/app/build/outputs/apk/release/app-release.apk")
+                pub, aar, host = command.call_args_list
+                self.assertIn("--enforce-lockfile", pub.args[0])
+                self.assertEqual(pub.kwargs["env"], {"ANDROID_HOME": "sdk"})
+                self.assertEqual([call.args[0][-1] for call in (aar, host)],
+                                 [":app:syncFlutterAar", ":app:assembleRelease"])
+                self.assertIn("--offline", host.args[0])
+
     def test_api_policy_accepts_only_shared_public_ipv4_vectors(self):
         cases = json.loads(Path(__file__).with_name("ipv4-policy-fixtures.json").read_text(encoding="utf-8"))
         for host in cases["public"]:

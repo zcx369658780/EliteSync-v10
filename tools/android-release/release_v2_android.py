@@ -32,6 +32,13 @@ DIGEST = re.compile(r"[0-9a-fA-F]{64}\Z")
 STATIC_APK_NAME = re.compile(r'elitesync-[A-Za-z0-9._-]+\.apk\Z')
 APK_NAME = re.compile(r"elitesync-[0-9.]+[a-z]*-[1-9][0-9]*-[a-f0-9]{64}\.apk\Z")
 REMOTE_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\Z")
+# Production transport guards retain bare loopback host constants to reject them.
+FORBIDDEN_APK_CONTENT = re.compile(
+    rb"(?:https?|wss?)://(?:127(?:\.[0-9]{1,3}){3}|10\.0\.2\.2|localhost|\[::1\])"
+    rb"(?![a-z0-9_.-])|\bws://|ELITESYNC_(?:V2_FUNCTION|V2_REMOTE_STAGING|V2_STAGING_LOGIN|"
+    rb"V10[0-9]+_LOCAL|SYNTHETIC_DEMO|C2_LOCAL)_BUILD=true|\bTEST_ONLY\b.{0,30}\bfixture[-_]token\b",
+    re.I,
+)
 
 
 def need(condition, message):
@@ -175,6 +182,24 @@ def apk_name(config, digest):
     return f"elitesync-{config['versionName']}-{config['versionCode']}-{digest}.apk"
 
 
+def verify_network_policy(aapt, apk):
+    manifest = cmd([aapt, "dump", "xmltree", apk, "--file", "AndroidManifest.xml"])
+    references = re.findall(rb"android:networkSecurityConfig\(0x[0-9a-f]+\)=@(0x[0-9a-f]+)", manifest)
+    need(len(references) == 1, "The APK must declare one Android network security configuration.")
+    resources = cmd([aapt, "dump", "resources", apk])
+    entries = re.split(rb"(?m)^\s{4}resource ", resources)[1:]
+    entry = next((item for item in entries if item.startswith(references[0] + b" ")), b"")
+    # AAPT2 optimize can rename the XML entry. Resolve the compiled manifest resource ID.
+    paths = re.findall(rb"\(file\) (res/[A-Za-z0-9_./-]+\.xml) type=XML", entry)
+    need(paths, "The declared Android network security configuration was not found in the APK.")
+    for path in paths:
+        network = cmd([aapt, "dump", "xmltree", apk, "--file", path.decode("ascii")])
+        need(re.search(rb"cleartextTrafficPermitted[^\r\n]*(?:=false|\b0x0\b)", network)
+             and not re.search(rb"cleartextTrafficPermitted[^\r\n]*(?:=true|\b0xffffffff\b)", network)
+             and b"debug-overrides" not in network and b"certificates" not in network,
+             "Android network policy must disable cleartext and use system trust.")
+
+
 def verify(apk, config, sdk, *, require_approved_hash=False):
     need(apk and apk.is_file(), "Provide a candidate APK with --apk.")
     digest = sha256_file(apk)
@@ -201,15 +226,7 @@ def verify(apk, config, sdk, *, require_approved_hash=False):
     need(len(signers) == 1 and signers[0].lower() == config["signerSha256"].lower()
          and "CN=Android Debug" not in signed and re.search(r"Verified using v[23] scheme.*: true", signed),
          "A single approved non-debug signer and APK signing scheme v2+ are required.")
-    network = cmd([aapt, "dump", "xmltree", apk, "--file", "res/xml/network_security_config.xml"])
-    need(re.search(rb"cleartextTrafficPermitted[^\r\n]*(?:=false|\b0x0\b)", network)
-         and not re.search(rb"cleartextTrafficPermitted[^\r\n]*(?:=true|\b0xffffffff\b)", network)
-         and b"debug-overrides" not in network and b"certificates" not in network,
-         "Android network policy must disable cleartext and use system trust.")
-    banned = re.compile(rb"(?:127\.0\.0\.1|10\.0\.2\.2|localhost:(?:80[0-9]{2}|1844[0-9])|"
-                        rb"\bws://|ELITESYNC_(?:V2_FUNCTION|V2_REMOTE_STAGING|V2_STAGING_LOGIN|"
-                        rb"V10[0-9]+_LOCAL|SYNTHETIC_DEMO|C2_LOCAL)_BUILD=true|"
-                        rb"\bTEST_ONLY\b.{0,30}\bfixture[-_]token\b)", re.I)
+    verify_network_policy(aapt, apk)
     with zipfile.ZipFile(apk) as archive:
         entries = archive.namelist()
         code = [name for name in entries if re.fullmatch(r"classes\d*\.dex", name)]
@@ -222,7 +239,8 @@ def verify(apk, config, sdk, *, require_approved_hash=False):
             binaries = [archive.read(name) for name in files]
             for endpoint in (config["apiOrigin"], config["wsOrigin"]):
                 need(any(endpoint.encode() in value for value in binaries), "Approved API/WSS origin not found in host/AOT.")
-            need(not any(banned.search(value) for value in binaries), "Local endpoint or test build marker in host/AOT.")
+            need(not any(FORBIDDEN_APK_CONTENT.search(value) for value in binaries),
+                 "Local endpoint or test build marker in host/AOT.")
     return {
         "filename": apk.name, "sizeBytes": apk.stat().st_size, "sha256": digest,
         "applicationId": "com.elitesync", "versionName": config["versionName"],
@@ -235,6 +253,24 @@ def verify(apk, config, sdk, *, require_approved_hash=False):
 def sha256_file(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def build_release_apk(apps, flutter, env):
+    module = apps / "flutter_elitesync_module"
+    android = apps / "android"
+    flutter_env = {key: value for key, value in env.items() if not key.startswith("ELITESYNC_RELEASE_")}
+    cmd([flutter, "--no-version-check", "pub", "get", "--offline", "--enforce-lockfile"],
+        cwd=module, env=flutter_env)
+    wrapper = [android / "gradlew.bat"] if os.name == "nt" else ["sh", android / "gradlew"]
+    gradle = [*wrapper, "--no-daemon", "--offline", "-PelitesyncV2ProductionRelease=true"]
+    # Gradle can resolve the host runtime classpath while calculating the host task graph.
+    # Publish the matching Flutter Maven artifacts before asking for that graph.
+    cmd([*gradle, ":app:syncFlutterAar"], cwd=android, env=env)
+    publication = module / "build/host/outputs/repo/com/elitesync/flutter_elitesync_module/flutter_release/1.0"
+    need(all((publication / f"flutter_release-1.0.{suffix}").is_file() for suffix in ("aar", "pom")),
+         "Flutter did not produce the ARM64 release AAR and POM in the isolated build directory.")
+    cmd([*gradle, ":app:assembleRelease"], cwd=android, env=env)
+    return android / "app/build/outputs/apk/release/app-release.apk"
 
 
 def build(config, output, sdk):
@@ -273,12 +309,7 @@ def build(config, output, sdk):
         source.mkdir()
         with tarfile.open(archive) as bundle:
             bundle.extractall(source, filter="data")
-        apps = source / "apps"
-        cmd([flutter, "pub", "get", "--offline"], cwd=apps / "flutter_elitesync_module", env=env)
-        wrapper = apps / "android" / ("gradlew.bat" if os.name == "nt" else "gradlew")
-        cmd([wrapper, "--no-daemon", "--offline", "-PelitesyncV2ProductionRelease=true", ":app:assembleRelease"],
-            cwd=apps / "android", env=env)
-        apk = apps / "android/app/build/outputs/apk/release/app-release.apk"
+        apk = build_release_apk(source / "apps", flutter, env)
         receipt = verify(apk, config, sdk)
         destination = directory / apk_name(config, receipt["sha256"])
         # Scratch and final APK share a filesystem. Publishing the local file

@@ -349,9 +349,12 @@ val syncFlutterAar by tasks.registering(Exec::class) {
             true
         }
     }
+    if (isV2ProductionRelease) {
+        setEnvironment(System.getenv().filterKeys { !it.startsWith("ELITESYNC_RELEASE_") })
+    }
     commandLine(
+        listOf(flutterExecutable) + (if (isV2ProductionRelease) listOf("--no-version-check") else emptyList()) +
         listOf(
-            flutterExecutable,
             "build",
             "aar",
             "--no-pub",
