@@ -1,3 +1,10 @@
+# 2026-11-29｜首个正式 Android APK 发布准备 R2 停点
+
+- R2 本地定向验证完成，等待网页 GPT 对精确源码复核。Owner 待决 ECS 公网 IPv4 与生产只读核验、真实签名谱系、最低支持版本、渠道以及 LiveKit RTC/语音留言的正式交付口径。 [R2 参数](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r2-20261129/V2_FIRST_ANDROID_RELEASE_OWNER_PARAMETERS_R2.md)
+- 首发必须是 stable 活动记录为空、无发布历史、无首发审计并单独批准。失败先暂停推荐，再经批准以同签名更高版本恢复。受控邀请分发需要实际访问控制。正式候选构建和全部生产动作留待具名批准。 [首发与回滚](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r2-20261129/V2_FIRST_RELEASE_ACTIVATION_AND_ROLLBACK_DESIGN.md)
+
+---
+
 # 2026-11-29｜首个正式 Android 发布前置条件 R1 停点
 
 - 本轮只读盘点、顾问复审索引和 Owner 决策材料已形成。网页 GPT 需对固定发布准备源码独立复核。Owner 须另行决定生产只读目标与访问范围、签名谱系和版本/渠道参数。 [复审索引](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r1-20261129/V2_RELEASE_SOURCE_REVIEW_INDEX.md) · [决策表](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r1-20261129/V2_FIRST_ANDROID_RELEASE_OWNER_PARAMETERS_R1.md)
