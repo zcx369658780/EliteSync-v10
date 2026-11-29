@@ -1,15 +1,14 @@
 # SWAS 自动续期与回退核验报告
 
-任务 `V2-SWAS-IP-TLS-RENEWAL-20261129`。现行机制 `UNKNOWN`，检查和演练 `NOT_RUN`，停点是 P0 维护账户认证。
+任务 `V2-SWAS-IP-TLS-RENEWAL-20261129`，2026-11-29。时间使用北京时间。
 
-| 检查项 | 历史 P1 证据 | 本次证据 |
-| --- | --- | --- |
-| 客户端及 lineage | Certbot 5.4.0、独立 IP SAN lineage 和短周期签发 | 主机版本、现用 lineage 与 renewal 配置 `UNKNOWN` |
-| ACME | HTTP-01 webroot、80 challenge-only；历史 staging 演练通过 | 实际 webroot、现有 vhost 与挑战可达性 `UNKNOWN` |
-| 自动调度 | 独立续期 timer 每日四次，最多 15 分钟随机延时且持久化；健康 timer 每半小时 | 启用状态、上次结果、下次执行 `UNKNOWN` |
-| Deploy hook | 校验 SAN、配对、链和旧叶；证书链接原子切换；配置检查通过后平滑 reload；验证实际新叶，异常时回退 | 实际 hook 内容、保护路径、当前链接、加载及回退能力 `UNKNOWN` |
-| 告警和回退 | 历史 staging hook、隔离回退和 OnFailure 测试告警有回执 | 本轮无告警触发、无回退演练 |
+| 检查项 | 当前验收 |
+| --- | --- |
+| ACME | Certbot 5.4.0、原公网 IPv4 的独立 IP SAN lineage、Let’s Encrypt 正式 CA、`shortlived` profile 和既有 TCP 80 HTTP-01 webroot 核对通过。本轮 staging dry-run 成功，未调用生产 deploy hook，未改变生产续期配置、站点或证书引用。 |
+| 自然续期 | 私有续期日志显示 11 月 26 日 18:22 正式续期成功，并有唯一“新叶证书已实际加载”成功标记。当前对外摘要、Nginx 引用及 lineage 一致。journal 查询超时，成功事实通过 Certbot 及包装日志的最小事件摘要和当前 systemd 状态读回核对。 |
+| 续期 timer | enabled / active。每日 00:15、06:15、12:15、18:15，随机延迟最多 15 分钟，具备持久计时。11 月 29 日 12:27:07 触发，12:27:08 结束成功。当次观测下一次触发为 18:25:20。 |
+| 健康 timer | enabled / active，每小时第 05、35 分钟。11 月 29 日 14:05:07 触发，14:05:08 结束成功。两项服务均保留 OnFailure 告警绑定，告警单元可加载，沿用既有历史送达验收。 |
+| Deploy hook | 现行已保存 hook 指向批准包装入口。相关六文件的 SHA-256 与历史批准字节一致。保护目录及密钥、叶验证、稳定路径、原子链接切换、`nginx -t`、平滑 reload 和实际线上摘要读回均属于既有流程。当前证书及上游绑定通过既有验证器。本轮没有进行生产切换或故障注入。 |
+| 失败回退 | 现行 hook 使用原子恢复旧引用、配置通过后平滑加载并核叶。历史隔离演练已有成功回执。本轮核对 11 月 23 日的旧叶归档和配对保护。旧叶有效期至 11 月 29 日 22:03:00，到期后只保留历史恢复材料。未来切换应以届时仍有效、身份和链验证通过的已服务叶证书为回滚点。 |
 
-接续时先核实当前计划执行时点、最近日志摘要、现用证书应否续期和前一有效证书的可恢复性。只在配置与边界均满足时，用现有 lineage 做 staging dry-run。先审 hook，确保预演行为不会改变当前对外证书；如失败保留原证并停止正式签发。正式续期交由既有策略，无强制重复签发。Nginx 仅允许在配置检查通过后平滑 reload。若安装或加载失败，按已验证的旧有效证书引用及现有保护权限恢复，重新检查配置后才加载，随后回读对外摘要。历史记录尚不能批准使用旧叶。timer 或 hook 必须改动时提交具名差异，等待 Owner 决策。
-
-[历史签发、续期与告警索引](../../V2_P1_PUBLIC_HTTPS_OWNER_WEB_HANDOFF_20261123.md) · [既有续期方案](../swas-cutover-preparation-20261129/V2_SWAS_TLS_RENEWAL_PLAN.md) · [执行报告](V2_SWAS_TLS_RENEWAL_EXECUTION_REPORT.md)
+本次续期与线上 TLS 验收使用现行正常自动续期结果。历史告警与回退演练保留，本轮未另行触发真实事故告警。无新增 lineage、CA、DNS、业务路由或防火墙更改。 [历史签发、续期与告警索引](../../V2_P1_PUBLIC_HTTPS_OWNER_WEB_HANDOFF_20261123.md) · [执行报告](V2_SWAS_TLS_RENEWAL_EXECUTION_REPORT.md)
