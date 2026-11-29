@@ -28,7 +28,7 @@ SessionState _session(int id) => SessionState(
 
 class _Sessions extends SessionNotifier {
   @override
-  Future<SessionState> build() async => _session(1);
+  SessionState build() => _session(1);
   void change(int id) => state = AsyncData(_session(id));
 }
 
@@ -94,6 +94,13 @@ class _Telemetry extends AppTelemetryService {
 class _Notifications extends NotificationRemoteDataSource {
   _Notifications() : super(apiClient: ApiClient(dio: Dio()), useMock: false);
   int marked = 0;
+  late NotificationItemEntity current;
+  @override
+  Future<NotificationItemEntity> fetchNotification(int id) async {
+    expect(id, current.id);
+    return current;
+  }
+
   @override
   Future<void> markRead(int notificationId) async {
     marked++;
@@ -127,6 +134,17 @@ Future<void> _mountNotification(
     ],
   );
   addTearDown(router.dispose);
+  notifications.current = NotificationItemEntity(
+    id: 1,
+    kind: kind,
+    title: 'Generic update',
+    body: 'No private body',
+    payload: payload,
+    routeName: '',
+    routeArgs: const {},
+    isRead: false,
+    createdAt: '2026-10-21T00:00:00Z',
+  );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -137,19 +155,7 @@ Future<void> _mountNotification(
         ),
         notificationRemoteDataSourceProvider.overrideWithValue(notifications),
         notificationListProvider.overrideWith(
-          (ref) async => [
-            NotificationItemEntity(
-              id: 1,
-              kind: kind,
-              title: 'Generic update',
-              body: 'No private body',
-              payload: payload,
-              routeName: '',
-              routeArgs: const {},
-              isRead: false,
-              createdAt: '2026-10-21T00:00:00Z',
-            ),
-          ],
+          (ref) async => [notifications.current],
         ),
         notificationUnreadCountProvider.overrideWith((ref) async => 1),
       ],
@@ -373,6 +379,7 @@ void main() {
       _Api((m, p, b) async {
         if (m == 'POST') throw const RelationshipFailure('audience revoked');
         return {
+          'can_comment': true,
           'items': [
             {
               'id': 'comment-one',
@@ -393,6 +400,54 @@ void main() {
     expect(find.byKey(const Key('comments-error')), findsOneWidget);
     expect(find.byKey(const Key('comment-submit')), findsNothing);
   });
+
+  testWidgets(
+    'an uncertain comment is looked up before an explicit same-key retry',
+    (tester) async {
+      final writes = <Object?>[];
+      var reads = 0;
+      await _mount(
+        tester,
+        const Scaffold(
+          body: SingleChildScrollView(child: CommentPanel(postId: 1)),
+        ),
+        _Api((method, path, body) async {
+          if (method == 'POST') {
+            writes.add(body?['idempotency_key']);
+            if (writes.length == 1) {
+              throw const RelationshipFailure('response lost');
+            }
+            return {'state': 'ACTIVE'};
+          }
+          if (path.contains('/command-result?request_key=')) {
+            reads++;
+            expect(
+              Uri.parse(path).queryParameters['request_key'],
+              writes.single,
+            );
+            return {'state': 'NOT_APPLIED'};
+          }
+          return {
+            'can_comment': true,
+            'items': <Map<String, dynamic>>[],
+            'meta': {'has_more': false},
+          };
+        }),
+      );
+      await tester.enterText(find.byKey(const Key('comment-draft')), '需要核对的评论');
+      await tester.tap(find.byKey(const Key('comment-submit')));
+      await tester.pumpAndSettle();
+      expect(writes, hasLength(1));
+      expect(find.text('重试原请求'), findsNothing);
+      await tester.tap(find.text('核对上次评论提交'));
+      await tester.pumpAndSettle();
+      expect(reads, 1);
+      expect(writes, hasLength(1));
+      await tester.tap(find.text('重试原请求'));
+      await tester.pumpAndSettle();
+      expect(writes, [writes.first, writes.first]);
+    },
+  );
 
   testWidgets('switching post ids clears an older comments projection', (
     tester,
@@ -455,6 +510,56 @@ void main() {
       expect(notifications.marked, 0);
     },
   );
+
+  testWidgets('comment pagination clears denied or old-account pages', (
+    tester,
+  ) async {
+    final sessions = _Sessions();
+    final old = Completer<Map<String, dynamic>>();
+    var moreCalls = 0;
+    var account = 1;
+    Map<String, dynamic> page(String label) => {
+      'items': [
+        {'id': label, 'body': label, 'author_id': 8, 'revision': 1},
+      ],
+      'meta': {'has_more': true, 'next_cursor': 'opaque+/='},
+    };
+    await _mount(
+      tester,
+      const Scaffold(
+        body: SingleChildScrollView(child: CommentPanel(postId: 12)),
+      ),
+      _Api((method, path, body) async {
+        if (Uri.parse(path).queryParameters['cursor'] != null) {
+          expect(Uri.parse(path).queryParameters['cursor'], 'opaque+/=');
+          if (++moreCalls == 1) {
+            throw const RelationshipFailure('deny', statusCode: 403);
+          }
+          return old.future;
+        }
+        return page('authorized-$account');
+      }),
+      sessions: sessions,
+    );
+    final more = find.byKey(const Key('comments-next-page'));
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    expect(find.text('authorized-1'), findsNothing);
+    expect(more, findsNothing);
+    expect(find.byKey(const Key('comments-error')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('comments-refresh')));
+    await tester.pumpAndSettle();
+    expect(find.text('authorized-1'), findsOneWidget);
+    await tester.tap(more);
+    await tester.pump();
+    account = 2;
+    sessions.change(2);
+    await tester.pumpAndSettle();
+    old.complete(page('late-old-account'));
+    await tester.pumpAndSettle();
+    expect(find.text('late-old-account'), findsNothing);
+    expect(find.text('authorized-2'), findsOneWidget);
+  });
 
   testWidgets(
     'comment notification opens live comment projection after post authorization',

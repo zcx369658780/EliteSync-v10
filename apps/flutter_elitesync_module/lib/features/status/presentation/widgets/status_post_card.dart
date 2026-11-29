@@ -1,3 +1,5 @@
+import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
+import 'package:flutter_elitesync_module/features/chat/presentation/widgets/private_video_player.dart';
 import 'package:flutter_elitesync_module/features/buddy_v1013/comment_panel.dart';
 import 'dart:async';
 import 'dart:typed_data';
@@ -18,9 +20,12 @@ class StatusPostCard extends ConsumerWidget {
     super.key,
     required this.post,
     this.onTapAuthor,
+    this.onOpenDetail,
+    this.showInlineComments = false,
     this.onLikeToggle,
     this.onReport,
     this.onDelete,
+    this.onRequestDataDeletion,
     this.onChangeAudience,
     this.onContinueUnderstand,
     this.onViewProfile,
@@ -31,9 +36,12 @@ class StatusPostCard extends ConsumerWidget {
 
   final StatusPostEntity post;
   final VoidCallback? onTapAuthor;
+  final VoidCallback? onOpenDetail;
+  final bool showInlineComments;
   final VoidCallback? onLikeToggle;
   final VoidCallback? onReport;
   final VoidCallback? onDelete;
+  final VoidCallback? onRequestDataDeletion;
   final VoidCallback? onChangeAudience;
   final VoidCallback? onContinueUnderstand;
   final VoidCallback? onViewProfile;
@@ -49,6 +57,7 @@ class StatusPostCard extends ConsumerWidget {
         onLikeToggle != null ||
         onReport != null ||
         onDelete != null ||
+        onRequestDataDeletion != null ||
         onChangeAudience != null;
     final showReturnflowActions =
         onContinueUnderstand != null ||
@@ -60,6 +69,13 @@ class StatusPostCard extends ConsumerWidget {
     final displayBody = _displayStatusText(post.body);
     final displayLocation = _displayStatusLocation(post.locationName);
 
+    final management = <String, VoidCallback>{
+      if (onReport != null) '举报': onReport!,
+      if (onChangeAudience != null) '修改受众': onChangeAudience!,
+      if (onRequestDataDeletion != null) '申请删除作品数据': onRequestDataDeletion!,
+      if (onDelete != null) '撤下': onDelete!,
+    };
+
     return Material(
       color: Colors.transparent,
       child: AppInfoSectionCard(
@@ -69,13 +85,15 @@ class StatusPostCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 AppTag(
                   label: post.visibilityLabel,
                   variant: AppTagVariant.neutral,
                 ),
-                const SizedBox(width: 8),
                 InkWell(
                   onTap: onTapAuthor,
                   borderRadius: BorderRadius.circular(t.radius.md),
@@ -93,7 +111,6 @@ class StatusPostCard extends ConsumerWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
                 Text(
                   post.authorLayerLabel,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -101,7 +118,6 @@ class StatusPostCard extends ConsumerWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const Spacer(),
                 Text(
                   '${post.likesCount} 喜欢',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -113,7 +129,27 @@ class StatusPostCard extends ConsumerWidget {
             ),
             if (coverAssetId != null && coverAssetId > 0) ...[
               SizedBox(height: t.spacing.sm),
-              AuthenticatedStatusImage(assetId: coverAssetId),
+              if (post.coverMediaType == 'video')
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.play_circle_outline),
+                  label: const Text('打开视频'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => Scaffold(
+                        appBar: AppBar(title: Text(displayTitle)),
+                        body: SingleChildScrollView(
+                          padding: const EdgeInsets.all(16),
+                          child: PrivateVideoPlayer(
+                            assetId: coverAssetId,
+                            unavailableMessage: '视频不可用，请检查当前登录与动态受众权限。',
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else
+                AuthenticatedStatusImage(assetId: coverAssetId),
             ],
             SizedBox(height: t.spacing.sm),
             Text(
@@ -123,7 +159,7 @@ class StatusPostCard extends ConsumerWidget {
                 height: 1.45,
               ),
             ),
-            if (!compact) ...[
+            if (!compact && !UiS3Design.enabled) ...[
               SizedBox(height: t.spacing.sm),
               Text(
                 '仅展示轻量动态信息，不改写资料或匹配结果。',
@@ -132,20 +168,23 @@ class StatusPostCard extends ConsumerWidget {
                 ).textTheme.labelSmall?.copyWith(color: t.textSecondary),
               ),
             ],
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => Scaffold(
-                    appBar: AppBar(title: const Text('好友动态评论')),
-                    body: SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      child: CommentPanel(postId: post.id),
+            if (onOpenDetail != null)
+              OutlinedButton(onPressed: onOpenDetail, child: const Text('查看作品'))
+            else if (!showInlineComments)
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => Scaffold(
+                      appBar: AppBar(title: const Text('作品评论')),
+                      body: SingleChildScrollView(
+                        padding: const EdgeInsets.all(16),
+                        child: CommentPanel(postId: post.id),
+                      ),
                     ),
                   ),
                 ),
+                child: const Text('查看评论'),
               ),
-              child: const Text('一级评论'),
-            ),
             if (showReturnflowActions) ...[
               SizedBox(height: t.spacing.sm),
               Container(
@@ -194,8 +233,12 @@ class StatusPostCard extends ConsumerWidget {
                         if (onSaveForLater != null)
                           OutlinedButton.icon(
                             onPressed: onSaveForLater,
-                            icon: const Icon(Icons.bookmark_border_rounded),
-                            label: const Text('稍后再聊'),
+                            icon: Icon(
+                              post.favoritedByViewer
+                                  ? Icons.bookmark_rounded
+                                  : Icons.bookmark_border_rounded,
+                            ),
+                            label: Text(post.favoritedByViewer ? '取消收藏' : '收藏'),
                           ),
                         if (onLowPressureChat != null)
                           OutlinedButton.icon(
@@ -225,23 +268,39 @@ class StatusPostCard extends ConsumerWidget {
                       ),
                       label: Text(post.likedByViewer ? '取消喜欢' : '喜欢'),
                     ),
-                  if (onReport != null)
-                    OutlinedButton.icon(
-                      onPressed: onReport,
-                      icon: const Icon(Icons.flag_outlined),
-                      label: const Text('举报'),
+                  if (UiS3Design.enabled && management.isNotEmpty)
+                    PopupMenuButton<String>(
+                      tooltip: '作品管理选项',
+                      onSelected: (label) => management[label]?.call(),
+                      itemBuilder: (_) => [
+                        for (final label in management.keys)
+                          PopupMenuItem(value: label, child: Text(label)),
+                      ],
                     ),
-                  if (onChangeAudience != null)
-                    TextButton(
-                      onPressed: onChangeAudience,
-                      child: const Text('修改受众'),
-                    ),
-                  if (onDelete != null)
-                    OutlinedButton.icon(
-                      onPressed: onDelete,
-                      icon: const Icon(Icons.delete_outline_rounded),
-                      label: const Text('删除'),
-                    ),
+                  if (!UiS3Design.enabled) ...[
+                    if (onReport != null)
+                      OutlinedButton.icon(
+                        onPressed: onReport,
+                        icon: const Icon(Icons.flag_outlined),
+                        label: const Text('举报'),
+                      ),
+                    if (onChangeAudience != null)
+                      TextButton(
+                        onPressed: onChangeAudience,
+                        child: const Text('修改受众'),
+                      ),
+                    if (onRequestDataDeletion != null)
+                      TextButton(
+                        onPressed: onRequestDataDeletion,
+                        child: const Text('申请删除作品数据'),
+                      ),
+                    if (onDelete != null)
+                      OutlinedButton.icon(
+                        onPressed: onDelete,
+                        icon: const Icon(Icons.delete_outline_rounded),
+                        label: const Text('撤下'),
+                      ),
+                  ],
                 ],
               ),
             ],
@@ -298,11 +357,13 @@ class AuthenticatedStatusImage extends ConsumerStatefulWidget {
 }
 
 class _AuthenticatedStatusImageState
-    extends ConsumerState<AuthenticatedStatusImage> {
+    extends ConsumerState<AuthenticatedStatusImage>
+    with WidgetsBindingObserver {
   MemoryImage? _image;
   CancelToken? _cancel;
   int _generation = 0;
   bool _loading = false;
+  bool _foreground = true;
   late final ProviderSubscription<AsyncValue<SessionState>>
   _sessionSubscription;
   late final ProviderSubscription<int> _authoritySubscription;
@@ -319,6 +380,7 @@ class _AuthenticatedStatusImageState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _sessionSubscription = ref.listenManual(
       sessionProvider,
       (_, next) => _reload(),
@@ -338,6 +400,7 @@ class _AuthenticatedStatusImageState
     final epoch = ref.read(relationshipAuthorityEpochProvider);
     final token = session?.accessToken;
     final eligible =
+        _foreground &&
         session?.isLoggedIn == true &&
         token != null &&
         token.isNotEmpty &&
@@ -384,7 +447,14 @@ class _AuthenticatedStatusImageState
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _foreground = state == AppLifecycleState.resumed;
+    _reload();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sessionSubscription.close();
     _authoritySubscription.close();
     _clear();

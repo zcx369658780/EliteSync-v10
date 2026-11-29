@@ -1,3 +1,9 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
+import '../../features/user_automation/user_state_page.dart';
+import '../../features/platform_v1014/platform_events_page.dart';
+import '../../features/lifestyle_discovery/lifestyle_page.dart';
+import '../../features/profile/presentation/pages/my_charts_page.dart';
+import '../../features/auth/presentation/providers/register_form_provider.dart';
 import 'package:flutter_elitesync_module/features/buddy_v1013/buddy_page.dart';
 import 'package:flutter_elitesync_module/features/slow_dating_v1012/slow_dating_journey_page.dart';
 import 'package:flutter_elitesync_module/features/slow_dating_v1012/formal_relationship_page.dart';
@@ -28,6 +34,8 @@ import 'package:flutter_elitesync_module/features/feedback/presentation/pages/in
 import 'package:flutter_elitesync_module/features/debug/presentation/pages/local_only_visual_fixture_page.dart';
 import 'package:flutter_elitesync_module/features/home/domain/entities/home_feed_entity.dart';
 import 'package:flutter_elitesync_module/features/home/presentation/pages/content_detail_page.dart';
+import 'package:flutter_elitesync_module/features/home/presentation/widgets/home_content_channels.dart';
+import 'package:flutter_elitesync_module/features/status/presentation/pages/status_post_detail_page.dart';
 import 'package:flutter_elitesync_module/features/notification/presentation/pages/notification_center_page.dart';
 import 'package:flutter_elitesync_module/features/social/presentation/pages/social_baseline_page.dart';
 import 'package:flutter_elitesync_module/features/rtc/presentation/pages/rtc_call_page.dart';
@@ -84,7 +92,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isDevFixtureRoute =
           env.isDev && path == AppRouteNames.localOnlyVisualFixture;
       final isPublic =
-          path == AppRouteNames.splash || isAuthPage || isDevFixtureRoute;
+          path == AppRouteNames.splash ||
+          path == AppRouteNames.publicEditorial ||
+          isAuthPage ||
+          isDevFixtureRoute;
 
       if (nav.isBootstrapLoading) return AppRouteNames.splash;
 
@@ -93,7 +104,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (nav.isLoggedIn && isAuthPage) {
-        return AppRouteNames.home;
+        return ref.read(registrationWelcomeProvider)
+            ? '/lifestyle-discovery'
+            : AppRouteNames.home;
+      }
+
+      if (!V2ProductBuild.liveRtcAvailable &&
+          (path == '/rtc' || path.startsWith('/rtc/'))) {
+        return AppRouteNames.rtcUnavailable;
       }
 
       final isMatchEntry =
@@ -115,6 +133,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      if (env.restorationLocalBuild)
+        GoRoute(
+          path: '/platform-events',
+          builder: (context, state) => const PlatformEventsPage(),
+        ),
+      GoRoute(
+        path: '/user-state',
+        builder: (context, state) => const UserStatePage(),
+      ),
+      GoRoute(
+        path: '/lifestyle-discovery',
+        builder: (context, state) => const LifestyleDiscoveryPage(),
+      ),
       GoRoute(
         path: '/buddy-v1013',
         builder: (context, state) => const BuddyPage(),
@@ -252,6 +283,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+        path: AppRouteNames.publicEditorial,
+        builder: (context, state) => const PublicEditorialPage(),
+      ),
+      GoRoute(
+        path: '${AppRouteNames.statusDetail}/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          return id == null || id < 1
+              ? const InvalidRouteRecoveryPage()
+              : StatusPostDetailPage(key: ValueKey(id), postId: id);
+        },
+      ),
+      GoRoute(
         path: AppRouteNames.statusSquare,
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const StatusSquarePage()),
@@ -271,6 +315,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const PersonalShowcasePage()),
       ),
+      if (!V2ProductBuild.liveRtcAvailable)
+        GoRoute(
+          path: AppRouteNames.rtcUnavailable,
+          builder: (context, state) => Scaffold(
+            appBar: AppBar(title: const Text('实时通话')),
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('本版本暂不提供实时语音和视频通话。'),
+                  TextButton(
+                    onPressed: () => context.go(AppRouteNames.messages),
+                    child: const Text('返回消息'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       GoRoute(
         path: '${AppRouteNames.rtcCall}/:callId',
         pageBuilder: (context, state) {
@@ -311,13 +374,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRouteNames.rtcPermission,
         pageBuilder: (context, state) {
           final title = state.uri.queryParameters['title'] ?? '通话权限';
-          return _fadeSlidePage(state, RtcPermissionPage(title: title));
+          return _fadeSlidePage(
+            state,
+            RtcPermissionPage(
+              title: title,
+              requireCamera: state.uri.queryParameters['mode'] == 'video',
+            ),
+          );
         },
       ),
       GoRoute(
         path: '${AppRouteNames.statusAuthor}/:userId',
-        pageBuilder: (context, state) =>
-            _fadeSlidePage(state, const StatusAuthorPage()),
+        pageBuilder: (context, state) => _fadeSlidePage(
+          state,
+          StatusAuthorPage(
+            userId: int.tryParse(state.pathParameters['userId'] ?? '') ?? 0,
+          ),
+        ),
       ),
       GoRoute(
         path: '${AppRouteNames.contentDetail}/:contentId',
@@ -428,6 +501,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             _fadeSlidePage(state, const MbtiCenterPage()),
       ),
       GoRoute(
+        path: AppRouteNames.myCharts,
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const MyChartsPage()),
+      ),
+      GoRoute(
         path: AppRouteNames.astroProfile,
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AstroProfilePage()),
@@ -464,9 +542,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: AppRouteNames.progressMatchSegment,
-                    builder: (context, state) => env.restorationLocalBuild
-                        ? const SlowDatingJourneyPage()
-                        : const MatchShellPage(),
+                    redirect: (_, state) =>
+                        !env.restorationLocalBuild &&
+                            state.uri.queryParameters.containsKey('proposalId')
+                        ? AppRouteNames.progress
+                        : null,
+                    builder: (context, state) {
+                      final proposalId =
+                          state.uri.queryParameters['proposalId'];
+                      return env.restorationLocalBuild
+                          ? SlowDatingJourneyPage(
+                              expectedProposalId: proposalId,
+                            )
+                          : const MatchShellPage();
+                    },
                   ),
                   GoRoute(
                     path: AppRouteNames.progressConnectionSegment,
@@ -511,9 +600,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             const bool.fromEnvironment(
                               'ELITESYNC_V1013_LOCAL_BUILD',
                             ) ||
-                            const bool.fromEnvironment(
-                              'ELITESYNC_V1014_LOCAL_BUILD',
-                            ))
+                            V2ProductBuild.liveProgress)
                         ? const SlowDatingJourneyPage()
                         : const ReadinessPurposePage(),
                   ),

@@ -11,6 +11,9 @@ import 'package:flutter_elitesync_module/design_system/theme/app_theme.dart';
 import 'package:flutter_elitesync_module/features/home/presentation/providers/home_provider.dart';
 import 'package:flutter_elitesync_module/features/home/presentation/state/home_ui_state.dart';
 import 'package:flutter_elitesync_module/features/progress/presentation/pages/progress_page.dart';
+import 'package:flutter_elitesync_module/features/profile/presentation/pages/settings_page.dart';
+import 'package:flutter_elitesync_module/features/profile/presentation/pages/privacy_settings_page.dart';
+import 'package:flutter_elitesync_module/features/slow_dating_v1012/relationship_privacy_page.dart';
 import 'package:flutter_elitesync_module/shared/enums/auth_status.dart';
 import 'package:flutter_elitesync_module/shared/enums/match_status.dart';
 import 'package:flutter_elitesync_module/shared/enums/questionnaire_status.dart';
@@ -109,6 +112,50 @@ Future<void> _pumpRouter(WidgetTester tester, Widget app) async {
 }
 
 void main() {
+  testWidgets('Me settings opens privacy and returns through the same stack', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await _pumpRouter(
+      tester,
+      _routerApp(
+        authStatus: AuthStatus.authenticated,
+        storage: _RouterFakeLocalStorage()..onboardingStatus = 'completed',
+        readinessEstablished: true,
+      ),
+    );
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(AppShell)),
+    );
+    final router = container.read(appRouterProvider);
+    router.go(AppRouteNames.me);
+    await tester.pumpAndSettle();
+    router.push<void>(AppRouteNames.settings);
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+    await tester.ensureVisible(find.text('隐私控制中心'));
+    await tester.tap(find.text('隐私控制中心'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(PrivacySettingsPage), findsOneWidget);
+    await tester.tap(find.text('查看和管理资料分享'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RelationshipPrivacyPage), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(PrivacySettingsPage), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(MeShellPage), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'authenticated shell reaches four target destinations and Match child',
     (tester) async {
@@ -130,11 +177,11 @@ void main() {
             .items
             .map((item) => item.label)
             .toList(),
-        ['首页', '进展', '消息', '我的'],
+        ['首页', '匹配', '消息', '我的'],
       );
       final destinations = <String, Type>{
         '首页': HomeShellPage,
-        '进展': ProgressShellPage,
+        '匹配': ProgressShellPage,
         '消息': MessagesShellPage,
         '我的': MeShellPage,
       };
@@ -152,7 +199,7 @@ void main() {
         expect(currentDock.browseMode, index != 1);
       }
 
-      await tester.tap(find.descendant(of: dock, matching: find.text('进展')));
+      await tester.tap(find.descendant(of: dock, matching: find.text('匹配')));
       await tester.pump();
       await tester.tap(find.byKey(ProgressPage.matchEntryKey));
       await tester.pumpAndSettle();
@@ -181,14 +228,14 @@ void main() {
       );
 
       expect(storage.onboardingReadCount, 1);
-      expect(find.text('先从慢约进展开始'), findsOneWidget);
+      expect(find.text('查看匹配'), findsOneWidget);
 
       await tester.tap(find.text('跳过'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 800));
       await tester.pump(const Duration(milliseconds: 300));
       expect(storage.onboardingStatus, 'skipped');
-      expect(find.text('先从慢约进展开始'), findsNothing);
+      expect(find.text('查看匹配'), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
@@ -198,7 +245,7 @@ void main() {
       );
 
       expect(storage.onboardingReadCount, 2);
-      expect(find.text('先从慢约进展开始'), findsNothing);
+      expect(find.text('查看匹配'), findsNothing);
     },
   );
 
@@ -214,7 +261,7 @@ void main() {
 
       expect(find.text('账号登录'), findsOneWidget);
       expect(storage.onboardingReadCount, 0);
-      expect(find.text('先从慢约进展开始'), findsNothing);
+      expect(find.text('查看匹配'), findsNothing);
     },
   );
 }

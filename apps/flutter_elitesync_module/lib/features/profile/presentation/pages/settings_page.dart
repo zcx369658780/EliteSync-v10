@@ -1,8 +1,7 @@
-import 'dart:async';
-import 'package:dio/dio.dart';
+import 'package:flutter_elitesync_module/features/auth/presentation/confirm_account_logout.dart';
+import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
@@ -13,12 +12,12 @@ import 'package:flutter_elitesync_module/design_system/components/controls/app_s
 import 'package:flutter_elitesync_module/design_system/components/feedback/app_confirm_dialog.dart';
 import 'package:flutter_elitesync_module/design_system/components/feedback/app_feedback.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/app_scaffold.dart';
-import 'package:flutter_elitesync_module/design_system/components/layout/page_title_rail.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/section_reveal.dart';
 import 'package:flutter_elitesync_module/design_system/theme/app_theme_extensions.dart';
 import 'package:flutter_elitesync_module/design_system/theme/app_theme_mode.dart';
 import 'package:flutter_elitesync_module/features/match/presentation/dev/relationship_runtime_local_preview_harness.dart';
 import 'package:flutter_elitesync_module/features/onboarding/presentation/first_use_onboarding_page.dart';
+import 'package:flutter_elitesync_module/features/notification/presentation/pages/notification_preferences_page.dart';
 import 'package:flutter_elitesync_module/features/profile/presentation/widgets/settings_group.dart';
 import 'package:flutter_elitesync_module/shared/models/user_role.dart';
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
@@ -27,8 +26,7 @@ import 'package:flutter_elitesync_module/shared/providers/session_provider.dart'
 import 'package:flutter_elitesync_module/shared/providers/theme_provider.dart';
 import 'package:flutter_elitesync_module/features/relationships_v1011/relationship_center_page.dart';
 import 'package:flutter_elitesync_module/features/relationships_v1011/account_security_page.dart';
-import 'package:flutter_elitesync_module/features/relationships_v1011/relationship_api.dart';
-import 'package:flutter_elitesync_module/features/relationships_v1011/pending_logout_store.dart';
+import 'account_recovery_help_page.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -38,22 +36,21 @@ class SettingsPage extends ConsumerStatefulWidget {
 }
 
 class _SettingsPageState extends ConsumerState<SettingsPage> {
-  bool _pushEnabled = true;
-  bool _pushLoaded = false;
+  bool _localPrefsLoaded = false;
   bool _performanceLiteMode = false;
+  bool _themeSaving = false;
   bool _adminAccessAllowed = false;
   String _contentRankerMode = 'auto';
 
   @override
   void initState() {
     super.initState();
-    _loadPushSetting();
+    _loadLocalPreferences();
     _loadAdminAccess();
   }
 
-  Future<void> _loadPushSetting() async {
+  Future<void> _loadLocalPreferences() async {
     final local = ref.read(localStorageProvider);
-    final value = await local.getBool(CacheKeys.pushNotificationEnabled);
     final perfLite = await local.getBool(CacheKeys.performanceLiteMode);
     final rankerMode =
         (await local.getString(
@@ -62,7 +59,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         'auto';
     if (!mounted) return;
     setState(() {
-      _pushEnabled = value ?? true;
       _performanceLiteMode = perfLite ?? false;
       _contentRankerMode =
           (rankerMode == 'weighted' ||
@@ -70,7 +66,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               rankerMode == 'auto')
           ? rankerMode
           : 'auto';
-      _pushLoaded = true;
+      _localPrefsLoaded = true;
     });
   }
 
@@ -85,24 +81,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final result = await ref.read(apiClientProvider).get('/api/v1/admin/users');
     if (!mounted) return;
     setState(() => _adminAccessAllowed = result is NetworkSuccess);
-  }
-
-  Future<void> _togglePush(bool value) async {
-    final local = ref.read(localStorageProvider);
-    try {
-      final saved = await local.setBool(
-        CacheKeys.pushNotificationEnabled,
-        value,
-      );
-      if (!saved) throw StateError('local write rejected');
-    } catch (_) {
-      if (mounted) {
-        AppFeedback.showError(context, '暂时无法保存站内提醒设置，请重试');
-      }
-      return;
-    }
-    if (!mounted) return;
-    setState(() => _pushEnabled = value);
   }
 
   Future<void> _togglePerformanceLiteMode(bool value) async {
@@ -122,66 +100,15 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     AppFeedback.showInfo(context, value ? '已开启性能模式（动画降低）' : '已关闭性能模式');
   }
 
-  Future<void> _handleLogout(BuildContext context, WidgetRef ref) async {
-    final originalToken = ref.read(sessionProvider).asData?.value.accessToken;
-    final confirmed = await AppConfirmDialog.show(
-      context,
-      title: '退出登录',
-      message: '退出后将返回登录页，需要重新输入账号和密码。',
-      confirmLabel: '退出',
-      cancelLabel: '取消',
-      destructive: true,
-    );
-    if (!confirmed || !context.mounted) return;
-    final token = ref.read(sessionProvider).asData?.value.accessToken;
-    if (token != originalToken) return;
-    final revocationCredential =
-        ref.read(sessionProvider).asData?.value.refreshToken ?? token;
-    final secure = ref.read(secureStorageProvider);
-    final client = ref.read(restrictedAccountClientProvider);
-    final notifier = ref.read(sessionProvider.notifier);
-    final container = ProviderScope.containerOf(context, listen: false);
+  Future<void> _setThemeMode(AppThemeMode mode) async {
+    if (_themeSaving) return;
+    setState(() => _themeSaving = true);
     try {
-      if (revocationCredential != null) {
-        await PendingLogoutStore.add(secure, revocationCredential);
-      }
+      await ref.read(themeModeProvider.notifier).setThemeMode(mode);
     } catch (_) {
-      if (context.mounted) {
-        AppFeedback.showError(context, '无法安全保存待撤销凭据，尚未退出。请重试。');
-      }
-      return;
-    }
-    await notifier.setUnauthenticated(
-      notice: '本机已退出；服务端撤销尚未确认，正在后台尝试。可在账号安全中重试未完成撤销。',
-      rejectedToken: token,
-    );
-    // Capture all dependencies before navigation. Background work must never
-    // read a disposed widget ref or inherit a later account's credentials.
-    unawaited(() async {
-      if (revocationCredential == null) return;
-      try {
-        final result = await client.post(
-          '/api/v1/auth/logout',
-          options: Options(
-            headers: {'Authorization': 'Bearer $revocationCredential'},
-          ),
-        );
-        if (result is NetworkSuccess<Map<String, dynamic>>) {
-          await PendingLogoutStore.remove(secure, revocationCredential);
-        }
-      } catch (_) {
-        /* The secure queue remains available for recovery. */
-      }
-    }());
-    unawaited(() async {
-      try {
-        const channel = MethodChannel('elitesync/bootstrap');
-        await channel.invokeMethod<void>('clearBootstrap');
-      } catch (_) {}
-    }());
-    if (context.mounted &&
-        container.read(sessionProvider).asData?.value.isLoggedIn != true) {
-      context.go(AppRouteNames.login);
+      if (mounted) AppFeedback.showError(context, '外观保存未完成，请重试。');
+    } finally {
+      if (mounted) setState(() => _themeSaving = false);
     }
   }
 
@@ -359,32 +286,41 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         themeMode == AppThemeMode.dark ||
         (themeMode == AppThemeMode.system &&
             Theme.of(context).brightness == Brightness.dark);
-    Future<void> setDark(bool value) => ref
-        .read(themeModeProvider.notifier)
-        .setThemeMode(value ? AppThemeMode.dark : AppThemeMode.light);
+    Future<void> setDark(bool value) =>
+        _setThemeMode(value ? AppThemeMode.dark : AppThemeMode.light);
     return AppScaffold(
+      backdrop: UiS3Backdrop.quiet,
       appBar: const AppTopBar(title: '设置', mode: AppTopBarMode.backTitle),
       body: ListView(
         padding: EdgeInsets.fromLTRB(0, t.spacing.sm, 0, t.spacing.xl),
         children: [
-          const SectionReveal(
-            child: PageTitleRail(
-              title: '设置中心',
-              subtitle: '账号、安全、消息、反馈和版本信息都在这里',
-            ),
-          ),
-          SizedBox(height: t.spacing.sm),
           SectionReveal(
             delay: const Duration(milliseconds: 50),
             child: SettingsGroup(
               title: '显示与外观',
               children: [
-                SettingsItemTile(
-                  title: '夜间模式',
-                  subtitle: '切换白天 / 黑夜配色',
-                  icon: Icons.dark_mode_outlined,
-                  trailing: AppSwitch(value: isDark, onChanged: setDark),
-                  onTap: () => setDark(!isDark),
+                MergeSemantics(
+                  child: SettingsItemTile(
+                    title: '夜间模式',
+                    subtitle: _themeSaving
+                        ? '正在保存本机外观…'
+                        : themeMode == AppThemeMode.system
+                        ? '本机外观 · 当前跟随系统'
+                        : '本机外观 · 当前手动选择',
+                    icon: Icons.dark_mode_outlined,
+                    trailing: AppSwitch(
+                      value: isDark,
+                      onChanged: _themeSaving ? null : setDark,
+                    ),
+                    onTap: _themeSaving ? null : () => setDark(!isDark),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: _themeSaving || themeMode == AppThemeMode.system
+                      ? null
+                      : () => _setThemeMode(AppThemeMode.system),
+                  icon: const Icon(Icons.brightness_auto_outlined),
+                  label: const Text('跟随系统外观'),
                 ),
                 Divider(height: 1, color: t.overlay.withValues(alpha: 0.35)),
                 SettingsItemTile(
@@ -399,62 +335,41 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           SizedBox(height: t.spacing.md),
           SectionReveal(
             delay: const Duration(milliseconds: 60),
-            child: _pushLoaded
-                ? SettingsGroup(
-                    title: '提醒与性能',
-                    children: [
-                      SettingsItemTile(
-                        title: '站内提醒',
-                        subtitle: '控制应用内提醒入口；系统推送以设备权限和后续支持为准',
-                        icon: Icons.notifications_outlined,
-                        trailing: AppSwitch(
-                          value: _pushEnabled,
-                          onChanged: _togglePush,
-                        ),
-                        onTap: () => _togglePush(!_pushEnabled),
-                      ),
-                      Divider(
-                        height: 1,
-                        color: t.overlay.withValues(alpha: 0.35),
-                      ),
-                      SettingsItemTile(
-                        title: '性能模式',
-                        subtitle: '降低动画与背景渲染，改善卡顿',
-                        icon: Icons.bolt_outlined,
-                        trailing: AppSwitch(
-                          value: _performanceLiteMode,
-                          onChanged: _togglePerformanceLiteMode,
-                        ),
-                        onTap: () =>
-                            _togglePerformanceLiteMode(!_performanceLiteMode),
-                      ),
-                    ],
-                  )
-                : SettingsGroup(
-                    title: '提醒与性能',
-                    children: [
-                      SettingsItemTile(
-                        title: '站内提醒',
-                        subtitle: '加载中...',
-                        icon: Icons.notifications_outlined,
-                      ),
-                      Divider(
-                        height: 1,
-                        color: t.overlay.withValues(alpha: 0.35),
-                      ),
-                      SettingsItemTile(
-                        title: '性能模式',
-                        subtitle: '降低动画与背景渲染，改善卡顿',
-                        icon: Icons.bolt_outlined,
-                        trailing: AppSwitch(
-                          value: _performanceLiteMode,
-                          onChanged: _togglePerformanceLiteMode,
-                        ),
-                        onTap: () =>
-                            _togglePerformanceLiteMode(!_performanceLiteMode),
-                      ),
-                    ],
+            child: SettingsGroup(
+              title: '通知与本机偏好',
+              children: [
+                SettingsItemTile(
+                  title: '通知设置',
+                  subtitle: '站内通知分类、静默提醒与系统通知权限',
+                  icon: Icons.notifications_outlined,
+                  onTap: () => Navigator.of(context, rootNavigator: true).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const NotificationPreferencesPage(),
+                    ),
                   ),
+                ),
+                Divider(height: 1, color: t.overlay.withValues(alpha: 0.35)),
+                MergeSemantics(
+                  child: SettingsItemTile(
+                    title: '性能模式',
+                    subtitle: _localPrefsLoaded
+                        ? '降低动画与背景渲染，改善卡顿'
+                        : '正在读取本机设置…',
+                    icon: Icons.bolt_outlined,
+                    trailing: _localPrefsLoaded
+                        ? AppSwitch(
+                            value: _performanceLiteMode,
+                            onChanged: _togglePerformanceLiteMode,
+                          )
+                        : const SizedBox.shrink(),
+                    onTap: _localPrefsLoaded
+                        ? () =>
+                              _togglePerformanceLiteMode(!_performanceLiteMode)
+                        : null,
+                  ),
+                ),
+              ],
+            ),
           ),
           SizedBox(height: t.spacing.md),
           SectionReveal(
@@ -476,7 +391,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   title: '隐私控制中心',
                   subtitle: '按用途查看当前边界、可用入口与未建立能力',
                   icon: Icons.privacy_tip_outlined,
-                  onTap: () => context.push(AppRouteNames.mePrivacySettings),
+                  // Settings is on the root navigator. Keep its privacy page
+                  // there instead of pushing the already-mounted Me shell.
+                  onTap: () => context.push(AppRouteNames.privacySettings),
                 ),
               ],
             ),
@@ -503,6 +420,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   icon: Icons.lock_outline_rounded,
                   onTap: () => context.push(AppRouteNames.changePassword),
                 ),
+                SettingsItemTile(
+                  title: '找回与账号帮助',
+                  subtitle: '查看当前可用的账号支持与恢复路径',
+                  icon: Icons.help_outline,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AccountRecoveryHelpPage(),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -521,7 +448,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 Divider(height: 1, color: t.overlay.withValues(alpha: 0.35)),
                 SettingsItemTile(
                   title: '帮我们改进体验',
-                  subtitle: '在本机整理可复制反馈，由你选择发送方式',
+                  subtitle: '提交反馈并查看本人回执和处理状态',
                   icon: Icons.rate_review_outlined,
                   onTap: () => context.push(
                     Uri(
@@ -641,7 +568,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   icon: Icons.logout_rounded,
                   trailing: Icon(Icons.logout_rounded, color: t.error),
                   variant: SettingsItemVariant.destructive,
-                  onTap: () => _handleLogout(context, ref),
+                  onTap: () => confirmAccountLogout(context, ref),
                 ),
               ],
             ),

@@ -1,5 +1,6 @@
 package com.elitesync.network
 
+import com.elitesync.BuildConfig
 import com.elitesync.model.*
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -13,7 +14,7 @@ interface ApiService {
         @Query("platform") platform: String,
         @Query("version_name") versionName: String,
         @Query("version_code") versionCode: Int,
-        @Query("channel") channel: String = "stable"
+        @Query("channel") channel: String = BuildConfig.ELITESYNC_RELEASE_CHANNEL
     ): AppVersionCheckResp
 
     @POST("/api/v1/auth/register")

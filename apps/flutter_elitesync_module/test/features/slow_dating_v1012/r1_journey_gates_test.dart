@@ -63,7 +63,7 @@ void main() {
       expect(find.byKey(const ValueKey('proposal-accept')), findsNothing);
       expect(find.byKey(const ValueKey('proposal-decline')), findsNothing);
       expect(find.byKey(const ValueKey('proposal-withdraw')), findsOneWidget);
-      expect(find.textContaining('请先撤回再明确重新报名'), findsOneWidget);
+      expect(find.textContaining('如需重新报名，请先撤回当前候选'), findsOneWidget);
       expect(find.text('候选：暂不可见'), findsOneWidget);
       expect(find.text('分别申请连接（CN）与消息同意（MC）'), findsNothing);
       expect(writes, isEmpty);
@@ -72,6 +72,9 @@ void main() {
       expect(tester.widget<OutlinedButton>(withdraw).onPressed, isNotNull);
       await tester.ensureVisible(withdraw);
       await tester.tap(withdraw);
+      await tester.pumpAndSettle();
+      expect(writes, isEmpty);
+      await tester.tap(find.text('确认'));
       await tester.pumpAndSettle();
       expect(writes, hasLength(1));
       expect(writes.single['action'], 'withdraw');

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\QuestionnaireQuestion;
+use App\Services\MariaDbFixtureIdentity;
 use App\Services\MatchingEngineService;
 use App\Services\MatchingRunService;
 use App\Services\PersonalityProfileService;
@@ -16,7 +17,7 @@ class ExecutePendingMatchingRunCommand extends Command
 
     public function handle(MatchingRunService $runs, PersonalityProfileService $profiles, MatchingEngineService $engine, ProfileReadinessService $readiness): int
     {
-        if (!(bool) config('matching.foundation.execution_enabled', false)) {
+        if (! config('matching.foundation.execution_enabled', false) && ! app(MariaDbFixtureIdentity::class)->enabled()) {
             $this->error('Matching foundation execution is disabled.');
             return self::FAILURE;
         }
@@ -39,7 +40,7 @@ class ExecutePendingMatchingRunCommand extends Command
             $profileMap = []; $userMeta = [];
             foreach ($users as $index => $user) {
                 if ($index % 10 === 0 && !$runs->heartbeat($run, $owner, $fence, (int) config('matching.foundation.lease_seconds', 60))) throw new \RuntimeException('lease_lost');
-                $profileMap[(int) $user->id] = $profiles->buildForUser((int) $user->id);
+                $profileMap[(int) $user->id] = ['current_answers' => true];
                 $userMeta[(int) $user->id] = ['created_at' => $user->created_at, 'updated_at' => $user->updated_at];
             }
             if (!$runs->heartbeat($run, $owner, $fence, (int) config('matching.foundation.lease_seconds', 60))) throw new \RuntimeException('lease_lost');
@@ -48,7 +49,7 @@ class ExecutePendingMatchingRunCommand extends Command
             $this->line('Matching run completed: '.$run->run_key);
             return self::SUCCESS;
         } catch (\Throwable $error) {
-            try { $runs->fail($run, $owner, $fence, 'execution_failed', 'Protected matching execution failed.'); } catch (\Throwable) {
+            try { $runs->fail($run, $owner, $fence, ($error instanceof \DomainException ? $error->getMessage() : 'execution_failed'), 'Protected matching execution failed.'); } catch (\Throwable) {
                 try { $runs->expireLease((int) $run->id); } catch (\Throwable) {}
             }
             $this->error('Matching run failed: '.$run->run_key);

@@ -32,7 +32,8 @@ class MatchingFoundationServiceTest extends TestCase
     private function qualify(User ...$users): void {
         config(['questionnaire.required_answer_count'=>1]);
         $q=QuestionnaireQuestion::firstOrCreate(['question_key'=>'foundation-qualification'],['category'=>'test','content'=>'Foundation valid answer fixture','question_type'=>'single_choice','options'=>[['option_id'=>'A']],'sort_order'=>0,'enabled'=>true,'version'=>1]);
-        foreach($users as $u){$u->verify_status='approved';$u->save();\App\Models\QuestionnaireAnswer::updateOrCreate(['user_id'=>$u->id,'questionnaire_question_id'=>$q->id],['answer_payload'=>['value'=>'A','selected_answer'=>['A']],'version'=>1]);app(\App\Services\SlowDatingService::class)->participate((int)$u->id,'opt_in',0,'fixture opt-in');}
+        foreach($users as $u){$u->verify_status='approved';$u->save();\App\Models\QuestionnaireAnswer::updateOrCreate(['user_id'=>$u->id,'questionnaire_question_id'=>$q->id],['answer_payload'=>['value'=>'A','selected_answer'=>['A']],'version'=>1]);$this->completeLifestyleFixture((int) $u->id);
+app(\App\Services\SlowDatingService::class)->participate((int)$u->id,'opt_in',0,'fixture opt-in');}
     }
 
     public function test_additive_schema_and_legacy_match_coexist(): void
@@ -53,6 +54,7 @@ class MatchingFoundationServiceTest extends TestCase
             '--path' => [
                 'database/migrations/2026_07_12_000100_create_match_round_foundation_tables.php',
                 'database/migrations/2026_07_12_000200_add_round_run_linkage_to_dating_matches.php',
+                'database/migrations/2026_11_13_181000_scope_match_pairs_to_execution_attempt.php',
             ],
             '--force' => true,
         ])->assertSuccessful();
@@ -63,6 +65,7 @@ class MatchingFoundationServiceTest extends TestCase
         $this->assertTrue(Schema::hasTable('user_profile_showcase_publications'));
         $this->artisan('migrate', ['--force' => true])->assertSuccessful();
         $this->assertDatabaseHas('dating_matches', ['id' => $legacyId, 'round_id' => null]);
+        $this->assertTrue(Schema::hasIndex('dating_matches', ['matching_run_id', 'pair_key'], 'unique'));
     }
 
     public function test_prepare_request_claim_heartbeat_finalize_and_idempotent_replay(): void

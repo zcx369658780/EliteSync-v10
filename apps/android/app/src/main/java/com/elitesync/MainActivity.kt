@@ -8,6 +8,8 @@ import org.json.JSONObject
 import java.io.File
 
 class MainActivity : FlutterActivity() {
+    private var voiceMemo: NativeVoiceMemo? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         setIntent(intent)
         ensureBootstrapDefaults()
@@ -22,6 +24,10 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        voiceMemo?.discard()
+        voiceMemo = if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD || BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) null else NativeVoiceMemo(this)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "elitesync/voice_memo")
+            .setMethodCallHandler(voiceMemo)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "elitesync/bootstrap")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -34,26 +40,34 @@ class MainActivity : FlutterActivity() {
                         } else {
                             null
                         }
-                        val fileBootstrap = readBootstrapFile(includeEndpoints = !synthetic)
-                        val endpoints = if (restoration) BootstrapEndpointPolicy.Endpoints(BuildConfig.API_BASE_URL, "") else syntheticEndpoints ?: BootstrapEndpointPolicy.resolve(
+                        val fileBootstrap = if (BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) emptyMap()
+                            else readBootstrapFile(includeEndpoints = BuildConfig.DEBUG && !synthetic)
+                        val endpoints = if (restoration) BootstrapEndpointPolicy.Endpoints(
+                            BuildConfig.API_BASE_URL,
+                            if (BuildConfig.ELITESYNC_V1015_LOCAL_BUILD) BuildConfig.WS_BASE_URL else "",
+                        ) else syntheticEndpoints ?: BootstrapEndpointPolicy.resolve(
                             synthetic = false,
                             debug = BuildConfig.DEBUG,
                             intentApi = extras?.getString("elitesync_api_base_url"),
                             intentWs = extras?.getString("elitesync_ws_base_url"),
                             fileApi = fileBootstrap["elitesync_api_base_url"],
                             fileWs = fileBootstrap["elitesync_ws_base_url"],
+                            compiledApi = BuildConfig.API_BASE_URL,
+                            compiledWs = BuildConfig.WS_BASE_URL,
                         )
                         result.success(
                             mapOf(
                                 "apiBaseUrl" to endpoints.apiBaseUrl,
                                 "wsBaseUrl" to endpoints.wsBaseUrl,
-                                "initialRoute" to firstNonBlank(
-                                    extras?.getString("elitesync_initial_route"),
-                                    fileBootstrap["elitesync_initial_route"],
-                                ),
+                                "initialRoute" to if (BuildConfig.ELITESYNC_V2_FUNCTION_BUILD || BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) "" else
+                                    firstNonBlank(
+                                        extras?.getString("elitesync_initial_route"),
+                                        fileBootstrap["elitesync_initial_route"],
+                                    ),
                                 "appVersionName" to BuildConfig.VERSION_NAME,
                                 "appVersionCode" to BuildConfig.VERSION_CODE.toString(),
                                 "debugBuild" to BuildConfig.DEBUG.toString(),
+                                "functionCertificate" to BuildConfig.ELITESYNC_V2_FUNCTION_CERTIFICATE,
                             ),
                         )
                     }
@@ -68,7 +82,19 @@ class MainActivity : FlutterActivity() {
             }
     }
 
+    override fun onPause() {
+        voiceMemo?.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        voiceMemo?.discard()
+        voiceMemo = null
+        super.onDestroy()
+    }
+
     private fun ensureBootstrapDefaults() {
+        if (BuildConfig.ELITESYNC_V2_PRODUCTION_RELEASE) return
         val syntheticEndpoints = if (BuildConfig.ELITESYNC_SYNTHETIC_DEMO) {
             BootstrapEndpointPolicy.resolve(synthetic = true, debug = BuildConfig.DEBUG)
         } else {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,11 +20,16 @@ import 'package:flutter_elitesync_module/design_system/theme/app_theme.dart';
 import 'package:flutter_elitesync_module/design_system/components/controls/app_switch.dart';
 import 'package:flutter_elitesync_module/features/profile/presentation/pages/about_update_page.dart';
 import 'package:flutter_elitesync_module/features/profile/presentation/pages/settings_page.dart';
+import 'package:flutter_elitesync_module/features/notification/presentation/pages/notification_preferences_page.dart';
 import 'package:flutter_elitesync_module/features/profile/presentation/widgets/settings_group.dart';
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
+import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
+import 'package:flutter_elitesync_module/shared/models/user_summary.dart';
 
 class FakeLocalStorageService extends LocalStorageService {
   final Map<String, Object?> _values = <String, Object?>{};
+  @override
+  Future<Set<String>> getKeys() async => _values.keys.toSet();
   bool returnFalseOnWrite = false;
   bool throwOnWrite = false;
   bool throwOnRemove = false;
@@ -124,6 +130,12 @@ class FakeApiClient extends ApiClient {
     Map<String, dynamic>? query,
     Options? options,
   }) async {
+    if (path == '/api/v1/notification-preferences') {
+      return const NetworkSuccess({
+        'categories': {'message': true},
+        'silent': false,
+      });
+    }
     if (path == '/api/v1/app/health') {
       return NetworkSuccess({
         'status': 'ok',
@@ -141,6 +153,8 @@ class FakeApiClient extends ApiClient {
     }
     return NetworkSuccess({
       'latest_version_name': '0.08.03',
+      'source': 'database',
+      'channel': query?['channel'] ?? 'stable',
       'has_update': false,
       'force_update': false,
     });
@@ -213,25 +227,43 @@ Future<FakeLocalStorageService> _pumpSettingsPage(
     );
   }
 
+  final container = ProviderContainer(
+    overrides: [
+      appEnvProvider.overrideWithValue(
+        AppEnv(
+          flavor: flavor,
+          appName: 'EliteSync',
+          apiBaseUrl: 'http://localhost',
+          useMockData: true,
+        ),
+      ),
+      localStorageProvider.overrideWithValue(storage),
+      secureStorageProvider.overrideWithValue(secureStorage),
+      apiClientProvider.overrideWithValue(
+        FakeApiClient(adminProbeAllowed: adminProbeAllowed),
+      ),
+    ],
+  );
+  addTearDown(container.dispose);
+  await container.read(sessionProvider.future);
+  if (phone != null) {
+    // Plaintext cached profiles are not startup authentication. Establish the
+    // active session explicitly so these UI tests exercise their intended role.
+    await container
+        .read(sessionProvider.notifier)
+        .setAuthenticated(
+          accessToken: 'test-token',
+          user: UserSummary.fromJson({
+            'id': 8,
+            'phone': phone,
+            'nickname': 'tester',
+            ...profileOverrides,
+            'role': ?role,
+          }),
+        );
+  }
   await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        appEnvProvider.overrideWithValue(
-          AppEnv(
-            flavor: flavor,
-            appName: 'EliteSync',
-            apiBaseUrl: 'http://localhost',
-            useMockData: true,
-          ),
-        ),
-        localStorageProvider.overrideWithValue(storage),
-        secureStorageProvider.overrideWithValue(secureStorage),
-        apiClientProvider.overrideWithValue(
-          FakeApiClient(adminProbeAllowed: adminProbeAllowed),
-        ),
-      ],
-      child: app,
-    ),
+    UncontrolledProviderScope(container: container, child: app),
   );
 
   await tester.pumpAndSettle();
@@ -247,6 +279,74 @@ String _visibleText(WidgetTester tester) {
 }
 
 void main() {
+  testWidgets('V10113 settings switches expose their name and state', (tester) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      await _pumpSettingsPage(tester, flavor: AppFlavor.prod, phone: '19900111201');
+      for (final label in ['夜间模式', '性能模式']) {
+        await tester.scrollUntilVisible(find.text(label), 250,
+            scrollable: find.byType(Scrollable).first);
+        await tester.pumpAndSettle();
+        final tile = find.ancestor(of: find.text(label), matching: find.byType(SettingsItemTile));
+        final node = tester.getSemantics(find.descendant(of: tile, matching: find.byType(Switch)));
+        expect(node.label, contains(label));
+        expect(node.getSemanticsData().flagsCollection.isToggled, isNot(Tristate.none));
+      }
+    } finally {
+      semantics.dispose();
+    }
+  });
+
+  testWidgets('System appearance selection persists as a local preference', (tester) async {
+    final storage = await _pumpSettingsPage(tester, flavor: AppFlavor.dev, phone: '19900111201');
+    await tester.tap(find.text('跟随系统外观'));
+    await tester.pumpAndSettle();
+    expect(await storage.getString(CacheKeys.appThemeMode), 'system');
+    expect(find.text('本机外观 · 当前跟随系统'), findsOneWidget);
+  });
+
+  testWidgets('Rejected appearance save reports failure and retains the current selection', (tester) async {
+    final storage = FakeLocalStorageService()..returnFalseOnWrite = true;
+    await _pumpSettingsPage(tester, flavor: AppFlavor.dev, phone: '19900111201', localStorage: storage);
+    await tester.tap(find.text('跟随系统外观'));
+    await tester.pumpAndSettle();
+    expect(await storage.getString(CacheKeys.appThemeMode), isNull);
+    expect(find.text('本机外观 · 当前手动选择'), findsOneWidget);
+    expect(find.text('外观保存未完成，请重试。'), findsOneWidget);
+  });
+  testWidgets(
+    'Settings opens current notification controls without requesting permission',
+    (tester) async {
+      const channel = MethodChannel('flutter.baseflow.com/permissions/methods');
+      final calls = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call.method);
+            return 0;
+          });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null),
+      );
+      final storage = await _pumpSettingsPage(
+        tester,
+        flavor: AppFlavor.prod,
+        phone: '17094346566',
+      );
+      storage.throwOnWrite = true;
+      await tester.ensureVisible(find.text('通知设置'));
+      await tester.tap(find.text('通知设置'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NotificationPreferencesPage), findsOneWidget);
+      expect(find.text('静默提醒'), findsOneWidget);
+      expect(calls, isNotEmpty);
+      expect(calls, everyElement('checkPermissionStatus'));
+      expect(await storage.getBool(CacheKeys.pushNotificationEnabled), isNull);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   void expectNoForbiddenVisibleTerms(String text, List<String> forbidden) {
     for (final term in forbidden) {
       expect(text, isNot(contains(term)));
@@ -266,7 +366,7 @@ void main() {
       phone: '17094346566',
     );
 
-    expect(find.text('设置中心'), findsOneWidget);
+    expect(find.text('设置'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -286,7 +386,7 @@ void main() {
 
       final orderedLabels = [
         '显示与外观',
-        '提醒与性能',
+        '通知与本机偏好',
         '资料与隐私',
         '账号与安全',
         '帮助与反馈',
@@ -326,7 +426,7 @@ void main() {
       phone: '17094346566',
     );
 
-    for (final label in ['夜间模式', '性能模式', '站内提醒']) {
+    for (final label in ['夜间模式', '性能模式']) {
       await tester.scrollUntilVisible(
         find.text(label),
         250,
@@ -353,7 +453,7 @@ void main() {
       flavor: AppFlavor.prod,
       phone: '17094346566',
     );
-    final labels = ['夜间模式', '盘面设置', '站内提醒', '性能模式', '隐私控制中心'];
+    final labels = ['夜间模式', '盘面设置', '通知设置', '性能模式', '隐私控制中心'];
     var next = 0;
     for (var press = 0; press < 30 && next < labels.length; press++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -425,7 +525,7 @@ void main() {
     expect(find.text('新手引导'), findsOneWidget);
     expect(find.text('随时重新查看使用说明'), findsOneWidget);
     expect(find.text('帮我们改进体验'), findsOneWidget);
-    expect(find.text('在本机整理可复制反馈，由你选择发送方式'), findsOneWidget);
+    expect(find.text('提交反馈并查看本人回执和处理状态'), findsOneWidget);
     expect(find.text('查看当前安装版本、手动检查更新和更新说明'), findsOneWidget);
     expect(find.text('支持与帮助信息'), findsNothing);
     expect(
@@ -1124,16 +1224,16 @@ void main() {
     storage.returnFalseOnWrite = false;
     storage.throwOnWrite = true;
     await tester.scrollUntilVisible(
-      find.text('站内提醒'),
+      find.text('性能模式'),
       250,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.ensureVisible(find.text('站内提醒'));
+    await tester.ensureVisible(find.text('性能模式'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('站内提醒'));
+    await tester.tap(find.text('性能模式'));
     await tester.pumpAndSettle();
-    expect(await storage.getBool(CacheKeys.pushNotificationEnabled), isNull);
-    expect(find.text('暂时无法保存站内提醒设置，请重试'), findsOneWidget);
+    expect(await storage.getBool(CacheKeys.performanceLiteMode), isNull);
+    expect(find.text('暂时无法保存性能模式设置，请重试'), findsOneWidget);
     expect(find.textContaining('raw local write failure'), findsNothing);
   });
 }

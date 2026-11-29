@@ -1,4 +1,7 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/features/platform_v1014/platform_home_page.dart';
+import '../widgets/home_content_channels.dart';
+import '../../../journey_integration/journey_overview_page.dart';
 import 'package:flutter_elitesync_module/features/slow_dating_v1012/slow_dating_home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +17,10 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (const bool.fromEnvironment('ELITESYNC_V1014_LOCAL_BUILD')) {
+    if (V2ProductBuild.integratedNavigation) {
+      return const JourneyOverviewPage(homeContent: HomeContentChannels());
+    }
+    if (V2ProductBuild.liveProgress) {
       return const PlatformHomePage();
     }
     if (const bool.fromEnvironment('ELITESYNC_V1012_LOCAL_BUILD') ||
@@ -28,6 +34,7 @@ class HomePage extends ConsumerWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(0, t.spacing.xs, 0, t.spacing.huge),
         children: [
+          const HomeContentChannels(),
           _NextDecisionArea(
             decision: projection.nextDecision,
             onOpen: () => context.go(projection.nextDecision.route),
@@ -63,7 +70,7 @@ class _CurrentStateArea extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '当前状态 · Current state',
+            '当前状态',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: t.textPrimary,
               fontWeight: FontWeight.w800,
@@ -71,7 +78,7 @@ class _CurrentStateArea extends StatelessWidget {
           ),
           SizedBox(height: t.spacing.xxs),
           Text(
-            '首页只做摘要；访问这里不会改变任何生命周期状态。',
+            '查看本人状态与可选下一步，各项参与均由你确认。',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: t.textSecondary,
               height: 1.45,
@@ -141,7 +148,7 @@ class _NextDecisionArea extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '下一步 · Next decision',
+            '下一步',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: t.textPrimary,
               fontWeight: FontWeight.w700,
@@ -193,7 +200,7 @@ class _OptionalSupportArea extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '可选支持 · Optional support',
+            '工具与帮助',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: t.textPrimary,
               fontWeight: FontWeight.w700,

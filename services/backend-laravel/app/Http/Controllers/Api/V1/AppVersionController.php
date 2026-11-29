@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\AppReleaseVersion;
+use App\Services\Admin\ReleaseManagement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -60,6 +61,8 @@ class AppVersionController extends Controller
         $clientVersion = (string) $data['version_name'];
         $clientCode = (int) ($data['version_code'] ?? 0);
 
+        $allowLocal = ReleaseManagement::allowsLocalDownload($platform, $channel);
+        $allowConfigFallback = $platform !== 'android' || $allowLocal;
         $release = null;
         try {
             $release = AppReleaseVersion::query()
@@ -70,11 +73,11 @@ class AppVersionController extends Controller
                 ->orderByDesc('id')
                 ->first();
         } catch (Throwable) {
-            // Fallback to config-only mode when DB is temporarily unavailable.
+            // Formal Android is unavailable without a confirmed active database record.
             $release = null;
         }
 
-        $default = config("app_update.$platform", []);
+        $default = $allowConfigFallback ? config("app_update.$platform", []) : [];
         $latestVersionName = (string) ($release->version_name ?? ($default['latest_version_name'] ?? $clientVersion));
         $latestVersionCode = (int) ($release->version_code ?? ($default['latest_version_code'] ?? $clientCode));
         $downloadUrl = (string) ($release->download_url ?? ($default['download_url'] ?? ''));
@@ -83,14 +86,21 @@ class AppVersionController extends Controller
         $minSupported = (string) ($release->min_supported_version_name ?? ($default['min_supported_version_name'] ?? $latestVersionName));
         $forceFlag = (bool) ($release->force_update ?? ($default['force_update'] ?? false));
 
-        $hasUpdate = $this->compareVersion($latestVersionName, $clientVersion) > 0;
+        $verifiedMetadata = $allowLocal || (ReleaseManagement::validDownloadUrl($downloadUrl)
+            && ReleaseManagement::validSha256($sha256)
+            && $this->compareVersion($minSupported, $latestVersionName) <= 0);
+        if (! $verifiedMetadata) {
+            $downloadUrl = '';
+            $sha256 = '';
+        }
+        $hasUpdate = $verifiedMetadata && $this->compareVersion($latestVersionName, $clientVersion) > 0;
         $belowMin = $this->compareVersion($minSupported, $clientVersion) > 0;
         $forceUpdate = $hasUpdate && ($forceFlag || $belowMin);
 
         return response()->json([
             'platform' => $platform,
             'channel' => $channel,
-            'source' => $release !== null ? 'database' : 'config',
+            'source' => $release !== null ? 'database' : ($allowConfigFallback ? 'config' : 'unavailable'),
             'client_version_name' => $clientVersion,
             'client_version_code' => $clientCode,
             'latest_version_name' => $latestVersionName,
@@ -116,26 +126,72 @@ class AppVersionController extends Controller
                 return -1;
             }
         }
-        return 0;
+
+        return $this->comparePrerelease($l[4], $r[4]);
     }
 
     /**
-     * Version format: major.minor.patch or major.minor.patch[suffix], e.g. 0.03.02a
+     * Preserve legacy patch letters, with optional prerelease and build metadata.
      *
-     * @return array{0:int,1:int,2:int,3:int}
+     * @return array{0:int,1:int,2:int,3:int,4:list<string>}
      */
     private function parseVersion(string $value): array
     {
-        if (preg_match('/^\s*(\d+)\.(\d+)\.(\d+)([a-z]*)\s*$/i', $value, $m) === 1) {
+        if (preg_match('/^\s*(\d+)\.(\d+)\.(\d+)([a-z]*)(?:-([0-9a-z-]+(?:\.[0-9a-z-]+)*))?(?:\+[0-9a-z-]+(?:\.[0-9a-z-]+)*)?\s*$/i', $value, $m) === 1) {
+            $prerelease = (string) ($m[5] ?? '');
+
             return [
                 (int) $m[1],
                 (int) $m[2],
                 (int) $m[3],
                 $this->parseVersionSuffixRank(strtolower((string) $m[4])),
+                $prerelease === '' ? [] : explode('.', $prerelease),
             ];
         }
 
-        return [0, 0, 0, 0];
+        return [0, 0, 0, 0, []];
+    }
+
+    /**
+     * @param list<string> $left
+     * @param list<string> $right
+     */
+    private function comparePrerelease(array $left, array $right): int
+    {
+        if ($left === $right) {
+            return 0;
+        }
+        if ($left === []) {
+            return 1;
+        }
+        if ($right === []) {
+            return -1;
+        }
+
+        $sharedLength = min(count($left), count($right));
+        for ($i = 0; $i < $sharedLength; $i++) {
+            $leftNumeric = ctype_digit($left[$i]);
+            $rightNumeric = ctype_digit($right[$i]);
+            if ($leftNumeric && $rightNumeric) {
+                // Compare digit strings without integer overflow.
+                $leftDigits = ltrim($left[$i], '0');
+                $rightDigits = ltrim($right[$i], '0');
+                $comparison = strlen($leftDigits) <=> strlen($rightDigits);
+                if ($comparison === 0) {
+                    $comparison = strcmp($leftDigits, $rightDigits);
+                }
+            } elseif ($leftNumeric !== $rightNumeric) {
+                $comparison = $leftNumeric ? -1 : 1;
+            } else {
+                $comparison = strcmp($left[$i], $right[$i]);
+            }
+
+            if ($comparison !== 0) {
+                return $comparison <=> 0;
+            }
+        }
+
+        return count($left) <=> count($right);
     }
 
     private function parseVersionSuffixRank(string $suffix): int

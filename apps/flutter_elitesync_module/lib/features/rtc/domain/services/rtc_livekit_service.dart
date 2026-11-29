@@ -1,10 +1,12 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 import 'dart:async';
+import 'package:flutter_elitesync_module/core/audio/communication_audio_focus.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_elitesync_module/app/config/app_env.dart';
+import 'package:flutter_elitesync_module/app/config/rtc_endpoint_policy.dart';
 import 'package:flutter_elitesync_module/features/rtc/data/datasource/rtc_remote_data_source.dart';
 import 'package:flutter_elitesync_module/features/rtc/domain/entities/rtc_livekit_join_info_entity.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -13,7 +15,11 @@ import 'package:flutter_elitesync_module/features/rtc/domain/services/rtc_androi
 
 class RtcLiveKitService extends ChangeNotifier {
   RtcLiveKitService({required this.remoteDataSource, required this.appEnv})
-    : _microphonePermission = const PermissionHandlerRtcPermissionService()
+    : _setSpeakerRoute = AudioManager.instance.setSpeakerOutputPreferred,
+      _startPlayback = _startRoomPlayback,
+      _createCameraTrack = LocalVideoTrack.createCameraTrack,
+      _createAudioTrack = LocalAudioTrack.create,
+      _microphonePermission = const PermissionHandlerRtcPermissionService()
           .ensureVoiceCallPermission,
       _cameraPermission =
           const PermissionHandlerRtcPermissionService().ensureCameraPermission;
@@ -25,16 +31,49 @@ class RtcLiveKitService extends ChangeNotifier {
     required Room room,
     required Future<bool> Function() microphonePermission,
     required Future<bool> Function() cameraPermission,
+    Future<LocalVideoTrack> Function(CameraCaptureOptions)? cameraTrackFactory,
+    Future<LocalAudioTrack> Function(AudioCaptureOptions)? audioTrackFactory,
+    Future<void> Function(bool preferred, {bool force})? speakerRouteSetter,
+    Future<bool> Function(Room room)? playbackStarter,
+    int? callId,
   }) : _room = room,
+       _connectedCallId = callId,
+       _speakerPreferenceCallId = callId,
+       _setSpeakerRoute =
+           speakerRouteSetter ??
+           AudioManager.instance.setSpeakerOutputPreferred,
+       _startPlayback = playbackStarter ?? _startRoomPlayback,
+       _createCameraTrack =
+           cameraTrackFactory ?? LocalVideoTrack.createCameraTrack,
+       _createAudioTrack = audioTrackFactory ?? LocalAudioTrack.create,
        _microphonePermission = microphonePermission,
-       _cameraPermission = cameraPermission;
+       _cameraPermission = cameraPermission {
+    _observeLocalPublications(room);
+  }
 
   final Future<bool> Function() _microphonePermission;
   final Future<bool> Function() _cameraPermission;
+  final Future<void> Function(bool preferred, {bool force}) _setSpeakerRoute;
+  final Future<bool> Function(Room room) _startPlayback;
+  final Future<LocalVideoTrack> Function(CameraCaptureOptions)
+  _createCameraTrack;
+  final Future<LocalAudioTrack> Function(AudioCaptureOptions) _createAudioTrack;
+  // SDK reconnect temporarily clears publications before republishing tracks.
+  final _localTracks = <LocalTrack, ({Room room, int captureGeneration})>{};
+  Future<void> _cameraMutation = Future.value();
+  Future<void> _microphoneMutation = Future.value();
+  Future<void> _speakerMutation = Future.value();
+  Future<void> _mediaOutputMutation = Future.value();
+  Future<void>? _mediaOutputRetry;
+  Future<void> _teardown = Future.value();
+  Future<void> _captureStop = Future.value();
+  int _captureGeneration = 0;
+  bool _captureSuspended = false;
 
   final RtcRemoteDataSource remoteDataSource;
   final AppEnv appEnv;
 
+  Object? _voiceAudioOwner;
   Room? _room;
   int? _connectedCallId;
   bool _connecting = false;
@@ -43,12 +82,34 @@ class RtcLiveKitService extends ChangeNotifier {
   bool _microphoneEnabled = true;
   bool _cameraEnabled = false;
   bool _frontCamera = true;
+  bool _speakerOutputPreferred = true;
+  int? _speakerPreferenceCallId;
   bool _disposed = false;
   String? _failureMessage;
+  bool _speakerRouteFailed = false;
+  bool _audioPlaybackFailed = false;
+  static const _unknownMediaSubscription = '__unknown__';
+  final _failedMediaSubscriptions = <String>{};
 
   bool get microphoneEnabled => _microphoneEnabled;
   bool get cameraEnabled => _cameraEnabled;
+  bool get speakerOutputPreferred => _speakerOutputPreferred;
+  bool get supportsSpeakerOutput =>
+      isEnabled &&
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
   String? get failureMessage => _failureMessage;
+  String? get mediaOutputFailureMessage {
+    if (_speakerRouteFailed) return '声音输出切换失败，请重试。';
+    if (_audioPlaybackFailed) return '声音播放暂不可用，请重试。';
+    if (_failedMediaSubscriptions.isNotEmpty) {
+      return '远端音视频接收暂不可用，请等待对方或重试。';
+    }
+    return null;
+  }
+
+  bool get isRetryingMediaOutput => _mediaOutputRetry != null;
   LocalVideoTrack? get localVideoTrack {
     for (final publication
         in _room?.localParticipant?.videoTrackPublications ??
@@ -74,57 +135,400 @@ class RtcLiveKitService extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
-  Future<void> setMicrophoneEnabled(bool enabled) async {
-    final room = _room;
-    final participant = room?.localParticipant;
-    final generation = _connectionGeneration;
-    bool current() =>
-        !_disposed &&
-        generation == _connectionGeneration &&
-        identical(_room, room);
-    if (participant == null || !current()) return;
-    if (enabled) {
-      final granted = await _microphonePermission();
-      if (!current()) return;
-      if (!granted) throw StateError('需要麦克风权限');
-    }
-    if (!current()) return;
-    await participant.setMicrophoneEnabled(enabled);
-    if (!current()) return;
-    _microphoneEnabled = enabled;
+  bool _ownsRoom(Room room, int generation) =>
+      !_disposed &&
+      generation == _connectionGeneration &&
+      identical(_room, room);
+
+  static Future<bool> _startRoomPlayback(Room room) async {
+    await room.startAudio();
+    return room.canPlaybackAudio;
+  }
+
+  @visibleForTesting
+  void recordMediaPlaybackStatus(Room room, bool isPlaying) {
+    if (!_ownsRoom(room, _connectionGeneration)) return;
+    if (_audioPlaybackFailed == !isPlaying) return;
+    _audioPlaybackFailed = !isPlaying;
     _mediaChanged();
   }
 
-  Future<void> setCameraEnabled(bool enabled) async {
-    final room = _room;
-    final participant = room?.localParticipant;
-    final generation = _connectionGeneration;
-    bool current() =>
-        !_disposed &&
-        generation == _connectionGeneration &&
-        identical(_room, room);
-    if (participant == null || !current()) return;
-    if (enabled) {
-      final granted = await _cameraPermission();
-      if (!current()) return;
-      if (!granted) throw StateError('需要摄像头权限');
-    }
-    if (!current()) return;
-    await participant.setCameraEnabled(enabled);
-    if (!current()) return;
-    _cameraEnabled = enabled;
-    _mediaChanged();
+  @visibleForTesting
+  void recordMediaSubscriptionFailure(Room room, String? sid) {
+    if (!_ownsRoom(room, _connectionGeneration)) return;
+    final key = sid == null || sid.isEmpty ? _unknownMediaSubscription : sid;
+    if (_failedMediaSubscriptions.add(key)) _mediaChanged();
   }
 
-  Future<void> switchCamera() async {
-    final track = localVideoTrack;
-    if (track == null) return;
-    final nextFront = !_frontCamera;
-    await track.setCameraPosition(
-      nextFront ? CameraPosition.front : CameraPosition.back,
+  @visibleForTesting
+  void recordMediaSubscriptionSuccess(Room room, String sid) {
+    if (!_ownsRoom(room, _connectionGeneration) || sid.isEmpty) return;
+    if (_failedMediaSubscriptions.remove(sid)) _mediaChanged();
+  }
+
+  @visibleForTesting
+  void recordMediaSubscriptionUnpublished(Room room, String sid) {
+    if (!_ownsRoom(room, _connectionGeneration)) return;
+    if (_failedMediaSubscriptions.remove(sid)) _mediaChanged();
+  }
+
+  Future<void> retryMediaOutput(int callId) {
+    final room = _room;
+    if (_disposed ||
+        !isEnabled ||
+        room == null ||
+        callId != _connectedCallId ||
+        room.connectionState != ConnectionState.connected) {
+      return Future.error(StateError('当前通话暂不可恢复声音'));
+    }
+    if (_mediaOutputRetry case final pending?) return pending;
+    final retryAudioSubscription = _audioPlaybackFailed;
+    final failedSubscriptions = Set<String>.of(_failedMediaSubscriptions);
+    final retryUnknownSubscription = failedSubscriptions.contains(
+      _unknownMediaSubscription,
     );
-    _frontCamera = nextFront;
+    final generation = _connectionGeneration;
+    final captureGeneration = _captureGeneration;
+    bool current() =>
+        _ownsRoom(room, generation) &&
+        captureGeneration == _captureGeneration &&
+        callId == _connectedCallId &&
+        room.connectionState == ConnectionState.connected;
+    bool publicationIsCurrent(RemoteTrackPublication publication) =>
+        room.remoteParticipants.values.any(
+          (participant) => identical(
+            participant.trackPublications[publication.sid],
+            publication,
+          ),
+        );
+    final operation = _mediaOutputMutation.then((_) async {
+      if (!current()) return;
+      final publications = [
+        for (final participant in room.remoteParticipants.values)
+          for (final publication in participant.trackPublications.values)
+            if (publication.sid.isNotEmpty &&
+                (publication.kind == TrackType.AUDIO ||
+                    publication.kind == TrackType.VIDEO) &&
+                (failedSubscriptions.contains(publication.sid) ||
+                    (!publication.muted &&
+                        (retryUnknownSubscription ||
+                            (retryAudioSubscription &&
+                                publication.kind == TrackType.AUDIO)))))
+              publication,
+      ];
+      var pendingChanged = false;
+      for (final publication in publications) {
+        if (_failedMediaSubscriptions.add(publication.sid)) {
+          pendingChanged = true;
+        }
+      }
+      if (retryUnknownSubscription && publications.isNotEmpty) {
+        pendingChanged =
+            _failedMediaSubscriptions.remove(_unknownMediaSubscription) ||
+            pendingChanged;
+      }
+      if (pendingChanged) _mediaChanged();
+      await _restoreAudioOutput(
+        room,
+        callId: callId,
+        reason: 'user_retry',
+        generation: generation,
+        captureGeneration: captureGeneration,
+      );
+      if (!current()) return;
+      for (final publication in publications) {
+        if (!current()) return;
+        if (!publicationIsCurrent(publication)) continue;
+        // A real receipt may already have recovered this track during playback.
+        if (!_failedMediaSubscriptions.contains(publication.sid)) continue;
+        if (!publication.subscriptionAllowed) {
+          recordMediaSubscriptionFailure(room, publication.sid);
+          continue;
+        }
+        try {
+          await publication.unsubscribe();
+          if (!current()) return;
+          if (!publicationIsCurrent(publication)) continue;
+          if (!publication.subscriptionAllowed) {
+            recordMediaSubscriptionFailure(room, publication.sid);
+            continue;
+          }
+          // An old receipt may arrive while unsubscribe disposes its track.
+          recordMediaSubscriptionFailure(room, publication.sid);
+          // Sending a subscription request is not a received-track receipt.
+          await publication.subscribe();
+          if (!current()) return;
+        } catch (error) {
+          if (!current()) return;
+          if (!publicationIsCurrent(publication)) continue;
+          recordMediaSubscriptionFailure(room, publication.sid);
+          debugPrint(
+            'RTC_MEDIA_OUTPUT_SUBSCRIPTION_RETRY_FAIL '
+            'callId=$callId errorType=${error.runtimeType}',
+          );
+        }
+      }
+    });
+    _mediaOutputRetry = operation;
+    void complete() {
+      if (!identical(_mediaOutputRetry, operation)) return;
+      _mediaOutputRetry = null;
+      _mediaChanged();
+    }
+
+    _mediaOutputMutation = operation.then<void>(
+      (_) => complete(),
+      onError: (Object _, StackTrace _) => complete(),
+    );
     _mediaChanged();
+    return operation;
+  }
+
+  Future<void> setSpeakerOutputPreferred(bool preferred) async {
+    if (!supportsSpeakerOutput) {
+      throw UnsupportedError('当前设备不支持切换通话扬声器');
+    }
+    final room = _room;
+    if (room == null || room.connectionState != ConnectionState.connected) {
+      throw StateError('当前通话尚未连接');
+    }
+    await _applySpeakerOutput(
+      room,
+      generation: _connectionGeneration,
+      captureGeneration: _captureGeneration,
+      preferred: preferred,
+    );
+  }
+
+  Future<void> _applySpeakerOutput(
+    Room room, {
+    required int generation,
+    required int captureGeneration,
+    bool? preferred,
+  }) {
+    bool current() =>
+        _ownsRoom(room, generation) &&
+        captureGeneration == _captureGeneration &&
+        room.connectionState == ConnectionState.connected;
+    final operation = _speakerMutation.then((_) async {
+      if (!current()) return;
+      // Playback retries resolve the last successful choice when they run.
+      final selected = preferred ?? _speakerOutputPreferred;
+      try {
+        await _setSpeakerRoute(selected, force: selected);
+      } catch (_) {
+        if (current() && !_speakerRouteFailed) {
+          _speakerRouteFailed = true;
+          _mediaChanged();
+        }
+        rethrow;
+      }
+      if (!current()) return;
+      final changed = _speakerRouteFailed || preferred != null;
+      _speakerRouteFailed = false;
+      if (preferred != null) _speakerOutputPreferred = selected;
+      if (changed) _mediaChanged();
+    });
+    _speakerMutation = operation.then<void>((_) {}, onError: (Object _) {});
+    return operation;
+  }
+
+  @visibleForTesting
+  Future<void> reapplySpeakerOutput(Room room) => _applySpeakerOutput(
+    room,
+    generation: _connectionGeneration,
+    captureGeneration: _captureGeneration,
+  );
+
+  Future<void> setMicrophoneEnabled(bool enabled) {
+    final room = _room;
+    final participant = room?.localParticipant;
+    final generation = _connectionGeneration;
+    final captureGeneration = _captureGeneration;
+    if (enabled) _captureSuspended = false;
+    bool current() =>
+        !_disposed &&
+        generation == _connectionGeneration &&
+        captureGeneration == _captureGeneration &&
+        identical(_room, room);
+    final operation = _microphoneMutation.then((_) async {
+      await _captureStop;
+      if (participant == null || !current()) return;
+      if (enabled) {
+        final granted = await _microphonePermission();
+        if (!current()) return;
+        if (!granted) throw StateError('需要麦克风权限');
+      }
+      if (!current()) return;
+      final existing = participant.getTrackPublicationBySource(
+        TrackSource.microphone,
+      );
+      if (enabled &&
+          existing != null &&
+          !existing.muted &&
+          existing.track?.isActive == true) {
+        _microphoneEnabled = true;
+        _mediaChanged();
+        return;
+      }
+      if (!enabled) {
+        await participant.setMicrophoneEnabled(false);
+        if (!current()) return;
+      } else {
+        if (!await _removeLocalPublication(participant, existing, current)) {
+          return;
+        }
+        final track = await _createAudioTrack(
+          room!.roomOptions.defaultAudioCaptureOptions,
+        );
+        _localTracks[track] = (
+          room: room,
+          captureGeneration: captureGeneration,
+        );
+        var published = false;
+        try {
+          if (!current()) return;
+          await participant.publishAudioTrack(track);
+          if (!current()) return;
+          published = true;
+        } finally {
+          if (!published) await _discardLocalTrack(room, track);
+        }
+      }
+      _microphoneEnabled = enabled;
+      _mediaChanged();
+    });
+    _microphoneMutation = operation.then<void>((_) {}, onError: (Object _) {});
+    return operation;
+  }
+
+  Future<void> setCameraEnabled(bool enabled) {
+    final room = _room;
+    final participant = room?.localParticipant;
+    final generation = _connectionGeneration;
+    final captureGeneration = _captureGeneration;
+    if (enabled) _captureSuspended = false;
+    bool current() =>
+        !_disposed &&
+        generation == _connectionGeneration &&
+        captureGeneration == _captureGeneration &&
+        identical(_room, room);
+    final operation = _cameraMutation.then((_) async {
+      await _captureStop;
+      if (participant == null || !current()) return;
+      if (enabled) {
+        final granted = await _cameraPermission();
+        if (!current()) return;
+        if (!granted) throw StateError('需要摄像头权限');
+      }
+      if (!current()) return;
+      final existing = participant.getTrackPublicationBySource(
+        TrackSource.camera,
+      );
+      if (enabled &&
+          existing != null &&
+          !existing.muted &&
+          existing.track?.isActive == true) {
+        _cameraEnabled = true;
+        _mediaChanged();
+        return;
+      }
+      if (!enabled) {
+        await participant.setCameraEnabled(false);
+        if (!current()) return;
+      } else {
+        if (!await _removeLocalPublication(participant, existing, current)) {
+          return;
+        }
+        final captureOptions = room!.roomOptions.defaultCameraCaptureOptions;
+        if (!await _publishCamera(room, participant, captureOptions, current)) {
+          return;
+        }
+      }
+      _cameraEnabled = enabled;
+      _mediaChanged();
+    });
+    _cameraMutation = operation.then<void>((_) {}, onError: (Object _) {});
+    return operation;
+  }
+
+  Future<void> switchCamera() {
+    final room = _room;
+    final generation = _connectionGeneration;
+    final captureGeneration = _captureGeneration;
+    bool current() =>
+        room != null &&
+        _ownsRoom(room, generation) &&
+        captureGeneration == _captureGeneration &&
+        !_captureSuspended;
+    final operation = _cameraMutation.then((_) async {
+      await _captureStop;
+      if (!current()) return;
+      final track = localVideoTrack;
+      final participant = room!.localParticipant;
+      if (track == null || participant == null) return;
+      final options = track.currentOptions;
+      if (options is! CameraCaptureOptions) return;
+      final nextFront = !_frontCamera;
+      _cameraEnabled = false;
+      _mediaChanged();
+      final existing = participant.getTrackPublicationBySource(
+        TrackSource.camera,
+      );
+      if (!await _removeLocalPublication(participant, existing, current)) {
+        return;
+      }
+      final nextOptions = CameraCaptureOptions(
+        cameraPosition: nextFront ? CameraPosition.front : CameraPosition.back,
+        deviceId: null,
+        maxFrameRate: options.maxFrameRate,
+        params: options.params,
+      );
+      if (!await _publishCamera(room, participant, nextOptions, current)) {
+        return;
+      }
+      _cameraEnabled = true;
+      _mediaChanged();
+    });
+    _cameraMutation = operation.then<void>((_) {}, onError: (Object _) {});
+    return operation;
+  }
+
+  Future<bool> _removeLocalPublication(
+    LocalParticipant participant,
+    LocalTrackPublication? publication,
+    bool Function() current,
+  ) async {
+    if (!current()) return false;
+    if (publication == null) return true;
+    final track = publication.track;
+    if (track != null) await _suspendTrack(track);
+    if (!current()) return false;
+    await participant.removePublishedTrack(publication.sid);
+    _localTracks.remove(track);
+    return current();
+  }
+
+  Future<bool> _publishCamera(
+    Room room,
+    LocalParticipant participant,
+    CameraCaptureOptions options,
+    bool Function() current,
+  ) async {
+    if (!current()) return false;
+    final track = await _createCameraTrack(options);
+    _localTracks[track] = (room: room, captureGeneration: _captureGeneration);
+    var published = false;
+    try {
+      if (!current()) return false;
+      await participant.publishVideoTrack(track);
+      if (!current()) return false;
+      published = true;
+      _frontCamera = options.cameraPosition == CameraPosition.front;
+      return true;
+    } finally {
+      if (!published) await _discardLocalTrack(room, track);
+    }
   }
 
   Timer? _heartbeatTimer;
@@ -258,6 +662,7 @@ class RtcLiveKitService extends ChangeNotifier {
   }
 
   void _startAudioStatsTimer(int callId) {
+    if (_disposed || _connectedCallId != callId || _room == null) return;
     _audioStatsTimer?.cancel();
     _audioStatsTimer = Timer.periodic(const Duration(seconds: 4), (_) {
       unawaited(_logRemoteAudioStats(callId));
@@ -340,6 +745,8 @@ class RtcLiveKitService extends ChangeNotifier {
     required int callId,
     required String reason,
   }) async {
+    final generation = _connectionGeneration;
+    if (!_ownsRoom(room, generation)) return;
     final localParticipant = room.localParticipant;
     if (localParticipant == null) {
       if (!_shouldLogLocalAudioFrame('none', reason)) return;
@@ -384,6 +791,7 @@ class RtcLiveKitService extends ChangeNotifier {
     }
 
     await _unbindLocalAudioTrackDiagnostics();
+    if (!_ownsRoom(room, generation)) return;
     _boundLocalAudioTrackId = nextTrackId;
     debugPrint(
       'RTC_LIVEKIT_LOCAL_AUDIO_BIND '
@@ -397,6 +805,7 @@ class RtcLiveKitService extends ChangeNotifier {
     try {
       _cancelLocalAudioRenderer = nextTrack.addAudioRenderer(
         onFrame: (frame) {
+          if (!_ownsRoom(room, generation)) return;
           if (!_shouldLogLocalAudioFrame(nextTrackId!, reason)) return;
           final sampleCount = frame.data.lengthInBytes ~/ 2;
           if (sampleCount <= 0) return;
@@ -560,13 +969,38 @@ class RtcLiveKitService extends ChangeNotifier {
     Room room, {
     required int callId,
     required String reason,
+  }) {
+    final generation = _connectionGeneration;
+    final captureGeneration = _captureGeneration;
+    final operation = _mediaOutputMutation.then(
+      (_) => _restoreAudioOutput(
+        room,
+        callId: callId,
+        reason: reason,
+        generation: generation,
+        captureGeneration: captureGeneration,
+      ),
+    );
+    _mediaOutputMutation = operation.then<void>((_) {}, onError: (Object _) {});
+    return operation;
+  }
+
+  Future<void> _restoreAudioOutput(
+    Room room, {
+    required int callId,
+    required String reason,
+    required int generation,
+    required int captureGeneration,
   }) async {
+    bool current() =>
+        _ownsRoom(room, generation) &&
+        captureGeneration == _captureGeneration &&
+        callId == _connectedCallId &&
+        room.connectionState == ConnectionState.connected;
+    if (!current()) return;
     try {
       try {
-        await AudioManager.instance.setSpeakerOutputPreferred(
-          true,
-          force: true,
-        );
+        await reapplySpeakerOutput(room);
       } catch (error) {
         debugPrint(
           'RTC_LIVEKIT_AUDIO_ROUTE_FORCE_FAIL '
@@ -576,23 +1010,28 @@ class RtcLiveKitService extends ChangeNotifier {
           'errorType=${error.runtimeType}',
         );
       }
+      if (!current()) return;
       debugPrint(
         'RTC_LIVEKIT_AUDIO_PLAYBACK_START '
         'device=${_platformLabel()} '
         'callId=$callId '
         'reason=$reason '
-        'canPlaybackBefore=${room.canPlaybackAudio}',
+        'lastPlaybackFailed=$_audioPlaybackFailed',
       );
-      await room.startAudio();
+      final playing = await _startPlayback(room);
+      if (!current()) return;
+      recordMediaPlaybackStatus(room, playing);
       debugPrint(
         'RTC_LIVEKIT_AUDIO_PLAYBACK_READY '
         'device=${_platformLabel()} '
         'callId=$callId '
         'reason=$reason '
-        'canPlaybackAfter=${room.canPlaybackAudio}',
+        'canPlaybackAfter=$playing',
       );
-      _startAudioStatsTimer(callId);
+      if (playing) _startAudioStatsTimer(callId);
     } catch (error) {
+      if (!current()) return;
+      recordMediaPlaybackStatus(room, false);
       debugPrint(
         'RTC_LIVEKIT_AUDIO_PLAYBACK_START_FAIL '
         'device=${_platformLabel()} '
@@ -638,6 +1077,7 @@ class RtcLiveKitService extends ChangeNotifier {
   }
 
   void _refreshRemoteAudioTrack(Room room, {String reason = 'unknown'}) {
+    if (!_ownsRoom(room, _connectionGeneration)) return;
     AudioTrack? nextTrack;
     String? nextParticipant;
     for (final participant in room.remoteParticipants.values) {
@@ -694,28 +1134,59 @@ class RtcLiveKitService extends ChangeNotifier {
     _connecting = true;
     _pendingCallId = callId;
     final requestedGeneration = _connectionGeneration;
+    final captureGeneration = _captureGeneration;
     int? generation;
+    Object? acquiredAudioOwner;
     try {
       final info = await _loadJoinInfo(callId);
       if (_disposed || requestedGeneration != _connectionGeneration) return;
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
       if (!info.isReady) throw StateError('通话服务当前不可用');
+      final gatewayUrl = validateRtcGatewayUrl(info.url, env: appEnv);
       if (!await _microphonePermission()) {
         throw StateError('需要麦克风权限');
       }
+      if (_disposed || requestedGeneration != _connectionGeneration) return;
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
       if (info.mode == 'video' && !await _cameraPermission()) {
         throw StateError('需要摄像头权限');
       }
       if (_disposed || requestedGeneration != _connectionGeneration) return;
-      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-        await initializeRtcAndroidAudioEngine();
-        if (_disposed || requestedGeneration != _connectionGeneration) return;
-      }
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
       _failureMessage = null;
       _logJoinInfo(callId: callId, info: info);
       final expectedAfterLeave = _connectionGeneration + 1;
       await leave();
       if (_disposed || _connectionGeneration != expectedAfterLeave) return;
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
+      await _speakerMutation;
+      if (_disposed || _connectionGeneration != expectedAfterLeave) return;
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
+      // A reconnect keeps this call's choice; a different call starts on speaker.
+      if (_speakerPreferenceCallId != callId) {
+        _speakerPreferenceCallId = callId;
+        _speakerOutputPreferred = true;
+      }
+      final audioOwner = Object();
+      acquiredAudioOwner = audioOwner;
+      _voiceAudioOwner = audioOwner;
+      await CommunicationAudioFocus.acquireRtc(audioOwner);
+      if (_disposed ||
+          _connectionGeneration != expectedAfterLeave ||
+          _captureSuspended ||
+          captureGeneration != _captureGeneration) {
+        CommunicationAudioFocus.releaseRtc(audioOwner);
+        if (identical(_voiceAudioOwner, audioOwner)) _voiceAudioOwner = null;
+        return;
+      }
       generation = _connectionGeneration;
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+        await initializeRtcAndroidAudioEngine();
+        if (_disposed || generation != _connectionGeneration) return;
+        if (_captureSuspended || captureGeneration != _captureGeneration) {
+          return;
+        }
+      }
       _connectedCallId = callId;
       debugPrint(
         'RTC_LIVEKIT_AUDIO_ROUTE_PRECONNECT '
@@ -726,22 +1197,25 @@ class RtcLiveKitService extends ChangeNotifier {
       );
 
       final room = Room(
-        roomOptions: const RoomOptions(
+        roomOptions: RoomOptions(
           adaptiveStream: true,
           dynacast: true,
           // Keep AEC/NS enabled; AGC is enabled to support quiet speech. Android
           // engine policy is requested before the first Room is created.
           // https://docs.livekit.io/reference/client-sdk-flutter/livekit_client/AudioCaptureOptions-class.html
-          defaultAudioCaptureOptions: AudioCaptureOptions(
+          defaultAudioCaptureOptions: const AudioCaptureOptions(
             echoCancellation: true,
             noiseSuppression: true,
             autoGainControl: true,
             highPassFilter: true,
           ),
-          defaultAudioOutputOptions: AudioOutputOptions(speakerOn: true),
+          defaultAudioOutputOptions: AudioOutputOptions(
+            speakerOn: _speakerOutputPreferred,
+          ),
         ),
       );
       _room = room;
+      _observeLocalPublications(room);
       room.addListener(_mediaChanged);
       _startHeartbeat(callId);
       final connectOptions = ConnectOptions(
@@ -784,6 +1258,8 @@ class RtcLiveKitService extends ChangeNotifier {
           _refreshRemoteAudioTrack(room, reason: 'participant_disconnected');
         })
         ..on<TrackSubscribedEvent>((event) {
+          if (!_ownsRoom(room, generation!)) return;
+          recordMediaSubscriptionSuccess(room, event.publication.sid);
           if (event.track is AudioTrack) {
             _remoteAudioTrack = event.track as AudioTrack;
             _remoteAudioTrackFromEvent = true;
@@ -832,6 +1308,7 @@ class RtcLiveKitService extends ChangeNotifier {
           );
         })
         ..on<TrackUnpublishedEvent>((event) {
+          recordMediaSubscriptionUnpublished(room, event.publication.sid);
           _refreshRemoteAudioTrack(room, reason: 'track_unpublished');
         })
         ..on<TrackMutedEvent>((event) {
@@ -844,6 +1321,8 @@ class RtcLiveKitService extends ChangeNotifier {
           _refreshRemoteAudioTrack(room, reason: 'participant_state_updated');
         })
         ..on<AudioPlaybackStatusChanged>((event) {
+          if (!_ownsRoom(room, generation!)) return;
+          recordMediaPlaybackStatus(room, event.isPlaying);
           debugPrint(
             'RTC_LIVEKIT_AUDIO_PLAYBACK callId=$callId '
             'device=${_platformLabel()} '
@@ -861,13 +1340,17 @@ class RtcLiveKitService extends ChangeNotifier {
                     reason: 'playback_status_retry',
                   );
                 } finally {
-                  _audioPlaybackRetryRequested = false;
+                  if (_ownsRoom(room, generation!)) {
+                    _audioPlaybackRetryRequested = false;
+                  }
                 }
               }),
             );
           }
         })
         ..on<TrackSubscriptionExceptionEvent>((event) {
+          if (!_ownsRoom(room, generation!)) return;
+          recordMediaSubscriptionFailure(room, event.sid);
           debugPrint(
             'RTC_LIVEKIT_TRACK_SUBSCRIBE_FAILED callId=$callId '
             'device=${_platformLabel()} '
@@ -890,9 +1373,13 @@ class RtcLiveKitService extends ChangeNotifier {
         'room=${info.roomName} '
         'identity=${info.identity}',
       );
-      await room.connect(info.url, info.token, connectOptions: connectOptions);
+      await room.connect(
+        gatewayUrl,
+        info.token,
+        connectOptions: connectOptions,
+      );
       if (generation != _connectionGeneration || !identical(_room, room)) {
-        await room.disconnect();
+        await _releaseRoom(room);
         return;
       }
       debugPrint(
@@ -907,8 +1394,14 @@ class RtcLiveKitService extends ChangeNotifier {
         callId: callId,
         reason: 'after_connect',
       );
+      if (generation != _connectionGeneration || !identical(_room, room)) {
+        return;
+      }
       _refreshRemoteAudioTrack(room, reason: 'after_connect');
       await _ensureAudioPlayback(room, callId: callId, reason: 'after_connect');
+      if (generation != _connectionGeneration || !identical(_room, room)) {
+        return;
+      }
       debugPrint(
         'RTC_LIVEKIT_AUDIO_ROUTE '
         'device=${_platformLabel()} '
@@ -916,14 +1409,17 @@ class RtcLiveKitService extends ChangeNotifier {
         'canPlaybackAudio=${room.canPlaybackAudio}',
       );
       _logLocalAudioSnapshot(room, callId: callId, reason: 'after_set_speaker');
-      await room.localParticipant?.setMicrophoneEnabled(true);
-      _microphoneEnabled = true;
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
+      await setMicrophoneEnabled(true);
+      if (generation != _connectionGeneration || !identical(_room, room)) {
+        return;
+      }
+      if (_captureSuspended || captureGeneration != _captureGeneration) return;
       if (info.mode == 'video') {
-        await room.localParticipant?.setCameraEnabled(true);
-        _cameraEnabled = true;
+        await setCameraEnabled(true);
       }
       if (generation != _connectionGeneration || !identical(_room, room)) {
-        await room.disconnect();
+        await _releaseRoom(room);
         return;
       }
       _logLocalAudioSnapshot(
@@ -964,8 +1460,130 @@ class RtcLiveKitService extends ChangeNotifier {
       );
       rethrow;
     } finally {
+      if (acquiredAudioOwner != null &&
+          (_room == null || _connectedCallId != callId)) {
+        CommunicationAudioFocus.releaseRtc(acquiredAudioOwner);
+        if (identical(_voiceAudioOwner, acquiredAudioOwner)) {
+          _voiceAudioOwner = null;
+        }
+      }
       _connecting = false;
       _pendingCallId = null;
+    }
+  }
+
+  Future<void> _stopTrack(LocalTrack track) async {
+    try {
+      await track.stop();
+    } catch (_) {
+      debugPrint('RTC_LOCAL_CAPTURE_STOP_FAILED');
+    }
+  }
+
+  void resumeCapture() {
+    _captureSuspended = false;
+  }
+
+  Future<void> _suspendTrack(LocalTrack track) async {
+    try {
+      await track.mute(stopOnMute: true);
+    } catch (_) {
+      debugPrint('RTC_LOCAL_CAPTURE_MUTE_FAILED');
+    } finally {
+      await _stopTrack(track);
+    }
+  }
+
+  Future<void> _discardLocalTrack(Room? room, LocalTrack track) async {
+    await _suspendTrack(track);
+    final participant = room?.localParticipant;
+    final publications =
+        participant?.trackPublications.values.toList() ??
+        <LocalTrackPublication>[];
+    for (final publication in publications) {
+      if (!identical(publication.track, track)) continue;
+      try {
+        await participant!.removePublishedTrack(publication.sid);
+      } catch (_) {
+        debugPrint('RTC_LOCAL_UNPUBLISH_FAILED');
+      }
+    }
+    _localTracks.remove(track);
+  }
+
+  void _observeLocalPublications(Room room) {
+    for (final publication
+        in room.localParticipant?.trackPublications.values ??
+            <LocalTrackPublication>[]) {
+      final track = publication.track;
+      if (track != null) {
+        _localTracks[track] = (
+          room: room,
+          captureGeneration: _captureGeneration,
+        );
+      }
+    }
+    room.events.on<LocalTrackPublishedEvent>((event) {
+      final track = event.publication.track;
+      if (track == null) return;
+      final owner = _localTracks[track];
+      if (!identical(_room, room) ||
+          _captureSuspended ||
+          owner == null ||
+          !identical(owner.room, room) ||
+          owner.captureGeneration != _captureGeneration) {
+        unawaited(_discardLocalTrack(room, track));
+      }
+    });
+  }
+
+  Future<void> suspendCapture() {
+    _logLifecycle(_connectedCallId, 'capture_suspend_start');
+    _captureGeneration++;
+    _captureSuspended = true;
+    _cameraEnabled = false;
+    _microphoneEnabled = false;
+    final room = _room;
+    final tracks = <LocalTrack>{
+      for (final entry in _localTracks.entries)
+        if (identical(entry.value.room, room)) entry.key,
+      for (final publication
+          in room?.localParticipant?.trackPublications.values ??
+              <LocalTrackPublication>[])
+        ?publication.track,
+    };
+    final stopping =
+        Future.wait(
+          tracks.map((track) => _discardLocalTrack(room, track)),
+        ).then<void>((_) {
+          _logLifecycle(_connectedCallId, 'capture_suspend_complete');
+        });
+    _captureStop = Future.wait([_captureStop, stopping]).then<void>((_) {});
+    _mediaChanged();
+    return _captureStop;
+  }
+
+  Future<void> _releaseRoom(Room room) async {
+    // Track.stop releases native capture independently of signaling teardown.
+    final tracks = <LocalTrack>{
+      for (final entry in _localTracks.entries)
+        if (identical(entry.value.room, room)) entry.key,
+      for (final publication
+          in room.localParticipant?.trackPublications.values ??
+              <LocalTrackPublication>[])
+        ?publication.track,
+    };
+    await Future.wait(tracks.map(_stopTrack));
+    _localTracks.removeWhere((track, owner) => identical(owner.room, room));
+    try {
+      await room.disconnect();
+    } catch (_) {
+      // Disposal must still release tracks if the signaling disconnect fails.
+    }
+    try {
+      await room.dispose();
+    } catch (_) {
+      // Preserve best-effort cleanup across independent native failure points.
     }
   }
 
@@ -975,29 +1593,38 @@ class RtcLiveKitService extends ChangeNotifier {
         _pendingCallId != callId) {
       return;
     }
+    final audioOwner = _voiceAudioOwner;
+    _voiceAudioOwner = null;
     final leavingCallId = callId ?? _connectedCallId ?? _pendingCallId;
     _connectionGeneration += 1;
+    _captureSuspended = false;
     final room = _room;
     room?.removeListener(_mediaChanged);
     _room = null;
     _cameraEnabled = false;
+    _microphoneEnabled = false;
     _connectedCallId = null;
     _remoteAudioTrack = null;
     _remoteAudioTrackFromEvent = false;
+    _speakerRouteFailed = false;
+    _audioPlaybackFailed = false;
+    _failedMediaSubscriptions.clear();
+    _mediaOutputRetry = null;
+    _mediaOutputMutation = Future.value();
+    _audioPlaybackRetryRequested = false;
     _stopHeartbeat();
     _stopAudioStatsTimer();
     unawaited(_unbindLocalAudioTrackDiagnostics());
     _mediaChanged();
     if (room == null) {
+      await _teardown;
+      if (audioOwner != null) CommunicationAudioFocus.releaseRtc(audioOwner);
       _logLifecycle(leavingCallId, 'leave_complete');
       return;
     }
-    try {
-      await room.disconnect();
-      await room.dispose();
-    } catch (_) {
-      // leave should be best-effort only.
-    }
+    _teardown = Future.wait([_teardown, _releaseRoom(room)]).then<void>((_) {});
+    await _teardown;
+    if (audioOwner != null) CommunicationAudioFocus.releaseRtc(audioOwner);
     _logLifecycle(leavingCallId, 'leave_complete');
   }
 

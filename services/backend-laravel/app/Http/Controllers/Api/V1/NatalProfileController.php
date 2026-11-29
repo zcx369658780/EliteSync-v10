@@ -11,7 +11,12 @@ use App\Services\NatalInputContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 use InvalidArgumentException;
+use JsonException;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
+use Symfony\Component\Process\Exception\RuntimeException as ProcessException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 
@@ -26,7 +31,7 @@ class NatalProfileController extends Controller
         NatalCalculationProfile $profiles, NatalCalculationService $calculator): JsonResponse
     {
         $data = $request->validate([
-            'input' => 'required|array:civil_date,civil_time,time_precision,timezone,latitude,longitude,fold,utc_offset_seconds,algorithm_sex,time_source,location_label',
+            'input' => 'required|array:civil_date,civil_time,time_precision,timezone,latitude,longitude,fold,utc_offset_seconds,algorithm_sex,time_source,location_label,location_coordinate_origin',
             'input.civil_date' => 'required|string|max:10',
             'input.civil_time' => 'nullable|string|max:8',
             'input.time_precision' => 'required|string|max:16',
@@ -34,11 +39,18 @@ class NatalProfileController extends Controller
             'input.algorithm_sex' => 'sometimes|string|max:16',
             'input.time_source' => 'sometimes|string|max:64',
             'input.location_label' => 'nullable|string|max:255',
+            'input.location_coordinate_origin' => ['nullable', Rule::in([
+                'geonames_district', 'geonames_city', 'osm_landmark', 'osm_campus',
+                'user_supplied', 'profile_confirmed',
+            ])],
             'settings' => 'present|array', 'expected_revision' => 'required|integer|min:0',
         ]);
         try {
             $settings = $profiles->settings($data['settings']);
             $context = $normalizer->normalize($data['input'], $profiles->make($settings));
+            if (isset($data['input']['location_coordinate_origin']) && $context['latitude'] === null) {
+                throw new InvalidArgumentException('location_origin_requires_coordinates');
+            }
             if ($settings['target_year'] !== null && $settings['target_year'] < (int) substr($context['civil_date'], 0, 4)) {
                 throw new InvalidArgumentException('target_year_before_birth');
             }
@@ -53,10 +65,16 @@ class NatalProfileController extends Controller
             if ((int) ($row?->input_revision ?? 0) !== (int) $data['expected_revision']) {
                 throw new ConflictHttpException('natal_input_revision_conflict');
             }
-            if ($row && $row->input_signature === $context['input_signature'] && $row->status === 'COMPUTED_UNVERIFIED') {
+            $originChanged = array_key_exists('location_coordinate_origin', $data['input'])
+                && $data['input']['location_coordinate_origin'] !== ($row?->input['location_coordinate_origin'] ?? null);
+            if ($row && ! $originChanged && $row->input_signature === $context['input_signature']
+                && $row->status === 'COMPUTED_UNVERIFIED') {
                 return [$row, true];
             }
             $revision = (int) ($row?->input_revision ?? 0) + 1;
+            if ($row) {
+                app(\App\Services\ToolRevisionHistory::class)->archive($row, 'natal');
+            }
             $row ??= new UserNatalProfile(['user_id' => $userId]);
             $row->fill(['input' => $data['input'], 'settings' => $settings, 'context' => $context,
                 'input_signature' => $context['input_signature'], 'input_revision' => $revision,
@@ -68,9 +86,27 @@ class NatalProfileController extends Controller
         }
         try {
             $results = $calculator->compute($context, $settings);
-        } catch (Throwable) {
+        } catch (Throwable $failure) {
             UserNatalProfile::whereKey($row->id)->where('input_revision', $row->input_revision)
                 ->update(['status' => 'FAILED', 'results' => null, 'result_revision' => null]);
+            // Record fixed categories without exception text, process output or birth inputs.
+            Log::warning('natal_calculation_failed', [
+                'reason' => match (true) {
+                    $failure instanceof ProcessTimedOutException => 'process_timeout',
+                    $failure instanceof ProcessException => 'process_execution_unavailable',
+                    $failure instanceof JsonException => 'invalid_process_json',
+                    default => match ($failure->getMessage()) {
+                        'natal_runtime_identity_unavailable' => 'runtime_identity_unavailable',
+                        'local_natal_executable_not_configured', 'bazi_time_executable_not_configured' => 'executable_not_configured',
+                        'local_natal_process_failed' => 'adapter_process_failed',
+                        'bazi_time_conversion_failed' => 'bazi_time_process_failed',
+                        'local_natal_result_invalid', 'bazi_time_result_invalid', 'bazi_term_identity_mismatch',
+                        'solar_context_unavailable', 'natal_time_context_unavailable',
+                        'natal_chiron_result_identity_mismatch' => 'calculation_identity_or_result_mismatch',
+                        default => 'unexpected_calculation_failure',
+                    },
+                },
+            ]);
             return response()->json(['code' => 'natal_calculation_unavailable',
                 'message' => '本地排盘暂不可用，输入已保留，请重读后重试。'], 503)->header('Cache-Control', 'no-store, private');
         }

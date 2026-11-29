@@ -7,6 +7,8 @@ class AppEnv {
     required this.apiBaseUrl,
     required this.useMockData,
     this.useLiveKitRtc = false,
+    this.wsBaseUrl = '',
+    this.disableChatSocket = false,
     this.restorationLocalBuild = false,
     this.useMockAuth = false,
     this.useMockQuestionnaire = false,
@@ -22,11 +24,14 @@ class AppEnv {
     this.useMatchRoundContract = false,
     this.useAdminMatchingOperations = false,
     this.initialRoute,
+    this.functionTlsCertificate,
   });
 
   final AppFlavor flavor;
   final String appName;
   final String apiBaseUrl;
+  final String wsBaseUrl;
+  final bool disableChatSocket;
   final bool useMockData;
   final bool useLiveKitRtc;
   final bool restorationLocalBuild;
@@ -44,6 +49,7 @@ class AppEnv {
   final bool useMatchRoundContract;
   final bool useAdminMatchingOperations;
   final String? initialRoute;
+  final String? functionTlsCertificate;
 
   bool get isDev => flavor == AppFlavor.dev;
   bool get isProd => flavor == AppFlavor.prod;

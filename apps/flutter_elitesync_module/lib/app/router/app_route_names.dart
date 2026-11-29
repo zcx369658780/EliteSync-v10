@@ -48,11 +48,14 @@ abstract class AppRouteNames {
 
   static const chatRoom = '/messages/chat';
   static const statusSquare = '/status/square';
+  static const statusDetail = '/status/post';
+  static const publicEditorial = '/editorial';
   static const statusAuthor = '/status/author';
   static const rtcCall = '/rtc/call';
   static const rtcIncomingCall = '/rtc/incoming';
   static const rtcCallResult = '/rtc/result';
   static const rtcPermission = '/rtc/permission';
+  static const rtcUnavailable = '/rtc-unavailable';
 
   static const editProfile = '/profile/edit';
   static const settings = '/profile/settings';
@@ -72,6 +75,7 @@ abstract class AppRouteNames {
   static const profileShowcasePublicationFixture =
       '/debug/profile/showcase/publication-fixture';
   static const localOnlyVisualFixture = '/debug/8-1-visual-fixture';
+  static const myCharts = '/profile/my-charts';
   static const astroOverview = '/profile/astro/overview';
   static const astroBazi = '/profile/astro/bazi';
   static const astroNatalChart = '/profile/astro/natal';

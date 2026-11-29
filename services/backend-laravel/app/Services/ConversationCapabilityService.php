@@ -14,13 +14,17 @@ class ConversationCapabilityService
      */
     public function authorizeSend(int $actorId, int $peerId, bool $lockMatch = false): array
     {
+        $live = app(LiveConsentService::class);
+        $scope = app(SyntheticConnectionScope::class);
+        $inFixture = $scope->targetsFixtureRuntime();
         $blocked = UserBlock::query()->where(fn ($q) => $q->where('blocker_id', $actorId)->where('blocked_user_id', $peerId))
             ->orWhere(fn ($q) => $q->where('blocker_id', $peerId)->where('blocked_user_id', $actorId))->exists();
-        $syntheticDenied = ! app(MatchingDebugModeService::class)->includeSyntheticUsers()
-            && (bool) User::query()->whereKey($peerId)->value('is_synthetic');
-        $conversation = Conversation::query()
-            ->where('room_key', app(ConversationDomainService::class)->roomKey($actorId, $peerId))
-            ->first();
+        $syntheticDenied = $inFixture
+            ? ! $live->enabledForPair($actorId, $peerId)
+            : (! app(MatchingDebugModeService::class)->includeSyntheticUsers()
+                && (bool) User::query()->whereKey($peerId)->value('is_synthetic'));
+        $roomKey = app(ConversationDomainService::class)->currentRoomKey($actorId, $peerId);
+        $conversation = $roomKey === null ? null : Conversation::query()->where('room_key', $roomKey)->first();
 
         $matchQuery = DatingMatch::query()
             ->where('drop_released', true)
@@ -33,7 +37,7 @@ class ConversationCapabilityService
         if ($lockMatch) {
             $matchQuery->lockForUpdate();
         }
-        $match = $matchQuery->first();
+        $match = $inFixture ? $live->match($actorId, $peerId, $lockMatch) : $matchQuery->first();
 
         $departed = false;
         if ($conversation) {
@@ -43,13 +47,14 @@ class ConversationCapabilityService
                 ->exists();
         }
 
-        $allowed = ! $blocked && ! $syntheticDenied && ($match !== null || app(LiveConsentService::class)->connection($actorId, $peerId) !== null) && ! $departed;
-        if (app(LiveConsentService::class)->enabled()) {
-            $allowed = $allowed && (app(LiveConsentService::class)->gates($actorId, $peerId)['live_send_allowed'] ?? false);
+        $allowed = $roomKey !== null && ! $blocked && ! $syntheticDenied && ($match !== null || $live->connection($actorId, $peerId) !== null) && ! $departed;
+        if ($inFixture || $live->enabled()) {
+            $allowed = $allowed && ($live->gates($actorId, $peerId)['live_send_allowed'] ?? false);
         }
 
         return [
             'allowed' => $allowed,
+            'room_key' => $allowed ? $roomKey : null,
             'reason_code' => $blocked
                 ? 'moderation_blocked'
                 : ($syntheticDenied || ! $match || $departed ? 'relationship_unavailable' : null),
@@ -62,9 +67,13 @@ class ConversationCapabilityService
 
     public function evaluate(int $actorId, int $peerId, ?int $requiredMatchId = null): array
     {
+        $live = app(LiveConsentService::class);
+        $scope = app(SyntheticConnectionScope::class);
+        $inFixture = $scope->targetsFixtureRuntime();
         $blocked = UserBlock::query()->where(fn ($q) => $q->where('blocker_id', $actorId)->where('blocked_user_id', $peerId))
             ->orWhere(fn ($q) => $q->where('blocker_id', $peerId)->where('blocked_user_id', $actorId))->exists();
-        $conversation = Conversation::query()->where('room_key', app(ConversationDomainService::class)->roomKey($actorId, $peerId))
+        $roomKey = app(ConversationDomainService::class)->currentRoomKey($actorId, $peerId);
+        $conversation = $roomKey === null ? null : Conversation::query()->where('room_key', $roomKey)
             ->whereHas('members', fn ($q) => $q->where('user_id', $actorId)->whereNull('left_at'))->first();
         $releasedMatchQuery = DatingMatch::query()->where('drop_released', true)->where(fn ($q) => $q
             ->where(fn ($pair) => $pair->where('user_a', $actorId)->where('user_b', $peerId))
@@ -72,14 +81,20 @@ class ConversationCapabilityService
         if ($requiredMatchId !== null) {
             $releasedMatchQuery->whereKey($requiredMatchId);
         }
-        $releasedMatch = $releasedMatchQuery->exists() || ($requiredMatchId === null && app(LiveConsentService::class)->connection($actorId, $peerId) !== null);
-        $syntheticDenied = ! app(MatchingDebugModeService::class)->includeSyntheticUsers()
-            && (bool) User::query()->whereKey($peerId)->value('is_synthetic');
+        $fixtureMatch = $inFixture ? $live->match($actorId, $peerId) : null;
+        $releasedMatch = ($inFixture
+            ? ($fixtureMatch !== null && ($requiredMatchId === null || $fixtureMatch->id === $requiredMatchId))
+            : $releasedMatchQuery->exists())
+            || ($requiredMatchId === null && $live->connection($actorId, $peerId) !== null);
+        $syntheticDenied = $inFixture
+            ? ! $live->enabledForPair($actorId, $peerId)
+            : (! app(MatchingDebugModeService::class)->includeSyntheticUsers()
+                && (bool) User::query()->whereKey($peerId)->value('is_synthetic'));
 
-        $canRead = ! $blocked && app(SocialPolicy::class)->pairAllowed($actorId, $peerId) && ($conversation !== null || $releasedMatch);
-        $canMutate = ! $blocked && ! $syntheticDenied && $releasedMatch;
-        if (app(LiveConsentService::class)->enabled()) {
-            $gates = app(LiveConsentService::class)->gates($actorId, $peerId);
+        $canRead = $roomKey !== null && ! $blocked && app(SocialPolicy::class)->pairAllowed($actorId, $peerId) && ($conversation !== null || $releasedMatch);
+        $canMutate = $roomKey !== null && ! $blocked && ! $syntheticDenied && $releasedMatch;
+        if ($inFixture || $live->enabled()) {
+            $gates = $live->gates($actorId, $peerId);
             $canRead = $canRead && ($gates['live_read_allowed'] ?? false);
             $canMutate = $canMutate && ($gates['live_send_allowed'] ?? false);
         }
@@ -89,9 +104,16 @@ class ConversationCapabilityService
             'can_read' => $canRead,
             'can_create' => $canMutate,
             'can_send' => $canMutate,
-            'can_ws' => $canMutate && $conversation !== null,
+            'room_key' => $canRead ? $roomKey : null,
+            'can_ws' => ! $inFixture && $canMutate && $conversation !== null
+                && $conversation->members()->where('user_id', $peerId)->whereNull('left_at')->exists(),
             'reason_code' => $blocked ? 'moderation_blocked' : ($syntheticDenied ? 'relationship_unavailable' : (! $releasedMatch ? 'relationship_unavailable' : null)),
         ];
+    }
+
+    public function attachmentUploadsAvailable(): bool
+    {
+        return ! app(SyntheticConnectionScope::class)->targetsFixtureRuntime();
     }
 
     public function canCreate(int $actorId, int $peerId): bool

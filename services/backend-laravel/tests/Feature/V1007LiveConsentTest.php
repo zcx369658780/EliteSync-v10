@@ -40,12 +40,13 @@ final class V1007LiveConsentTest extends TestCase
         ]);
     }
 
-    private function active(): void
+    private function active(): string
     {
         $this->act('connection', 'request', 0, $this->a)->assertOk()->assertJsonPath('connection.state', 'CN_PENDING');
         $this->act('connection', 'accept', 1, $this->b)->assertOk()->assertJsonPath('connection.state', 'CN_ACTIVE');
         $this->act('consent', 'request', 0, $this->a)->assertOk()->assertJsonPath('consent.state', 'MC_PENDING');
-        $this->act('consent', 'accept', 1, $this->b)->assertOk()->assertJsonPath('consent.state', 'MC_ACTIVE');
+        return $this->act('consent', 'accept', 1, $this->b)->assertOk()
+            ->assertJsonPath('consent.state', 'MC_ACTIVE')->json('room_key');
     }
 
     public function test_match_alone_and_single_party_do_not_grant_messages(): void
@@ -69,6 +70,9 @@ final class V1007LiveConsentTest extends TestCase
         $this->postJson('/api/v1/messages', $payload)->assertOk()->assertJsonPath('idempotent_replay', true);
         Sanctum::actingAs($this->b);
         $this->getJson('/api/v1/messages?peer_id='.$this->a->id)->assertOk()->assertJsonPath('items.0.content', 'v1007 text');
+        $this->assertFalse((bool) ChatMessage::find($sent->json('id'))->is_read);
+        $this->postJson('/api/v1/messages/ack', ['peer_id' => $this->a->id,
+            'message_ids' => [$sent->json('id')]])->assertOk();
         $this->assertTrue(ChatMessage::find($sent->json('id'))->is_read);
         $this->act('consent', 'revoke', 2, $this->b)->assertOk();
         $this->getJson('/api/v1/messages?peer_id='.$this->a->id)->assertNotFound();
@@ -87,6 +91,59 @@ final class V1007LiveConsentTest extends TestCase
         $this->postJson('/api/v1/messages', ['receiver_id' => $this->b->id, 'content' => 'denied'])->assertNotFound();
         config(['restoration.enabled' => false]);
         $this->getJson('/api/v1/conversations')->assertNotFound();
+    }
+
+    public function test_latest_message_window_keeps_new_messages_and_legacy_cursor_order(): void
+    {
+        $room = $this->active();
+        $ids = [];
+        for ($i = 1; $i <= 105; $i++) {
+            $ids[] = ChatMessage::create([
+                'room_id' => $room,
+                'sender_id' => $this->a->id, 'receiver_id' => $this->b->id,
+                'content' => 'fictional history '.$i,
+            ])->id;
+        }
+        Sanctum::actingAs($this->b);
+        $url = '/api/v1/messages?peer_id='.$this->a->id.'&limit=100';
+        $this->assertSame(array_slice($ids, 0, 100), $this->getJson($url)->assertOk()->json('items.*.id'));
+        $this->assertSame(array_slice($ids, -100), $this->getJson($url.'&latest=1')->assertOk()->json('items.*.id'));
+        $this->assertSame(array_slice($ids, 100), $this->getJson($url.'&after_id='.$ids[99])->assertOk()->json('items.*.id'));
+        $this->getJson($url.'&latest=1&after_id='.$ids[99])->assertUnprocessable();
+        $this->act('consent', 'revoke', 2, $this->b)->assertOk();
+        $this->getJson($url.'&latest=1')->assertNotFound();
+    }
+
+    public function test_older_message_pages_are_nearest_chronological_and_exclusive(): void
+    {
+        $room = $this->active();
+        $ids = [];
+        for ($i = 1; $i <= 7; $i++) {
+            $ids[] = ChatMessage::create([
+                'room_id' => $room,
+                'sender_id' => $this->a->id, 'receiver_id' => $this->b->id,
+                'content' => 'fictional history '.$i,
+            ])->id;
+        }
+        // Rows belonging to a different room must never enter this history.
+        ChatMessage::create([
+            'room_id' => 'unrelated_room', 'sender_id' => $this->a->id,
+            'receiver_id' => $this->b->id, 'content' => 'other room',
+        ]);
+        Sanctum::actingAs($this->b);
+        $url = '/api/v1/messages?peer_id='.$this->a->id.'&limit=3';
+        $latest = $this->getJson($url.'&latest=1')->assertOk()->assertJsonPath('has_more', true);
+        $this->assertSame(array_slice($ids, 4), $latest->json('items.*.id'));
+        $middle = $this->getJson($url.'&before_id='.$ids[4])->assertOk()->assertJsonPath('has_more', true);
+        $this->assertSame(array_slice($ids, 1, 3), $middle->json('items.*.id'));
+        $first = $this->getJson($url.'&before_id='.$ids[1])->assertOk()->assertJsonPath('has_more', false);
+        $this->assertSame([$ids[0]], $first->json('items.*.id'));
+        $this->getJson($url.'&before_id='.$ids[0])->assertOk()->assertJsonPath('items', [])->assertJsonPath('has_more', false);
+        $this->getJson($url.'&before_id='.$ids[4].'&after_id=0')->assertUnprocessable();
+        $this->getJson($url.'&before_id='.$ids[4].'&latest=1')->assertUnprocessable();
+        $this->getJson($url.'&before_id=0')->assertUnprocessable();
+        $this->act('consent', 'revoke', 2, $this->b)->assertOk();
+        $this->getJson($url.'&before_id='.$ids[4])->assertNotFound();
     }
 
     public function test_a_second_authorized_peer_cannot_replay_a_revoked_peers_message(): void

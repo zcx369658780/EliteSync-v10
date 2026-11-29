@@ -1,19 +1,10 @@
-# EliteSync-v10 当前首读导航
+# EliteSync 开发入口
 
-日期：2026-11-01。只提供最小启动入口，不递归加载历史。
+1. [AGENTS](AGENTS.md)与[项目运行规则 V2.0](docs/workflow/PROJECT_OPERATING_RULES_V2.md)。
+2. [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)中的工程停点、阻断与待决授权。
+3. [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)中的协作流程和交付证据。
+4. [Owner 决策日志](docs/decisions/OWNER_DECISION_LOG.md)及链接的具名原件。
 
-1. [现行启动规则](AGENTS.md)：读取全文。
-2. [ACTIVE_STATE最新CURRENT ENTRY](docs/workflow/ACTIVE_STATE.md)：只读当前首块，到分隔线停止。
-3. [最新具名Session Handoff](docs/workflow/SESSION_HANDOFF_20261101_PROJECT_SOURCES_V2_SYNC_COMPLETE.md)：只读这一份。
+版本候选和历史登记见[版本导航](docs/versions/README.md)。Flutter、Android 与 Laravel 的工程入口见 [README](README.md)。
 
-完成三项后停止首读。只有目标明确后，才读取当前正式任务、冻结plan及该任务真正相关的专项合同；决策缺证据时再从GitHub定点补读。
-
-- [当前工作流](docs/workflow/CURRENT_WORKFLOW.md)
-- [任务发布协议](docs/workflow/TASK_DISPATCH_CLOSURE_PROTOCOL.md)
-- [Session Handoff模板](docs/workflow/SESSION_HANDOFF_TEMPLATE.md)
-- [Project Sources瘦身规则](docs/workflow/PROJECT_SOURCE_COMPACTION_POLICY.md)
-- [COMPACT_V2完整项目源索引](docs/gpt-project-sources/20261101_COMPACT_V2/00_INDEX.md)
-- [COMPACT_V2镜像说明](docs/gpt-project-sources/20261101_COMPACT_V2_README.md)
-- [历史原件封存索引](docs/gpt-project-sources/archive/20261031/ARCHIVE_MANIFEST.md)
-
-Project Sources是快照与按需参考库，不覆盖live main。Owner已确认手动替换COMPACT_V2；Codex报告本地镜像完成（CODEX_REPORTED，Astra未直接读取本地回执）。GitHub、Project附件和账户Memory分别记账。
+旧工作流、Project Sources 和早期过程输出按原日期追溯。清理前文档、历史证据和原始清单可从[固定的 V2 树](https://github.com/zcx369658780/EliteSync-v10/tree/6c524965192623a535769adbf82bb08365ae8cdc)查阅。

@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/core/telemetry/frontend_telemetry.dart';
 import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
 import 'package:flutter_elitesync_module/design_system/components/bars/app_top_bar.dart';
@@ -38,6 +39,9 @@ import 'package:flutter_elitesync_module/features/profile/presentation/utils/pro
 import 'package:flutter_elitesync_module/features/rtc/domain/services/rtc_permission_service.dart';
 import 'package:flutter_elitesync_module/features/rtc/presentation/providers/rtc_providers.dart';
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
+import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
+import 'package:flutter_elitesync_module/features/relationships_v1011/relationship_api.dart';
+import 'package:flutter_elitesync_module/core/storage/private_cache_service.dart';
 import 'package:flutter_elitesync_module/shared/providers/performance_mode_provider.dart';
 import 'package:flutter_elitesync_module/shared/widgets/a5_relationship_understanding_card.dart';
 
@@ -84,7 +88,15 @@ class _AuthorizedChatRoomPage extends ConsumerStatefulWidget {
 }
 
 class _AuthorizedChatRoomPageState
-    extends ConsumerState<_AuthorizedChatRoomPage> {
+    extends ConsumerState<_AuthorizedChatRoomPage>
+    with WidgetsBindingObserver {
+  bool _foreground = true;
+  bool _revalidating = false;
+  String? _openedToken;
+  int _openedEpoch = 0;
+  String? get _sessionToken =>
+      ref.read(sessionProvider).asData?.value.accessToken;
+  int get _authorityEpoch => ref.read(relationshipAuthorityEpochProvider);
   final _controller = TextEditingController();
   final _listController = ScrollController();
   final List<MessageEntity> _localMessages = <MessageEntity>[];
@@ -94,7 +106,11 @@ class _AuthorizedChatRoomPageState
   Timer? _realtimeRefreshTimer;
   StreamSubscription<MessageEntity>? _realtimeSubscription;
   bool _sending = false;
+  bool _startingCall = false;
+  int _callIntentEpoch = 0;
+  Future<void>? _foregroundRevalidation;
   ChatSendAttempt? _failedAttempt;
+  String? _sendFailureMessage;
   bool _sameKeyRetryBlocked = false;
   int _lastMergedCount = 0;
   String? _selectedImagePath;
@@ -119,7 +135,10 @@ class _AuthorizedChatRoomPageState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _routeState = widget.routeState;
+    _openedToken = _sessionToken;
+    _openedEpoch = _authorityEpoch;
     _startRealtimeSync();
   }
 
@@ -139,18 +158,71 @@ class _AuthorizedChatRoomPageState
   void didUpdateWidget(covariant _AuthorizedChatRoomPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.routeState != widget.routeState) {
+      _callIntentEpoch++;
+      _startingCall = false;
       _stopRealtimeSync();
       _routeState = widget.routeState;
+      _sendFailureMessage = null;
       _startRealtimeSync();
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _stopRealtimeSync();
     _controller.dispose();
     _listController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      _callIntentEpoch++;
+      _startingCall = false;
+    }
+    if (state == AppLifecycleState.resumed) {
+      _foregroundRevalidation = _revalidateForeground();
+    } else {
+      _stopRealtimeSync();
+      setState(() {
+        _foreground = false;
+        _localMessages.clear();
+        _controller.clear();
+        _sendFailureMessage = null;
+      });
+    }
+  }
+
+  Future<void> _revalidateForeground() async {
+    final token = _sessionToken;
+    final epoch = _authorityEpoch;
+    setState(() {
+      _foreground = true;
+      _revalidating = true;
+    });
+    PrivateCacheService.forStorage(
+      ref.read(secureStorageProvider),
+    ).beginOnlineRevalidation();
+    ref.invalidate(chatRoomMessagesProvider(_messagesRequest));
+    try {
+      await ref.read(chatRoomMessagesProvider(_messagesRequest).future);
+      if (!mounted || token != _sessionToken || epoch != _authorityEpoch) {
+        return;
+      }
+      setState(() {
+        _revalidating = false;
+        _openedEpoch = epoch;
+        _localMessages.clear();
+      });
+      _startRealtimeSync();
+    } catch (_) {
+      // Remain behind the gate; old successful messages must not reappear.
+      if (mounted) setState(() => _revalidating = true);
+    }
   }
 
   void _scheduleScrollToBottom() {
@@ -203,11 +275,27 @@ class _AuthorizedChatRoomPageState
   }
 
   Future<void> _sendMessage() async {
-    if (!_canSend || !_isConversationIdSupported) {
+    if (!_foreground ||
+        _revalidating ||
+        PrivateCacheService.forStorage(
+          ref.read(secureStorageProvider),
+        ).isOffline ||
+        !_canSend ||
+        !_isConversationIdSupported) {
       AppFeedback.showError(context, '消息权限尚未建立，当前不能读取或发送私密消息');
       return;
     }
     final text = _controller.text.trim();
+    final sendingToken = _sessionToken;
+    final sendingEpoch = _authorityEpoch;
+    final sendingRoute = _routeState.stableKey;
+    bool current() =>
+        mounted &&
+        sendingToken == _sessionToken &&
+        sendingEpoch == _authorityEpoch &&
+        sendingRoute == _routeState.stableKey &&
+        _foreground &&
+        !_revalidating;
     final hasReadyAttachment =
         _attachmentStage == AttachmentUploadStage.ready &&
         _selectedAttachmentId != null;
@@ -240,7 +328,7 @@ class _AuthorizedChatRoomPageState
       id: attempt.localMessageId,
       mine: true,
       text: attempt.content,
-      time: '刚刚',
+      time: '发送中，等待服务器确认',
       clientMessageId: attempt.clientMessageId,
       attachments: hasReadyAttachment
           ? [
@@ -264,6 +352,7 @@ class _AuthorizedChatRoomPageState
     setState(() {
       _localMessages.add(optimistic);
       _sending = true;
+      _sendFailureMessage = null;
       if (!isSameAttempt) {
         _failedAttempt = null;
         _sameKeyRetryBlocked = false;
@@ -280,6 +369,12 @@ class _AuthorizedChatRoomPageState
             attachmentIds: attempt.attachmentIds,
             clientMessageId: attempt.clientMessageId,
           );
+      if (result.clientMessageId != attempt.clientMessageId ||
+          result.message.id != result.serverMessageId.toString() ||
+          (result.message.clientMessageId != null &&
+              result.message.clientMessageId != attempt.clientMessageId)) {
+        throw const ChatSendFailure(message: '服务器确认身份不符，发送结果仍待确认。');
+      }
       final reconciled = result.message.clientMessageId == null
           ? MessageEntity(
               id: result.message.id,
@@ -294,7 +389,7 @@ class _AuthorizedChatRoomPageState
         _routeState,
         result.conversationId,
       );
-      if (!mounted) return;
+      if (!mounted || !current()) return;
       setState(() {
         _localMessages.removeWhere(
           (message) =>
@@ -303,6 +398,7 @@ class _AuthorizedChatRoomPageState
         );
         _localMessages.add(reconciled);
         _failedAttempt = null;
+        _sendFailureMessage = null;
         _sameKeyRetryBlocked = false;
         _routeState = adopted;
       });
@@ -338,12 +434,22 @@ class _AuthorizedChatRoomPageState
         _clearAttachmentDraft();
       }
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || !current()) return;
       final failure = error is ChatSendFailure ? error : null;
       setState(() {
         _localMessages.removeWhere((m) => m.id == optimistic.id);
         _failedAttempt = attempt;
         _sameKeyRetryBlocked = failure?.isPayloadMismatch ?? false;
+        _sendFailureMessage = _sameKeyRetryBlocked
+            ? '这条消息发送失败，请修改内容或附件后再发送。'
+            : failure?.isConversationIdentityConflict ?? false
+            ? '这条消息发送失败，请刷新会话后重试。'
+            : failure?.statusCode == null ||
+                  (failure?.statusCode ?? 0) >= 500 ||
+                  failure?.statusCode == 408 ||
+                  failure?.statusCode == 429
+            ? '这条消息尚未确认发送，输入已保留。'
+            : '这条消息发送失败，输入已保留。';
       });
       _controller.text = attempt.content;
       _controller.selection = TextSelection.collapsed(
@@ -355,7 +461,12 @@ class _AuthorizedChatRoomPageState
             ? '消息内容与原发送请求冲突，请修改内容或附件后重新发送'
             : failure?.isConversationIdentityConflict ?? false
             ? '会话身份校验失败，未切换当前会话，请刷新后重试'
-            : '发送失败，已恢复输入框，请稍后重试',
+            : (failure?.statusCode == null ||
+                  (failure?.statusCode ?? 0) >= 500 ||
+                  failure?.statusCode == 408 ||
+                  failure?.statusCode == 429)
+            ? '发送结果尚未确认；输入已保留，重试会使用同一个消息编号'
+            : '服务器未接受此消息，已恢复输入框，请检查当前权限后重试',
       );
     } finally {
       if (mounted) {
@@ -433,77 +544,127 @@ class _AuthorizedChatRoomPageState
   Future<void> _startVideoCall() => _startCall(mode: 'video');
 
   Future<void> _startCall({required String mode}) async {
+    if (!V2ProductBuild.liveRtcAvailable || _startingCall) return;
     final peerId = _peerId;
     if (peerId <= 0) {
       AppFeedback.showError(context, '当前会话无法发起通话');
       return;
     }
-    final router = GoRouter.of(context);
-    final confirmed = await _confirmVoiceRhythm();
-    if (!confirmed) return;
-
-    final permissionService = ref.read(rtcPermissionServiceProvider);
-    if (!await permissionService.hasVoiceCallPermission()) {
-      final granted =
-          await router.push<bool>(
-            '${AppRouteNames.rtcPermission}?title=${Uri.encodeComponent('通话权限')}',
-          ) ??
-          false;
-      if (!granted && !await permissionService.hasVoiceCallPermission()) {
-        return;
-      }
-    }
-
-    final telemetry = ref.read(frontendTelemetryProvider);
-    telemetry.rtcCallEntryOpened(sourcePage: 'chat_room');
-
+    final token = _sessionToken;
+    final epoch = _authorityEpoch;
+    final callIntent = _callIntentEpoch;
+    bool current() =>
+        mounted &&
+        token == _sessionToken &&
+        epoch == _authorityEpoch &&
+        callIntent == _callIntentEpoch &&
+        _peerId == peerId &&
+        _foreground &&
+        !_revalidating;
+    setState(() => _startingCall = true);
     try {
-      final session = await ref
-          .read(rtcRemoteDataSourceProvider)
-          .createCall(peerUserId: peerId, mode: mode);
-      telemetry.rtcCallStatusChanged(
-        sourcePage: 'chat_room',
-        callId: session.id,
-        status: session.status,
-      );
-      if (!mounted) return;
-      final target = session.isTerminal
-          ? '${AppRouteNames.rtcCallResult}/${session.id}'
-          : '${AppRouteNames.rtcCall}/${session.id}';
-      router.push(
-        target,
-        extra: session.title.isNotEmpty
-            ? sanitizeProfileDisplayName(session.title)
-            : _displayTitle,
-      );
-    } catch (e) {
-      final message = e.toString().toLowerCase();
-      if (message.contains('permission') ||
-          message.contains('授权') ||
-          message.contains('权限')) {
-        if (!mounted) return;
+      final router = GoRouter.of(context);
+      final confirmed = await _confirmCallRhythm(mode: mode);
+      if (!current() || !confirmed) return;
+      final permissionService = ref.read(rtcPermissionServiceProvider);
+      var permissionHandled = false;
+      final hasMicrophone = await permissionService.hasVoiceCallPermission();
+      final hasCamera =
+          mode != 'video' || await permissionService.hasCameraPermission();
+      if (!current()) return;
+      if (!hasMicrophone || !hasCamera) {
+        if (!current()) return;
+        permissionHandled = true;
         final granted =
             await router.push<bool>(
-              '${AppRouteNames.rtcPermission}?title=${Uri.encodeComponent('通话权限')}',
+              '${AppRouteNames.rtcPermission}?mode=$mode&title=${Uri.encodeComponent('通话权限')}',
             ) ??
             false;
-        if (granted || await permissionService.hasVoiceCallPermission()) {
-          await _startVoiceCall();
+        final revalidation = _foregroundRevalidation;
+        if (revalidation != null) await revalidation;
+        if (!current()) return;
+        if (!granted) {
           return;
         }
       }
-      if (!mounted) return;
-      AppFeedback.showError(context, '暂时无法开始语音，请稍后重试');
+      if (!current()) return;
+      final telemetry = ref.read(frontendTelemetryProvider);
+      telemetry.rtcCallEntryOpened(sourcePage: 'chat_room');
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try {
+          final session = await ref
+              .read(rtcRemoteDataSourceProvider)
+              .createCall(peerUserId: peerId, mode: mode);
+          if (!current()) return;
+          telemetry.rtcCallStatusChanged(
+            sourcePage: 'chat_room',
+            callId: session.id,
+            status: session.status,
+          );
+          final target = session.isTerminal
+              ? '${AppRouteNames.rtcCallResult}/${session.id}'
+              : '${AppRouteNames.rtcCall}/${session.id}';
+          router.push(
+            target,
+            extra: session.title.isNotEmpty
+                ? sanitizeProfileDisplayName(session.title)
+                : _displayTitle,
+          );
+          return;
+        } catch (error) {
+          if (!current()) return;
+          final message = error.toString().toLowerCase();
+          final permissionFailure =
+              message.contains('permission') ||
+              message.contains('授权') ||
+              message.contains('权限');
+          if (permissionFailure && attempt == 0) {
+            var granted = false;
+            if (!permissionHandled) {
+              permissionHandled = true;
+              granted =
+                  await router.push<bool>(
+                    '${AppRouteNames.rtcPermission}?mode=$mode&title=${Uri.encodeComponent('通话权限')}',
+                  ) ??
+                  false;
+              final revalidation = _foregroundRevalidation;
+              if (revalidation != null) await revalidation;
+            }
+            if (!current()) return;
+            final canRetry =
+                granted || await permissionService.hasVoiceCallPermission();
+            if (!current()) return;
+            if (canRetry) continue;
+          }
+          if (!mounted) return;
+          AppFeedback.showError(
+            context,
+            mode == 'video' ? '暂时无法开始视频通话，请稍后重试' : '暂时无法开始语音通话，请稍后重试',
+          );
+          return;
+        }
+      }
+    } catch (_) {
+      if (!current() || !mounted) return;
+      AppFeedback.showError(
+        context,
+        mode == 'video' ? '暂时无法开始视频通话，请稍后重试' : '暂时无法开始语音通话，请稍后重试',
+      );
+    } finally {
+      if (mounted && callIntent == _callIntentEpoch) {
+        setState(() => _startingCall = false);
+      }
     }
   }
 
-  Future<bool> _confirmVoiceRhythm() async {
+  Future<bool> _confirmCallRhythm({required String mode}) async {
+    final callLabel = mode == 'video' ? '视频' : '语音';
     final result = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
         final t = dialogContext.appTokens;
         return AlertDialog(
-          title: const Text('语音前先确认节奏'),
+          title: Text('$callLabel前先确认节奏'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -516,13 +677,13 @@ class _AuthorizedChatRoomPageState
               SizedBox(height: t.spacing.xs),
               _VoiceRhythmLine(
                 icon: Icons.favorite_outline_rounded,
-                text: '当你们已经围绕共同点聊开，再切到语音会更自然。',
+                text: '当你们已经围绕共同点聊开，再切到$callLabel会更自然。',
                 color: t.brandPrimary,
               ),
               SizedBox(height: t.spacing.xs),
               _VoiceRhythmLine(
                 icon: Icons.call_outlined,
-                text: '现在发起语音邀请，不会自动发送文字消息。',
+                text: '现在发起$callLabel邀请，不会自动发送文字消息。',
                 color: t.brandPrimary,
               ),
             ],
@@ -534,7 +695,7 @@ class _AuthorizedChatRoomPageState
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('现在语音'),
+              child: Text('现在$callLabel'),
             ),
           ],
         );
@@ -906,7 +1067,7 @@ class _AuthorizedChatRoomPageState
         child: SectionReveal(
           child: _ConversationContextHeader(
             title: _displayTitle,
-            onVoiceRhythmTap: _confirmVoiceRhythm,
+            onVoiceRhythmTap: () => _confirmCallRhythm(mode: 'voice'),
           ),
         ),
       ),
@@ -1072,6 +1233,22 @@ class _AuthorizedChatRoomPageState
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(sessionProvider);
+    ref.watch(relationshipAuthorityEpochProvider);
+    if (_openedToken != _sessionToken) {
+      return const Scaffold(body: Center(child: Text('会话已切换，请从当前账号重新打开')));
+    }
+    if (!_foreground || _revalidating || _openedEpoch != _authorityEpoch) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('会话权限验证')),
+        body: Center(
+          child: TextButton(
+            onPressed: _foreground ? _revalidateForeground : null,
+            child: const Text('联网重新验证后查看会话'),
+          ),
+        ),
+      );
+    }
     if (!_isConversationIdSupported) {
       return Scaffold(
         appBar: AppBar(
@@ -1123,16 +1300,18 @@ class _AuthorizedChatRoomPageState
                 ref.invalidate(chatRoomMessagesProvider(_messagesRequest)),
             icon: const Icon(Icons.refresh_rounded),
           ),
-          IconButton(
-            tooltip: '语音通话',
-            onPressed: _startVoiceCall,
-            icon: const Icon(Icons.call_outlined),
-          ),
-          IconButton(
-            tooltip: '视频通话',
-            onPressed: _startVideoCall,
-            icon: const Icon(Icons.videocam_outlined),
-          ),
+          if (V2ProductBuild.liveRtcAvailable)
+            IconButton(
+              tooltip: '语音通话',
+              onPressed: _startingCall ? null : _startVoiceCall,
+              icon: const Icon(Icons.call_outlined),
+            ),
+          if (V2ProductBuild.liveRtcAvailable)
+            IconButton(
+              tooltip: '视频通话',
+              onPressed: _startingCall ? null : _startVideoCall,
+              icon: const Icon(Icons.videocam_outlined),
+            ),
           PopupMenuButton<String>(
             tooltip: '安全',
             onSelected: (value) async {
@@ -1269,6 +1448,48 @@ class _AuthorizedChatRoomPageState
               },
             ),
           ),
+          if (_sendFailureMessage != null)
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: t.spacing.pageHorizontal,
+                vertical: t.spacing.xs,
+              ),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _controller,
+                builder: (context, draft, child) {
+                  final matchesFailedAttempt =
+                      _failedAttempt?.hasSamePayload(
+                        peerUserId: _peerId,
+                        content: draft.text.trim(),
+                        attachmentIds:
+                            _attachmentStage == AttachmentUploadStage.ready &&
+                                _selectedAttachmentId != null
+                            ? [_selectedAttachmentId!]
+                            : const [],
+                      ) ??
+                      false;
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          matchesFailedAttempt
+                              ? _sendFailureMessage!
+                              : '输入已修改，可发送为新消息。',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                      if (matchesFailedAttempt && !_sameKeyRetryBlocked)
+                        TextButton(
+                          onPressed: _sending || !_canSend
+                              ? null
+                              : _sendMessage,
+                          child: const Text('重试发送'),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
           Padding(
             padding: EdgeInsets.fromLTRB(
               t.spacing.pageHorizontal,

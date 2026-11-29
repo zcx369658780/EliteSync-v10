@@ -25,7 +25,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven(url = uri("../flutter_elitesync_module/build/host/outputs/repo"))
+        maven(url = uri(providers.gradleProperty("elitesyncPrebuiltFlutterRepo").orNull
+            ?: "../flutter_elitesync_module/build/host/outputs/repo"))
 
         val flutterStorageBaseUrl =
             System.getenv("FLUTTER_STORAGE_BASE_URL")
@@ -60,3 +61,8 @@ dependencyResolutionManagement {
 }
 rootProject.name = "EliteSyncAndroid"
 include(":app")
+
+// Explicit opt-in; the default keeps the verified AAR host path.
+if (providers.gradleProperty("flutterSourceDebug").orNull == "true") {
+    apply(from = file("flutter-source-debug.gradle"))
+}

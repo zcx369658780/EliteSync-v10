@@ -16,29 +16,24 @@ class ConversationAtomicSendService
 {
     public function __construct(
         private readonly ConversationCapabilityService $capabilities,
-        private readonly ConversationDomainService $domain,
         private readonly EventLogger $events,
         private readonly NotificationService $notifications,
     ) {}
 
-    public function fingerprint(int $receiverId, string $content, array $attachmentIds): string
+    public function fingerprint(int $receiverId, string $content, array $attachmentIds, ?int $replyToMessageId = null): string
     {
-        return hash('sha256', json_encode([
-            'receiver_id' => $receiverId,
-            'content' => $content,
-            'attachment_ids' => array_values($attachmentIds),
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+        return \App\Domain\MessagingReplayContract::fingerprint($receiverId, $content, $attachmentIds, $replyToMessageId);
     }
 
     /** @return array<string, mixed>|null */
-    public function replay(int $senderId, string $clientMessageId, string $fingerprint): ?array
+    public function replay(int $senderId, string $clientMessageId, string $fingerprint, ?int $receiverId = null): ?array
     {
         $message = ChatMessage::query()
             ->where('sender_id', $senderId)
             ->where('client_message_id', $clientMessageId)
             ->first();
 
-        return $message ? $this->replayResult($message, $fingerprint) : null;
+        return $message ? $this->replayResult($message, $fingerprint, $receiverId) : null;
     }
 
     /** @return array<string, mixed> */
@@ -77,16 +72,39 @@ class ConversationAtomicSendService
         ?string $fingerprint,
         string $appVersion,
         string $sourcePage,
+        ?int $replyToMessageId = null,
+        ?string $expectedRoomKey = null,
     ): array {
-        return DB::transaction(function () use ($sender, $receiverId, $content, $attachmentIds, $clientMessageId, $fingerprint, $appVersion, $sourcePage) {
+        return DB::transaction(function () use ($sender, $receiverId, $content, $attachmentIds, $clientMessageId, $fingerprint, $appVersion, $sourcePage, $replyToMessageId, $expectedRoomKey) {
+            // No consistent read may precede the pair lock under MariaDB RR.
+            $pair = User::lockCurrentRows([(int) $sender->id, $receiverId]);
+            foreach ([(int) $sender->id, $receiverId] as $id) {
+                $current = $pair->get($id);
+                if (!$current || $current->disabled || ($current->account_status ?? 'active') !== 'active') {
+                    return ['ok'=>false,'status'=>404,'message'=>'chat unavailable'];
+                }
+            }
+            $token = $sender->currentAccessToken();
+            if ($token instanceof \Laravel\Sanctum\PersonalAccessToken && $token->getKey()) {
+                $freshToken = \Laravel\Sanctum\PersonalAccessToken::whereKey($token->getKey())->lockForUpdate()->first();
+                abort_unless($freshToken && (int)$freshToken->tokenable_id === (int)$sender->id
+                    && $freshToken->tokenable_type === $sender->getMorphClass(), 401, 'SESSION_REVOKED');
+                abort_if($freshToken->expires_at && $freshToken->expires_at->lte(now('UTC')), 401, 'ONLINE_LOGIN_EXPIRED');
+            }
+            $authorization = null;
+            if ($expectedRoomKey !== null) {
+                $authorization = $this->capabilities->authorizeSend((int) $sender->id, $receiverId, true);
+                if (! $authorization['allowed'] || $authorization['room_key'] !== $expectedRoomKey) {
+                    return ['ok' => false, 'status' => 404, 'message' => 'chat unavailable'];
+                }
+            }
             if ($clientMessageId !== null) {
-                $replay = $this->replay((int) $sender->id, $clientMessageId, (string) $fingerprint);
+                $replay = $this->replay((int) $sender->id, $clientMessageId, (string) $fingerprint, $receiverId);
                 if ($replay) {
                     return $replay;
                 }
             }
-
-            $authorization = $this->capabilities->authorizeSend((int) $sender->id, $receiverId, true);
+            $authorization ??= $this->capabilities->authorizeSend((int) $sender->id, $receiverId, true);
             if (! $authorization['allowed']) {
                 return ['ok' => false, 'status' => 404, 'message' => 'chat unavailable'];
             }
@@ -96,7 +114,19 @@ class ConversationAtomicSendService
                 return $assetsResult;
             }
 
-            $roomKey = $this->domain->roomKey((int) $sender->id, $receiverId);
+            $roomKey = $authorization['room_key'];
+            if (str_starts_with($roomKey, 'cn:') && MessageAttachment::query()
+                ->whereIn('media_asset_id', $attachmentIds)
+                ->whereHas('message', fn ($query) => $query->where('room_id', '<>', $roomKey))
+                ->exists()) {
+                return ['ok' => false, 'status' => 422, 'code' => 'attachment_unavailable'];
+            }
+            if ($replyToMessageId !== null) {
+                $original = ChatMessage::whereKey($replyToMessageId)->where('room_id', $roomKey)->lockForUpdate()->first();
+                if (! $original || ! $this->capabilities->canRead((int) $sender->id, $receiverId)) {
+                    return ['ok' => false, 'status' => 422, 'code' => 'reply_unavailable'];
+                }
+            }
             Conversation::query()->firstOrCreate(
                 ['room_key' => $roomKey],
                 [
@@ -136,7 +166,7 @@ class ConversationAtomicSendService
                     ->where('dating_match_id', $matchId)
                     ->lockForUpdate()
                     ->firstOrFail();
-                if ((int) $link->conversation_id !== (int) $conversation->id) {
+                if ((int) $link->conversation_id !== (int) $conversation->id && ! str_starts_with($roomKey, 'cn:')) {
                     throw new RuntimeException('match link conversation invariant violation');
                 }
             }
@@ -149,6 +179,7 @@ class ConversationAtomicSendService
                     'content' => $content,
                     'client_message_id' => $clientMessageId,
                     'request_fingerprint' => $fingerprint,
+                    'reply_to_message_id' => $replyToMessageId,
                 ]);
             } else {
                 $message = ChatMessage::query()->firstOrCreate(
@@ -158,10 +189,11 @@ class ConversationAtomicSendService
                         'receiver_id' => $receiverId,
                         'content' => $content,
                         'request_fingerprint' => $fingerprint,
+                    'reply_to_message_id' => $replyToMessageId,
                     ],
                 );
                 if (! $message->wasRecentlyCreated) {
-                    return $this->replayResult($message, (string) $fingerprint);
+                    return $this->replayResult($message, (string) $fingerprint, $receiverId);
                 }
             }
 
@@ -181,10 +213,6 @@ class ConversationAtomicSendService
                 'last_sender_id' => (int) $sender->id,
                 'last_message_at' => $message->created_at ?? now(),
             ])->save();
-            ConversationMember::query()
-                ->where('conversation_id', $conversation->id)
-                ->where('user_id', $sender->id)
-                ->update(['last_read_message_id' => $message->id, 'last_read_at' => $message->created_at ?? now()]);
 
             $this->events->log(
                 eventName: 'message_sent',
@@ -211,6 +239,7 @@ class ConversationAtomicSendService
                     'message_id' => (int) $message->id,
                     'source' => 'message',
                 ],
+                sourceEventKey: 'message:'.$message->id,
             );
 
             return [
@@ -228,6 +257,9 @@ class ConversationAtomicSendService
     {
         if ($attachmentIds === []) {
             return ['ok' => true, 'assets' => collect()];
+        }
+        if (! $this->capabilities->attachmentUploadsAvailable()) {
+            return ['ok' => false, 'status' => 422, 'code' => 'fixture_text_only'];
         }
         $assets = MediaAsset::query()->whereIn('id', $attachmentIds)->lockForUpdate()->get()->keyBy('id');
         if (app(LiveConsentService::class)->enabled() && $assets->contains(fn ($asset) => ! in_array($asset->storage_disk, ['v1007', 'v1009', 'v1011_relationship'], true))) {
@@ -249,12 +281,18 @@ class ConversationAtomicSendService
     }
 
     /** @return array<string, mixed> */
-    private function replayResult(ChatMessage $message, string $fingerprint): array
+    private function replayResult(ChatMessage $message, string $fingerprint, ?int $receiverId = null): array
     {
-        if (app(LiveConsentService::class)->enabled() && ! $this->capabilities->canSend((int) $message->sender_id, (int) $message->receiver_id)) {
+        $authorization = $this->capabilities->authorizeSend((int) $message->sender_id, (int) $message->receiver_id, true);
+        $decision = \App\Domain\MessagingReplayContract::replayDecision(
+            (int)$message->sender_id, (int)$message->receiver_id, (int)$message->sender_id,
+            $receiverId ?? (int)$message->receiver_id, (string)$message->request_fingerprint, $fingerprint,
+            $authorization['allowed'] && $message->room_id === $authorization['room_key'],
+        );
+        if ($decision === 'UNAVAILABLE') {
             return ['ok' => false, 'status' => 404, 'code' => 'conversation_unavailable'];
         }
-        if (! hash_equals((string) $message->request_fingerprint, $fingerprint)) {
+        if ($decision === 'CONFLICT') {
             return [
                 'ok' => false,
                 'status' => 409,
@@ -278,6 +316,7 @@ class ConversationAtomicSendService
 
     private function attachmentType(string $mediaType): string
     {
+        if ($mediaType === 'audio') return 'audio';
         return str_starts_with($mediaType, 'video') || $mediaType === 'video'
             ? 'video'
             : (str_starts_with($mediaType, 'image') || $mediaType === 'image' ? 'image' : 'media');

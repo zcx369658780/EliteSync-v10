@@ -4,19 +4,21 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_elitesync_module/app/bootstrap/app_bootstrap.dart';
 import 'package:flutter_elitesync_module/app/config/app_env.dart';
+import 'package:flutter_elitesync_module/app/config/chat_socket_endpoint.dart';
 import 'package:flutter_elitesync_module/app/config/app_flavor.dart';
+import 'package:flutter_elitesync_module/core/network/api_transport_policy.dart';
 
 String _resolveApiBaseUrl() {
   final override = String.fromEnvironment('ELITESYNC_API_BASE_URL').trim();
   if (override.isNotEmpty) {
-    return override.endsWith('/') ? override : '$override/';
+    return validateApiBaseUrl(override, allowLocalInsecure: true);
   }
   final fileBootstrap = _readBootstrapFile();
   final fileOverride = fileBootstrap['elitesync_api_base_url']?.trim() ?? '';
   if (fileOverride.isNotEmpty) {
-    return fileOverride.endsWith('/') ? fileOverride : '$fileOverride/';
+    return validateApiBaseUrl(fileOverride, allowLocalInsecure: true);
   }
-  return 'http://101.133.161.203/';
+  return 'https://slowdate.top/';
 }
 
 Map<String, String> _readBootstrapFile() {
@@ -46,6 +48,23 @@ Map<String, String> _readBootstrapFile() {
   return const {};
 }
 
+String resolveDevWsBaseUrl({
+  required String apiBaseUrl,
+  required Map<String, String> fileBootstrap,
+  String? environmentOverride,
+}) => resolveChatSocketBaseUrl(
+  apiBaseUrl: apiBaseUrl,
+  override:
+      (environmentOverride ??
+              const String.fromEnvironment('ELITESYNC_WS_BASE_URL'))
+          .trim()
+          .isNotEmpty
+      ? (environmentOverride ??
+            const String.fromEnvironment('ELITESYNC_WS_BASE_URL'))
+      : (fileBootstrap['elitesync_ws_base_url'] ?? ''),
+  allowLocalInsecure: true,
+);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final fileBootstrap = _readBootstrapFile();
@@ -53,11 +72,16 @@ Future<void> main() async {
       String.fromEnvironment('ELITESYNC_INITIAL_ROUTE').trim().isNotEmpty
       ? String.fromEnvironment('ELITESYNC_INITIAL_ROUTE').trim()
       : (fileBootstrap['elitesync_initial_route'] ?? '').trim();
+  final apiBaseUrl = _resolveApiBaseUrl();
   await runEliteSyncApp(
     AppEnv(
       flavor: AppFlavor.dev,
       appName: 'EliteSync Dev',
-      apiBaseUrl: _resolveApiBaseUrl(),
+      apiBaseUrl: apiBaseUrl,
+      wsBaseUrl: resolveDevWsBaseUrl(
+        apiBaseUrl: apiBaseUrl,
+        fileBootstrap: fileBootstrap,
+      ),
       useMockData: false,
       useLiveKitRtc: true,
       useMockAuth: false,

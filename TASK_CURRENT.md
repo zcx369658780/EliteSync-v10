@@ -1,3 +1,5 @@
+> **LEGACY / HISTORICAL｜历史任务台账**。以下原文按形成时点保留。当前进度查阅 [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)，现行 Owner 决定查阅 [OWNER_DECISION_LOG](docs/decisions/OWNER_DECISION_LOG.md)，协作方式查阅 [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)。
+
 # 2026-10-12 生效：网页 Astra 管理与 Codex 版本实现
 
 当前规则见 [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)，导航见 [DOC_INDEX_CURRENT](DOC_INDEX_CURRENT.md)。Owner保留方向决定；网页Astra负责版本规划、最终独立验收与复盘；Codex按冻结版本自主实现、测试、诊断修复并集中交付。旧Work/dot实时管理、逐步骤审批及强制新增多模型循环被本次Owner指令替代。产品/科学定义、真实数据、不可逆风险及历史固定证据保留。

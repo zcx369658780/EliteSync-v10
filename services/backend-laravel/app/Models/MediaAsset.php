@@ -16,6 +16,7 @@ class MediaAsset extends Model
 
     protected $fillable = [
         'owner_user_id',
+        'client_upload_id',
         'media_type',
         'storage_provider',
         'storage_disk',
@@ -35,6 +36,8 @@ class MediaAsset extends Model
         'uploaded_at',
         'processed_at',
     ];
+
+    protected $hidden = ['client_upload_id'];
 
     protected function casts(): array
     {
@@ -58,6 +61,7 @@ class MediaAsset extends Model
     {
         return Attribute::make(
             get: function ($value, array $attributes): string {
+                if (($attributes['storage_disk'] ?? null) === 'v1016_showcase') return '';
                 if(in_array(($attributes['storage_disk']??null),['v1007','v1009'],true))return $this->isBackingObjectAvailable()?$this->resolveContentRouteUrl($attributes):'';
                 if (!$this->isBackingObjectAvailable()) {
                     return '';

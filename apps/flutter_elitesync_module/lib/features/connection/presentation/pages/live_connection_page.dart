@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,25 +17,61 @@ class LiveConnectionPage extends ConsumerStatefulWidget {
   ConsumerState<LiveConnectionPage> createState() => _LiveConnectionPageState();
 }
 
-class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
+class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage>
+    with WidgetsBindingObserver {
   SessionState? _session;
   int? _peer;
   Map<String, dynamic>? _server;
   String? _error;
+  String? _connectionUnavailableMessage;
   bool _busy = false;
+  bool _foreground = true;
   int _epoch = 0;
   CancelToken _requestCancellation = CancelToken();
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     Future.microtask(_refresh);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _requestCancellation.cancel('Page disposed');
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant LiveConnectionPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.peerId != widget.peerId) {
+      _clearProjection();
+      Future.microtask(_refresh);
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final foreground = state == AppLifecycleState.resumed;
+    if (_foreground == foreground) return;
+    setState(() {
+      _foreground = foreground;
+      _clearProjection();
+    });
+    if (foreground) Future.microtask(_refresh);
+  }
+
+  void _clearProjection() {
+    _requestCancellation.cancel('Connection projection invalidated');
+    _epoch++;
+    _session = null;
+    _peer = null;
+    _server = null;
+    _error = null;
+    _connectionUnavailableMessage = null;
+    _busy = false;
   }
 
   Options _options(SessionState session, int epoch) =>
@@ -43,7 +80,13 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
   Map<String, dynamic> _data(NetworkResult<Map<String, dynamic>> result) {
     if (result is NetworkSuccess<Map<String, dynamic>>) return result.data;
     final failure = result as NetworkFailure<Map<String, dynamic>>;
-    throw StateError('${failure.message}（HTTP ${failure.statusCode ?? "未知"}）');
+    throw StateError(switch (failure.statusCode) {
+      401 => '登录已失效，请重新登录后重试。',
+      403 => '当前无权操作此连接，请刷新确认权限。',
+      404 => '当前连接不可用，消息入口已关闭。',
+      409 => '联系状态已变化，请刷新后重试。',
+      _ => '暂时无法更新，请刷新后重试。',
+    });
   }
 
   bool _current(SessionState session, int epoch) =>
@@ -51,9 +94,13 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
       epoch == _epoch &&
       identical(ref.read(sessionProvider).asData?.value, session);
 
-  Future<void> _read(SessionState session, int epoch) async {
+  Future<void> _read(
+    SessionState session,
+    int epoch, {
+    bool confirmWrittenPeer = false,
+  }) async {
     final client = ref.read(apiClientProvider);
-    int? peer = _peer ?? widget.peerId;
+    int? peer = confirmWrittenPeer ? _peer : widget.peerId;
     if (peer == null) {
       final match = _data(
         await client.get(
@@ -63,9 +110,25 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
         ),
       );
       if (!_current(session, epoch)) return;
-      peer = (match['partner_id'] as num?)?.toInt();
+      if (match.containsKey('proposal')) {
+        final proposal = match['proposal'];
+        if (proposal is Map &&
+            proposal['connection_eligible'] == true &&
+            proposal['state'] == 'MUTUALLY_ACCEPTED') {
+          peer = (proposal['peer_id'] as num?)?.toInt();
+        } else if (proposal != null) {
+          _connectionUnavailableMessage = '当前提案尚未具备连接资格。请到“进展”查看双方回应，符合条件后可刷新。';
+        }
+      } else {
+        peer = (match['partner_id'] as num?)?.toInt();
+      }
     }
-    if (peer == null || peer <= 0) throw StateError('暂无已发布匹配对象。');
+    if (peer == null || peer <= 0) {
+      _connectionUnavailableMessage ??= '暂无已发布的匹配对象。请到“进展”查看慢约安排，稍后可刷新。';
+      _peer = null;
+      _server = null;
+      return;
+    }
     final data = _data(
       await client.get(
         '/api/v1/connections/$peer',
@@ -97,6 +160,8 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
   ) async {
     final peer = _peer;
     if (peer == null) throw StateError('请刷新当前连接。');
+    final connectionId = (_server?['connection'] as Map?)?['id'];
+    final consentId = (_server?['consent'] as Map?)?['id'];
     // Discard the projection while writing, and always confirm with a fresh GET.
     _server = null;
     _data(
@@ -106,21 +171,27 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
             '/api/v1/connections/$peer/$kind',
             cancelToken: _requestCancellation,
             options: _options(session, epoch),
-            body: {'action': action, 'expected_revision': revision},
+            body: {
+              'action': action,
+              'expected_revision': revision,
+              'expected_connection_id': ?connectionId,
+              'expected_consent_id': ?consentId,
+            },
           ),
     );
     if (!_current(session, epoch)) return;
-    await _read(session, epoch);
+    await _read(session, epoch, confirmWrittenPeer: true);
   });
 
   Future<void> _request(Future<void> Function(SessionState, int) action) async {
-    if (!mounted || _busy) return;
+    if (!mounted || !_foreground || _busy) return;
     _requestCancellation.cancel('Previous request completed');
     _requestCancellation = CancelToken();
     final epoch = _epoch;
     setState(() {
       _busy = true;
       _error = null;
+      _connectionUnavailableMessage = null;
     });
     SessionState? session;
     try {
@@ -139,7 +210,9 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
           epoch == _epoch &&
           (session == null || _current(session, epoch))) {
         _server = null;
-        _error = error.toString();
+        _error = error is StateError
+            ? error.message.toString()
+            : '操作未完成，请稍后刷新重试。';
         _requestCancellation.cancel('Request not confirmed');
       }
     } finally {
@@ -154,6 +227,19 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
       return [];
     }
     if (name == 'CN_NONE' || name == 'MC_NONE') return ['request'];
+    if (kind == 'connection' &&
+        [
+          'CN_CLOSED',
+          'CN_DECLINED',
+          'CN_WITHDRAWN',
+          'CN_EXPIRED',
+        ].contains(name)) {
+      return ['request'];
+    }
+    if (kind == 'consent' &&
+        ['MC_REVOKED', 'MC_DECLINED', 'MC_WITHDRAWN'].contains(name)) {
+      return ['request'];
+    }
     if (name == 'CN_PENDING' || name == 'MC_PENDING') {
       final requester = (state['requester_id'] as num?)?.toInt();
       if (actor == null || requester == null) return [];
@@ -165,14 +251,17 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
     return [];
   }
 
-  String _label(String kind, String action) {
-    final subject = kind == 'connection' ? '连接' : '消息同意';
+  String _label(String kind, String action, String state) {
+    final subject = kind == 'connection' ? '联系' : '聊天许可';
     return switch (action) {
-      'request' => '请求$subject',
+      'request' => switch (state) {
+        'CN_NONE' || 'MC_NONE' => '请求$subject',
+        _ => '重新请求$subject',
+      },
       'accept' => '接受$subject',
       'decline' => '拒绝$subject',
       'withdraw' => '撤回$subject请求',
-      'close' => '关闭连接',
+      'close' => '结束联系',
       'revoke' => '撤销消息同意',
       _ => action,
     };
@@ -191,7 +280,7 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
               onPressed: _busy
                   ? null
                   : () => _action(kind, action, state['revision'] as int),
-              child: Text(_label(kind, action)),
+              child: Text(_label(kind, action, state['state'] as String)),
             ),
         ],
       ),
@@ -203,32 +292,29 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
     ref.listen(sessionProvider, (previous, next) {
       final current = next.asData?.value;
       if (_session != null && !identical(_session, current)) {
-        setState(() {
-          _requestCancellation.cancel('Request session invalidated');
-          _epoch++;
-          _session = null;
-          _peer = null;
-          _server = null;
-          _error = null;
-          _busy = false;
-        });
+        setState(_clearProjection);
       }
     });
     final session = ref.watch(sessionProvider).asData?.value;
     final confirmed =
-        session?.isLoggedIn == true && identical(session, _session);
+        _foreground &&
+        session?.isLoggedIn == true &&
+        identical(session, _session);
     final data = confirmed ? _server : null;
     final gates = data?['gates'] as Map?;
     final canChat =
         gates?['live_read_allowed'] == true &&
         gates?['live_send_allowed'] == true;
     return AppScaffold(
-      appBar: const AppTopBar(title: '连接与消息同意', mode: AppTopBarMode.backTitle),
+      backdrop: UiS3Backdrop.relationship,
+      appBar: const AppTopBar(title: '联系与聊天许可', mode: AppTopBarMode.backTitle),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text('匹配 ≠ 连接 ≠ 消息同意。双方须独立决定，消息读取和发送均由服务端当前权限验证。'),
+          const Text('匹配后，双方可决定是否建立联系。读写消息还需双方另行同意，许可可以撤回。'),
           if (_busy) const LinearProgressIndicator(),
+          if (confirmed && _connectionUnavailableMessage != null)
+            Text(_connectionUnavailableMessage!),
           if (_error != null)
             Text(
               '操作未确认：$_error',
@@ -250,7 +336,7 @@ class _LiveConnectionPageState extends ConsumerState<LiveConnectionPage> {
             ),
           ],
           OutlinedButton(
-            onPressed: _busy ? null : _refresh,
+            onPressed: !_foreground || _busy ? null : _refresh,
             child: const Text('刷新当前状态'),
           ),
           FilledButton(

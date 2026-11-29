@@ -11,6 +11,7 @@ use App\Jobs\ExecuteMatchingRun;
 use App\Models\DatingRound;
 use App\Models\MatchingOperationAudit;
 use App\Models\MatchingRun;
+use App\Services\MariaDbFixtureIdentity;
 use App\Services\MatchingRoundService;
 use App\Services\MatchingRunService;
 use Illuminate\Http\JsonResponse;
@@ -65,7 +66,7 @@ class AdminMatchingController extends Controller
         if ($replay = $this->runReplay($round, OperationAction::Execute, $idempotencyKey, 202)) {
             return $replay;
         }
-        if (! (bool) config('matching.c2.manual_consumer_configured', false)) {
+        if (! config('matching.c2.manual_consumer_configured', false) && ! app(MariaDbFixtureIdentity::class)->enabled()) {
             return response()->json(['message' => 'manual local consumer is not configured', 'error_code' => 'manual_consumer_not_configured', 'retry_safe' => true], 503);
         }
         if ((int) $round->state_version !== (int) $data['state_version']) {
@@ -75,7 +76,7 @@ class AdminMatchingController extends Controller
 
         ExecuteMatchingRun::dispatch((int) $run->id);
 
-        return response()->json(['data' => $run, 'meta' => ['consumer' => 'database_queue', 'background_started' => false]], 202);
+        return response()->json(['data' => $run->fresh(), 'meta' => ['consumer' => 'app:matching:execute-pending', 'queue_driver' => (string) config('queue.default'), 'background_started' => false]], 202);
     }
 
     public function reveal(Request $request, string $roundKey, MatchingRoundService $service): JsonResponse
@@ -120,7 +121,7 @@ class AdminMatchingController extends Controller
         $run = $service->retry($failed, $idempotencyKey, 'admin', (int) $request->user()->id);
         ExecuteMatchingRun::dispatch((int) $run->id);
 
-        return response()->json(['data' => $run], 201);
+        return response()->json(['data' => $run->fresh()], 201);
     }
 
     public function close(Request $request, string $roundKey, MatchingRoundService $service): JsonResponse

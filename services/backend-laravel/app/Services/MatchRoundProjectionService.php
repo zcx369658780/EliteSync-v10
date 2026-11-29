@@ -12,6 +12,25 @@ use App\Domain\Matching\RunState;
 
 class MatchRoundProjectionService
 {
+    /** Minimal self-only projection. This path never enters proposal reconciliation. */
+    public function readOnlySummary(int $userId): array
+    {
+        $channel = DatingRoundChannel::whereKey('default')->first();
+        $round = $channel?->active_round_id ? DatingRound::find($channel->active_round_id) : null;
+        if (! $round) {
+            return ['code' => 'no_round', 'source_revision' => (int) ($channel->state_version ?? 0),
+                'source_updated_at' => $channel?->updated_at?->toISOString()];
+        }
+        $round->loadMissing('activeRun');
+        $state = DatingRoundUserState::where('round_id', $round->id)->where('user_id', $userId)->first();
+        return ['code' => $this->publicState($round, $state), 'round_id' => $round->id,
+            'source_revision' => (int) ($state?->projection_version ?? $round->state_version),
+            'round_revision' => $round->state_version,
+            'source_updated_at' => ($state?->updated_at ?? $round->updated_at)?->toISOString(),
+            'scheduled_for' => $round->scheduled_for?->toISOString(),
+            'reveal_at' => $round->reveal_at?->toISOString()];
+    }
+
     public function currentForUser(int $userId, string $channelKey = 'default'): array
     {
         $channel = DatingRoundChannel::query()->whereKey($channelKey)->first();
@@ -36,13 +55,13 @@ class MatchRoundProjectionService
                 } else {
                     $peerId = (int) ((int) $match->user_a === $userId ? $match->user_b : $match->user_a);
                     $proposal = app(SlowDatingService::class)->proposal($userId);
-                    if (! $proposal || $proposal['match_id'] !== (int)$match->id || ! $proposal['showcase']) {
+                    if (! $proposal || $proposal['match_id'] !== (int)$match->id || ! ($proposal['candidate_available'] ?? false)) {
                         return $this->envelope('closed', ['reason_code'=>'proposal_unavailable', 'conversation_capability'=>null]);
                     }
                     $result = [
                         'match_id' => (int) $match->id,
                         'partner_id' => $peerId,
-                        'partner_nickname' => $proposal['showcase']['public_id'],
+                        'partner_nickname' => 'ES-'.$peerId,
                         'headline' => '本轮候选已揭晓，请独立选择',
                     ];
                 }
@@ -70,7 +89,8 @@ class MatchRoundProjectionService
             'state_version' => $round->state_version,
             'scheduled_for' => $round->scheduled_for?->toISOString(),
             'reveal_at' => $round->reveal_at?->toISOString(),
-            'reason_code' => $state === 'no_candidate' ? 'no_candidate' : ($userState?->reason_code ?? $round->failure_code),
+            'reason_code' => $state === 'no_candidate' ? 'no_candidate'
+                : (in_array($state, ['scheduled', 'preparing', 'running'], true) ? 'awaiting_reveal' : ($userState?->reason_code ?? $round->failure_code)),
             'next_action_code' => in_array($state, ['revealed', 'closed'], true)
                 ? null
                 : ($state === 'no_candidate' ? 'wait_next_round' : $userState?->next_action_code),

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Services\NatalCalculationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -83,9 +84,43 @@ class V1010NatalApiTest extends TestCase
         $this->assertDatabaseCount('user_natal_profiles', 0);
     }
 
+    public function test_location_origin_survives_readback_and_cannot_be_reused_for_a_different_revision(): void
+    {
+        Sanctum::actingAs($this->owner());
+        $this->stubCalculator();
+        $payload = $this->payload();
+        $payload['input']['location_coordinate_origin'] = 'geonames_district';
+        $this->postJson('/api/v1/profile/natal', $payload)->assertOk()
+            ->assertJsonPath('profile.input.location_coordinate_origin', 'geonames_district');
+        $this->getJson('/api/v1/profile/natal')->assertOk()
+            ->assertJsonPath('profile.input.location_coordinate_origin', 'geonames_district');
+
+        $payload['expected_revision'] = 1;
+        $payload['input']['location_coordinate_origin'] = 'user_supplied';
+        $this->postJson('/api/v1/profile/natal', $payload)->assertOk()
+            ->assertJsonPath('profile.input_revision', 2)
+            ->assertJsonPath('profile.result_revision', 2)
+            ->assertJsonPath('profile.input.location_coordinate_origin', 'user_supplied');
+    }
+
+    public function test_location_origin_requires_admitted_value_and_coordinate_pair(): void
+    {
+        Sanctum::actingAs($this->owner());
+        $payload = $this->payload();
+        $payload['input']['location_coordinate_origin'] = 'exact_hospital';
+        $this->postJson('/api/v1/profile/natal', $payload)->assertUnprocessable()
+            ->assertJsonStructure(['error' => ['details' => ['input.location_coordinate_origin']]]);
+        $payload['input']['location_coordinate_origin'] = 'osm_landmark';
+        $payload['input']['latitude'] = $payload['input']['longitude'] = null;
+        $this->postJson('/api/v1/profile/natal', $payload)->assertUnprocessable()
+            ->assertJsonPath('code', 'location_origin_requires_coordinates');
+        $this->assertDatabaseCount('user_natal_profiles', 0);
+    }
+
     public function test_calculator_failure_is_not_a_cached_success(): void
     {
         Sanctum::actingAs($this->owner());
+        Log::spy();
         $this->mock(NatalCalculationService::class, function ($mock) {
             $mock->shouldReceive('compute')->andThrow(new \RuntimeException('internal paths must not be exposed'));
         });
@@ -93,6 +128,8 @@ class V1010NatalApiTest extends TestCase
             ->assertJsonPath('code', 'natal_calculation_unavailable');
         $this->getJson('/api/v1/profile/natal')->assertOk()->assertJsonPath('profile.status', 'FAILED')
             ->assertJsonPath('profile.results', null)->assertJsonPath('profile.result_revision', null);
+        Log::shouldHaveReceived('warning')->once()->with('natal_calculation_failed',
+            ['reason' => 'unexpected_calculation_failure']);
     }
 
     public function test_superseded_inflight_result_is_not_stored(): void

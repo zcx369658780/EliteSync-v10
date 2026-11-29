@@ -1,0 +1,804 @@
+{
+  "version": "v10.1.16",
+  "phase": "V3.0_B2",
+  "branch": "codex/v10.1.16-user-state-automation-center-20261115",
+  "fixed_parent": "b981796e68ca512beeed2a18b40aeb8b09e26bc2",
+  "fixed_task_commit": "89ce556ab67c6ea759d3a2ffea7016edf11b892e",
+  "docs_sync_commit": "c793eefcad2f5cff0c613b79b2b1d1cba32e6fa5",
+  "docs_sync_status": "LOCAL_DOCS_SYNCED_BEFORE_PRODUCT_EDITS",
+  "source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+  "final_document_identity": "Git commit containing this manifest; same-origin fixed readback receipt retained privately and final reply lists exact commit",
+  "engineering_result": "R1_01_CLOSED_PENDING_ADVISOR_SECOND_REVIEW",
+  "advisor_acceptance": "ACCEPTED_IN_NAMED_SCOPE_WITH_RECORDED_LIMITS",
+  "owner_acceptance": "OWNER_ACCEPTED_IN_NAMED_SCOPE_WITH_RECORDED_LIMITS",
+  "ac_status": {
+    "AC16-01": "PASS",
+    "AC16-02": "PASS_IN_NAMED_SCOPE",
+    "AC16-03": "PASS_IN_NAMED_SCOPE",
+    "AC16-04": "PASS_IN_NAMED_SCOPE",
+    "AC16-05": "PASS_IN_NAMED_SCOPE",
+    "AC16-06": "PASS_IN_NAMED_SCOPE",
+    "AC16-07": "PASS_IN_NAMED_SCOPE_WITH_RECORDED_LIMITS"
+  },
+  "candidate": {
+    "version_name": "10.1.16-dev",
+    "version_code": 1011601,
+    "package": "com.elitesync.v1015dev",
+    "build_type": "debug",
+    "abi": "arm64-v8a",
+    "apk_bytes": 124048353,
+    "apk_sha256": "ac86f8df05d1e39abfead445ba5d6e23bcb457b6c73030c02fa38d2d2cedb055",
+    "signing_certificate_sha256": "7c023c0fbdab8cd4f53daedbc95badb47d5f968b2c267d94fa695655f391bd42",
+    "private_apk_name": "candidate-1011601-private.apk",
+    "identity_signature_installation": "PASS",
+    "phone": "NOT_USED",
+    "source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "r1_apk_rebuilt": false,
+    "r1_existing_file_sha256_recheck": "PASS"
+  },
+  "runtime_identity": {
+    "api_source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "verification_environment": "NEW_ISOLATED_R1_RUNTIME",
+    "source_files_compared": 4,
+    "runtime_source_equality": "PASS",
+    "primary_db_api_ws": "KEPT_STOPPED",
+    "primary_r1_deployment_validation": "NOT_RUN",
+    "app_source_commit": "00cec7843911bb3341304c004059de0a91e12f16"
+  },
+  "source_remote_readback": {
+    "source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "origin": "git@github.com:zcx369658780/EliteSync-v10.git",
+    "remote_branch": "codex/v10.1.16-user-state-automation-center-20261115",
+    "fetch_head": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "ls_remote": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "result": "PASS"
+  },
+  "source_files": [
+    {
+      "path": "apps/android/app/build.gradle.kts",
+      "git_blob_sha": "8f569dc8ddf2ba2fb7341a7002fbf5fa9c6d4c16",
+      "git_canonical_bytes": 13608,
+      "git_canonical_sha256": "2858cdad0a818d4d9e4a08e6cb35b79cd5f9e87363bc19cd568e96fbafe4a5ab"
+    },
+    {
+      "path": "apps/flutter_elitesync_module/lib/app/router/app_router.dart",
+      "git_blob_sha": "5f4a7740758e6c48dffce0806176fbdb04d339d1",
+      "git_canonical_bytes": 29303,
+      "git_canonical_sha256": "1ab052805bdb1013dd4df5d80a803244063c4b95ebab5144970563dad40c87f4"
+    },
+    {
+      "path": "apps/flutter_elitesync_module/lib/features/me/presentation/pages/me_landing_page.dart",
+      "git_blob_sha": "a82ac287b96cb08ae4aa4df251cd2c3832a509ac",
+      "git_canonical_bytes": 8740,
+      "git_canonical_sha256": "cffe775ccfa345a2cf24f48f8619d28f1d398770dddaae91a6b9fc02e44d5629"
+    },
+    {
+      "path": "apps/flutter_elitesync_module/lib/features/slow_dating_v1012/slow_dating_journey_page.dart",
+      "git_blob_sha": "90b006be50641e5a2bc7ff8bc8d7b4733a101669",
+      "git_canonical_bytes": 14370,
+      "git_canonical_sha256": "0289c85b90f501179b39450888a69fd722a7803d8738409681c305b08b5b1203"
+    },
+    {
+      "path": "apps/flutter_elitesync_module/lib/features/user_automation/user_state_page.dart",
+      "git_blob_sha": "2914633c1b473fbe28905c76120273b938370552",
+      "git_canonical_bytes": 9560,
+      "git_canonical_sha256": "10d589db623a8b9ecfcc505ad44d822da43191ddf758a40aa2bfcf9c01883bb0"
+    },
+    {
+      "path": "apps/flutter_elitesync_module/test/features/user_automation/user_state_page_test.dart",
+      "git_blob_sha": "bd49350336bb469a0d0c1595efd26fd69aa3e47e",
+      "git_canonical_bytes": 5664,
+      "git_canonical_sha256": "2e1d23927aa8d6329686e3a235d832e25fc44b7cd212a9376c15fb8300d99fc6"
+    },
+    {
+      "path": "services/backend-laravel/app/Console/Commands/WorkUserAutomation.php",
+      "git_blob_sha": "67186f742220bebeae7c8ebaa0c02ebdb1392f9b",
+      "git_canonical_bytes": 1218,
+      "git_canonical_sha256": "0eab59feda4d1a9512c995a5ea86ef28eed31f3feb3f04ff912dee0a25e985a2"
+    },
+    {
+      "path": "services/backend-laravel/app/Http/Controllers/Api/V1/UserAutomationController.php",
+      "git_blob_sha": "008f82e572638e02115b54fb3c9ea89dbf03c4fb",
+      "git_canonical_bytes": 1515,
+      "git_canonical_sha256": "e5e553c80c3e04d12b3e92eafbb5d34eefebc478272dbacb2fa3b1ae85b0da71"
+    },
+    {
+      "path": "services/backend-laravel/app/Http/Middleware/JourneyPrivateResponse.php",
+      "git_blob_sha": "71f5fc88f86c57185b7ed3bcced8407b13ba11d6",
+      "git_canonical_bytes": 513,
+      "git_canonical_sha256": "42871895b1609dd1ab11ac0f3425c232fe74b0a8e0e45df16a658317981cdfd0"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/Accounts/AccountClosure.php",
+      "git_blob_sha": "81e86797027c98cc3d3912be2a2b8aa977ef379c",
+      "git_canonical_bytes": 14210,
+      "git_canonical_sha256": "06da398967d4d6f297d02ae66a3ed40b5e4159ebde5c8f4b6b44541d982c88d0"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/AutomationAuthorizationService.php",
+      "git_blob_sha": "ab04be483c4daf55356316338176bf5d0292ec0a",
+      "git_canonical_bytes": 9520,
+      "git_canonical_sha256": "0784f7b178c32e07f32a622e394f80366e4e297c3ed78a902846e4d929eb18c1"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/AutomationService.php",
+      "git_blob_sha": "2620527973d322b16f1187b356394427b2d9b0b7",
+      "git_canonical_bytes": 15413,
+      "git_canonical_sha256": "0bfe39b8e057e3e68e3fe07a25815cd147933b6f2666b7542273149ee2a470bf"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/MatchRoundProjectionService.php",
+      "git_blob_sha": "a8bbe203458c47c19af015d0e7f673ffa566ba79",
+      "git_canonical_bytes": 7925,
+      "git_canonical_sha256": "c4a044b4ae575a0dffcb5671dfe0ff47508f02432dd68f018947a52b8a45dbb8"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/MatchingRunService.php",
+      "git_blob_sha": "c3064d5d2b36bcf584a595c2e68cb11c00839738",
+      "git_canonical_bytes": 25061,
+      "git_canonical_sha256": "fb1c4325eb0e6b00458ace5b8c62afb04e349643e849b82ee98d6c2bed0adfb4"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/SlowDatingService.php",
+      "git_blob_sha": "17096419551c58f5c6c9bd557bf9a85ef230364c",
+      "git_canonical_bytes": 19369,
+      "git_canonical_sha256": "8f5e02866ee6eb147d4ff2cdc68d7d494d1f0ca686e895f9883a4764c591686f"
+    },
+    {
+      "path": "services/backend-laravel/app/Services/UserStateService.php",
+      "git_blob_sha": "698d0a8a6172a8841bf819f02988c5d9f659fc6c",
+      "git_canonical_bytes": 5716,
+      "git_canonical_sha256": "d39978d41458d8aa39bbb708033eaa3a729560d91d413f75c11ecc1f5f8634f8"
+    },
+    {
+      "path": "services/backend-laravel/config/user_automation.php",
+      "git_blob_sha": "47dd3c61c1746a7d260e3836cef16411b78b74d4",
+      "git_canonical_bytes": 202,
+      "git_canonical_sha256": "32e4d13c941c3b67f2facf20efd5efc2e79e924267374a45911a676032b81f8b"
+    },
+    {
+      "path": "services/backend-laravel/database/migrations/2026_11_15_220000_create_user_automation.php",
+      "git_blob_sha": "9f94c17451aeffeeab48d5bfe3e5f36b44a3ec79",
+      "git_canonical_bytes": 4636,
+      "git_canonical_sha256": "f2861e2503a4fbe0d52e914f8dbdb2948a07f62ed84bf435fd9822e554432b0d"
+    },
+    {
+      "path": "services/backend-laravel/routes/api.php",
+      "git_blob_sha": "37f6ae46994eae14d5475d65be352ed0fd0bac53",
+      "git_canonical_bytes": 30444,
+      "git_canonical_sha256": "9965efb6ec7d4ef12306fe89859bfa26291c52941b56bfd25ed7a7a84b8408d5"
+    },
+    {
+      "path": "services/backend-laravel/routes/console.php",
+      "git_blob_sha": "847b3d2103f443d7219c0e415331dad8e7a73a62",
+      "git_canonical_bytes": 2591,
+      "git_canonical_sha256": "aa9b6edbb0cb9589ca64974bd3d0dc46032f5c6471eb55ee09f524d4b8ec8d84"
+    },
+    {
+      "path": "services/backend-laravel/tests/Feature/V10116UserStateAutomationTest.php",
+      "git_blob_sha": "bf6849e216267ce6c332fed933cbcdd13f46d9bd",
+      "git_canonical_bytes": 32133,
+      "git_canonical_sha256": "c7f3b8d3ba9edb03156b46fa5708de9d704196d01e9faf81d444bda05ebfcc78"
+    },
+    {
+      "path": "services/backend-laravel/tests/Integration/v10116_worker_reliability.php",
+      "git_blob_sha": "b18ad386b8dcef27cdd2c0a5b75db9af52a7684b",
+      "git_canonical_bytes": 5644,
+      "git_canonical_sha256": "7b1c59a98e56cb5ff847ce4992c927ab4d0e82b4d357dc3ae677636ab9eae573"
+    },
+    {
+      "path": "services/backend-laravel/tests/Integration/v10116_r1_revocation_scope.php",
+      "git_blob_sha": "c223c5610634cec3f41aa617dc8c9500ab4b932b",
+      "git_canonical_bytes": 4246,
+      "git_canonical_sha256": "d839e0a6425500bcdb37b578257066aed6470917f6a7b6b2a9a387577409704f"
+    }
+  ],
+  "document_files": [
+    {
+      "path": "docs/versions/v10.1.16/LOCAL_DOCS_SYNC_RECEIPT.json",
+      "git_blob_sha": "5c9b59653f7ae6d87ec8411d5859f58e97051904",
+      "git_canonical_sha256": "c8faca287c60d98eed24c4b619ece78302a7fe3c2107037def5cd7122f1c9030"
+    },
+    {
+      "path": "docs/versions/v10.1.16/ROADMAP_ALIGNMENT_ACK.md",
+      "git_blob_sha": "fc0298591c8ebf2389922124edbdb5f8ebd5a0e4",
+      "git_canonical_sha256": "07a92c5b9ba47bf08360a9954c64ff95161d63f8d16faa93844469ca1c4a9a4e"
+    },
+    {
+      "path": "docs/versions/v10.1.16/USER_STATE_SOURCE_MAP_V1.md",
+      "git_blob_sha": "48ac2e54aadf1de9cb9b39ef6f50b988f460bb26",
+      "git_canonical_sha256": "83a1fa5c60915dcd674a34aa350c9837b6a7bce5848ef0935ef93f81b261a3ed"
+    },
+    {
+      "path": "docs/versions/v10.1.16/IMPLEMENTED_STATE_AUTOMATION_CONTRACT_V1.md",
+      "git_blob_sha": "b602a34a796f78aa749f73def808daacc19cd202",
+      "git_canonical_sha256": "01e5826a6000c94ec6fb5e6c2d63ab1d8aaf33744c5a067017587fd0d8f11685"
+    },
+    {
+      "path": "docs/versions/v10.1.16/LOCAL_AUTOMATION_OPERATIONS.md",
+      "git_blob_sha": "fd17e8d9acba1927def024d8e6af88135a0c1b7a",
+      "git_canonical_sha256": "101da311ae332373b0925413d85a4c79130cb849f553500e9492173b53c6a043"
+    },
+    {
+      "path": "docs/versions/v10.1.16/IMPLEMENTATION_REPORT.md",
+      "git_blob_sha": "d1ca22dfd7675c85be064ef0514b558ea2b7e91f",
+      "git_canonical_sha256": "407bf34fa0c88732255e4fd25052ed31ce846b8b80636e76aecee58bb4c65689"
+    },
+    {
+      "path": "docs/versions/v10.1.16/EVIDENCE_SUMMARY_20261115.json",
+      "git_blob_sha": "53b25c32bb6c2fb0817b0e79f4eedee94c2af0ea",
+      "git_canonical_sha256": "3ec13a4f513aa1bc1349421c7d21b0fb85cefa783ec14e3f61ca512d5f1fd1e9"
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/README.md",
+      "git_blob_sha": "6ec850a02ea2ab6f281484a05e6b546d6bbaa5b9",
+      "git_canonical_sha256": "3c5d36032a451e23862f2932807066606e1c51dcb705486fd4a0e25b1e5080fc"
+    },
+    {
+      "path": "docs/workflow/ACTIVE_STATE.md",
+      "git_blob_sha": "dea307d1e0b3cb00f6982711351bbe118d3295cf",
+      "git_canonical_sha256": "d5df47ae2f43b1dbddf53989031146568c95bf996c694c8c5907a6d03ec98d25"
+    },
+    {
+      "path": "docs/workflow/CURRENT_WORKFLOW.md",
+      "git_blob_sha": "6073d2283eae911eb3b05619919e41f30a870161",
+      "git_canonical_sha256": "4451a14e5c1de5440b12b70f8b4e161b92e36443b8c0baae9be3531c266be449"
+    },
+    {
+      "path": "docs/versions/v10.1.16/ADVISOR_ACCEPTANCE_20261115.md",
+      "git_blob_sha": "9a0174fa089ed23fb9b3e07f54c11611a0bfb81f",
+      "git_canonical_sha256": "7dcac5590f82bd5176fe87927d14722bce6ae2373c670d5c5b73905ca66a0a23"
+    },
+    {
+      "path": "docs/versions/v10.1.16/R1_01_AUTOMATION_REVOCATION_SCOPE.md",
+      "git_blob_sha": "053245e0c496b096e5f6b385cd3688ab8b377d9a",
+      "git_canonical_sha256": "ef96d09cf6f7a35a5991fd26c66599af5ab870ead5998d6f1a241f1509e1492c"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/versions/v10.1.16/evidence/legacy-default-off.png",
+      "caption": "旧虚构账号保持默认关闭，资格不足时授权按钮禁用",
+      "sha256": "29e732ff2f3a222374dc1b7a539f16cecf6c4bd0eaf233af64f9709ea7d09a9c",
+      "bytes": 179248,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/ready-before-grant.png",
+      "caption": "已完成准备的 QA A，授权前状态",
+      "sha256": "ebc43f8c72da0b8e430d05ce4595a318b98adcda3202d9bc9b56f729d3f3c0cb",
+      "bytes": 172175,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/explicit-consent.png",
+      "caption": "持续参与的独立授权确认",
+      "sha256": "86472d5c462b33e3b6bddaac29c2ccaf849120376784df0c99ea9e160fefb034",
+      "bytes": 206713,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-active.png",
+      "caption": "APP 明确授权后 ACTIVE",
+      "sha256": "5225c4ba4426fef12c8dc9e8b2953f8eabbe490e8fef9aa1da8253f5eb587c3b",
+      "bytes": 175217,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-round-closed.png",
+      "caption": "已有轮次报名已结束，任务按原因跳过",
+      "sha256": "543bd4aae4401ff21b72e4757e031546c1ab1861bf7524562a748e36a927b911",
+      "bytes": 175635,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-paused.png",
+      "caption": "APP 暂停后 PAUSED",
+      "sha256": "7ecd13ebf0ff15a5dd90e93bfc2714f073dcbd8fd74b139d1ea18bf1f6c68340",
+      "bytes": 172001,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-cold-active.png",
+      "caption": "APP 进程重启后读取仍为 ACTIVE",
+      "sha256": "afed83d1a3362724c4d412dd29c7ea399fb0587bfb0ef58a009fb837870b754f",
+      "bytes": 183362,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-revoked.png",
+      "caption": "APP 撤销后 REVOKED",
+      "sha256": "0ba311e99758073a098451230f192c47d23c61ca8c5010ade909f536f95e2f17",
+      "bytes": 184238,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-account-b-off.png",
+      "caption": "切换 QA B 后探索未开始、自动化 OFF",
+      "sha256": "52cfb9227de2dd41f6ce214b81318f19ae848295bbdab0cafb1f7e04d99cf3f5",
+      "bytes": 172735,
+      "candidate": 1011601
+    },
+    {
+      "path": "docs/versions/v10.1.16/evidence/app-account-a-returned.png",
+      "caption": "返回 QA A 后保留 REVOKED",
+      "sha256": "9e1daee429ef71c98339eee816d8bd04b991434262beae2e591666f75eddae4a",
+      "bytes": 172063,
+      "candidate": 1011601
+    }
+  ],
+  "tests": {
+    "php": {
+      "unique_tests": 104,
+      "assertions": 1115,
+      "groups": [
+        {
+          "log": "final-green-03-php-private.log",
+          "tests": 84,
+          "assertions": 883
+        },
+        {
+          "log": "ws-compat-green-01-php-private.log",
+          "tests": 11,
+          "assertions": 74
+        },
+        {
+          "log": "chat-compat-green-02-php-private.log",
+          "tests": 9,
+          "assertions": 158
+        }
+      ],
+      "b2_parameterized_cases": 17,
+      "result": "PASS"
+    },
+    "widget": {
+      "tests": 4,
+      "result": "PASS",
+      "log": "flutter-final-green.log"
+    },
+    "dart_analysis": {
+      "files": 5,
+      "result": "PASS",
+      "log": "dart-final-analysis.log"
+    },
+    "php_syntax": {
+      "files": 16,
+      "result": "PASS"
+    },
+    "full_regression": "NOT_RUN",
+    "record_scope": "INITIAL_DELIVERY_NOT_REPEATED_FOR_R1",
+    "source_commit": "00cec7843911bb3341304c004059de0a91e12f16"
+  },
+  "backups": {
+    "pre_migration": {
+      "utc": "2026-11-15T13:01:21.241314+00:00",
+      "file": "pre-migration.sql",
+      "bytes": 3331363,
+      "sha256": "46bf44d402dc3a9fc6d5105ca0bc962a7b3e19ab851132275727b4c58eb96c42",
+      "source_database": "elitesync_v10_1_5_dev",
+      "exit_code": 0
+    },
+    "final": {
+      "utc": "2026-11-15T14:05:08.134456+00:00",
+      "file": "final-b2.sql",
+      "bytes": 3361220,
+      "sha256": "84c29c49dd03b5fdfed74a64d400baeaa39348f6bde064aec07cd3d58f77298d",
+      "source_database": "elitesync_v10_1_5_dev",
+      "exit_code": 0,
+      "isolated_restore": "NOT_RUN_THIS_VERSION"
+    },
+    "independent_final_restore": "NOT_RUN_THIS_VERSION"
+  },
+  "private_evidence": [
+    {
+      "name": "final-green-03-php-private.log",
+      "bytes": 369,
+      "sha256": "1140fb08d7aef93d9ecd9dc9da1d9d763255a52a997191825589391232b43cd3",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "ws-compat-green-01-php-private.log",
+      "bytes": 287,
+      "sha256": "d5e7a9ccd68747648d3bdbec97c932685b49dd5db9cbb1d7899d4b610d2fe66e",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "chat-compat-green-02-php-private.log",
+      "bytes": 287,
+      "sha256": "0d5fc7e418d3a07b5b0a518540fd97aa23497e8887a91af4cc7e7c4cf8d83103",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "flutter-final-green.log",
+      "bytes": 489,
+      "sha256": "990cc5b963ca19763b9ecb80a39a8b65f4aaa49cf72e84b70af8c8b5afb7b065",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "dart-final-analysis.log",
+      "bytes": 150,
+      "sha256": "5af6f212a0230cec481ec5545ee2139af318071393bc0413c17d233d113df6d0",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "php-lint-private.json",
+      "bytes": 2823,
+      "sha256": "1277f520c821081c4681d9c260cb8d0ff7ac91464440bc9b4c09da5d03fc09ce",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "reliability-summary-private.json",
+      "bytes": 2585,
+      "sha256": "de52d3957c7ab007ab1e1b3ba9549451e20d2c83086979622018b503def7a274",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "http-summary-private.json",
+      "bytes": 592,
+      "sha256": "73d5aa528d0c473fa7a6b14607414666b487d48b775eaeb52411f05c9572e8b1",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "app-lifecycle-summary-private.json",
+      "bytes": 1184,
+      "sha256": "82598ad63cebb238a03bd986c683a462881a92de1a7f7c4463afbd4e13efc0fc",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "app-account-switch-private.json",
+      "bytes": 339,
+      "sha256": "9d76737dc26a55b28141e76853fdd37c08da197fe9ee41c8f1969ff03ecedddb",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "runtime-source-identity-private.json",
+      "bytes": 3329,
+      "sha256": "752bbe7160db0bc91dfb7e2565c3c0acb22b61b6096a9c164b40fb2756835c52",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "baseline-regression-verified-private.log",
+      "bytes": 13749,
+      "sha256": "d5fd7243aa8a58e06b312239d6599fce1321b6cccfa7a5abcc82591cfaa040db",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "baseline-runtime-identity-private.json",
+      "bytes": 194,
+      "sha256": "cc568539db31ca0460bc7abae1befa17ac4b02028c858f555d46d1a0580440a6",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "baseline-comparison-private.json",
+      "bytes": 2168,
+      "sha256": "128e6037420c125763d3261154a4ca5e2ae6be79fc4f7465c1eaa7c566513566",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "original-protection-current-private.json",
+      "bytes": 1216,
+      "sha256": "1d5ae7db39b4835bc792772d1312f34272f0916afb5ea804e7ad7a87c2572cfa",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "final-runtime-private.json",
+      "bytes": 714,
+      "sha256": "1fafb2bfe3fc88fd07255d39962175d179b46a7ebe5afa12233f68aa0f2ba719",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/r1-input-sync-private.json",
+      "bytes": 1553,
+      "sha256": "aada624ca81441bc387e606250b0bbb14f8f0882d63afc31800a59c82b34b47e",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/red-01-php-private.log",
+      "bytes": 6461,
+      "sha256": "18850c90c3ae9d678a3de33abd740b5c160e430eb718b497297503192b7f89eb",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/red-02-php-private.log",
+      "bytes": 7793,
+      "sha256": "7d09189ed1631fe964637b6de7897a2bfb695719913100d00c60503686619666",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/red-03-php-private.log",
+      "bytes": 4299,
+      "sha256": "ef67a21703b824fd86719c1b1c81323d6449e1acc0b0d0bc5aa54df5e90e547e",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/green-01-php-private.log",
+      "bytes": 288,
+      "sha256": "d666005dcea86ca6aefc7d786c0f1da9fdd705d26f03be225feeeb21319d30a2",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/green-02-php-private.log",
+      "bytes": 288,
+      "sha256": "9bd15c1db183b2bab2e82f148d5fd54b93b1a65281683df4a6efd223195ed796",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/http-mariadb-summary-private.json",
+      "bytes": 7171,
+      "sha256": "7850a4591a3df0f414c826be00fe6d2f2341963e116b8ff1f4ea956d0e75c0b5",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/reliability-summary-private.json",
+      "bytes": 2585,
+      "sha256": "ef5045d581f02c7c8843643236486fb790a47f36eea13f476f0869c60f917e79",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/fixed-source-runtime-private.json",
+      "bytes": 1035,
+      "sha256": "e4e096bc75910da110308f3f322e6597bb7d16b530b238885cdfa68750be1821",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/php-syntax-private.json",
+      "bytes": 563,
+      "sha256": "7ecb8db3fe5cd4f733b6da5230363e595c7367306694467e11bb25b8be99971c",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/final-runtime-private.json",
+      "bytes": 570,
+      "sha256": "0339c0495b5b735779da1dea3070efd456df9af2f47eef51d23ad01376221894",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/original-protection-final-private.json",
+      "bytes": 115,
+      "sha256": "70cb06e525a112a8263d215e599bc5c36ce836993b5e0053ba7647276a898b99",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/apk-reuse-private.json",
+      "bytes": 253,
+      "sha256": "b470289f420d4e7cf02a8483c61139e1f14e3062b826a0e7a2eb0a9593dbe681",
+      "storage": "OWNER_LOCAL_ONLY"
+    },
+    {
+      "name": "r1-01-20261116/source-remote-readback-private.json",
+      "bytes": 347,
+      "sha256": "0cd374f93b946af8c87192816abd9374fcd348b03c74cc075a12f24e3c667513",
+      "storage": "OWNER_LOCAL_ONLY"
+    }
+  ],
+  "final_runtime": {
+    "source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "services": {
+      "/v1015-current-dev-db": "exited",
+      "/v1015-current-dev-api": "exited",
+      "/v1015-current-dev-ws": "exited",
+      "/v1015-current-dev-sfu": "exited",
+      "/v10116-r1-php-2f45e6575a7b": "exited",
+      "/v10116-r1-db-2f45e6575a7b": "exited"
+    },
+    "legacy_main_db_api_ws": "KEPT_STOPPED",
+    "isolated_data_volume": "RETAINED",
+    "legacy_sfu": "AUTO_RESTARTED_ON_DOCKER_BOOT_THEN_RETURNED_TO_STOPPED",
+    "devices": "NOT_USED",
+    "unrelated_database_queries": "NOT_RUN"
+  },
+  "original_worktree_protection": {
+    "head": true,
+    "branch": true,
+    "tracked": true,
+    "cached": true,
+    "index": true,
+    "status": true
+  },
+  "limits": [
+    "main dev APP enrollment into newly open round NOT_RUN",
+    "real cross-week calendar wait NOT_RUN",
+    "Owner phone and overall device acceptance NOT_RUN",
+    "final backup independent restore NOT_RUN",
+    "long-duration production load NOT_RUN",
+    "main merge, release and live operations NOT_RUN",
+    "new automation table erasure integration NOT_RUN",
+    "primary R1 deployment validation NOT_RUN"
+  ],
+  "boundaries": {
+    "B3": "NOT_RUN",
+    "B4": "NOT_RUN",
+    "phase_C": "NOT_RUN",
+    "main_merge": "NOT_RUN",
+    "release": "NOT_RUN",
+    "real_users_and_production_data": "NOT_USED",
+    "owner_overall_device_acceptance": "DEFERRED_UNTIL_B1_B2_B3_COMPLETE"
+  },
+  "advisor_review": {
+    "status": "CONDITIONAL_ACCEPTANCE_IN_NAMED_SCOPE",
+    "reviewed_delivery_commit": "c635dcadbbeec93e9b4287aaab9ae187742e226a",
+    "reviewed_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "report": "ADVISOR_ACCEPTANCE_20261115.md",
+    "r1": {
+      "id": "R1-01",
+      "status": "CLOSED",
+      "severity": "P1",
+      "title": "Automation pause/revoke/expiry must not pause independent manual participation; delegation binding must advance source freshness",
+      "first_review_status": "OPEN",
+      "closure_authority": "CODEX_ENGINEERING",
+      "source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+      "advisor_second_review": "PENDING"
+    },
+    "r2": "NOT_REQUIRED",
+    "owner_acceptance": "PENDING"
+  },
+  "initial_delivery_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+  "app_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+  "advisor_acceptance_record_scope": "FIRST_REVIEW_DECISION_PRESERVED",
+  "initial_runtime_identity": {
+    "api_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "api_runtime_files_compared": 14,
+    "api_runtime_equality": "PASS",
+    "web_repository_identity": "00cec7843911bb3341304c004059de0a91e12f16",
+    "web_frontend_changes": "NONE",
+    "web_ui_specific_validation": "NOT_RUN",
+    "scheduler": "named Laravel user-automation event",
+    "scheduler_sample_success_count": 31,
+    "scheduler_sample_failure_count": 0,
+    "queue_default": "sync",
+    "protected_matching_consumer": "NOT_RUNNING"
+  },
+  "initial_runtime_snapshot": {
+    "services": {
+      "v1015-current-dev-db": {
+        "status": "running",
+        "running": true
+      },
+      "v1015-current-dev-api": {
+        "status": "running",
+        "running": true
+      },
+      "v1015-current-dev-ws": {
+        "status": "running",
+        "running": true
+      },
+      "v1015-current-dev-sfu": {
+        "status": "exited",
+        "running": false
+      }
+    },
+    "processes": [
+      {
+        "pid": 1007,
+        "command": "app:automation:work"
+      }
+    ],
+    "scheduler_success_count": 31,
+    "scheduler_failure_count": 0,
+    "emulator_ports_listening": {
+      "5580": false,
+      "5582": false
+    },
+    "avd_data": "RETAINED",
+    "phone": "NOT_USED",
+    "private_assets": "RETAINED"
+  },
+  "initial_source_remote_readback": {
+    "source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "origin": "git@github.com:zcx369658780/EliteSync-v10.git",
+    "remote_branch": "codex/v10.1.16-user-state-automation-center-20261115",
+    "fetch_head": "00cec7843911bb3341304c004059de0a91e12f16",
+    "ls_remote": "00cec7843911bb3341304c004059de0a91e12f16",
+    "result": "PASS"
+  },
+  "first_advisor_review": {
+    "status": "CONDITIONAL_ACCEPTANCE_IN_NAMED_SCOPE",
+    "reviewed_delivery_commit": "c635dcadbbeec93e9b4287aaab9ae187742e226a",
+    "reviewed_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "report": "ADVISOR_ACCEPTANCE_20261115.md",
+    "r1": {
+      "id": "R1-01",
+      "status": "OPEN",
+      "severity": "P1",
+      "title": "Automation pause/revoke/expiry must not pause independent manual participation; delegation binding must advance source freshness"
+    },
+    "r2": "NOT_REQUIRED",
+    "owner_acceptance": "PENDING"
+  },
+  "r1_01": {
+    "id": "R1-01",
+    "status": "CLOSED",
+    "closure_date": "2026-11-16",
+    "closure_authority": "CODEX_ENGINEERING",
+    "severity_at_first_review": "P1",
+    "advisor_second_review": "PASS",
+    "owner_acceptance": "PENDING",
+    "fixed_review_commit": "82b7946d2399200a099499f2fcb2a2b44fdb048a",
+    "synced_workflow_commit": "e292ac4dbf063ba88354c5845bba555314cb0e6f",
+    "source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "app_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "apk_rebuilt": false,
+    "historical_unknown_probe_summary": "UNKNOWN_UNMODIFIED",
+    "primary_runtime_deployment_validation": "NOT_RUN",
+    "original_protection": {
+      "head": true,
+      "branch": true,
+      "tracked": true,
+      "cached": true,
+      "status": true,
+      "index": true
+    },
+    "stop": "WAIT_FOR_GPT_ADVISOR_SECOND_REVIEW",
+    "input_sync_status": "LOCAL_DOCS_SYNCED",
+    "input_sync_files": [
+      {
+        "path": "docs/workflow/ACTIVE_STATE.md",
+        "git_blob_sha": "37cf3361a65dd01d29dcd8c566925678a0fb1212",
+        "local_blob_sha": "37cf3361a65dd01d29dcd8c566925678a0fb1212"
+      },
+      {
+        "path": "docs/workflow/CURRENT_WORKFLOW.md",
+        "git_blob_sha": "32c97e73af54b3dc0c0524c7c6ec7da1f964c092",
+        "local_blob_sha": "32c97e73af54b3dc0c0524c7c6ec7da1f964c092"
+      },
+      {
+        "path": "docs/versions/v10.1.16/artifact_manifest.json",
+        "git_blob_sha": "24668d1770fa5f326706331dd3ad934b3b5cb2c5",
+        "local_blob_sha": "24668d1770fa5f326706331dd3ad934b3b5cb2c5"
+      },
+      {
+        "path": "docs/versions/v10.1.16/EVIDENCE_SUMMARY_20261115.json",
+        "git_blob_sha": "fb4e81b666b3e1a29cdba7cfe1d06b57740612c7",
+        "local_blob_sha": "fb4e81b666b3e1a29cdba7cfe1d06b57740612c7"
+      },
+      {
+        "path": "docs/versions/v10.1.16/ADVISOR_ACCEPTANCE_20261115.md",
+        "git_blob_sha": "9a0174fa089ed23fb9b3e07f54c11611a0bfb81f",
+        "local_blob_sha": "9a0174fa089ed23fb9b3e07f54c11611a0bfb81f"
+      },
+      {
+        "path": "docs/versions/v10.1.16/R1_01_AUTOMATION_REVOCATION_SCOPE.md",
+        "git_blob_sha": "d94a0c04b88a699fe15b49d57c0c666641aebbf3",
+        "local_blob_sha": "d94a0c04b88a699fe15b49d57c0c666641aebbf3"
+      }
+    ],
+    "verification": {
+      "php_api_tests": 27,
+      "php_api_assertions": 267,
+      "new_r1_cases": 10,
+      "mariadb_http_cases": 10,
+      "http_requests": 36,
+      "worker_reliability_cases": 4,
+      "php_syntax_files": 4,
+      "result": "PASS",
+      "evidence_summary": "EVIDENCE_SUMMARY_20261115.json#r1_01",
+      "private_evidence_subdirectory": "r1-01-20261116"
+    },
+    "advisor_second_review_commit": "51c58ddc7dc3561a6c4902519b8379ed1c84b51e"
+  },
+  "advisor_second_review": {
+    "status": "PASS",
+    "conclusion": "ACCEPTED_IN_NAMED_SCOPE_WITH_RECORDED_LIMITS",
+    "reviewed_delivery_commit": "51c58ddc7dc3561a6c4902519b8379ed1c84b51e",
+    "reviewed_source_commit": "4bfa9245f06548197532ecec2d5da0397ba8d33d",
+    "app_source_commit": "00cec7843911bb3341304c004059de0a91e12f16",
+    "candidate_version_code": 1011601,
+    "r1_01": "CLOSED",
+    "r2": "NOT_REQUIRED",
+    "new_confirmed_p1_p2": [],
+    "owner_acceptance": "PENDING",
+    "report": "ADVISOR_R1_REREVIEW_20261116.md"
+  },
+  "owner_acceptance_date": "2026-11-16",
+  "owner_acceptance_report": "OWNER_ACCEPTANCE_20261116.md",
+  "owner_acceptance_scope": "Owner accepts AC16-01 through AC16-07 in the second-round advisor named scope; R1-01 CLOSED, second advisor review PASS, NO_R2. All UNKNOWN/FAIL/NOT_RUN limitations remain. Owner authorizes v10.1.17 / V3.0 B3. Overall Owner device acceptance remains deferred until B1+B2+B3 complete.",
+  "next": "V10_1_17_B3_AUTHORIZED",
+  "phase_b3_authorization": {
+    "version": "v10.1.17",
+    "scope": "Global low-operation-cost UX and product integration",
+    "status": "OWNER_AUTHORIZED",
+    "branch": "codex/v10.1.17-low-operation-cost-journey-integration-20261116",
+    "parent_commit": "99a05c6f6d509c0607d8bff0d63b122d5cc84eec",
+    "decision": "docs/decisions/OWNER_V10_1_16_ACCEPTANCE_AND_V10_1_17_B3_AUTHORIZATION_20261116.md"
+  }
+}

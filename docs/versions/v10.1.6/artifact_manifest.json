@@ -1,0 +1,514 @@
+{
+  "schema": "elitesync.v10.1.6.artifact_manifest.v1",
+  "version": "10.1.6-dev",
+  "engineering_status": "R1_01_AND_R1_02_COMPLETED",
+  "advisor_acceptance": "ACCEPTED_SCOPED_V10_1_6",
+  "owner_acceptance": "ACCEPTED_SCOPED_V10_1_6",
+  "repository": "zcx369658780/EliteSync-v10",
+  "branch": "codex/v10.1.6-backend-productization-20261113",
+  "product_root": "D:\\EliteSync-v10-product-v1015-20261101",
+  "task_commit": "4471bed660d6d9a1eac00f56ee54b9bb9d9e8a1a",
+  "inherited_baseline": "2687a39ca09440f17ed3e5e586c5c3ab4a318130",
+  "product_source_commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+  "backend_business_commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+  "source_tree_ids": {
+    "apps/flutter_elitesync_module/lib": "c14578de1c98d338fcff5279bfa8087f78b77b06",
+    "apps/android/app": "1effa1ae14c4e3a89b5206496d61911f9694abac",
+    "services/backend-laravel/app": "7b7825b38b0af8e2bb542219ccc2e0511d6193ee",
+    "services/backend-laravel/routes": "80a1e76c2706daaaeae07d118968fd92f98ea59f",
+    "services/backend-laravel/config": "324f63e32e00a91348ff6b6d030f13d4eaa50d28",
+    "services/backend-laravel/database": "c61cafafbcbddfb25f7830d16dd155ad26c72a62",
+    "services/backend-laravel/resources": "5b477bd497c155c105b0c840cf45b72cb3b21bbe",
+    "services/backend-laravel/tools/rtc": "f812fe84f87d5129c656a12a990d8a1da5d0e61e"
+  },
+  "apk": {
+    "source_commit": "fe9360b7c0abd0abb88d1e2623d1c9ec1660eacc",
+    "package": "com.elitesync.v1015dev",
+    "version_name": "10.1.6-dev",
+    "version_code": 1010601,
+    "variant": "source Debug",
+    "abi": "arm64-v8a",
+    "debuggable": true,
+    "signature": "existing key, v2 verified",
+    "sha256": "444da1b6361734bcfd589ef2983add1fa823abb5709b6e7bfee238ca3db6bbf8",
+    "bytes": 123715466,
+    "kernel_bytes": 91975416,
+    "fixed_owner_local_path": "C:\\Users\\zcxve\\EliteSyncDev\\v1015-current-dev\\delivery\\v10.1.6-dev-1010601-fe9360b7.apk",
+    "distribution": "LOCAL_ONLY",
+    "installed_emulator_bytes_verified": true,
+    "build_elapsed_seconds": 36.3294921,
+    "inherited_for_r1": true,
+    "inheritance_basis": "All apps source trees byte-identical to fe9360b7; this R1 changes backend consumers and source/deployment identity records"
+  },
+  "runtime": {
+    "backend": "Laravel13/PHP8.4.27",
+    "database": "persistent MariaDB10.11.19",
+    "api_and_web": "http://127.0.0.1:8021",
+    "ws": "http://127.0.0.1:8022",
+    "migration": "2026_11_13_120000_complete_profile_showcase_workflow",
+    "configuration_provenance": "Owner LOCAL_ONLY EliteSyncDev/v1015-current-dev/runtime-private.json; existing Docker environment and volumes",
+    "deployed_source_bytes": [
+      {
+        "path": "services/backend-laravel/app/Services/ProfileShowcase/ShowcaseWorkflow.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "667590bf578b25ddaa414ed524f465c3cbfbe7ec",
+          "bytes": 22689,
+          "sha256": "c34eda094dac3631fd4ec44c0bbe5aaa39f40a87d7801cc179840e585e392678"
+        },
+        "worktree": {
+          "bytes": 22689,
+          "sha256": "c34eda094dac3631fd4ec44c0bbe5aaa39f40a87d7801cc179840e585e392678"
+        },
+        "container": {
+          "bytes": 22689,
+          "sha256": "c34eda094dac3631fd4ec44c0bbe5aaa39f40a87d7801cc179840e585e392678"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "c34eda094dac3631fd4ec44c0bbe5aaa39f40a87d7801cc179840e585e392678"
+      },
+      {
+        "path": "services/backend-laravel/app/Http/Controllers/Api/V1/ProfileShowcaseDraftController.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "3703f86fd99408ed0a754050510b819c2cc1e825",
+          "bytes": 3018,
+          "sha256": "e3ddf8654e2a8d06107be18367bca92617cb5b46e2423621035768c9f6a9d02f"
+        },
+        "worktree": {
+          "bytes": 3018,
+          "sha256": "e3ddf8654e2a8d06107be18367bca92617cb5b46e2423621035768c9f6a9d02f"
+        },
+        "container": {
+          "bytes": 3018,
+          "sha256": "e3ddf8654e2a8d06107be18367bca92617cb5b46e2423621035768c9f6a9d02f"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "e3ddf8654e2a8d06107be18367bca92617cb5b46e2423621035768c9f6a9d02f"
+      },
+      {
+        "path": "services/backend-laravel/app/Http/Controllers/Api/V1/ProfileShowcasePublicationController.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "320ad47a39f5868cccdd2e6b28a855dfe8e4c44b",
+          "bytes": 2247,
+          "sha256": "b1c5e8402623bb5e1c903eace94ca5546520823ce95bc38e1cde4613ab5890aa"
+        },
+        "worktree": {
+          "bytes": 2247,
+          "sha256": "b1c5e8402623bb5e1c903eace94ca5546520823ce95bc38e1cde4613ab5890aa"
+        },
+        "container": {
+          "bytes": 2247,
+          "sha256": "b1c5e8402623bb5e1c903eace94ca5546520823ce95bc38e1cde4613ab5890aa"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "b1c5e8402623bb5e1c903eace94ca5546520823ce95bc38e1cde4613ab5890aa"
+      },
+      {
+        "path": "services/backend-laravel/app/Http/Controllers/Web/AdminShowcaseController.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "194f3c118175cdbd9f26e1a09fb20b1628fe8d46",
+          "bytes": 3773,
+          "sha256": "d07a286a83f4370313dbde5f994fd688ec575aff0354ff340097bc8deb36253b"
+        },
+        "worktree": {
+          "bytes": 3773,
+          "sha256": "d07a286a83f4370313dbde5f994fd688ec575aff0354ff340097bc8deb36253b"
+        },
+        "container": {
+          "bytes": 3773,
+          "sha256": "d07a286a83f4370313dbde5f994fd688ec575aff0354ff340097bc8deb36253b"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "d07a286a83f4370313dbde5f994fd688ec575aff0354ff340097bc8deb36253b"
+      },
+      {
+        "path": "services/backend-laravel/database/migrations/2026_11_13_120000_complete_profile_showcase_workflow.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "e7601a4ac99416fcbf863d9d5a62b30762cfb027",
+          "bytes": 3506,
+          "sha256": "171c6bbf0c22420afbe03a57b65ad384f648f93ae0cfab1488a8bcb971c090e8"
+        },
+        "worktree": {
+          "bytes": 3506,
+          "sha256": "171c6bbf0c22420afbe03a57b65ad384f648f93ae0cfab1488a8bcb971c090e8"
+        },
+        "container": {
+          "bytes": 3506,
+          "sha256": "171c6bbf0c22420afbe03a57b65ad384f648f93ae0cfab1488a8bcb971c090e8"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "171c6bbf0c22420afbe03a57b65ad384f648f93ae0cfab1488a8bcb971c090e8"
+      },
+      {
+        "path": "services/backend-laravel/config/filesystems.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "4182d6a3b47514050633a4b25178d889576466ef",
+          "bytes": 3840,
+          "sha256": "38197c148d047ea721387b706c697bdcac337af31eb5eb17ceca7db1decccbbb"
+        },
+        "worktree": {
+          "bytes": 3840,
+          "sha256": "38197c148d047ea721387b706c697bdcac337af31eb5eb17ceca7db1decccbbb"
+        },
+        "container": {
+          "bytes": 3840,
+          "sha256": "38197c148d047ea721387b706c697bdcac337af31eb5eb17ceca7db1decccbbb"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "38197c148d047ea721387b706c697bdcac337af31eb5eb17ceca7db1decccbbb"
+      },
+      {
+        "path": "services/backend-laravel/app/Services/SlowDatingService.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "5a3ac99890ed2961b2f6cc207074b2896f40cf2e",
+          "bytes": 14104,
+          "sha256": "91be53969b2a267cda636274c25808ee46c0e498e5eb818642968ef6168a7866"
+        },
+        "worktree": {
+          "bytes": 14104,
+          "sha256": "91be53969b2a267cda636274c25808ee46c0e498e5eb818642968ef6168a7866"
+        },
+        "container": {
+          "bytes": 14104,
+          "sha256": "91be53969b2a267cda636274c25808ee46c0e498e5eb818642968ef6168a7866"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "91be53969b2a267cda636274c25808ee46c0e498e5eb818642968ef6168a7866"
+      },
+      {
+        "path": "services/backend-laravel/app/Services/MatchRoundProjectionService.php",
+        "git_blob": {
+          "commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+          "object_id": "f1f0a8c62f8c84498849b0051af5fe0b53322e32",
+          "bytes": 6668,
+          "sha256": "45a5f57f49473a2e58e92db414f879095b74bc2243171fdbfb331bccc505738d"
+        },
+        "worktree": {
+          "bytes": 6668,
+          "sha256": "45a5f57f49473a2e58e92db414f879095b74bc2243171fdbfb331bccc505738d"
+        },
+        "container": {
+          "bytes": 6668,
+          "sha256": "45a5f57f49473a2e58e92db414f879095b74bc2243171fdbfb331bccc505738d"
+        },
+        "all_three_byte_streams_equal": true,
+        "sha256_worktree_and_container_bytes": "45a5f57f49473a2e58e92db414f879095b74bc2243171fdbfb331bccc505738d"
+      }
+    ],
+    "deployment_method": "Existing read-only source bind mounts; PHP timestamp revalidation; existing DB and private storage retained"
+  },
+  "acceptance": {
+    "AC16-01": {
+      "engineering_result": "PASS",
+      "scope": "v10.1.6 profile workflow",
+      "advisor_review": "ACCEPTED_WITHIN_DECLARED_DEVELOPMENT_SCOPE"
+    },
+    "AC16-02": {
+      "engineering_result": "PASS",
+      "scope": "v10.1.6 profile workflow",
+      "advisor_review": "ACCEPTED_WITHIN_DECLARED_DEVELOPMENT_SCOPE"
+    },
+    "AC16-03": {
+      "engineering_result": "PASS",
+      "scope": "v10.1.6 profile workflow",
+      "advisor_review": "ACCEPTED_WITHIN_DECLARED_DEVELOPMENT_SCOPE"
+    },
+    "AC16-04": {
+      "engineering_result": "PASS",
+      "scope": "v10.1.6 profile workflow",
+      "advisor_review": "ACCEPTED_WITHIN_DECLARED_DEVELOPMENT_SCOPE"
+    },
+    "AC16-05": {
+      "engineering_result": "PASS",
+      "scope": "v10.1.6 profile workflow",
+      "advisor_review": "ACCEPTED_WITHIN_DECLARED_DEVELOPMENT_SCOPE"
+    },
+    "AC16-06": {
+      "engineering_result": "PASS",
+      "scope": "v10.1.6 deliverable; SFU resource limitation separately OPEN",
+      "advisor_review": "ACCEPTED_SCOPED_WITH_SFU_OPEN"
+    }
+  },
+  "evidence": {
+    "inherited_v1016_delivery": {
+      "final_candidate": [
+        "APP draft8 save",
+        "normal Web approval of submission4",
+        "APP explicit publication5",
+        "B ordinary community author entry and private images",
+        "DB API WS restart identical scoped rows and image availability",
+        "dual APP cold readback and installed byte identity"
+      ],
+      "inherited_v1016_candidate": {
+        "source_commit": "8973568a3a0b34d25efa2ff149a718e84a66ee7e",
+        "apk_sha256": "7c45c820d85163f7d5d9363624e73f600ee3ca46844a81cb5a85b96e25bead98",
+        "scope": [
+          "needs_revision5 to revised approved6",
+          "three uploads, order and removal",
+          "save failure retained input and retry7",
+          "new private draft isolation",
+          "replacement/withdrawal/old URL/block boundary",
+          "normal A-C-A account isolation and re-login"
+        ],
+        "final_delta": "one photo guidance string and backend README; business and request logic identical"
+      },
+      "backend_tests": {
+        "runtime": "PHP8.4.27 with isolated SQLite",
+        "tests": 62,
+        "assertions": 902,
+        "result": "PASS"
+      },
+      "flutter_targeted_tests": {
+        "tests": 57,
+        "result": "PASS"
+      },
+      "noninjected_reciprocal_reads": {
+        "requests": 8,
+        "result": "PASS"
+      },
+      "raw_private_root": "C:\\Users\\zcxve\\EliteSyncDev\\v1015-current-dev\\v1016-current",
+      "raw_logs_screenshots_apk_credentials": "LOCAL_ONLY",
+      "documents": [
+        "docs/versions/v10.1.6/IMPLEMENTATION_REPORT.md",
+        "docs/versions/v10.1.6/AFTER_ACQUAINTANCE_CONTRACT.md",
+        "services/backend-laravel/README.md"
+      ]
+    },
+    "r1_result": "docs/versions/v10.1.6/supplement-r1-20261113/README.md",
+    "distinction": "Original APP/Web ordinary success chain is inherited by named scope; new permission fixtures and actual deployed reads are separately recorded"
+  },
+  "future_interfaces": {
+    "implemented": false,
+    "status": "unavailable",
+    "capabilities": [
+      "icebreaker",
+      "meetup",
+      "shared_plan",
+      "anniversary"
+    ],
+    "contract": "App\\Contracts\\AfterAcquaintanceExtension"
+  },
+  "resources": {
+    "snapshot_china_time": "2026-11-13T17:05:32.754024+08:00",
+    "containers": {
+      "db": "running",
+      "api": "running",
+      "ws": "running",
+      "sfu": "exited"
+    },
+    "rooms": "UNAVAILABLE_SFU_EXITED",
+    "sfu_cause": "OPEN/UNKNOWN",
+    "device_actions_this_r1": "NOT_RUN",
+    "phone_actions": false,
+    "last_device_snapshot": "2026-11-13T15:57:02+08:00; apps stopped and retained Android user data; no device replay in R1"
+  },
+  "open_items": [
+    {
+      "id": "SFU_RESTORE_AUTHORITY_TIMEOUT",
+      "status": "OPEN",
+      "cause": "UNKNOWN",
+      "observation": "authority_sweep TimeoutError approximately601-602ms; existing maximum3 restart policy exhausted; no RTC source changes or timeout adjustment in this version"
+    },
+    {
+      "id": "ADVISOR_AND_OWNER_REVIEW",
+      "status": "CLOSED_ACCEPTED_SCOPED",
+      "advisor_review": "ACCEPTED_SCOPED",
+      "owner_acceptance": "ACCEPTED_SCOPED_V10_1_6",
+      "record": "docs/decisions/OWNER_V10_1_6_ACCEPTANCE_AND_V10_1_7_AUTHORIZATION_20261113.md"
+    },
+    {
+      "id": "INHERITED_EXTERNAL_LIMITS",
+      "status": "PER_EXISTING_VERSION_RECORDS",
+      "scope": [
+        "real Push",
+        "external identity provider",
+        "hardware",
+        "independent algorithm accuracy"
+      ]
+    }
+  ],
+  "scope_exit": "v10.1.6 scoped closeout accepted by Owner; v10.1.7 explicitly authorized by subsequent Owner instruction; historical reports and external limits retained",
+  "previous_advisor_decision": {
+    "reviewed_commit": "222923bdec970bc2b2fcec4c51320edcb4f74688",
+    "verdict": "CHANGES_REQUIRED",
+    "record": "docs/versions/v10.1.6/ADVISOR_ACCEPTANCE_20261113.md"
+  },
+  "original_v1016_delivery": {
+    "saved_commit": "222923bdec970bc2b2fcec4c51320edcb4f74688",
+    "product_source_commit": "fe9360b7c0abd0abb88d1e2623d1c9ec1660eacc",
+    "backend_business_commit": "df7de198ac28e97a0fee4c9ec80f29723d8ea178",
+    "report": "docs/versions/v10.1.6/IMPLEMENTATION_REPORT.md"
+  },
+  "supplement_task_commit": "64a09b2ba75e7e10227059e617310a7ad045fe23",
+  "r1": {
+    "source_commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+    "report": "docs/versions/v10.1.6/supplement-r1-20261113/README.md",
+    "results": {
+      "R1-01": {
+        "engineering_result": "CLOSED",
+        "advisor_review": "CLOSED_ACCEPTED",
+        "scope": [
+          "shared publication/audience/current relationship predicate",
+          "journey and decision including replay",
+          "candidate state independent from optional Showcase content"
+        ]
+      },
+      "R1-02": {
+        "engineering_result": "CLOSED",
+        "advisor_review": "CLOSED_ACCEPTED",
+        "difference": "One additional CR byte only at the final newline of each of three controllers",
+        "controller_previous_identity": [
+          {
+            "path": "services/backend-laravel/app/Http/Controllers/Api/V1/ProfileShowcaseDraftController.php",
+            "reviewed_git": {
+              "bytes": 3018,
+              "sha256": "e3ddf8654e2a8d06107be18367bca92617cb5b46e2423621035768c9f6a9d02f"
+            },
+            "before_worktree": {
+              "bytes": 3019,
+              "sha256": "868da4744bde6e301ef25ce1c98c7d5f71c356871ae06671acc6eb52685c5dd9"
+            },
+            "before_container": {
+              "bytes": 3019,
+              "sha256": "868da4744bde6e301ef25ce1c98c7d5f71c356871ae06671acc6eb52685c5dd9"
+            },
+            "old_manifest_sha256": "868da4744bde6e301ef25ce1c98c7d5f71c356871ae06671acc6eb52685c5dd9",
+            "difference": "Only the final LF was CRLF; every preceding line retained LF",
+            "deterministic_equation": "before_worktree == reviewed_git_blob[:-1] + CRLF",
+            "final_git_worktree_container": {
+              "bytes": 3018,
+              "sha256": "e3ddf8654e2a8d06107be18367bca92617cb5b46e2423621035768c9f6a9d02f"
+            }
+          },
+          {
+            "path": "services/backend-laravel/app/Http/Controllers/Api/V1/ProfileShowcasePublicationController.php",
+            "reviewed_git": {
+              "bytes": 2247,
+              "sha256": "b1c5e8402623bb5e1c903eace94ca5546520823ce95bc38e1cde4613ab5890aa"
+            },
+            "before_worktree": {
+              "bytes": 2248,
+              "sha256": "a3a38511d7bbe5a95e4ab8b4a1ef0cd7bf713b7d86bb93f1ccad7cc51753567c"
+            },
+            "before_container": {
+              "bytes": 2248,
+              "sha256": "a3a38511d7bbe5a95e4ab8b4a1ef0cd7bf713b7d86bb93f1ccad7cc51753567c"
+            },
+            "old_manifest_sha256": "a3a38511d7bbe5a95e4ab8b4a1ef0cd7bf713b7d86bb93f1ccad7cc51753567c",
+            "difference": "Only the final LF was CRLF; every preceding line retained LF",
+            "deterministic_equation": "before_worktree == reviewed_git_blob[:-1] + CRLF",
+            "final_git_worktree_container": {
+              "bytes": 2247,
+              "sha256": "b1c5e8402623bb5e1c903eace94ca5546520823ce95bc38e1cde4613ab5890aa"
+            }
+          },
+          {
+            "path": "services/backend-laravel/app/Http/Controllers/Web/AdminShowcaseController.php",
+            "reviewed_git": {
+              "bytes": 3773,
+              "sha256": "d07a286a83f4370313dbde5f994fd688ec575aff0354ff340097bc8deb36253b"
+            },
+            "before_worktree": {
+              "bytes": 3774,
+              "sha256": "277fc02b4c63ab82517b2962bb6ece369467d250d32ef728c25cbbb54df422fc"
+            },
+            "before_container": {
+              "bytes": 3774,
+              "sha256": "277fc02b4c63ab82517b2962bb6ece369467d250d32ef728c25cbbb54df422fc"
+            },
+            "old_manifest_sha256": "277fc02b4c63ab82517b2962bb6ece369467d250d32ef728c25cbbb54df422fc",
+            "difference": "Only the final LF was CRLF; every preceding line retained LF",
+            "deterministic_equation": "before_worktree == reviewed_git_blob[:-1] + CRLF",
+            "final_git_worktree_container": {
+              "bytes": 3773,
+              "sha256": "d07a286a83f4370313dbde5f994fd688ec575aff0354ff340097bc8deb36253b"
+            }
+          }
+        ],
+        "resolution": "Working tree and actual container files rewritten to exact fixed Git Blob bytes; final Git/worktree/container identical; no controller logic difference"
+      }
+    },
+    "tests": {
+      "before_fix_permission_group": {
+        "tests": 9,
+        "failures": 7,
+        "assertions": 56,
+        "scope": "HTTP-kernel SQLite named permission fixtures"
+      },
+      "focused_after_fix": {
+        "tests": 49,
+        "assertions": 790,
+        "result": "PASS",
+        "runtime": "PHP8.4.27 SQLite isolated",
+        "suites": [
+          "ShowcaseJourneyAudienceTest",
+          "ProfileShowcaseWorkflowTest",
+          "V1012JourneyTest",
+          "V1012R1BoundaryTest",
+          "MatchRoundApiFoundationTest"
+        ]
+      },
+      "deployed_mariadb_kernel": {
+        "requests": 8,
+        "result": "PASS",
+        "fixture_authentication": true,
+        "transaction_rolled_back": true,
+        "scope": "Named permissions fixtures only; all fixture rows rolled back; auto-increment sequences can advance"
+      },
+      "existing_normal_http_readback": {
+        "requests": 9,
+        "result": "PASS",
+        "scope": "Actual existing bearer sessions, owner/peer/outsider detail and photos, journey read-only"
+      },
+      "controller_php84_lint": {
+        "files": 3,
+        "result": "PASS"
+      }
+    },
+    "review": "Non-author Codex focused source review retained; advisor R1 review accepted within declared scope; subsequent Owner scoped acceptance recorded without new runtime verification",
+    "app_changes": false,
+    "apk_rebuild": "NOT_RUN",
+    "phone_actions": false,
+    "private_receipt_root": "C:\\Users\\zcxve\\EliteSyncDev\\v1015-current-dev\\v1016-current\\supplement-r1"
+  },
+  "advisor_review_record": {
+    "date_china": "2026-11-13",
+    "reviewed_delivery_commit": "5e20fe1393fb0ee43b59617e938beb80f110a032",
+    "reviewed_backend_source_commit": "69b95628a35ceae6fb7a3f726b5034ddb0d1750a",
+    "decision": "ACCEPTED_SCOPED_V10_1_6",
+    "report": "docs/versions/v10.1.6/supplement-r1-20261113/ADVISOR_ACCEPTANCE.md",
+    "r1_findings": "R1-01 CLOSED; R1-02 CLOSED; no R2 required",
+    "independently_checked": [
+      "Git remote fixed-content readback",
+      "affected source and regression design",
+      "old APP consumer compatibility",
+      "8 source subtree IDs",
+      "8 Git file blob IDs, byte lengths and SHA256",
+      "3 historical hashes exactly reproduced by final LF to CRLF only"
+    ],
+    "runtime_evidence": "Codex-reported named local tests, deployment bytes, HTTP reads and prior APP evidence; advisor did not independently operate Owner environment",
+    "remote_content_readback": "Advisor completed fixed-commit content readback after Codex-reported fetch disconnects; no claim that Owner network was repaired",
+    "preserved_limits": [
+      "SFU exited / UNAVAILABLE / OPEN / UNKNOWN",
+      "real Push",
+      "external identity provider",
+      "hardware",
+      "independent algorithm accuracy"
+    ],
+    "owner_acceptance": "ACCEPTED_SCOPED_V10_1_6",
+    "owner_acceptance_at_review": "PENDING"
+  },
+  "owner_acceptance_record": {
+    "date_china": "2026-11-13",
+    "decision": "ACCEPTED_SCOPED_V10_1_6_AND_AUTHORIZED_V10_1_7",
+    "instruction": "好的我同意，请下达v10.1.7版本github任务单",
+    "scope": "Owner accepted advisor scoped closeout and continuation; no new device test, independent runtime verification, or production release claim",
+    "record": "docs/decisions/OWNER_V10_1_6_ACCEPTANCE_AND_V10_1_7_AUTHORIZATION_20261113.md"
+  }
+}

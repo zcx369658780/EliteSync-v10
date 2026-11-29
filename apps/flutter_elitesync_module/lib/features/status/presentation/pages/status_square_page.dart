@@ -1,10 +1,14 @@
+import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import 'dart:io';
+
+import 'package:flutter_elitesync_module/features/profile/presentation/pages/data_rights_page.dart';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:uuid/uuid.dart';
 import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
 import 'package:flutter_elitesync_module/core/network/network_result.dart';
 import 'package:flutter_elitesync_module/core/telemetry/frontend_telemetry.dart';
@@ -28,11 +32,13 @@ import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
 import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
 import 'package:flutter_elitesync_module/features/relationships_v1011/relationship_api.dart';
 import 'package:flutter_elitesync_module/core/network/interceptors/auth_interceptor.dart';
+import 'status_favorites_page.dart';
 
 enum _CoverUploadStage { idle, uploading, processing, ready, failed }
 
 class StatusSquarePage extends ConsumerStatefulWidget {
-  const StatusSquarePage({super.key});
+  const StatusSquarePage({super.key, this.publishOnly = false});
+  final bool publishOnly;
 
   @override
   ConsumerState<StatusSquarePage> createState() => _StatusSquarePageState();
@@ -43,9 +49,13 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
   final TextEditingController _bodyController = TextEditingController();
   final TextEditingController _locationController = TextEditingController();
   final ImagePicker _imagePicker = ImagePicker();
-  String _audience = 'SELF';
+  final ScrollController _feedScroll = ScrollController();
+  String _audience = 'FRIENDS';
+  String? _commentPolicy;
   bool _submitting = false;
   bool _prefilledLocation = false;
+  bool _feedUnavailable = false;
+  String _coverMediaType = 'image';
   String? _coverImagePath;
   String? _coverImageName;
   int? _coverMediaAssetId;
@@ -53,6 +63,8 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
   _CoverUploadStage _coverStage = _CoverUploadStage.idle;
 
   void _refreshPosts({bool firstPage = false}) {
+    if (!mounted) return;
+    setState(() => _feedUnavailable = false);
     if (firstPage) ref.read(statusPageCursorProvider.notifier).firstPage();
     ref.invalidate(statusPostPageProvider);
     ref.invalidate(statusPostsProvider);
@@ -64,85 +76,180 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
     _locationController.clear();
     _clearCoverImage();
     setState(() {
-      _audience = 'SELF';
+      _audience = 'FRIENDS';
+      _commentPolicy = null;
       _submitting = false;
       _prefilledLocation = false;
+      _feedUnavailable = false;
     });
   }
 
   @override
   void dispose() {
+    _feedScroll.dispose();
     _titleController.dispose();
     _bodyController.dispose();
     _locationController.dispose();
     super.dispose();
   }
 
-  Future<void> _publish() async {
-    final title = _titleController.text.trim();
-    final body = _bodyController.text.trim();
-    if (title.isEmpty || body.isEmpty) {
-      AppFeedback.showInfo(context, '请先填写标题和内容');
-      return;
-    }
-    if (_coverStage == _CoverUploadStage.uploading) {
-      AppFeedback.showInfo(context, '封面图片正在上传，请稍后再发布');
-      return;
-    }
-    if (_coverImagePath != null && _coverStage == _CoverUploadStage.failed) {
-      AppFeedback.showInfo(context, '封面图片上传失败，请重试或清除后再发布');
-      return;
-    }
-
-    setState(() => _submitting = true);
-    final token = ref.read(sessionProvider).asData?.value.accessToken;
+  Future<void> _openPostDetail(StatusPostEntity post) async {
+    final session = ref.read(sessionProvider).asData?.value;
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    final cursor = ref.read(statusPageCursorProvider);
+    final offset = _feedScroll.hasClients ? _feedScroll.offset : 0.0;
+    await context.push('${AppRouteNames.statusDetail}/${post.id}');
+    if (!mounted || offset == 0) return;
     try {
-      final item = await ref
-          .read(statusRemoteDataSourceProvider)
-          .createStatusPost(
-            title: title,
-            body: body,
-            locationName: _locationController.text.trim().isEmpty
-                ? null
-                : _locationController.text.trim(),
-            visibility: 'private',
-            audience: _audience,
-            coverMediaAssetId: _coverStage == _CoverUploadStage.ready
-                ? _coverMediaAssetId
-                : null,
-          );
+      await ref.read(statusPostPageProvider.future);
+    } catch (_) {
+      return;
+    }
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted ||
-          token != ref.read(sessionProvider).asData?.value.accessToken) {
+          !_feedScroll.hasClients ||
+          !identical(session, ref.read(sessionProvider).asData?.value) ||
+          ref.read(relationshipAuthorityEpochProvider) != epoch ||
+          ref.read(statusPageCursorProvider) != cursor) {
         return;
       }
+      final position = _feedScroll.position;
+      position.jumpTo(offset.clamp(0.0, position.maxScrollExtent));
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  Future<void> _publish({bool checkOnly = false}) async {
+    final title = _titleController.text.trim();
+    final body = _bodyController.text.trim();
+    final session = ref.read(sessionProvider).asData?.value;
+    final userId = session?.user?.id;
+    if (session?.isLoggedIn != true || userId == null) return;
+    final token = session?.accessToken;
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    bool current() =>
+        token == ref.read(sessionProvider).asData?.value.accessToken &&
+        epoch == ref.read(relationshipAuthorityEpochProvider);
+    setState(() => _submitting = true);
+    final target = _audience;
+    final comments = _commentPolicy;
+    final cover = _coverStage == _CoverUploadStage.ready
+        ? _coverMediaAssetId
+        : null;
+    final location = _locationController.text.trim();
+    final storage = ref.read(localStorageProvider);
+    final remote = ref.read(statusRemoteDataSourceProvider);
+    // Store only the opaque command identifier. The draft is never persisted here.
+    final storageKey = 'status_publication_pending_v2_$userId';
+    try {
+      final pending = await storage.getString(storageKey);
+      if (!mounted || !current()) return;
+      if (pending != null) {
+        final outcome = await remote.publicationResult(pending);
+        if (!mounted || !current()) return;
+        if (outcome == 'APPLIED' || outcome == 'UNAVAILABLE') {
+          if (!await storage.remove(storageKey)) {
+            throw StateError('receipt storage');
+          }
+          if (!mounted || !current()) return;
+          if (outcome == 'APPLIED') {
+            _finishPublication();
+          } else {
+            AppFeedback.showInfo(context, '原请求已处理，作品当前不可读取。请刷新后再继续。');
+          }
+          return;
+        }
+        if (outcome != 'NOT_APPLIED') {
+          AppFeedback.showInfo(context, '发布结果仍无法核实，请稍后核对。');
+          return;
+        }
+      }
+      if (checkOnly) {
+        AppFeedback.showInfo(
+          context,
+          pending == null ? '当前没有待核对的发布。' : '服务端尚未记录原请求，可确认后继续。',
+        );
+        return;
+      }
+      if (title.isEmpty || body.isEmpty) {
+        AppFeedback.showInfo(context, '请先填写标题和内容');
+        return;
+      }
+      if (_coverStage == _CoverUploadStage.uploading) {
+        AppFeedback.showInfo(context, '媒体正在上传，请稍后再发布');
+        return;
+      }
+      if (_coverImagePath != null && _coverStage != _CoverUploadStage.ready) {
+        AppFeedback.showInfo(context, '媒体尚未就绪，请重试或清除后再发布');
+        return;
+      }
+
+      final policy = comments ?? (target == 'SELF' ? 'OFF' : 'FRIENDS_ONLY');
+      final confirmed = pending != null || target == 'PUBLIC_AUTHENTICATED'
+          ? await AppConfirmDialog.show(
+              context,
+              title: pending == null ? '确认向登录用户发布' : '确认继续原发布请求',
+              message: [
+                '作品：${statusAudienceLabel(target)}',
+                '评论：${statusCommentPolicyLabel(policy)}',
+                if (cover != null && target == 'PUBLIC_AUTHENTICATED')
+                  '封面仍只向当前双向好友开放。',
+              ].join('\n'),
+              confirmLabel: '确认发布',
+              cancelLabel: '取消',
+            )
+          : true;
+      if (!confirmed || !mounted || !current()) return;
+      final key = pending ?? const Uuid().v4();
+      if (pending == null && !await storage.setString(storageKey, key)) {
+        throw StateError('receipt storage');
+      }
+      if (!mounted || !current()) return;
+      final item = await remote.createStatusPost(
+        title: title,
+        body: body,
+        locationName: location.isEmpty ? null : location,
+        visibility: 'private',
+        audience: target,
+        commentPolicy: comments,
+        requestKey: key,
+        confirm: confirmed,
+        coverMediaAssetId: cover,
+      );
+      if (!mounted || !current()) return;
+      if (item.id <= 0 || !await storage.remove(storageKey)) {
+        throw StateError('receipt unavailable');
+      }
+      if (!mounted || !current()) return;
       ref
           .read(frontendTelemetryProvider)
           .statusPostPublished(sourcePage: 'status_square', postId: item.id);
-      _titleController.clear();
-      _bodyController.clear();
-      _clearCoverImage();
+      _finishPublication();
+    } catch (_) {
+      if (!mounted || !current()) return;
       _refreshPosts(firstPage: true);
-      if (!mounted) return;
-      AppFeedback.showSuccess(
-        context,
-        '状态已发布：${item.locationName.isEmpty ? '同城' : item.locationName}',
-      );
-    } catch (e) {
-      if (!mounted) return;
-      AppFeedback.showError(context, '发布失败：$e');
+      AppFeedback.showInfo(context, '发布结果尚未确认。再次操作会先核对原请求，不会自动重发。');
     } finally {
-      if (mounted) {
-        setState(() => _submitting = false);
-      }
+      if (mounted && current()) setState(() => _submitting = false);
     }
+  }
+
+  void _finishPublication() {
+    _titleController.clear();
+    _bodyController.clear();
+    _clearCoverImage();
+    _refreshPosts(firstPage: true);
+    ref.read(relationshipAuthorityEpochProvider.notifier).invalidate();
+    AppFeedback.showSuccess(context, '作品已发布');
   }
 
   Future<void> _deletePost(StatusPostEntity post) async {
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: '删除状态',
-      message: '确认删除这条动态吗？删除后当前受众将无法重新读取。',
-      confirmLabel: '删除',
+      title: '撤下作品',
+      message: '确认撤下这条作品吗？撤下后当前受众将无法读取。',
+      confirmLabel: '撤下',
       cancelLabel: '取消',
       destructive: true,
     );
@@ -151,51 +258,129 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
       await ref.read(statusRemoteDataSourceProvider).deleteStatusPost(post.id);
       _refreshPosts();
       if (!mounted) return;
-      AppFeedback.showSuccess(context, '状态已删除');
+      AppFeedback.showSuccess(context, '作品已撤下');
     } catch (e) {
       if (!mounted) return;
-      AppFeedback.showError(context, '删除失败：$e');
+      AppFeedback.showError(context, '撤下失败：$e');
     }
   }
 
   Future<void> _changeAudience(StatusPostEntity post) async {
     final token = ref.read(sessionProvider).asData?.value.accessToken;
-    final audience = await showDialog<String>(
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    bool current() =>
+        token == ref.read(sessionProvider).asData?.value.accessToken &&
+        epoch == ref.read(relationshipAuthorityEpochProvider);
+    var audience = post.audience;
+    String? policy;
+    final choice = await showDialog<(String, String?)>(
       context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('修改这条动态的受众'),
-        children: [
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, 'SELF'),
-            child: const Text('仅自己'),
-          ),
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, 'FRIENDS'),
-            child: const Text('双向好友'),
-          ),
-        ],
+      builder: (dialog) => StatefulBuilder(
+        builder: (context, update) {
+          return AlertDialog(
+            title: const Text('修改作品受众和评论'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DropdownButton<String>(
+                  isExpanded: true,
+                  value: audience,
+                  items: [
+                    for (final value in [
+                      'SELF',
+                      'FRIENDS',
+                      'PUBLIC_AUTHENTICATED',
+                    ])
+                      DropdownMenuItem(
+                        value: value,
+                        child: Text(statusAudienceLabel(value)),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value == null) return;
+                    update(() {
+                      audience = value;
+                      if (value == 'SELF' && policy != 'OFF') policy = null;
+                    });
+                  },
+                ),
+                DropdownButton<String>(
+                  isExpanded: true,
+                  value: policy ?? 'KEEP',
+                  items: [
+                    const DropdownMenuItem(
+                      value: 'KEEP',
+                      child: Text('按当前评论设置预览'),
+                    ),
+                    for (final value in [
+                      'OFF',
+                      if (audience != 'SELF') ...[
+                        'FRIENDS_ONLY',
+                        'ALL_ELIGIBLE',
+                      ],
+                    ])
+                      DropdownMenuItem(
+                        value: value,
+                        child: Text(statusCommentPolicyLabel(value)),
+                      ),
+                  ],
+                  onChanged: (value) =>
+                      update(() => policy = value == 'KEEP' ? null : value),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog),
+                child: const Text('取消'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialog, (audience, policy)),
+                child: const Text('查看影响'),
+              ),
+            ],
+          );
+        },
       ),
     );
-    if (audience == null ||
-        !mounted ||
-        token != ref.read(sessionProvider).asData?.value.accessToken) {
-      return;
-    }
+    if (choice == null || !mounted || !current()) return;
+    final remote = ref.read(statusRemoteDataSourceProvider);
     try {
-      await ref
-          .read(statusRemoteDataSourceProvider)
-          .updateAudience(post.id, audience);
-      if (!mounted ||
-          token != ref.read(sessionProvider).asData?.value.accessToken) {
-        return;
-      }
+      final preview = await remote.previewAudience(
+        post.id,
+        choice.$1,
+        commentPolicy: choice.$2,
+      );
+      if (!mounted || !current()) return;
+      final confirm = await AppConfirmDialog.show(
+        context,
+        title: '确认作品权限',
+        message: [
+          '作品：${statusAudienceLabel(choice.$1)}',
+          '评论：${statusCommentPolicyLabel(preview.commentPolicy)}',
+          '历史评论保留原受众限制。',
+          if (preview.coverOwnerOnly)
+            '封面仅自己可见。'
+          else if (preview.keepsCoverAudience)
+            '封面保留原受众上限。',
+        ].join('\n'),
+        confirmLabel: '保存',
+        cancelLabel: '取消',
+      );
+      if (!confirm || !mounted || !current()) return;
+      await remote.updateAudience(
+        post.id,
+        choice.$1,
+        revision: preview.revision,
+        commentPolicy: choice.$2,
+      );
+      if (!mounted || !current()) return;
       ref.read(relationshipAuthorityEpochProvider.notifier).invalidate();
-      AppFeedback.showSuccess(context, '受众已保存');
-    } catch (e) {
-      if (mounted &&
-          token == ref.read(sessionProvider).asData?.value.accessToken) {
-        AppFeedback.showError(context, '受众未修改：$e');
-      }
+      AppFeedback.showSuccess(context, '作品权限已保存');
+    } catch (_) {
+      if (!mounted || !current()) return;
+      ref.read(relationshipAuthorityEpochProvider.notifier).invalidate();
+      AppFeedback.showInfo(context, '结果尚未确认，正在重新读取当前作品权限。');
     }
   }
 
@@ -249,35 +434,90 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
     );
   }
 
-  void _savePostForLater(StatusPostEntity post) {
-    AppFeedback.showSuccess(context, '已作为稍后再聊提示保留在本页，不写入服务端队列');
-  }
-
-  Future<void> _openLowPressureChatPath(StatusPostEntity post) async {
-    AppFeedback.showInfo(context, '资料与聊天权限独立；好友或评论不会自动授予消息同意。');
-    await _openAuthor(post);
-  }
-
-  Future<void> _pickAndUploadCoverImage() async {
-    if (_submitting || _coverStage == _CoverUploadStage.uploading) return;
+  Future<void> _savePostForLater(StatusPostEntity post) async {
     final token = ref.read(sessionProvider).asData?.value.accessToken;
     final epoch = ref.read(relationshipAuthorityEpochProvider);
     bool current() =>
         mounted &&
         token == ref.read(sessionProvider).asData?.value.accessToken &&
         epoch == ref.read(relationshipAuthorityEpochProvider);
+    try {
+      await ref.read(relationshipApiProvider).call(
+        'PUT',
+        '/status/posts/${post.id}/favorite',
+        {'favorited': !post.favoritedByViewer},
+      );
+      if (current()) _refreshPosts();
+    } catch (error) {
+      if (mounted && current()) {
+        if (error is RelationshipFailure &&
+            const [401, 403, 404].contains(error.statusCode)) {
+          setState(() => _feedUnavailable = true);
+          ref.invalidate(statusPostPageProvider);
+          ref.invalidate(statusPostsProvider);
+          AppFeedback.showInfo(context, '当前动态已不可用，旧内容已清除。');
+        } else {
+          AppFeedback.showError(context, '收藏状态未确认，可按原操作重试：$error');
+        }
+      }
+    }
+  }
+
+  Future<void> _openLowPressureChatPath(StatusPostEntity post) async {
+    final token = ref.read(sessionProvider).asData?.value.accessToken;
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    bool current() =>
+        mounted &&
+        token == ref.read(sessionProvider).asData?.value.accessToken &&
+        epoch == ref.read(relationshipAuthorityEpochProvider);
+    try {
+      final result = await ref
+          .read(relationshipApiProvider)
+          .call('GET', '/connections/${post.authorId}');
+      if (!mounted || !current()) return;
+      await context.push(
+        result['gates']?['live_read_allowed'] == true
+            ? '/live-chat/${post.authorId}'
+            : '/social/friends/${post.authorId}',
+      );
+    } catch (error) {
+      if (mounted && current()) {
+        AppFeedback.showError(context, '当前联系入口不可用：$error');
+      }
+    }
+  }
+
+  Future<void> _pickAndUploadCoverImage({bool video = false}) async {
+    if (_submitting || _coverStage == _CoverUploadStage.uploading) return;
+    final token = ref.read(sessionProvider).asData?.value.accessToken;
+    bool current() =>
+        mounted && token == ref.read(sessionProvider).asData?.value.accessToken;
     ref
         .read(frontendTelemetryProvider)
         .statusImagePickerOpened(sourcePage: 'status_square');
-    final picked = await _imagePicker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 88,
-    );
-    if (picked == null || !current()) return;
+    final XFile? picked;
+    try {
+      picked = video
+          ? await _imagePicker.pickVideo(source: ImageSource.gallery)
+          : await _imagePicker.pickImage(
+              source: ImageSource.gallery,
+              imageQuality: 88,
+            );
+    } catch (_) {
+      if (mounted && current()) {
+        AppFeedback.showError(context, '无法打开媒体选择器，请重试');
+      }
+      return;
+    }
+    final selected = picked;
+    if (selected == null || !current()) return;
 
     setState(() {
-      _coverImagePath = picked.path;
-      _coverImageName = picked.name.isNotEmpty ? picked.name : 'status.jpg';
+      _coverMediaType = video ? 'video' : 'image';
+      _coverImagePath = selected.path;
+      _coverImageName = selected.name.isNotEmpty
+          ? selected.name
+          : (video ? 'status.mp4' : 'status.jpg');
       _coverStage = _CoverUploadStage.uploading;
       _coverUploadError = null;
     });
@@ -288,10 +528,10 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
     try {
       final api = ref.read(apiClientProvider);
       final form = FormData.fromMap({
-        'media_type': 'image',
+        'media_type': _coverMediaType,
         'original_name': _coverImageName,
         'file': await MultipartFile.fromFile(
-          picked.path,
+          selected.path,
           filename: _coverImageName,
         ),
         'metadata': {'source_page': 'status_square'},
@@ -313,6 +553,11 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
       }
       final assetId = (asset['id'] as num?)?.toInt() ?? 0;
       final status = (asset['status'] ?? '').toString();
+      if (assetId <= 0 ||
+          !const ['uploaded', 'ready'].contains(status) ||
+          (video && status != 'ready')) {
+        throw Exception('媒体尚未准备好，请重新选择后重试');
+      }
       if (!current()) return;
       setState(() {
         _coverMediaAssetId = assetId > 0 ? assetId : null;
@@ -328,7 +573,7 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
             assetId: assetId,
           );
       if (!mounted) return;
-      AppFeedback.showSuccess(context, '封面图片已准备好，可以发布状态');
+      AppFeedback.showSuccess(context, '媒体已准备好，可以发布状态');
     } catch (e) {
       if (!current()) return;
       setState(() {
@@ -343,12 +588,13 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
             errorCode: 'upload_failed',
           );
       if (!mounted) return;
-      AppFeedback.showError(context, '封面上传失败，请重试');
+      AppFeedback.showError(context, '媒体上传失败，请重新选择后重试');
     }
   }
 
   void _clearCoverImage() {
     setState(() {
+      _coverMediaType = 'image';
       _coverImagePath = null;
       _coverImageName = null;
       _coverMediaAssetId = null;
@@ -370,20 +616,26 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
         _coverUploadError ??
         switch (_coverStage) {
           _CoverUploadStage.uploading => '封面正在准备中。',
-          _CoverUploadStage.processing => '封面已准备好，稍后可用于状态发布。',
+          _CoverUploadStage.processing => '媒体正在处理中，请稍后再试。',
           _CoverUploadStage.failed => '封面上传失败，可重试或重新选择。',
           _CoverUploadStage.ready => '封面已可用于状态发布。',
-          _CoverUploadStage.idle => '单图状态优先，建议先补一张轻量封面。',
+          _CoverUploadStage.idle => '图片或视频二选一。视频MP4/H.264，最长30秒，最大25 MiB。',
         };
 
     return AppInfoSectionCard(
-      title: '封面图片',
-      subtitle: '单图状态，先上传再发布',
+      title: '动态媒体',
+      subtitle: '选择一张图片或一个视频，上传完成后发布',
       leadingIcon: Icons.photo_outlined,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (_coverImagePath != null)
+          if (_coverImagePath != null && _coverMediaType == 'video')
+            ListTile(
+              leading: const Icon(Icons.movie_outlined),
+              title: Text(_coverImageName ?? '视频'),
+              subtitle: const Text('MP4 · H.264 · 最长30秒 · 最大25 MiB'),
+            )
+          else if (_coverImagePath != null)
             ClipRRect(
               borderRadius: BorderRadius.circular(t.radius.lg),
               child: AspectRatio(
@@ -413,7 +665,7 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
                   Icon(Icons.image_outlined, color: t.textSecondary),
                   SizedBox(height: t.spacing.xs),
                   Text(
-                    '暂未选择封面图片',
+                    '暂未选择图片或视频',
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium?.copyWith(color: t.textSecondary),
@@ -445,7 +697,7 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
                 onPressed:
                     _submitting || _coverStage == _CoverUploadStage.uploading
                     ? null
-                    : _pickAndUploadCoverImage,
+                    : () => _pickAndUploadCoverImage(),
                 icon: _coverStage == _CoverUploadStage.uploading
                     ? const SizedBox(
                         width: 16,
@@ -456,12 +708,25 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
                 label: Text(
                   _coverStage == _CoverUploadStage.uploading
                       ? '上传中...'
-                      : '选择封面',
+                      : '选择图片',
                 ),
               ),
+              OutlinedButton.icon(
+                onPressed:
+                    _submitting || _coverStage == _CoverUploadStage.uploading
+                    ? null
+                    : () => _pickAndUploadCoverImage(video: true),
+                icon: const Icon(Icons.video_library_outlined),
+                label: const Text('选择视频'),
+              ),
               OutlinedButton(
-                onPressed: _coverImagePath == null ? null : _clearCoverImage,
-                child: const Text('清除封面'),
+                onPressed:
+                    _submitting ||
+                        _coverStage == _CoverUploadStage.uploading ||
+                        _coverImagePath == null
+                    ? null
+                    : _clearCoverImage,
+                child: const Text('清除媒体'),
               ),
             ],
           ),
@@ -480,7 +745,14 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
       _clearLocalAuthority();
     });
     ref.listen(relationshipAuthorityEpochProvider, (previous, next) {
-      if (previous != next) _clearLocalAuthority();
+      // Peer authority refresh clears/reloads the feed through its providers.
+      // An unpublished, owner-only draft and upload keep their session guard.
+      if (previous != next) {
+        setState(() {
+          _feedUnavailable = false;
+          _submitting = false;
+        });
+      }
     });
     final t = context.appTokens;
     final postsAsync = ref.watch(statusPostPageProvider);
@@ -500,8 +772,9 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
                 _prefilledLocation ||
                 prefillIdentity !=
                     ref.read(sessionProvider).asData?.value.accessToken ||
-                prefillEpoch != ref.read(relationshipAuthorityEpochProvider))
+                prefillEpoch != ref.read(relationshipAuthorityEpochProvider)) {
               return;
+            }
             if (_locationController.text.trim().isEmpty) {
               _locationController.text = city;
             }
@@ -512,14 +785,48 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
     }
 
     return AppScaffold(
+      backdrop: widget.publishOnly ? UiS3Backdrop.quiet : UiS3Backdrop.reading,
+      showEmptyArt:
+          !widget.publishOnly &&
+          !_feedUnavailable &&
+          postsAsync.asData?.value.items.isEmpty == true,
       appBar: AppTopBar(
-        title: '好友可见社区',
+        title: widget.publishOnly
+            ? '发布动态'
+            : UiS3Design.enabled
+            ? '好友动态'
+            : '好友可见社区',
         mode: AppTopBarMode.backTitle,
         actions: [
-          IconButton(
-            onPressed: () => _refreshPosts(firstPage: true),
-            icon: const Icon(Icons.refresh_rounded),
-          ),
+          if (UiS3Design.enabled && !widget.publishOnly)
+            IconButton(
+              tooltip: '发布动态',
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  fullscreenDialog: true,
+                  builder: (_) => const StatusSquarePage(publishOnly: true),
+                ),
+              ),
+            ),
+          if (!widget.publishOnly) ...[
+            IconButton(
+              tooltip: '我的收藏',
+              icon: const Icon(Icons.bookmarks_outlined),
+              onPressed: () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const StatusFavoritesPage(),
+                  ),
+                );
+                if (mounted) _refreshPosts();
+              },
+            ),
+            IconButton(
+              onPressed: () => _refreshPosts(firstPage: true),
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+          ],
         ],
       ),
       body: RefreshIndicator(
@@ -528,170 +835,243 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
           await ref.read(statusPostPageProvider.future);
         },
         child: ListView(
+          key: PageStorageKey(
+            widget.publishOnly ? 'status-publish' : 'status-feed',
+          ),
           padding: EdgeInsets.fromLTRB(0, t.spacing.sm, 0, t.spacing.huge),
           children: [
-            AppInfoSectionCard(
-              title: '状态分层',
-              subtitle: '受众仅自己或双向好友，展示与治理分开',
-              leadingIcon: Icons.layers_outlined,
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: const [
-                  _TierChip(label: '好友层', description: '双向好友可见'),
-                  _TierChip(label: '私密层', description: '仅自己可见'),
-                ],
-              ),
-            ),
-            SizedBox(height: t.spacing.md),
-            AppInfoSectionCard(
-              title: '发布状态',
-              subtitle: '仅自己或当前双向好友，按你选择的受众发布',
-              leadingIcon: Icons.publish_rounded,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppTextField(
-                    controller: _titleController,
-                    label: '标题',
-                    hint: '例如：今晚想找个人散步',
-                    maxLength: 40,
-                  ),
-                  SizedBox(height: t.spacing.sm),
-                  AppTextField(
-                    controller: _bodyController,
-                    label: '内容',
-                    hint: '写下一个轻松、自然的状态',
-                    maxLength: 240,
-                    minLines: 3,
-                    maxLines: 5,
-                  ),
-                  SizedBox(height: t.spacing.sm),
-                  AppTextField(
-                    controller: _locationController,
-                    label: '城市（可留空）',
-                    hint: '只写城市，不填写精确地址或联系方式',
-                    maxLength: 60,
-                  ),
-                  SizedBox(height: t.spacing.sm),
-                  Wrap(
-                    spacing: t.spacing.xs,
-                    runSpacing: t.spacing.xs,
-                    children: [
-                      AppChoiceChip(
-                        label: '双向好友',
-                        selected: _audience == 'FRIENDS',
-                        onTap: () => setState(() => _audience = 'FRIENDS'),
-                      ),
-                      AppChoiceChip(
-                        label: '仅自己',
-                        selected: _audience == 'SELF',
-                        onTap: () => setState(() => _audience = 'SELF'),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: t.spacing.sm),
-                  _buildCoverPreview(context),
-                  SizedBox(height: t.spacing.sm),
-                  FilledButton.icon(
-                    onPressed: _submitting ? null : _publish,
-                    icon: _submitting
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send_rounded),
-                    label: Text(_submitting ? '发布中...' : '发布状态'),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: t.spacing.md),
-            AppInfoSectionCard(
-              title: '当前有权读取的好友动态',
-              subtitle: '每页最多20条，明确操作后加载下一页',
-              leadingIcon: Icons.dynamic_feed_rounded,
-              child: postsAsync.when(
-                skipLoadingOnReload: false,
-                skipLoadingOnRefresh: false,
-                loading: () => const AppLoadingSkeleton(lines: 5),
-                error: (e, _) => AppErrorState(
-                  title: '好友动态读取未完成',
-                  description: '网络或当前受众授权尚未完成，请刷新后重试。',
-                  retryLabel: '重新加载当前页',
-                  onRetry: _refreshPosts,
+            if (!UiS3Design.enabled) ...[
+              AppInfoSectionCard(
+                title: '谁能看见',
+                subtitle: '受众仅自己或双向好友，展示与治理分开',
+                leadingIcon: Icons.layers_outlined,
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: const [
+                    _TierChip(label: '好友层', description: '双向好友可见'),
+                    _TierChip(label: '私密层', description: '仅自己可见'),
+                  ],
                 ),
-                data: (page) {
-                  final posts = page.items;
-                  if (posts.isEmpty) {
-                    return Column(
+              ),
+              SizedBox(height: t.spacing.md),
+            ],
+            if (widget.publishOnly || !UiS3Design.enabled)
+              AppInfoSectionCard(
+                title: '发布动态',
+                subtitle: '默认向双向好友发布，评论也仅向双向好友开放',
+                leadingIcon: Icons.publish_rounded,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppTextField(
+                      controller: _titleController,
+                      label: '标题',
+                      hint: '例如：今晚想找个人散步',
+                      maxLength: 40,
+                    ),
+                    SizedBox(height: t.spacing.sm),
+                    AppTextField(
+                      controller: _bodyController,
+                      label: '内容',
+                      hint: '写下一个轻松、自然的状态',
+                      maxLength: 240,
+                      minLines: 3,
+                      maxLines: 5,
+                    ),
+                    SizedBox(height: t.spacing.sm),
+                    AppTextField(
+                      controller: _locationController,
+                      label: '城市（可留空）',
+                      hint: '只写城市，不填写精确地址或联系方式',
+                      maxLength: 60,
+                    ),
+                    SizedBox(height: t.spacing.sm),
+                    Wrap(
+                      spacing: t.spacing.xs,
+                      runSpacing: t.spacing.xs,
                       children: [
-                        AppEmptyState(
-                          title: '当前没有有权读取的动态',
-                          description: '仅显示本人或当前好友明确分享的内容；空页不代表可查看陌生人。',
-                          actionLabel: '返回首页',
-                          onAction: () => context.go(AppRouteNames.home),
+                        AppChoiceChip(
+                          label: '双向好友',
+                          selected: _audience == 'FRIENDS',
+                          onTap: () => setState(() => _audience = 'FRIENDS'),
                         ),
-                        if (pageCursor != null)
-                          OutlinedButton(
-                            key: const Key('community-first-page'),
-                            onPressed: () => _refreshPosts(firstPage: true),
-                            child: const Text('返回社区首屏'),
+                        AppChoiceChip(
+                          label: '仅自己',
+                          selected: _audience == 'SELF',
+                          onTap: () => setState(() {
+                            _audience = 'SELF';
+                            if (_commentPolicy != 'OFF') _commentPolicy = null;
+                          }),
+                        ),
+                        AppChoiceChip(
+                          label: '登录用户',
+                          selected: _audience == 'PUBLIC_AUTHENTICATED',
+                          onTap: () => setState(
+                            () => _audience = 'PUBLIC_AUTHENTICATED',
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: t.spacing.sm),
+                    DropdownButton<String>(
+                      value: _commentPolicy ?? 'DEFAULT',
+                      isExpanded: true,
+                      items: [
+                        DropdownMenuItem(
+                          value: 'DEFAULT',
+                          child: Text(
+                            _audience == 'SELF' ? '默认关闭评论' : '默认仅双向好友可评论',
+                          ),
+                        ),
+                        for (final value in [
+                          'OFF',
+                          if (_audience != 'SELF') ...[
+                            'FRIENDS_ONLY',
+                            'ALL_ELIGIBLE',
+                          ],
+                        ])
+                          DropdownMenuItem(
+                            value: value,
+                            child: Text(statusCommentPolicyLabel(value)),
                           ),
                       ],
-                    );
-                  }
-
-                  return Column(
-                    children: [
-                      for (final post in posts)
-                        Padding(
-                          padding: EdgeInsets.only(bottom: t.spacing.sm),
-                          child: StatusPostCard(
-                            post: post,
-                            onTapAuthor: () => _openAuthor(post),
-                            onContinueUnderstand: () => _openAuthor(post),
-                            onViewProfile: () => _openAuthor(post),
-                            onSaveForLater: () => _savePostForLater(post),
-                            onLowPressureChat: () =>
-                                _openLowPressureChatPath(post),
-                            onLikeToggle: () => _toggleLike(post),
-                            onReport: post.canDelete
-                                ? null
-                                : () => _reportPost(post),
-                            onChangeAudience: post.canDelete
-                                ? () => _changeAudience(post)
-                                : null,
-                            onDelete: post.canDelete
-                                ? () => _deletePost(post)
-                                : null,
-                          ),
-                        ),
-                      Wrap(
-                        spacing: 8,
+                      onChanged: _submitting
+                          ? null
+                          : (value) => setState(
+                              () => _commentPolicy = value == 'DEFAULT'
+                                  ? null
+                                  : value,
+                            ),
+                    ),
+                    _buildCoverPreview(context),
+                    SizedBox(height: t.spacing.sm),
+                    FilledButton.icon(
+                      onPressed: _submitting ? null : _publish,
+                      icon: _submitting
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.send_rounded),
+                      label: Text(_submitting ? '发布中...' : '发布状态'),
+                    ),
+                    TextButton(
+                      onPressed: _submitting
+                          ? null
+                          : () => _publish(checkOnly: true),
+                      child: const Text('核对上次发布'),
+                    ),
+                  ],
+                ),
+              ),
+            SizedBox(height: t.spacing.md),
+            if (!widget.publishOnly)
+              AppInfoSectionCard(
+                title: '近期动态',
+                subtitle: '显示你有权限阅读的作品',
+                leadingIcon: Icons.dynamic_feed_rounded,
+                child: postsAsync.when(
+                  skipLoadingOnReload: false,
+                  skipLoadingOnRefresh: false,
+                  loading: () => const AppLoadingSkeleton(lines: 5),
+                  error: (e, _) => AppErrorState(
+                    title: _feedUnavailable ? '当前动态已不可用' : '好友动态读取未完成',
+                    description: _feedUnavailable
+                        ? '旧内容已清除，请读取当前有权动态。'
+                        : '网络或当前受众授权尚未完成，请刷新后重试。',
+                    retryLabel: _feedUnavailable ? '读取当前动态' : '重新加载当前页',
+                    onRetry: _refreshPosts,
+                  ),
+                  data: (page) {
+                    if (_feedUnavailable) {
+                      return AppEmptyState(
+                        title: '当前动态已不可用',
+                        description: '已清除旧内容，请读取当前有权动态。',
+                        actionLabel: '读取当前动态',
+                        onAction: () => _refreshPosts(firstPage: true),
+                      );
+                    }
+                    final posts = page.items;
+                    if (posts.isEmpty) {
+                      return Column(
                         children: [
+                          AppEmptyState(
+                            title: '当前没有有权读取的动态',
+                            description: '仅显示本人或当前好友明确分享的内容；空页不代表可查看陌生人。',
+                            actionLabel: '返回首页',
+                            onAction: () => context.go(AppRouteNames.home),
+                          ),
                           if (pageCursor != null)
                             OutlinedButton(
                               key: const Key('community-first-page'),
                               onPressed: () => _refreshPosts(firstPage: true),
                               child: const Text('返回社区首屏'),
                             ),
-                          if (page.hasMore && page.nextCursor != null)
-                            OutlinedButton(
-                              key: const Key('community-next-page'),
-                              onPressed: () => ref
-                                  .read(statusPageCursorProvider.notifier)
-                                  .nextPage(page.nextCursor!),
-                              child: const Text('加载下一页（替换当前页）'),
-                            ),
                         ],
-                      ),
-                    ],
-                  );
-                },
+                      );
+                    }
+
+                    return Column(
+                      children: [
+                        for (final post in posts)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: t.spacing.sm),
+                            child: StatusPostCard(
+                              post: post,
+                              onOpenDetail: UiS3Design.enabled
+                                  ? () => _openPostDetail(post)
+                                  : null,
+                              onTapAuthor: () => _openAuthor(post),
+                              onContinueUnderstand: () => _openAuthor(post),
+                              onViewProfile: () => _openAuthor(post),
+                              onSaveForLater: () => _savePostForLater(post),
+                              onLowPressureChat: () =>
+                                  _openLowPressureChatPath(post),
+                              onLikeToggle: () => _toggleLike(post),
+                              onReport: post.canDelete
+                                  ? null
+                                  : () => _reportPost(post),
+                              onChangeAudience: post.canDelete
+                                  ? () => _changeAudience(post)
+                                  : null,
+                              onRequestDataDeletion: post.canDelete
+                                  ? () => openObjectDataRights(
+                                      context,
+                                      'work',
+                                      post.id.toString(),
+                                    )
+                                  : null,
+                              onDelete: post.canDelete
+                                  ? () => _deletePost(post)
+                                  : null,
+                            ),
+                          ),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            if (pageCursor != null)
+                              OutlinedButton(
+                                key: const Key('community-first-page'),
+                                onPressed: () => _refreshPosts(firstPage: true),
+                                child: const Text('返回社区首屏'),
+                              ),
+                            if (page.hasMore && page.nextCursor != null)
+                              OutlinedButton(
+                                key: const Key('community-next-page'),
+                                onPressed: () => ref
+                                    .read(statusPageCursorProvider.notifier)
+                                    .nextPage(page.nextCursor!),
+                                child: const Text('加载下一页（替换当前页）'),
+                              ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
-            ),
           ],
         ),
       ),

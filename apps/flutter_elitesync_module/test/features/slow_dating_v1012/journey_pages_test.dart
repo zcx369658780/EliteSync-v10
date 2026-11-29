@@ -8,6 +8,7 @@ import 'package:flutter_elitesync_module/features/relationships_v1011/relationsh
 import 'package:flutter_elitesync_module/features/slow_dating_v1012/slow_dating_journey_page.dart';
 import 'package:flutter_elitesync_module/features/slow_dating_v1012/formal_relationship_page.dart';
 import 'package:flutter_elitesync_module/features/slow_dating_v1012/relationship_privacy_page.dart';
+import 'package:flutter_elitesync_module/features/me/presentation/pages/me_purpose_pages.dart';
 import 'package:flutter_elitesync_module/shared/enums/auth_status.dart';
 import 'package:flutter_elitesync_module/shared/models/user_summary.dart';
 import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
@@ -20,7 +21,7 @@ SessionState session(int id) => SessionState(
 
 class TestSession extends SessionNotifier {
   @override
-  Future<SessionState> build() async => session(1);
+  SessionState build() => session(1);
   void change(int id) => state = AsyncData(session(id));
 }
 
@@ -86,6 +87,65 @@ Future<void> mount(
 }
 
 void main() {
+  testWidgets(
+    'unknown participation write requires a fresh authorized read before another command',
+    (tester) async {
+      var writes = 0;
+      var reads = 0;
+      await mount(
+        tester,
+        const SlowDatingJourneyPage(),
+        FakeApi((method, path, body) async {
+          if (method == 'PUT') {
+            writes++;
+            throw const RelationshipFailure('timeout');
+          }
+          reads++;
+          return journey();
+        }),
+      );
+      await tester.tap(find.text('保存草稿'));
+      await tester.pumpAndSettle();
+      expect(writes, 1);
+      expect(find.byKey(const ValueKey('participation-opt_in')), findsNothing);
+      await tester.tap(find.byTooltip('刷新'));
+      await tester.pumpAndSettle();
+      expect(reads, 2);
+      expect(writes, 1);
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.byKey(const ValueKey('participation-opt_in')),
+            )
+            .onPressed,
+        isNotNull,
+      );
+    },
+  );
+  testWidgets('retryable failed round does not imply recovery has started', (
+    tester,
+  ) async {
+    await mount(
+      tester,
+      const SlowDatingJourneyPage(),
+      FakeApi(
+        (method, path, body) async =>
+            journey()..['round'] = {'state': 'failed', 'retry_eligible': true},
+      ),
+    );
+    expect(find.text('本轮暂未完成，请稍后刷新'), findsOneWidget);
+    expect(find.textContaining('正在恢复'), findsNothing);
+  });
+  testWidgets('Readiness detail keeps its own title when opened under Me', (
+    tester,
+  ) async {
+    await mount(
+      tester,
+      const ReadinessPurposePage(),
+      FakeApi((method, path, body) async => journey()),
+    );
+    expect(find.widgetWithText(AppBar, '每周慢约'), findsOneWidget);
+  });
   testWidgets(
     'resume saves own value and blank clears without changing audience',
     (tester) async {
@@ -184,7 +244,7 @@ void main() {
             },
         ),
       );
-      expect(find.text('准备提示：已完成当前必要准备，可自行决定是否参与'), findsOneWidget);
+      expect(find.text('准备提示：准备已完成'), findsOneWidget);
       expect(find.text('尚缺必要问卷答案：0'), findsOneWidget);
       expect(
         tester
@@ -194,7 +254,7 @@ void main() {
             .onPressed,
         isNotNull,
       );
-      expect(find.textContaining('Showcase仅作信息展示'), findsOneWidget);
+      expect(find.textContaining('Showcase仅作信息展示'), findsNothing);
     },
   );
 
@@ -222,8 +282,8 @@ void main() {
       await tester.tap(find.text('保存草稿'));
       await tester.pumpAndSettle();
       expect(sent, {'action': 'draft', 'revision': 7, 'intent': '先了解彼此'});
-      expect(find.textContaining('本轮暂无候选'), findsOneWidget);
-      expect(find.textContaining('运营审核不等于实人核验'), findsOneWidget);
+      expect(find.textContaining('本轮暂无匹配'), findsOneWidget);
+      expect(find.textContaining('运营审核不等于实人核验'), findsNothing);
     },
   );
 
@@ -246,6 +306,7 @@ void main() {
               'revision': 4,
               'state': 'PENDING',
               'decision_available': true,
+              'accept_available': true,
               'withdraw_available': true,
               'peer_id': 2,
               'showcase': {'public_id': 'ES-2'},
@@ -262,11 +323,14 @@ void main() {
       await tester.ensureVisible(find.byKey(const ValueKey('proposal-accept')));
       await tester.tap(find.byKey(const ValueKey('proposal-accept')));
       await tester.pumpAndSettle();
+      expect(sent, isNull);
+      await tester.tap(find.text('确认'));
+      await tester.pumpAndSettle();
       expect(decisionPath, '/journey/proposals/22/decision');
       expect(sent?['action'], 'accept');
       expect(sent?['revision'], 4);
       expect(sent?['idempotency_key'], isA<String>());
-      expect(find.text('分别申请连接（CN）与消息同意（MC）'), findsNothing);
+      expect(find.text('连接与消息许可'), findsNothing);
     },
   );
 
@@ -288,9 +352,74 @@ void main() {
         ),
       );
       expect(find.byKey(const ValueKey('proposal-accept')), findsNothing);
-      expect(find.text('分别申请连接（CN）与消息同意（MC）'), findsNothing);
+      expect(find.text('连接与消息许可'), findsNothing);
     },
   );
+
+  testWidgets(
+    'lost proposal response is queried before an explicit same-key retry',
+    (tester) async {
+      final writes = <Map<String, dynamic>>[];
+      String? readKey;
+      final proposal = {
+        'id': '11111111-1111-4111-8111-111111111111',
+        'revision': 4,
+        'state': 'PENDING',
+        'accept_available': true,
+      };
+      await mount(
+        tester,
+        const SlowDatingJourneyPage(),
+        FakeApi((method, path, body) async {
+          if (method == 'POST') {
+            writes.add(Map.of(body!));
+            if (writes.length == 1) {
+              throw const RelationshipFailure(
+                'synthetic lost response',
+                statusCode: 503,
+              );
+            }
+          }
+          if (path.contains('/decision-result?')) {
+            readKey = Uri.parse(path).queryParameters['idempotency_key'];
+            return {'command_status': 'NOT_APPLIED'};
+          }
+          return journey(proposal: proposal);
+        }),
+      );
+      final accept = find.byKey(const ValueKey('proposal-accept'));
+      await tester.ensureVisible(accept);
+      await tester.tap(accept);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确认'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('重试原回应'), findsOneWidget);
+      expect(writes, hasLength(1));
+      expect(readKey, writes.single['idempotency_key']);
+      await tester.tap(find.text('确认'));
+      await tester.pumpAndSettle();
+      expect(writes, hasLength(2));
+      expect(writes.last, writes.first);
+    },
+  );
+
+  testWidgets('a task locator cannot open a replacement proposal', (tester) async {
+    await mount(
+      tester,
+      const SlowDatingJourneyPage(expectedProposalId: 'old-proposal'),
+      FakeApi((_, _, _) async => journey(proposal: {
+        'id': 'different-current-proposal',
+        'revision': 1,
+        'state': 'PENDING',
+        'accept_available': true,
+        'showcase': {'display_name': 'UNRELATED_PROPOSAL'},
+      })),
+    );
+    expect(find.text('这项提案已不在当前待办。'), findsOneWidget);
+    expect(find.textContaining('UNRELATED_PROPOSAL'), findsNothing);
+    expect(find.byKey(const ValueKey('proposal-accept')), findsNothing);
+  });
 
   testWidgets('late old account journey response and intent are discarded', (
     tester,
@@ -400,6 +529,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('曾授权的履历'), findsNothing);
       expect(find.textContaining('分享授权已撤回'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'completed consumer waits for reveal without exposing a candidate',
+    (tester) async {
+      final response = journey(state: 'ACTIVE');
+      response['round'] = {
+        'state': 'scheduled',
+        'next_action_code': 'wait_for_reveal',
+      };
+      await mount(
+        tester,
+        const SlowDatingJourneyPage(),
+        FakeApi((method, path, body) async => response),
+      );
+      await tester.scrollUntilVisible(
+        find.text('当前轮次：结果已生成，等待揭晓'),
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('当前轮次：结果已生成，等待揭晓'), findsOneWidget);
+      expect(find.text('接受候选'), findsNothing);
     },
   );
 }

@@ -1,3 +1,17 @@
+import 'dart:async';
+import 'package:dio/dio.dart';
+import 'package:go_router/go_router.dart';
+import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
+import 'package:flutter_elitesync_module/core/network/api_client.dart';
+import 'package:flutter_elitesync_module/core/network/network_result.dart';
+import 'package:flutter_elitesync_module/core/telemetry/app_telemetry_service.dart';
+import 'package:flutter_elitesync_module/core/telemetry/frontend_telemetry.dart';
+import 'package:flutter_elitesync_module/features/rtc/data/datasource/rtc_remote_data_source.dart';
+import 'package:flutter_elitesync_module/features/rtc/domain/entities/rtc_session_entity.dart';
+import 'package:flutter_elitesync_module/features/rtc/domain/services/rtc_permission_service.dart';
+import 'package:flutter_elitesync_module/features/rtc/presentation/providers/rtc_providers.dart';
+import 'package:flutter_elitesync_module/shared/enums/auth_status.dart';
+import 'package:flutter_elitesync_module/shared/models/user_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +37,7 @@ import 'package:flutter_elitesync_module/features/connection/domain/product_conn
 import 'package:flutter_elitesync_module/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/widgets/message_input_bar.dart';
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
+import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
 
 final _syntheticAuthorizedConversationAccess =
     ProductConversationAccessAdapter.resolve(
@@ -66,12 +81,14 @@ class FakeLocalStorageService extends LocalStorageService {
 }
 
 class FakeChatRepository implements ChatRepository {
+  Completer<List<MessageEntity>>? pendingMessages;
   int sendMessageCount = 0;
   String? lastSentText;
   List<int>? lastAttachmentIds;
   List<MessageEntity> messages = const [];
   bool failMessages = false;
   bool failSend = false;
+  String? echoedClientIdOverride;
   Object? nextSendFailure;
   final List<String?> sentClientMessageIds = <String?>[];
 
@@ -92,6 +109,7 @@ class FakeChatRepository implements ChatRepository {
 
   @override
   Future<List<MessageEntity>> getMessages(String conversationId) async {
+    if (pendingMessages != null) return pendingMessages!.future;
     if (failMessages) throw Exception('network unavailable');
     return messages;
   }
@@ -118,7 +136,7 @@ class FakeChatRepository implements ChatRepository {
     return SendMessageResult(
       serverMessageId: 1,
       conversationId: 1,
-      clientMessageId: clientMessageId,
+      clientMessageId: echoedClientIdOverride ?? clientMessageId,
       idempotentReplay: false,
       message: MessageEntity(
         id: '1',
@@ -224,6 +242,118 @@ Widget _chatMediaApp({
   );
 }
 
+class _CallSession extends SessionNotifier {
+  @override
+  SessionState build() => const SessionState(
+    status: AuthStatus.authenticated,
+    user: UserSummary(id: 1, phone: 'fictional'),
+    accessToken: 'fictional-call-session',
+  );
+}
+
+class _CallPermissions implements RtcPermissionService {
+  _CallPermissions({this.failCheck = false, this.granted = true});
+  bool failCheck;
+  bool granted;
+  @override
+  Future<bool> hasVoiceCallPermission() async {
+    if (failCheck) {
+      failCheck = false;
+      throw StateError('fictional permission check unavailable');
+    }
+    return granted;
+  }
+  @override
+  Future<bool> hasCameraPermission() async => true;
+  @override
+  Future<bool> ensureCameraPermission() async => true;
+  @override
+  Future<bool> ensureVoiceCallPermission() async => true;
+  @override
+  Future<bool> openSettings() async => true;
+}
+
+class _CallSource extends RtcRemoteDataSource {
+  _CallSource({this.alwaysDenied = false, this.failFirst = true})
+      : super(apiClient: ApiClient(dio: Dio()));
+  final bool alwaysDenied;
+  final bool failFirst;
+  final modes = <String>[];
+  @override
+  Future<RtcSessionEntity> createCall({
+    required int peerUserId,
+    String mode = 'voice',
+  }) async {
+    modes.add(mode);
+    if (alwaysDenied || (failFirst && modes.length == 1)) {
+      throw StateError('fictional permission error');
+    }
+    return RtcSessionEntity.fromJson({
+      'id': 17,
+      'mode': mode,
+      'status': 'calling',
+      'is_terminal': false,
+      'is_initiator': true,
+    });
+  }
+}
+
+class _CallTelemetry extends AppTelemetryService {
+  _CallTelemetry()
+      : super(apiClient: ApiClient(dio: Dio()), appVersionProvider: () async => 'test');
+  @override
+  Future<NetworkResult<Map<String, dynamic>>> postEvent(
+    String path, {
+    required String sourcePage,
+    Object? body,
+  }) async => const NetworkSuccess({});
+}
+
+Widget _callChatApp(
+  _CallSource source,
+  List<String> permissionVisits, {
+  RtcPermissionService? permissions,
+  FakeChatRepository? repository,
+}) {
+  final router = GoRouter(routes: [
+    GoRoute(
+      path: '/',
+      builder: (_, _) => ChatRoomPage(
+        routeState: ChatRouteState.legacyPeer(peerUserId: 2, title: '虚构通话用户'),
+      ),
+    ),
+    GoRoute(
+      path: AppRouteNames.rtcPermission,
+      builder: (context, state) {
+        permissionVisits.add(state.uri.path);
+        return Scaffold(body: TextButton(
+          onPressed: () => context.pop(true),
+          child: const Text('测试确认权限'),
+        ));
+      },
+    ),
+    GoRoute(
+      path: '${AppRouteNames.rtcCall}/:callId',
+      builder: (_, _) => const Scaffold(body: Text('fake-call-room')),
+    ),
+  ]);
+  addTearDown(router.dispose);
+  return ProviderScope(
+    overrides: [
+      conversationAccessProvider.overrideWithBuild((ref, notifier) =>
+        _syntheticAuthorizedConversationAccess,
+      ),
+      sessionProvider.overrideWith(_CallSession.new),
+      localStorageProvider.overrideWithValue(FakeLocalStorageService()),
+      chatRepositoryProvider.overrideWithValue(repository ?? FakeChatRepository()),
+      rtcRemoteDataSourceProvider.overrideWithValue(source),
+      rtcPermissionServiceProvider.overrideWithValue(permissions ?? _CallPermissions()),
+      frontendTelemetryProvider.overrideWithValue(FrontendTelemetry(telemetry: _CallTelemetry())),
+    ],
+    child: MaterialApp.router(theme: AppTheme.light, routerConfig: router),
+  );
+}
+
 Widget _basicChatApp(FakeChatRepository repository) => ProviderScope(
   overrides: [
     conversationAccessProvider.overrideWithBuild((ref, notifier) =>
@@ -277,7 +407,163 @@ Future<void> _confirmManualSend(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+const _productionScope = bool.fromEnvironment('ELITESYNC_V2_PRODUCTION_RELEASE');
+
 void main() {
+  testWidgets(
+    'Production legacy chat exposes messaging without RTC controls',
+    (tester) async {
+      final source = _CallSource();
+      final permissionVisits = <String>[];
+      await tester.pumpWidget(_callChatApp(source, permissionVisits));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('语音通话'), findsNothing);
+      expect(find.byTooltip('视频通话'), findsNothing);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(source.modes, isEmpty);
+      expect(permissionVisits, isEmpty);
+    },
+    skip: !_productionScope,
+  );
+  testWidgets(
+    'permission return waits for the same foreground authorization read',
+    (tester) async {
+      final source = _CallSource(failFirst: false);
+      final permissions = _CallPermissions(granted: false);
+      final repository = FakeChatRepository();
+      await tester.pumpWidget(
+        _callChatApp(
+          source,
+          [],
+          permissions: permissions,
+          repository: repository,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('视频通话'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('现在视频'));
+      await tester.pumpAndSettle();
+      expect(source.modes, isEmpty);
+      repository.pendingMessages = Completer<List<MessageEntity>>();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      permissions.granted = true;
+      await tester.tap(find.text('测试确认权限'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(source.modes, isEmpty);
+      repository.pendingMessages!.complete(const []);
+      await tester.pumpAndSettle();
+      expect(source.modes, ['video']);
+      expect(find.text('fake-call-room'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('Home during permission return cancels the pending call intent', (
+    tester,
+  ) async {
+    final source = _CallSource(failFirst: false);
+    final permissions = _CallPermissions(granted: false);
+    final repository = FakeChatRepository();
+    await tester.pumpWidget(
+      _callChatApp(
+        source,
+        [],
+        permissions: permissions,
+        repository: repository,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('视频通话'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('现在视频'));
+    await tester.pumpAndSettle();
+    repository.pendingMessages = Completer<List<MessageEntity>>();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    permissions.granted = true;
+    await tester.tap(find.text('测试确认权限'));
+    await tester.pump();
+    repository.pendingMessages!.complete(const []);
+    await tester.pumpAndSettle();
+    expect(source.modes, isEmpty);
+    expect(find.text('fake-call-room'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+  testWidgets('video permission retry preserves video without a second invitation confirmation', (tester) async {
+    final source = _CallSource();
+    final permissionVisits = <String>[];
+    await tester.pumpWidget(_callChatApp(source, permissionVisits));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('视频通话'));
+    await tester.pumpAndSettle();
+    expect(find.text('视频前先确认节奏'), findsOneWidget);
+    await tester.tap(find.text('现在视频'));
+    await tester.pumpAndSettle();
+    expect(source.modes, ['video']);
+    await tester.tap(find.text('测试确认权限'));
+    await tester.pumpAndSettle();
+    expect(source.modes, ['video', 'video']);
+    expect(permissionVisits, [AppRouteNames.rtcPermission]);
+    expect(find.text('fake-call-room'), findsOneWidget);
+    expect(find.text('语音前先确认节奏'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('repeated permission failure stops once and makes call controls usable again', (tester) async {
+    final source = _CallSource(alwaysDenied: true);
+    final permissionVisits = <String>[];
+    await tester.pumpWidget(_callChatApp(source, permissionVisits));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('视频通话'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('现在视频'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('测试确认权限'));
+    await tester.pumpAndSettle();
+    expect(source.modes, ['video', 'video']);
+    expect(permissionVisits, [AppRouteNames.rtcPermission]);
+    expect(find.text('暂时无法开始视频通话，请稍后重试'), findsOneWidget);
+    expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.videocam_outlined)).onPressed, isNotNull);
+    expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.call_outlined)).onPressed, isNotNull);
+    await tester.tap(find.byTooltip('视频通话'));
+    await tester.pumpAndSettle();
+    expect(find.text('视频前先确认节奏'), findsOneWidget);
+    await tester.tap(find.text('继续文字'));
+    await tester.pumpAndSettle();
+    expect(source.modes, ['video', 'video']);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('permission check exception reports failure and releases call controls', (tester) async {
+    final source = _CallSource();
+    await tester.pumpWidget(_callChatApp(source, [], permissions: _CallPermissions(failCheck: true)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('视频通话'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('现在视频'));
+    await tester.pumpAndSettle();
+    expect(find.text('暂时无法开始视频通话，请稍后重试'), findsOneWidget);
+    expect(source.modes, isEmpty);
+    expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.videocam_outlined)).onPressed, isNotNull);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byTooltip('视频通话'));
+    await tester.pumpAndSettle();
+    expect(find.text('视频前先确认节奏'), findsOneWidget);
+    await tester.tap(find.text('继续文字'));
+    await tester.pumpAndSettle();
+    expect(source.modes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   test('ChatSendAttempt creates canonical UUID-v4 and immutable payload', () {
     final attempt = ChatSendAttempt.create(
       peerUserId: 2,
@@ -324,6 +610,20 @@ void main() {
     );
   });
 
+  testWidgets('mismatched acknowledgement stays unknown and retains logical key', (tester) async {
+    final repository = FakeChatRepository()..echoedClientIdOverride = 'unrelated-response';
+    await tester.pumpWidget(_basicChatApp(repository));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'same synthetic payload');
+    await _confirmManualSend(tester);
+    expect(tester.widget<TextField>(find.byType(TextField)).controller?.text, 'same synthetic payload');
+    expect(find.textContaining('发送结果尚未确认'), findsOneWidget);
+    repository.echoedClientIdOverride = null;
+    await _confirmManualSend(tester);
+    expect(repository.sentClientMessageIds, hasLength(2));
+    expect(repository.sentClientMessageIds[1], repository.sentClientMessageIds[0]);
+  });
+
   testWidgets('unchanged explicit retry reuses the exact client key', (
     tester,
   ) async {
@@ -335,9 +635,15 @@ void main() {
     await tester.enterText(find.byType(TextField), 'same payload');
     await _confirmManualSend(tester);
     await tester.pumpAndSettle();
-    await _confirmManualSend(tester);
+    expect(find.text('这条消息尚未确认发送，输入已保留。'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('这条消息尚未确认发送，输入已保留。'), findsOneWidget);
+    await tester.tap(find.text('重试发送'));
     await tester.pumpAndSettle();
 
+    expect(find.text('重试发送'), findsNothing);
+    expect(find.text('这条消息尚未确认发送，输入已保留。'), findsNothing);
     expect(repository.sentClientMessageIds, hasLength(2));
     expect(
       repository.sentClientMessageIds[1],
@@ -354,7 +660,11 @@ void main() {
     await tester.enterText(find.byType(TextField), 'first payload');
     await _confirmManualSend(tester);
     await tester.pumpAndSettle();
+    expect(find.text('重试发送'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'changed payload');
+    await tester.pump();
+    expect(find.text('重试发送'), findsNothing);
+    expect(find.text('输入已修改，可发送为新消息。'), findsOneWidget);
     await _confirmManualSend(tester);
     await tester.pumpAndSettle();
 
@@ -847,7 +1157,7 @@ void main() {
         ),
         findsNothing,
       );
-      expect(find.text('发送失败，已恢复输入框，请稍后重试'), findsOneWidget);
+      expect(find.text('发送结果尚未确认；输入已保留，重试会使用同一个消息编号'), findsOneWidget);
       expect(find.textContaining('raw send failure detail'), findsNothing);
       expect(find.textContaining('发送成功'), findsNothing);
       expect(storage.storedString(draftKey), 'OLD PRIVATE DRAFT');

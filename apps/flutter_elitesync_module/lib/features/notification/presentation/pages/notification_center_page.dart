@@ -1,4 +1,8 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
+import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_elitesync_module/features/notification/data/datasource/notification_remote_data_source.dart';
+import 'notification_preferences_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
@@ -29,8 +33,128 @@ class NotificationCenterPage extends ConsumerStatefulWidget {
       _NotificationCenterPageState();
 }
 
-class _NotificationCenterPageState
-    extends ConsumerState<NotificationCenterPage> {
+class _NotificationCenterPageState extends ConsumerState<NotificationCenterPage>
+    with WidgetsBindingObserver {
+  List<NotificationItemEntity>? _firstPage;
+  List<NotificationItemEntity> _olderItems = [];
+  int _historyGeneration = 0;
+  int? _nextBeforeId;
+  bool _hasOlder = false;
+  bool _loadingOlder = false;
+  String? _olderError;
+  String _channel = 'current';
+
+  FutureProvider<List<NotificationItemEntity>> get _activeList =>
+      _channel == 'current'
+      ? notificationListProvider
+      : notificationChannelProvider(_channel);
+
+  void _resetHistory() {
+    _historyGeneration++;
+    _firstPage = null;
+    _olderItems = [];
+    _nextBeforeId = null;
+    _hasOlder = false;
+    _loadingOlder = false;
+    _olderError = null;
+  }
+
+  List<NotificationItemEntity> _mergeItems(
+    List<NotificationItemEntity> older,
+    List<NotificationItemEntity> newer,
+  ) {
+    final byId = {
+      for (final item in [...older, ...newer]) item.id: item,
+    };
+    return byId.values.toList()..sort((a, b) => b.id.compareTo(a.id));
+  }
+
+  void _adoptFirstPage(List<NotificationItemEntity> items) {
+    if (identical(items, _firstPage)) return;
+    _resetHistory();
+    _firstPage = items;
+    _nextBeforeId = items is NotificationPage
+        ? items.nextBeforeId
+        : items.isEmpty
+        ? null
+        : items.map((item) => item.id).reduce((a, b) => a < b ? a : b);
+    _hasOlder =
+        (items is NotificationPage ? items.hasMore : items.length >= 50) &&
+        (_nextBeforeId ?? 0) > 0;
+  }
+
+  Future<void> _loadOlder() async {
+    final before = _nextBeforeId;
+    if (_loadingOlder || !_hasOlder || before == null || _firstPage == null) {
+      return;
+    }
+    final generation = _historyGeneration;
+    final firstPage = _firstPage;
+    final channel = _channel;
+    final identity = ref.read(sessionProvider).asData?.value.accessToken;
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    bool current() =>
+        generation == _historyGeneration &&
+        identical(firstPage, _firstPage) &&
+        _currentControlledIntent(identity, epoch);
+    if (!current()) return;
+    setState(() {
+      _loadingOlder = true;
+      _olderError = null;
+    });
+    try {
+      final source = ref.read(notificationRemoteDataSourceProvider);
+      final page = channel == 'current'
+          ? await source.fetchOlderNotifications(before)
+          : await source.fetchChannel(channel, beforeId: before);
+      if (!current()) return;
+      final older = page
+          .where((item) => item.id > 0 && item.id < before)
+          .toList();
+      var nextBefore = page.nextBeforeId;
+      if (nextBefore == null && older.isNotEmpty) {
+        nextBefore = older
+            .map((item) => item.id)
+            .reduce((a, b) => a < b ? a : b);
+      }
+      setState(() {
+        _olderItems = _mergeItems(_olderItems, older);
+        _nextBeforeId = nextBefore;
+        _hasOlder =
+            page.hasMore &&
+            nextBefore != null &&
+            nextBefore > 0 &&
+            nextBefore < before;
+      });
+    } catch (_) {
+      if (current()) setState(() => _olderError = '较早通知加载失败，已读取的通知仍保留。');
+    } finally {
+      if (current()) setState(() => _loadingOlder = false);
+    }
+  }
+
+  List<Widget> _historyControls() => [
+    if (_olderError != null)
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(_olderError!),
+      ),
+    if (_hasOlder)
+      TextButton(
+        key: const ValueKey('notification-load-more'),
+        onPressed: _loadingOlder ? null : _loadOlder,
+        child: Text(
+          _loadingOlder
+              ? '正在加载较早通知…'
+              : _olderError == null
+              ? '加载更早通知'
+              : '重试加载更早通知',
+        ),
+      )
+    else if (_olderItems.isNotEmpty)
+      const Padding(padding: EdgeInsets.all(8), child: Text('已显示全部通知')),
+  ];
+
   int _intRouteArg(String key, NotificationItemEntity item) {
     final value = item.routeArgs[key];
     if (value is int) return value;
@@ -44,27 +168,54 @@ class _NotificationCenterPageState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    ref.invalidate(notificationListProvider);
+    ref.invalidate(notificationUnreadCountProvider);
     ref
         .read(frontendTelemetryProvider)
         .notificationCenterOpened(sourcePage: 'notification_center');
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) _refresh();
+  }
+
   Future<void> _refresh() async {
-    ref.invalidate(notificationListProvider);
+    setState(_resetHistory);
+    final active = _activeList;
+    ref.invalidate(active);
     ref.invalidate(notificationUnreadCountProvider);
-    await ref.read(notificationListProvider.future);
+    try {
+      await ref.read(active.future);
+    } catch (_) {
+      // The provider keeps the failed read visible until the user retries.
+    }
   }
 
   Future<void> _markAllRead() async {
+    final identity = ref.read(sessionProvider).asData?.value.accessToken;
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    if (!_currentControlledIntent(identity, epoch)) return;
     final unread = ref.read(notificationUnreadCountProvider).asData?.value;
     try {
       await ref.read(notificationRemoteDataSourceProvider).markAllRead();
     } catch (_) {
-      if (mounted) {
-        AppFeedback.showInfo(context, '操作未完成，请稍后重试');
+      if (_currentControlledIntent(identity, epoch)) {
+        await _refresh();
+        if (mounted && _currentControlledIntent(identity, epoch)) {
+          AppFeedback.showInfo(context, '批量已读结果尚未确认，请核对当前通知');
+        }
       }
       return;
     }
+    if (!_currentControlledIntent(identity, epoch)) return;
     ref
         .read(frontendTelemetryProvider)
         .notificationAllRead(
@@ -72,6 +223,7 @@ class _NotificationCenterPageState
           unreadCount: unread,
         );
     ref.invalidate(notificationListProvider);
+    ref.invalidate(notificationChannelProvider);
     ref.invalidate(notificationUnreadCountProvider);
     if (!mounted) return;
     AppFeedback.showInfo(context, '已全部标记为已读');
@@ -79,14 +231,26 @@ class _NotificationCenterPageState
 
   Future<bool> _markRead(NotificationItemEntity item) async {
     if (item.isRead) return true;
+    final identity = ref.read(sessionProvider).asData?.value.accessToken;
+    final epoch = ref.read(relationshipAuthorityEpochProvider);
+    if (!_currentControlledIntent(identity, epoch)) return false;
+    final source = ref.read(notificationRemoteDataSourceProvider);
     try {
-      await ref.read(notificationRemoteDataSourceProvider).markRead(item.id);
+      await source.markRead(item.id);
     } catch (_) {
-      if (mounted) {
-        AppFeedback.showInfo(context, '操作未完成，请稍后重试');
+      if (!_currentControlledIntent(identity, epoch)) return false;
+      try {
+        final latest = await source.fetchNotification(item.id);
+        if (!_currentControlledIntent(identity, epoch)) return false;
+        if (!latest.isRead) throw StateError('Read status not applied');
+      } catch (_) {
+        if (mounted && _currentControlledIntent(identity, epoch)) {
+          AppFeedback.showInfo(context, '已读结果尚未确认，请刷新通知');
+        }
+        return false;
       }
-      return false;
     }
+    if (!_currentControlledIntent(identity, epoch)) return false;
     ref
         .read(frontendTelemetryProvider)
         .notificationItemOpened(
@@ -94,6 +258,7 @@ class _NotificationCenterPageState
           kind: item.kind,
         );
     ref.invalidate(notificationListProvider);
+    ref.invalidate(notificationChannelProvider);
     ref.invalidate(notificationUnreadCountProvider);
     return true;
   }
@@ -111,7 +276,7 @@ class _NotificationCenterPageState
         return id;
       }
     }
-    if (item.kind == 'status_comment') {
+    if (item.kind == 'status_comment' || item.kind == 'status_like') {
       final id = int.tryParse(item.payload['status_post_id']?.toString() ?? '');
       if (id != null && id > 0) return '$id';
     }
@@ -149,18 +314,39 @@ class _NotificationCenterPageState
         'safety_case' => '/safety/own/${Uri.encodeComponent(id)}',
         _ => '/status/posts/$id',
       };
-      final result = await ref.read(relationshipApiProvider).call('GET', path);
+      Map<String, dynamic> result;
+      var terminalPlatformResult = false;
+      try {
+        result = await ref.read(relationshipApiProvider).call('GET', path);
+      } on RelationshipFailure catch (failure) {
+        if (item.kind != 'platform_event' || failure.statusCode != 404) {
+          rethrow;
+        }
+        if (!_currentControlledIntent(identity, epoch)) return false;
+        result = await ref
+            .read(relationshipApiProvider)
+            .call('GET', '$path/result');
+        terminalPlatformResult = true;
+      }
       if (!mounted || !_currentControlledIntent(identity, epoch)) return false;
       if (NotificationPrivacyContract.isPlatformControlledKind(item.kind)) {
         final valid = item.kind == 'platform_event'
             ? result['id'] == id &&
-                  result['title'] is String &&
-                  result['marker'] == 'DEV_SYNTHETIC_EVENT' &&
-                  const [
-                    'OPEN',
-                    'CLOSED',
-                    'COMPLETED',
-                  ].contains(result['state'])
+                  (terminalPlatformResult
+                      ? const [
+                              'CANCELLED_BY_USER',
+                              'CANCELLED_BY_ORGANIZER',
+                              'EXPIRED',
+                            ].contains(result['registration_state']) &&
+                            result['allowed_actions'] is List &&
+                            (result['allowed_actions'] as List).isEmpty
+                      : result['title'] is String &&
+                            result['marker'] == 'DEV_SYNTHETIC_EVENT' &&
+                            const [
+                              'OPEN',
+                              'CLOSED',
+                              'COMPLETED',
+                            ].contains(result['state']))
             : result['id'] == id &&
                   const ['reporter', 'subject'].contains(result['role']) &&
                   const [
@@ -189,13 +375,25 @@ class _NotificationCenterPageState
           ),
         );
       } else if (item.kind == 'buddy') {
-        if (result['id'] != id ||
-            result['subject'] is! String ||
-            !const [
+        final active =
+            result['subject'] is String &&
+            const [
+              'DRAFT',
               'OPEN',
               'REQUESTED',
               'CONFIRMED',
-            ].contains(result['state'])) {
+            ].contains(result['state']);
+        final terminal =
+            const [
+              'COMPLETED',
+              'CANCELLED',
+              'DECLINED',
+              'WITHDRAWN',
+              'EXPIRED',
+            ].contains(result['state']) &&
+            result['allowed_actions'] is List &&
+            (result['allowed_actions'] as List).isEmpty;
+        if (result['id'] != id || (!active && !terminal)) {
           AppFeedback.showInfo(context, '本次活动已不可访问，请刷新当前状态');
           return false;
         }
@@ -208,10 +406,14 @@ class _NotificationCenterPageState
           AppFeedback.showInfo(context, '当前动态已不可访问，请刷新当前状态');
           return false;
         }
+        if (item.kind == 'status_like') {
+          context.push('${AppRouteNames.statusDetail}/$id');
+          return true;
+        }
         Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => Scaffold(
-              appBar: AppBar(title: const Text('好友动态评论')),
+              appBar: AppBar(title: const Text('作品评论')),
               body: SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: CommentPanel(postId: int.parse(id)),
@@ -232,7 +434,19 @@ class _NotificationCenterPageState
     }
   }
 
+  bool _isUnavailableRtc(NotificationItemEntity item) =>
+      !V2ProductBuild.liveRtcAvailable &&
+      (item.kind.startsWith('rtc_call_') ||
+          const {'rtc_call', 'rtc_call_result', 'rtc_incoming_call'}
+              .contains(item.routeName.trim()));
+
   Future<bool> _openNotification(NotificationItemEntity item) async {
+    if (_isUnavailableRtc(item)) return false;
+    if (item.isHistorical) {
+      _refresh();
+      AppFeedback.showInfo(context, '这条通知已失效');
+      return false;
+    }
     final controlledTarget = _controlledTarget(item);
     if (controlledTarget != null) {
       return _openControlledNotification(item, controlledTarget);
@@ -254,9 +468,13 @@ class _NotificationCenterPageState
         return false;
       }
       try {
+        final identity = ref.read(sessionProvider).asData?.value.accessToken;
+        final epoch = ref.read(relationshipAuthorityEpochProvider);
+        ref.invalidate(conversationDetailProvider(conversationId));
         final conversation = await ref.read(
           conversationDetailProvider(conversationId).future,
         );
+        if (!_currentControlledIntent(identity, epoch)) return false;
         final peerUserId = conversation.peerUserId;
         final resolvedConversationId = conversation.conversationId;
         if (!mounted ||
@@ -270,6 +488,10 @@ class _NotificationCenterPageState
             AppFeedback.showInfo(context, '暂时无法打开这段会话，请稍后重试');
           }
           return false;
+        }
+        if (ref.read(appEnvProvider).restorationLocalBuild) {
+          context.push('/live-chat/$peerUserId');
+          return true;
         }
         final routeState = ChatRouteState.stored(
           conversationId: resolvedConversationId,
@@ -303,6 +525,20 @@ class _NotificationCenterPageState
       context.go(AppRouteNames.questionnaireHistory);
       return true;
     }
+    if (routeName == 'journey_task') {
+      final proposalId = item.routeArgs['proposal_id'];
+      if (item.todoKind == 'proposal_response') {
+        if (proposalId is! String ||
+            !RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(proposalId)) {
+          return false;
+        }
+        _openTaskPage(Uri(path: AppRouteNames.progressMatch,
+          queryParameters: {'proposalId': proposalId}).toString());
+      } else {
+        _openTaskPage(AppRouteNames.progressMatch);
+      }
+      return true;
+    }
     if (routeName == 'content_detail') {
       final contentId = (item.routeArgs['content_id'] ?? '').toString();
       if (contentId.isNotEmpty) {
@@ -311,6 +547,22 @@ class _NotificationCenterPageState
       }
       AppFeedback.showInfo(context, '内容目标缺失，暂无法打开');
       return false;
+    }
+    if (routeName == 'connection_current') {
+      final peer = _intRouteArg('peer_id', item);
+      if (peer <= 0) return false;
+      _openTaskPage('/live-connection?peerId=$peer');
+      return true;
+    }
+    if (routeName == 'showcase_current') {
+      context.push(AppRouteNames.personalShowcase);
+      return true;
+    }
+    if (routeName == 'rtc_call_result') {
+      final callId = _intRouteArg('call_id', item);
+      if (callId <= 0) return false;
+      context.push('${AppRouteNames.rtcCallResult}/$callId');
+      return true;
     }
     if (routeName == 'rtc_call') {
       final callId = _intRouteArg('call_id', item);
@@ -344,25 +596,40 @@ class _NotificationCenterPageState
       return true;
     }
     if (routeName == 'social_baseline') {
-      context.push(AppRouteNames.socialBaseline);
+      _openTaskPage(AppRouteNames.socialBaseline);
       return true;
     }
     AppFeedback.showInfo(context, '暂无法打开该通知');
     return false;
   }
 
+  Future<void> _openTaskPage(String path) async {
+    final identity = ref.read(sessionProvider).asData?.value.accessToken;
+    await context.push(path);
+    if (mounted &&
+        identity == ref.read(sessionProvider).asData?.value.accessToken) {
+      await _refresh();
+    }
+  }
+
   Future<void> _openAndMarkRead(NotificationItemEntity item) async {
-    final controlled =
-        item.kind == 'buddy' ||
-        item.kind == 'status_comment' ||
-        NotificationPrivacyContract.isPlatformControlledKind(item.kind);
-    final identity = controlled
-        ? ref.read(sessionProvider).asData?.value.accessToken
-        : null;
-    final epoch = controlled ? ref.read(relationshipAuthorityEpochProvider) : 0;
+    final identity = ref.read(sessionProvider).asData?.value.accessToken;
+    final intentEpoch = ref.read(relationshipAuthorityEpochProvider);
+    if (!_currentControlledIntent(identity, intentEpoch)) return;
+    try {
+      item = await ref
+          .read(notificationRemoteDataSourceProvider)
+          .fetchNotification(item.id);
+    } catch (_) {
+      if (mounted && _currentControlledIntent(identity, intentEpoch)) {
+        AppFeedback.showInfo(context, '当前通知已不可访问，请刷新后重试');
+      }
+      return;
+    }
+    if (!_currentControlledIntent(identity, intentEpoch)) return;
     final opened = await _openNotification(item);
     if (!opened || !mounted) return;
-    if (controlled && !_currentControlledIntent(identity, epoch)) return;
+    if (!_currentControlledIntent(identity, intentEpoch)) return;
     await _markRead(item);
   }
 
@@ -373,17 +640,14 @@ class _NotificationCenterPageState
   }
 
   Future<void> _handlePrimaryAction(NotificationItemEntity item) async {
-    if (item.routeName.trim().isEmpty &&
-        _controlledTarget(item) == null &&
-        !NotificationPrivacyContract.isPlatformControlledKind(item.kind)) {
+    if (_isUnavailableRtc(item) ||
+        (item.routeName.trim().isEmpty &&
+            _controlledTarget(item) == null &&
+            !NotificationPrivacyContract.isPlatformControlledKind(item.kind))) {
       await _markReadOnly(item);
       return;
     }
     await _openAndMarkRead(item);
-  }
-
-  void _handleLater(NotificationItemEntity item) {
-    AppFeedback.showInfo(context, '已保留在通知中心，稍后可继续处理');
   }
 
   String _formatTime(String raw) {
@@ -399,10 +663,30 @@ class _NotificationCenterPageState
   }
 
   Widget _buildNotificationCard(NotificationItemEntity item, dynamic t) {
+    if (item.isHistorical) {
+      return ListTile(
+        key: ValueKey('notification-card-${item.id}'),
+        title: const Text('通知已不可用'),
+      );
+    }
+    if (_isUnavailableRtc(item)) {
+      return ListTile(
+        key: ValueKey('notification-card-${item.id}'),
+        title: const Text('通话通知'),
+        subtitle: const Text('本版本暂不提供实时语音和视频通话。'),
+        trailing: item.isRead
+            ? null
+            : OutlinedButton(
+                onPressed: () => _markReadOnly(item),
+                child: const Text('标记已读'),
+              ),
+      );
+    }
     final privacyPresentation = NotificationPrivacyContract.inAppPreviewFor(
       item,
     );
     return Container(
+      key: ValueKey('notification-card-${item.id}'),
       decoration: BoxDecoration(
         color: t.browseSurface,
         borderRadius: BorderRadius.circular(t.radius.lg),
@@ -476,14 +760,14 @@ class _NotificationCenterPageState
                   ),
                 ],
                 SizedBox(height: t.spacing.xs),
-                Row(
+                Wrap(
+                  spacing: t.spacing.xs,
                   children: [
                     AppChoiceChip(
                       label: privacyPresentation.categoryLabel,
                       selected: !item.isRead,
                       onTap: null,
                     ),
-                    SizedBox(width: t.spacing.xs),
                     Text(
                       _formatTime(item.createdAt),
                       style: Theme.of(
@@ -492,14 +776,10 @@ class _NotificationCenterPageState
                     ),
                   ],
                 ),
-                SizedBox(height: t.spacing.xs),
-                Text(
-                  privacyPresentation.routeHint,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: t.textSecondary,
-                    height: 1.3,
-                  ),
-                ),
+                if (item.todoDueAt case final deadline?)
+                  Text('待处理 · 截止 ${_formatDeadline(deadline)}')
+                else if (item.todoKind != null)
+                  const Text('待处理'),
                 SizedBox(height: t.spacing.xs),
                 Wrap(
                   spacing: t.spacing.xs,
@@ -517,11 +797,6 @@ class _NotificationCenterPageState
                             ? '仅标记已读'
                             : privacyPresentation.actionLabel,
                       ),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () => _handleLater(item),
-                      icon: const Icon(Icons.schedule_outlined),
-                      label: const Text('稍后处理'),
                     ),
                     if (!item.isRead)
                       OutlinedButton.icon(
@@ -541,27 +816,78 @@ class _NotificationCenterPageState
 
   @override
   Widget build(BuildContext context) {
-    final listAsync = ref.watch(notificationListProvider);
+    final active = _activeList;
+    ref.listen(active, (previous, next) {
+      if (next.isLoading || next.hasError) setState(_resetHistory);
+    });
+    ref.listen(sessionProvider, (previous, next) {
+      if (previous?.asData?.value.accessToken !=
+              next.asData?.value.accessToken ||
+          previous?.asData?.value.isLoggedIn != next.asData?.value.isLoggedIn) {
+        setState(_resetHistory);
+      }
+    });
+    ref.listen(
+      relationshipAuthorityEpochProvider,
+      (_, next) => setState(_resetHistory),
+    );
+    final listAsync = ref.watch(active);
     final unreadAsync = ref.watch(notificationUnreadCountProvider);
     final t = context.appTokens;
 
     return Scaffold(
       backgroundColor: t.browseBackground,
       body: BrowseScaffold(
-        header: Row(
+        header: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Text(
-                '通知中心',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: t.textPrimary,
-                  fontWeight: FontWeight.w800,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '通知中心',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: t.textPrimary,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
-              ),
+                IconButton(
+                  tooltip: '刷新通知',
+                  onPressed: _refresh,
+                  icon: Icon(Icons.refresh_rounded, color: t.textSecondary),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final (value, label) in [
+                  ('current', '通知'),
+                  ('todo', '待办'),
+                  ('history', '历史'),
+                ])
+                  ChoiceChip(
+                    label: Text(label),
+                    selected: _channel == value,
+                    onSelected: (selected) {
+                      if (!selected) return;
+                      setState(() {
+                        _channel = value;
+                        _resetHistory();
+                      });
+                    },
+                  ),
+              ],
             ),
             IconButton(
-              onPressed: _refresh,
-              icon: Icon(Icons.refresh_rounded, color: t.textSecondary),
+              tooltip: '通知设置',
+              icon: const Icon(Icons.tune),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationPreferencesPage(),
+                ),
+              ),
             ),
           ],
         ),
@@ -573,8 +899,7 @@ class _NotificationCenterPageState
             loading: () => const AppPresentationStateView(
               state: AppPresentationState.loading(
                 safeTitle: '正在读取通知',
-                safeBody:
-                    '通知来源尚未完成解析；这不代表任何 Match、Connection 或 Conversation 结果。',
+                safeBody: '请稍候',
               ),
               loadingLines: 6,
             ),
@@ -584,29 +909,36 @@ class _NotificationCenterPageState
                 AppPresentationStateView(
                   state: const AppPresentationState.retryableError(
                     safeTitle: '通知加载失败',
-                    safeBody: '暂时无法加载通知，请稍后重试。本次读取失败不代表任何领域结果。',
+                    safeBody: '暂时无法加载通知，请稍后重试',
                     safeActionLabel: '重新加载',
                   ),
                   onRetryRead: _refresh,
                 ),
               ],
             ),
-            data: (items) {
+            data: (firstPage) {
+              _adoptFirstPage(firstPage);
+              final items = _mergeItems(_olderItems, firstPage);
               final unread =
                   (unreadAsync.isLoading ? null : unreadAsync.asData?.value) ??
                   items.where((e) => !e.isRead).length;
               if (items.isEmpty) {
-                const emptyState = AppPresentationState.empty(
-                  safeTitle: '当前没有提醒',
-                  safeBody:
-                      '已授权通知来源当前没有返回提醒。这只表示本页面当前没有内容，不代表拒绝、不符合条件、Safety 结论或任何生命周期结束。有新的慢约会进度、聊天回流或资料准备事项时，会先在这里帮助你回到当前节奏。',
-                );
+                final emptyState = _hasOlder
+                    ? const AppPresentationState.empty(
+                        safeTitle: '本页暂无可显示提醒',
+                        safeBody: '可以继续查看更早的提醒',
+                      )
+                    : const AppPresentationState.empty(
+                        safeTitle: '当前没有提醒',
+                        safeBody: '新的匹配、消息和资料提醒会显示在这里',
+                      );
                 return ListView(
+                  key: ValueKey('notification-list-$_historyGeneration'),
                   padding: EdgeInsets.only(bottom: t.spacing.huge),
                   children: [
                     AppInfoSectionCard(
                       title: '站内提醒',
-                      subtitle: '慢约会、聊天和资料准备的关键回流会收在这里',
+                      subtitle: '匹配、消息与资料提醒',
                       leadingIcon: Icons.notifications_active_outlined,
                       child: Row(
                         children: [
@@ -626,40 +958,41 @@ class _NotificationCenterPageState
                       ),
                     ),
                     SizedBox(height: t.spacing.sm),
-                    const _LocalReturnPreviewCard(),
+                    ..._historyControls(),
                   ],
                 );
               }
 
               return ListView(
+                key: ValueKey('notification-list-$_historyGeneration'),
                 padding: EdgeInsets.only(bottom: t.spacing.huge),
                 children: [
-                  AppInfoSectionCard(
-                    title: '站内提醒',
-                    subtitle: '慢约会、聊天和资料准备的应用内回流中心',
-                    leadingIcon: Icons.notifications_active_outlined,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            _unreadSummaryText(unread),
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(
-                                  color: t.textPrimary,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                  if (_channel == 'current')
+                    AppInfoSectionCard(
+                      title: '站内提醒',
+                      subtitle: '匹配、消息与资料提醒',
+                      leadingIcon: Icons.notifications_active_outlined,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _unreadSummaryText(unread),
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
+                                    color: t.textPrimary,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
                           ),
-                        ),
-                        AppChoiceChip(
-                          label: '全部已读',
-                          leading: const Icon(Icons.done_all_rounded),
-                          onTap: _markAllRead,
-                        ),
-                      ],
+                          AppChoiceChip(
+                            label: '全部已读',
+                            leading: const Icon(Icons.done_all_rounded),
+                            onTap: _markAllRead,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   SizedBox(height: t.spacing.sm),
-                  const _LocalReturnPreviewCard(),
                   SizedBox(height: t.spacing.md),
                   ...items.map(
                     (item) => Padding(
@@ -667,6 +1000,7 @@ class _NotificationCenterPageState
                       child: _buildNotificationCard(item, t),
                     ),
                   ),
+                  ..._historyControls(),
                 ],
               );
             },
@@ -682,80 +1016,9 @@ String _unreadSummaryText(int unread) {
   return '未读 $unread 条';
 }
 
-class _LocalReturnPreviewCard extends StatelessWidget {
-  const _LocalReturnPreviewCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.appTokens;
-    return AppInfoSectionCard(
-      title: '提醒内容示例',
-      subtitle: '以下仅为可能出现的提醒示例，不代表当前通知；不会自动发送消息，也不会替你改资料或匹配结果',
-      leadingIcon: Icons.low_priority_rounded,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const _ReturnPreviewLine(
-            title: '本轮慢约会即将揭晓',
-            body: '有新的进度时，可以回到本轮节奏，不制造刷人压力。',
-          ),
-          SizedBox(height: t.spacing.xs),
-          const _ReturnPreviewLine(
-            title: '聊天可以低压继续',
-            body: '回到聊天页继续手动编辑草稿，发送前仍由你确认。',
-          ),
-          SizedBox(height: t.spacing.xs),
-          const _ReturnPreviewLine(
-            title: '资料准备提醒',
-            body: '完善展示自己后，后续推荐会更容易被理解。',
-          ),
-          SizedBox(height: t.spacing.xs),
-          const _ReturnPreviewLine(
-            title: '聊完后可以反馈方向',
-            body: '反馈只帮助整理后续方向，不会直接改变本轮匹配结果。',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ReturnPreviewLine extends StatelessWidget {
-  const _ReturnPreviewLine({required this.title, required this.body});
-
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.appTokens;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(Icons.notifications_none_rounded, size: 18, color: t.brandPrimary),
-        SizedBox(width: t.spacing.xs),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: t.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                body,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: t.textSecondary,
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
+String _formatDeadline(DateTime deadline) {
+  final local = deadline.toLocal();
+  String two(int value) => value.toString().padLeft(2, '0');
+  return '${local.year}-${two(local.month)}-${two(local.day)} '
+      '${two(local.hour)}:${two(local.minute)}（本机时区）';
 }

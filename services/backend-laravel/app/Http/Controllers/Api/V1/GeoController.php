@@ -3,13 +3,66 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Services\BaiduNatalPlaceSearch;
 use App\Services\BaiduWebApiSigner;
+use App\Services\NatalAreaCatalog;
+use App\Services\NatalPlaceCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class GeoController extends Controller
 {
+    public function natalPlaces(Request $request, NatalPlaceCatalog $catalog, NatalAreaCatalog $areas): JsonResponse
+    {
+        $data = $request->validate([
+            'query' => ['required', 'string', 'max:100'],
+            'region' => ['required', 'string', 'max:50'],
+            'allow_baidu' => ['sometimes', 'boolean'],
+        ]);
+
+        $client = $request->header('X-EliteSync-Natal-Places');
+        $places = in_array($client, ['osm-v1', 'wgs84-v2'], true)
+            ? $catalog->search($data['query'], $data['region'])
+            : null;
+        $useCityCatalog = $client === 'wgs84-v2' && ($places === null || $places === []);
+        $city = $useCityCatalog ? $areas->city($data['region']) : null;
+        if ($city !== null && $areas->matchesCityName($city, $data['query'])) {
+            return response()->json([
+                'coordinate_system' => 'WGS84',
+                'source' => 'GeoNames',
+                'places' => [$areas->representative($city, null)],
+            ])->header('Cache-Control', 'private, no-store');
+        }
+        if ($useCityCatalog && $request->boolean('allow_baidu') && config('natal.baidu_lookup_enabled')) {
+            try {
+                $matches = app(BaiduNatalPlaceSearch::class)->search($data['query'], $city);
+            } catch (HttpException $failure) {
+                return response()->json(['message' => $failure->getMessage()], $failure->getStatusCode())
+                    ->header('Cache-Control', 'private, no-store');
+            }
+
+            return response()->json([
+                'coordinate_system' => 'WGS84',
+                'lookup_provider' => 'Baidu',
+                'places' => $matches,
+            ])->header('Cache-Control', 'private, no-store');
+        }
+        if ($places === null) {
+            return response()->json([
+                'message' => 'WGS84 地点搜索暂不可用，请手动填写已确认的 WGS84 坐标。',
+            ], 503)->header('Cache-Control', 'private, no-store');
+        }
+
+        return response()->json([
+            'coordinate_system' => 'WGS84',
+            'source' => 'OpenStreetMap',
+            'coverage' => 'sample',
+            'places' => $places,
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
     public function places(Request $request): JsonResponse
     {
         $data = $request->validate([

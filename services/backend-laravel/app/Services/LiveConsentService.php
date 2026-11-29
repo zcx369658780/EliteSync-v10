@@ -18,20 +18,38 @@ final class LiveConsentService
         if (! config('restoration.enabled') || ! app()->environment(['local', 'testing'])) {
             return false;
         }
+        // Only a server-owned private development bootstrap may qualify a new
+        // isolated instance. HTTP input/config flags cannot create this binding.
+        if (app()->bound('restoration.private-instance-qualified')) {
+            $qualifier = app('restoration.private-instance-qualified');
+            return is_callable($qualifier) && $qualifier() === true;
+        }
         if (app()->environment('testing')) {
             return DB::connection()->getDriverName() === 'sqlite';
         }
         $db = DB::connection();
 
-        return in_array($db->getDriverName(), ['mysql', 'mariadb'], true) && in_array([$db->getDatabaseName(), (int) $db->getConfig('port')], [['elitesync_v1007_dev', 43317], ['elitesync_v1008_dev', 43318], ['elitesync_v1009_dev', 43319], ['elitesync_v10_1_1_dev', 43322], ['elitesync_v10_1_2_dev', 43323], ['elitesync_v10_1_3_dev', 43324], ['elitesync_v10_1_4_dev', 43325]], true)
+        return in_array($db->getDriverName(), ['mysql', 'mariadb'], true) && in_array([$db->getDatabaseName(), (int) $db->getConfig('port')], [['elitesync_v1007_dev', 43317], ['elitesync_v1008_dev', 43318], ['elitesync_v1009_dev', 43319], ['elitesync_v10_1_1_dev', 43322], ['elitesync_v10_1_2_dev', 43323], ['elitesync_v10_1_3_dev', 43324], ['elitesync_v10_1_4_dev', 43325], ['elitesync_v10_1_5_dev', 43326]], true)
             && $db->getConfig('host') === '127.0.0.1' && ! $db->getConfig('unix_socket')
             && (int) $db->getConfig('port') === (int) config('restoration.port')
             && ! in_array((int) $db->getConfig('port'), [3306, 43316], true);
     }
 
+    public function availableForActor(int $actor): bool
+    {
+        return $this->enabled() || app(SyntheticConnectionScope::class)->allowsActor($actor)
+            || app(MariaDbFixtureIdentity::class)->credential($actor) !== null;
+    }
+
+    public function enabledForPair(int $actor, int $peer): bool
+    {
+        return $this->enabled() || app(SyntheticConnectionScope::class)->allowsPair($actor, $peer)
+            || app(MariaDbFixtureIdentity::class)->allowsPair($actor, $peer);
+    }
+
     public function match(int $actor, int $peer, bool $lock = false): ?DatingMatch
     {
-        if (! $this->enabled() || $actor === $peer) {
+        if ($actor === $peer || (! $this->enabled() && ! app(MariaDbFixtureIdentity::class)->allowsPair($actor, $peer))) {
             return null;
         }
         $users = User::whereIn('id', [$actor, $peer])->orderBy('id');
@@ -73,7 +91,7 @@ final class LiveConsentService
 
     public function connection(int $actor, int $peer, bool $lock = false): ?object
     {
-        if (! $this->enabled() || ! app(SocialPolicy::class)->pairAllowed($actor, $peer)) {
+        if (! $this->enabledForPair($actor, $peer) || ! app(SocialPolicy::class)->pairAllowed($actor, $peer)) {
             return null;
         }
         $q = DB::table('product_connections')->where('user_a', min($actor, $peer))->where('user_b', max($actor, $peer));
@@ -84,6 +102,12 @@ final class LiveConsentService
         return $q->orderByDesc('id')->first();
     }
 
+    public function hasConnectionHistory(int $actor, int $peer): bool
+    {
+        return DB::table('product_connections')
+            ->where('user_a', min($actor, $peer))->where('user_b', max($actor, $peer))->exists();
+    }
+
     private function acceptedMessage(int $a, int $b): ?object
     {
         return DB::table('social_requests')->where('pair_key', min($a, $b).':'.max($a, $b))->where('purpose', 'message')->where('state', 'ACCEPTED')->orderByDesc('id')->first();
@@ -91,7 +115,7 @@ final class LiveConsentService
 
     private function hasContext(int $actor, int $peer, bool $lock = false): bool
     {
-        return $this->enabled() && $actor !== $peer && app(SocialPolicy::class)->pairAllowed($actor, $peer)
+        return $actor !== $peer && $this->enabledForPair($actor, $peer) && app(SocialPolicy::class)->pairAllowed($actor, $peer)
             && ($this->match($actor, $peer, $lock) || app(SocialPolicy::class)->friendship($actor, $peer) || $this->acceptedMessage($actor, $peer) || $this->connection($actor, $peer, $lock));
     }
 
@@ -148,7 +172,14 @@ final class LiveConsentService
         return DB::transaction(fn () => $this->lockedGates($actor, $peer));
     }
 
-    private function lockedGates(int $actor, int $peer): array
+    public function liveRoomKey(int $actor, int $peer): ?string
+    {
+        $gates = DB::transaction(fn () => $this->lockedGates($actor, $peer, includeRoom: true));
+
+        return $gates['room_key'] ?? null;
+    }
+
+    private function lockedGates(int $actor, int $peer, bool $includeRoom = false): array
     {
         $denied = ['live_read_allowed' => false, 'live_send_allowed' => false];
         $context = $this->hasContext($actor, $peer, true);
@@ -175,25 +206,35 @@ final class LiveConsentService
             $result['live_send_allowed'] = false;
         }
 
+        if ($includeRoom && ($result['live_read_allowed'] ?? false)) {
+            $result['room_key'] = 'cn:'.$cn->id.':mc:'.$read->id;
+        }
+
         return $result;
     }
 
     public function current(int $actor, int $peer): array
     {
-        $context = $this->hasContext($actor, $peer);
-        abort_unless($context, 404, 'connection unavailable');
-        $cn = $this->connection($actor, $peer);
-        $mc = $cn ? DB::table('messaging_consents')->where('connection_id', $cn->id)->where('purpose', MC::PURPOSE_LIVE_READ)->orderByDesc('generation')->first() : null;
+        return DB::transaction(function () use ($actor, $peer) {
+            abort_unless($this->hasContext($actor, $peer, true), 404, 'connection unavailable');
+            $cn = $this->connection($actor, $peer, true);
+            $mc = $cn ? DB::table('messaging_consents')->where('connection_id', $cn->id)->where('purpose', MC::PURPOSE_LIVE_READ)
+                ->orderByDesc('generation')->lockForUpdate()->first() : null;
 
-        return ['connection' => ['id' => $cn->id ?? null, 'generation' => (int) ($cn->lifecycle_generation ?? 1), 'state' => $cn->state ?? CN::STATE_NONE, 'revision' => (int) ($cn->revision ?? 0), 'requester_id' => $cn->requester_id ?? null],
-            'consent' => ['id' => $mc->id ?? null, 'generation' => (int) ($mc->generation ?? 1), 'state' => $mc->state ?? MC::STATE_NONE, 'revision' => (int) ($mc->revision ?? 0), 'requester_id' => $mc->requester_id ?? null],
-            'peer_id' => $peer, 'gates' => $this->gates($actor, $peer)];
+            $gates = $this->lockedGates($actor, $peer, includeRoom: true);
+            $roomKey = $gates['room_key'] ?? null;
+            unset($gates['room_key']);
+
+            return ['connection' => ['id' => $cn->id ?? null, 'generation' => (int) ($cn->lifecycle_generation ?? 1), 'state' => $cn->state ?? CN::STATE_NONE, 'revision' => (int) ($cn->revision ?? 0), 'requester_id' => $cn->requester_id ?? null],
+                'consent' => ['id' => $mc->id ?? null, 'generation' => (int) ($mc->generation ?? 1), 'state' => $mc->state ?? MC::STATE_NONE, 'revision' => (int) ($mc->revision ?? 0), 'requester_id' => $mc->requester_id ?? null],
+                'peer_id' => $peer, 'gates' => $gates, 'room_key' => $roomKey];
+        });
     }
 
     public function transition(int $actor, int $peer, string $kind, string $action, int $expected, ?int $expectedConnectionId = null, ?int $expectedConsentId = null): array
     {
         return DB::transaction(function () use ($actor, $peer, $kind, $action, $expected, $expectedConnectionId, $expectedConsentId) {
-            if ($this->enabled()) {
+            if ($this->enabledForPair($actor, $peer)) {
                 app(SocialPolicy::class)->lockPair($actor, $peer);
             }
             abort_unless($this->hasContext($actor, $peer, true), 404, 'connection unavailable');
@@ -219,6 +260,7 @@ final class LiveConsentService
                     'requester_id' => $actor, 'state' => CN::STATE_NONE, 'revision' => 0, 'created_at' => now(), 'updated_at' => now()]);
                 $cn = DB::table('product_connections')->where('id', $id)->first();
             }
+            $requestConsentId = null;
             if ($kind === 'connection') {
                 abort_unless((int) $cn->revision === $expected, 409, 'stale revision');
                 $next = match ($action) {
@@ -289,9 +331,19 @@ final class LiveConsentService
                     $t += ['consent_identity' => $c['consent_identity'], 'connection_identity' => $c['connection_identity'], 'purpose' => $purpose, 'actor' => 'user:'.$actor];
                     abort_unless(MC::evaluateTransition($c, $this->identity($cn), [$this->connectionEvidence($cn)], [$s], [$t])['classification'] === MC::TRANSITION_ADMISSIBLE, 409, 'consent transition rejected');
                     DB::table('messaging_consents')->where('id', $mc->id)->update(['state' => $next, 'revision' => $expected + 1, 'updated_at' => now()]);
+                    if ($action === 'request' && $purpose === MC::PURPOSE_LIVE_READ) {
+                        $requestConsentId = (int) $mc->id;
+                    }
                 }
             }
-            DB::table('live_consent_events')->insert(['connection_id' => $cn->id, 'kind' => $kind, 'actor_id' => $actor, 'from_state' => $from, 'to_state' => $next, 'revision' => $expected + 1, 'created_at' => now()]);
+            $eventId = DB::table('live_consent_events')->insertGetId(['connection_id' => $cn->id, 'kind' => $kind, 'actor_id' => $actor, 'from_state' => $from, 'to_state' => $next, 'revision' => $expected + 1, 'created_at' => now()]);
+
+            app(NotificationService::class)->createForUser($peer,
+                $kind === 'connection' ? 'consent_connection' : 'consent_message',
+                '连接或消息同意有更新', '请在应用中查看当前状态',
+                ['connection_id' => (int) $cn->id,
+                    'request_consent_id' => $requestConsentId],
+                sourceEventKey: 'consent-event:'.$eventId);
 
             return $this->current($actor, $peer);
         });

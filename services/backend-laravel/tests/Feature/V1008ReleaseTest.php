@@ -90,12 +90,15 @@ final class V1008ReleaseTest extends TestCase
         $service = app(ReleaseManagement::class);
         $first = $service->web($admin->id, $this->metadata());
         $service->web($admin->id, $this->metadata(['action' => 'activate', 'id' => $first->id, 'expected_revision' => 1]));
-        $second = $service->cli('android', 'development', $this->metadata(['version_name' => '0.01.06', 'version_code' => 106]));
-        $service->cli('android', 'development', $this->metadata(['version_name' => '0.01.06', 'version_code' => 106]));
+        $proposed = $this->metadata(['version_name' => '0.01.06', 'version_code' => 106]);
+        $second = $service->stage('android', 'development', $proposed, 2, 105, 'fixture');
+        $this->assertTrue($first->refresh()->is_active);
+        $service->transition('android', 'development', 'activate', 106, $proposed['sha256'], 3, 105, 'fixture');
         $this->assertSame(1, AppReleaseVersion::where('platform', 'android')->where('channel', 'development')->where('is_active', true)->count());
         $this->assertFalse($first->refresh()->is_active);
         $this->assertTrue($second->refresh()->is_active);
-        $this->assertDatabaseHas('admin_operation_audits', ['actor_user_id' => null, 'action' => 'release.cli.upsert']);
+        $this->assertDatabaseHas('admin_operation_audits', ['actor_user_id' => null, 'action' => 'release.cli.stage']);
+        $this->assertDatabaseHas('admin_operation_audits', ['actor_user_id' => null, 'action' => 'release.cli.activate']);
     }
 
     public function test_non_admin_cannot_manage_releases(): void

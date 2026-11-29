@@ -142,7 +142,8 @@ final class AccountClosure
     private function erasePrivateData(User $user): array
     {
         $cleared = [];
-        foreach (['user_astro_profiles', 'user_natal_profiles', 'user_dynamic_charts', 'mbti_attempts', 'questionnaire_drafts'] as $table) {
+        foreach (['user_astro_profiles', 'user_natal_profiles', 'user_dynamic_charts', 'mbti_attempts', 'questionnaire_drafts', 'lifestyle_discovery_commands', 'lifestyle_discoveries',
+            'automation_audits', 'automation_commands', 'automation_effects', 'automation_tasks', 'automation_authorizations'] as $table) {
             if (Schema::hasTable($table)) {
                 $cleared[$table] = DB::table($table)->where('user_id', $user->id)->delete();
             }
@@ -164,7 +165,7 @@ final class AccountClosure
             'password' => Hash::make(Str::random(64)), 'remember_token' => null, 'realname_verified' => false];
         foreach (['birthday', 'zodiac_animal', 'gender', 'city', 'relationship_goal', 'public_zodiac_sign',
             'public_mbti', 'public_personality', 'private_bazi', 'private_natal_chart', 'private_ziwei',
-            'private_birth_place', 'private_birth_lat', 'private_birth_lng'] as $column) {
+            'private_birth_place', 'private_birth_lat', 'private_birth_lng', 'private_birth_time'] as $column) {
             if (Schema::hasColumn('users', $column)) {
                 $values[$column] = null;
             }

@@ -1,4 +1,64 @@
+> **LEGACY / HISTORICAL｜历史产品决定**。以下原文按形成时点保留。当前进度查阅 [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)，现行 Owner 决定查阅 [OWNER_DECISION_LOG](docs/decisions/OWNER_DECISION_LOG.md)，协作方式查阅 [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)。
+
 # EliteSync-v10 当前产品与交付决定
+
+## 2026-11-28 UI-S4 Owner 授权执行索引
+
+UI-S4 工程交付为 `UI_S4_QUANTITATIVE_ACCEPTANCE_PARTIAL`，顾问独立复审及 Owner 决定待回。固定源码 `0ca97a15`，Android QA `1011818`。普通注册沿 R04-A，发布状态 `R1_PARTIAL / CLOSED_BETA_NO_GO / PRODUCTION_NO_GO`。 [UI-S4 验收报告](docs/versions/v2/cloud-r0-20261121/ui-s4-20261128/V2_UI_S4_QUANTITATIVE_UX_ACCEPTANCE_REPORT.md)
+
+Owner 已要求归档本会话的进度、决定与工作流。 [UI-S4 交付交接](docs/workflow/SESSION_HANDOFF_20261128_UI_S4_DELIVERY_AND_REVIEW.md)
+
+## 2026-11-28 Owner接受 UI-S3-R 阶段性交付并授权 UI-S4
+
+Owner明确表示当前 UI-S3-R 版本整体很好，认可顾问复审建议，并要求下达 UI-S4 量化验收任务单。此决定：
+- 接受 UI-S3-R 的阶段性交付和具名范围，不将 `UI_S3_R_VISUAL_AND_INTERACTION_REFINEMENT_PARTIAL` 改写为 PASS。
+- 授权 UI-S4 全 APP 量化验收，任务单为 `V2_UI_S4_QUANTITATIVE_UX_ACCEPTANCE_20261128`。
+- S4-01优先修复首页频道选中态3.57:1对比度FAIL；随后固定唯一QA APK，在同一候选完成U01–U12、1230条文案最终处置、无障碍、社区长列表、通知深链、Profile性能及既有功能回归。
+- 普通注册继续受R04-A协议正文/版本门禁；TEST_ONLY登录与普通注册分别记账。
+- 仅授权本地隔离环境、虚构账号、双模拟器、S4-01最小修复及必要测试适配。真实用户/账号、实体手机、共享Staging、公网、真实KYC/Push/供应商、真实数据外发、main合并、正式内测和生产发布不在本次授权内。
+- 当前目标是完善基础功能与使用体验，供Owner亲自体验并与同事讨论；公司注册、软著、备案及首测暂不讨论。
+
+固定基线：UI-S3-R源码 `d8bec8bd856a281ecf2160c4e9dfe1801f22031b`；交付 `b999bcb6cef2d2fe339b761b7054e36dadeeb524`；tree `f29cbfb46b214f441c73c3fc8eb8e4da0fd129e0`；QA `com.elitesync.v2uis3rqa / 1011817`；APK SHA-256 `ac5f64efdd90ac3db229cf5b23b04861133934756308f061512313a3abb0f77b`。
+
+状态：`UI_S3_R_VISUAL_AND_INTERACTION_REFINEMENT_PARTIAL / UI_S4_TASK_ISSUED / CODEX_ACK_PENDING / UI_S4_NOT_STARTED / R1_PARTIAL / CLOSED_BETA_NO_GO / PRODUCTION_NO_GO`。
+
+详见：
+- [Owner决策记录](docs/decisions/OWNER_V2_UI_S3_R_ACCEPTANCE_AND_UI_S4_AUTHORIZATION_20261128.md)
+- [UI-S4任务单](docs/versions/v2/cloud-r0-20261121/ui-s4-20261128/V2_UI_S4_QUANTITATIVE_UX_ACCEPTANCE_TASK_20261128.md)
+- [会话交接](docs/workflow/SESSION_HANDOFF_20261128_UI_S4_QUANTITATIVE_ACCEPTANCE.md)
+
+
+## 2026-11-28 Owner 接受 UI-S3 阶段成果并授权 UI-S3-R
+
+Owner 接受 UI-S3 阶段成果及顾问复审结论，授权 `V2-UI-S3-R-VISUAL-AND-INTERACTION-REFINEMENT-20261128` 七项定向收口、隔离模拟器验证及现有开发分支同步。按冻结方案 2 优先还原首页和三盘，保留双方决定、独立聊天许可、撤权和退出确认。UI-S3-R 工程结果待 Owner 与顾问集中复审，UI-S4 尚未启动。 [集中报告](docs/versions/v2/cloud-r0-20261121/ui-s3-r-20261128/V2_UI_S3_R_VISUAL_AND_INTERACTION_REFINEMENT_REPORT.md)
+
+## 2026-11-28 Owner 冻结方案 2 并授权 UI-S3
+
+Owner 接受 UI-S1 方案 2 交互原型及 UI-S2 背景修改版，要求各界面体现构成主义与二次元的极简清新画风。首页和「我的三盘」优先。普通注册按 R04-A 在协议正文、来源及版本核实前继续暂停。Owner 授权本地 Flutter 实施和合成模拟器验收。UI-S3 工程结果交 Owner 与网页 GPT 顾问集中复审。 [冻结设计合同](docs/versions/v2/cloud-r0-20261121/ui-s3-20261128/V2_UI_DESIGN_CONTRACT_FINAL.md)
+
+## 2026-11-28 Owner 通过 UI-S1 方案 2 交互原型
+
+Owner 选定方案 2，确认首页和「我的三盘」为重点页面。Owner 体验后通过当前交互原型，并把多处 UI 背景留白交由网页 GPT 顾问修改设计。当前等待顾问评审与 Owner 后续复核。 [Owner 原结论](docs/decisions/OWNER_V2_UI_S1_DIRECTION_2_PROTOTYPE_ACCEPTANCE_20261128.md) · [设计稿与评审材料](docs/versions/v2/cloud-r0-20261121/ui-s1-20261128/V2_UI_S1_ADVISOR_REVIEW_20261128.md)
+
+## 2026-11-28 Owner 接受 UI-S0 并授权 UI-S0-R
+
+Owner 接受固定提交 `2310d0aa7ac5a9e03273952d13539bdd212ca0fd` 的操作成本与文案审计基线，授权 `V2-UI-S0-R-FUNCTIONAL-REMEDIATION-20261128` 的四项定向工作。后续按可量化的操作成本下降评价简化，认可统一三盘入口、独立盘面视觉表达和计算设置与历史结果分离的设计方向。正式 UI-S1 的信息架构和实施范围待 Owner 另行决定。 [原审计](docs/versions/v2/cloud-r0-20261121/ui-s0-20261127/V2_UI_S0_INTERACTION_AND_COPY_AUDIT_REPORT.md) · [定向收口](docs/versions/v2/cloud-r0-20261121/ui-s0-r-20261128/V2_UI_S0_R_FUNCTIONAL_REMEDIATION_REPORT.md)
+
+## 2026-11-27 Owner 授权 RC-E 发布准入证据收口
+
+Owner 授权 V2-RC-E-RELEASE-EVIDENCE-CLOSURE-20261127 的六个证据工作包。RC-D 七项决定继续有效。RC-E 集中评估已完成，封闭内测及生产保持 NO_GO。法律与资产依据、注册可信离线 T0 及新设备或公网补证的具体范围各留待 Owner 确认。 [RC-E 集中报告](docs/versions/v2/cloud-r0-20261121/V2_RC_E_RELEASE_READINESS_EVIDENCE_REPORT.md)
+
+## 2026-11-27 Owner RC-D 最终产品决定
+
+Owner 沿用 NEW-PC-04 的 O05-X A。本轮新增选择为 NEW-PC-05 A（官方原创与受控推荐）、D0 A（旧 POST 保留 409 和现有有限只读兼容）、D4 A（真实对象删除渠道暂不可用）、E1 A（维持正式匹配的真实身份门禁）、E2 A（首期仅站内通知）和 E3 A（先核法律、来源和资产依据）。等待 Owner 与网页 GPT 顾问确定 RC-E 范围。 [正式决定](docs/decisions/OWNER_V2_RC_D_FINAL_PRODUCT_DECISIONS_20261127.md) · [RC-D 历史审议材料](docs/versions/v2/cloud-r0-20261121/V2_RC_D_OWNER_DECISION_DOSSIER_20261127.md)
+
+## 2026-11-27 Owner 委托 V2 RC-D 决策材料
+
+Owner 以 `V2-RC-D-OWNER-PRODUCT-DECISIONS-20261127` 授权整理 NEW-PC-04/05、D0 旧排盘、对象级数据权利及 E1–E3 外部要求。RC-D 交付为待审材料。原 O05-X A、O11、NEW-PC-03 A、RET/HIS/OBJ 的具名接受范围沿原决定。新增策略、实际受理与外部接入为 `OWNER_PENDING`。顾问集中审阅与 Owner 选择分别记证。 [RC-D 决策材料](docs/versions/v2/cloud-r0-20261121/V2_RC_D_OWNER_DECISION_DOSSIER_20261127.md)
+
+## 2026-11-27 Owner 启动 V2 RC-F
+
+Owner 以 `V2-RC-F-ROADMAP-FUNCTION-CLOSURE-20261127` 授权集中完成独立软件的安全与可靠性、内容权限、数据权利、关键旅程与可访问性、PHP 兼容及私有媒体审计。先收口既定路线图，再决定全 APP UI-S，延续构成主义与二次元极简并保留明确确认、双方同意、撤权、退出与隐私控制。现场验证沿本机隔离环境与合成数据。正式 UI-S、外部依赖、历史接口策略和发布保留各自决定。 [M4-R 顺序决定](docs/decisions/OWNER_V2_M4_R_ROADMAP_BEFORE_UI_SIMPLIFICATION_20261127.md) · [RC-F 集中报告](docs/versions/v2/cloud-r0-20261121/V2_RC_F_ROADMAP_FUNCTION_CLOSURE_REPORT.md)
 
 ## 2026-10-19 Owner后续10.x方向（本次仅文档同步）
 

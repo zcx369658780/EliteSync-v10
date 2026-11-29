@@ -1,50 +1,9 @@
-# EliteSync Android (P0 客户端实现)
+# EliteSync Android Host
 
-当前目录已升级为**可导入 Android Studio 的 Compose 工程骨架**，用于联调 P0 后端能力：
+本目录是 Flutter add-to-app 的 Android 宿主。[MainActivity](app/src/main/java/com/elitesync/MainActivity.kt) 继承 `FlutterActivity`，在 Flutter 引擎上注册 Android 平台通道。产品页面、路由和主要业务逻辑在 [Flutter 模块](../flutter_elitesync_module/README.md)。
 
-## 已实现页面与链路
-- 错误兜底：网络异常不再直接闪退，页面显示状态与错误提示
-- 注册/登录页：调用 `/api/v1/auth/register`、`/api/v1/auth/login`
-- 问卷页：拉取题目 `/api/v1/questionnaire/questions`，提交答案 `/api/v1/questionnaire/answers`
-- 匹配页：查询 `/api/v1/matches/current`，确认意向 `/api/v1/matches/confirm`
-- 聊天页：发送 `/api/v1/messages`，并通过 WebSocket `ws://10.0.2.2:8081/api/v1/messages/ws/{userId}` 实时接收
+- [Android Gradle 设置](settings.gradle.kts)支持预构建 Flutter AAR，具名调试任务也可启用 Flutter 源码集成。
+- [App 构建配置](app/build.gradle.kts)定义宿主包名、SDK、构建类型及候选配置。运行和打包按具名任务使用对应入口及本机工具链。
+- [V2 工程状态](../../docs/workflow/ACTIVE_STATE.md)记录当前候选、发布限制和正式构建状态。
 
-## 运行方式
-1. 先启动后端 HTTP（默认 8080）和聊天网关（默认 8081）。
-2. Android Studio 打开 `apps/android` 目录。
-3. 等待 Gradle Sync 完成后运行 `app`。
-4. 模拟器使用 `10.0.2.2:8080` 访问 API，`10.0.2.2:8081` 访问 WS 网关。
-
-## 目录说明
-- `app/src/main/java/com/elitesync/network`: Retrofit API 定义
-- `app/src/main/java/com/elitesync/repo`: 仓储层
-- `app/src/main/java/com/elitesync/ui`: ViewModel + 导航
-- `app/src/main/java/com/elitesync/ui/screens`: 4 个核心页面
-- `app/src/main/java/com/elitesync/ws`: WebSocket 连接管理
-
-> 说明：当前为 P0 联调版本，重点是打通主流程，UI/状态管理与本地缓存会在下一阶段优化。
-
-## 构建版本约束（重要）
-- Android Gradle Plugin: `8.9.1`
-- Kotlin Android Plugin: `1.9.24`
-- JDK / Gradle JDK: **17**（建议 Temurin 17.0.10+）
-- Gradle 运行 JDK 不要使用 25（否则会出现 `Unsupported class file major version 69`）
-
-如果 Android Studio 报 `jvmTarget: String` 相关错误，项目已迁移到 Kotlin `compilerOptions` DSL。
-
-
-## 依赖预下载（解决主题资源缺失）
-
-若遇到 `Theme.Material3.DayNight.NoActionBar not found`，请先执行：
-
-```powershell
-.\scripts\android_sync_deps_windows.ps1
-```
-
-或 CMD：
-
-```bat
-scripts\android_sync_deps_windows.bat
-```
-
-这会主动下载 Android 依赖并执行一次 `assembleDebug` 资源校验。
+早期独立 Compose/P0 客户端说明见[原始历史版本](https://github.com/zcx369658780/EliteSync-v10/blob/6a5d86c73e5b9422ca02dc05442810b826393927/apps/android/README.md)。

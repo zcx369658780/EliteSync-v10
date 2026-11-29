@@ -1,3 +1,4 @@
+import '../dto/login_response_dto.dart';
 import 'package:flutter_elitesync_module/core/error/app_exception.dart';
 import 'package:flutter_elitesync_module/features/auth/data/datasource/auth_local_data_source.dart';
 import 'package:flutter_elitesync_module/features/auth/data/datasource/auth_remote_data_source.dart';
@@ -25,9 +26,32 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phone,
     required String password,
   }) async {
-    final response = await _remote.login(
-      LoginRequestDto(phone: phone, password: password),
+    return _authenticate(
+      (deviceId) => _remote.login(
+        LoginRequestDto(phone: phone, password: password, deviceId: deviceId),
+      ),
     );
+  }
+
+  Future<AuthSession> _authenticate(
+    Future<LoginResponseDto> Function(String) request,
+  ) async {
+    final loginEpoch = _local.beginLoginAttempt();
+    await _local.prepareLoginAttempt(loginEpoch);
+    final deviceId = await _local.getOrCreateDeviceId();
+    if (!_local.isCurrentAttempt(loginEpoch)) {
+      throw const ValidationException(
+        '登录已变化，请重新操作。',
+        code: 'AUTH_STALE_RESPONSE',
+      );
+    }
+    final response = await request(deviceId);
+    if (!_local.isCurrentAttempt(loginEpoch)) {
+      throw const ValidationException(
+        '登录已变化，请重新操作。',
+        code: 'AUTH_STALE_RESPONSE',
+      );
+    }
 
     if (!response.ok) {
       throw ValidationException(
@@ -41,29 +65,44 @@ class AuthRepositoryImpl implements AuthRepository {
       throw const ValidationException('登录失败，令牌为空', code: 'AUTH_EMPTY_TOKEN');
     }
 
-    await _local.persistSession(session);
+    await _local.persistSession(
+      session,
+      retention: response.sessionRetention,
+      expectedEpoch: loginEpoch,
+      expectedDeviceId: deviceId,
+    );
+    if (!_local.isCurrentAttempt(loginEpoch)) {
+      throw const ValidationException(
+        '登录已变化，请重新操作。',
+        code: 'AUTH_STALE_RESPONSE',
+      );
+    }
     return session;
   }
 
   @override
-  Future<void> register({
+  Future<AuthSession> register({
     required String phone,
     required String password,
     String? nickname,
   }) {
-    return _remote.register(
-      RegisterRequestDto(
-        phone: phone,
-        password: password,
-        passwordConfirmation: password,
-        realnameVerified: true,
-        nickname: nickname,
+    return _authenticate(
+      (deviceId) => _remote.register(
+        RegisterRequestDto(
+          phone: phone,
+          password: password,
+          passwordConfirmation: password,
+          realnameVerified: false,
+          deviceId: deviceId,
+          nickname: nickname,
+        ),
       ),
     );
   }
 
   @override
   Future<void> logout() async {
+    _local.cancelPendingLogin();
     try {
       await _remote.logout();
     } finally {

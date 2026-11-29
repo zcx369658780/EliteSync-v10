@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
 import 'package:flutter_elitesync_module/core/network/network_result.dart';
 import 'package:flutter_elitesync_module/design_system/components/bars/app_top_bar.dart';
@@ -49,7 +50,9 @@ class _AboutUpdatePageState extends ConsumerState<AboutUpdatePage> {
   String _releaseSource = 'unchecked';
   String _releaseVersion = '-';
   String _releaseChangelog = '尚未取得发布更新说明';
-  String get _channel => widget.v1008LocalBuild ? 'development' : 'stable';
+  String get _channel => V2ProductBuild.production
+      ? V2ProductBuild.releaseChannel
+      : (widget.v1008LocalBuild ? 'development' : 'stable');
   String get _sourceLabel => switch (_releaseSource) {
     'database' => '数据库（database）',
     'config' => '配置回退（config fallback），非数据库有效发布',

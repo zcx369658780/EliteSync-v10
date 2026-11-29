@@ -6,6 +6,14 @@
     <strong>DEV_SYNTHETIC_EVENT · NOT_REAL_BOOKING</strong>
     <p>仅供虚构开发演练：没有真实招募、场地预订、支付或线下到场认定。预算只在管理端模拟；报名不建立好友、私信或恋爱关系。</p>
 </div>
+<section class="panel"><h2>开发虚构账号设置</h2><p>仅用于本机虚构开发资料。管理员明确确认后才标记为开发参与者，报名仍由账号本人决定。</p>
+<form method="post" action="/admin/platform-events/development-participants">@csrf
+<label>选择虚构开发账号<select name="user_id" required><option value="">请选择</option>
+@foreach($developmentParticipants->take(20) as $participant)<option value="{{ $participant->id }}">待标记账号 ES-{{ $participant->id }}</option>@endforeach
+</select></label><label>具名理由<input name="reason" minlength="5" maxlength="500" required></label>
+<label><input name="confirm" type="checkbox" value="1" required>确认所选为虚构开发账号</label><button>标记为开发参与者</button></form>
+@if($developmentParticipants->count()>20)<a href="{{ request()->fullUrlWithQuery(['development_cursor'=>$developmentParticipants[19]->id]) }}">下一批待标记账号</a>@endif
+@if(request()->has('development_cursor'))<a href="{{ request()->fullUrlWithQuery(['development_cursor'=>null]) }}">返回首批待标记账号</a>@endif</section>
 @if (session('issued_token'))
 <section class="panel" aria-label="本次活动邀请凭据">
     <h2>本次新邀请凭据（仅显示一次）</h2>
@@ -32,7 +40,7 @@
     </form>
 </section>
 
-<h2>受控活动（最多30项）</h2>
+<h2>受控活动</h2>
 @forelse ($events as $event)
 @php
     $budget = $event['budget'];
@@ -86,7 +94,12 @@
         <form method="post" action="/admin/platform-events/{{ $eventId }}/actions">
             @csrf
             <input type="hidden" name="action" value="invite"><input type="hidden" name="revision" value="{{ $event['revision'] }}"><input type="hidden" name="idempotency_key" value="{{ (string) \Illuminate\Support\Str::uuid() }}">
-            <div class="field"><label>明确受邀合成用户ID<input name="recipient_id" type="number" min="1" required></label></div>
+            <div class="field"><label>选择当前可邀请的开发参与者<select name="recipient_id" required>
+                <option value="">请选择</option>
+                @foreach ($recipients['items'] as $recipient)<option value="{{ $recipient['id'] }}">{{ $recipient['label'] }} · ID {{ $recipient['id'] }}</option>@endforeach
+            </select></label></div>
+            @if ($recipients['has_more'])<p><a href="{{ request()->fullUrlWithQuery(['recipient_cursor'=>$recipients['next_cursor']]) }}">下一页可邀请参与者</a></p>@endif
+            @if (request()->has('recipient_cursor'))<p><a href="/admin/platform-events">返回首批可邀请参与者</a></p>@endif
             <div class="field"><label>邀请理由<input name="reason" minlength="5" maxlength="500" required></label></div>
             <label class="confirmation"><input name="confirm" type="checkbox" value="1" required>确认仅邀请明确指定的开发合成用户；由用户自主报名。</label>
             <button type="submit">发出定向邀请</button>
@@ -140,6 +153,9 @@
 @empty
 <p class="panel">尚无平台合成活动，请先保存草稿。</p>
 @endforelse
+
+@if ($eventMeta['has_more'])<p><a href="{{ request()->fullUrlWithQuery(['event_cursor'=>$eventMeta['next_cursor']]) }}">更早的平台活动</a></p>@endif
+@if (request()->has('event_cursor'))<p><a href="{{ request()->fullUrlWithQuery(['event_cursor'=>null]) }}">返回最近平台活动</a></p>@endif
 
 <section class="panel" style="margin-top:2rem">
     <h2>内部Safety复核队列（最多30项）</h2>

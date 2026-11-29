@@ -16,9 +16,14 @@ final class SocialPolicy
             return User::whereKey($a)->where('disabled', false)->exists();
         }
 
-        return User::whereIn('id', [$a, $b])->where('disabled', false)->orderBy('id')->when(DB::transactionLevel()>0,fn($q)=>$q->lockForUpdate())->get()->count() === 2
+        $inTransaction = DB::transactionLevel() > 0;
+        $availableUsers = $inTransaction
+            ? User::lockCurrentRows([$a, $b])->filter(fn (User $user) => $user->disabled === false)->count()
+            : User::whereIn('id', [$a, $b])->where('disabled', false)->count();
+
+        return $availableUsers === 2
             && ! UserBlock::where(fn ($q) => $q->where('blocker_id', $a)->where('blocked_user_id', $b))
-                ->orWhere(fn ($q) => $q->where('blocker_id', $b)->where('blocked_user_id', $a))->when(DB::transactionLevel()>0,fn($q)=>$q->lockForUpdate())->exists();
+                ->orWhere(fn ($q) => $q->where('blocker_id', $b)->where('blocked_user_id', $a))->when($inTransaction,fn($q)=>$q->lockForUpdate())->exists();
     }
 
     public function friendship(int $a, int $b): ?object
@@ -49,7 +54,7 @@ final class SocialPolicy
                     })->whereIn('state', ['PENDING', 'ACCEPTED'])->where('expires_at', '>', now())->lockForUpdate()->exists();
                 abort_unless($context, 404, 'unavailable');
             }
-            $result = ['public_id' => 'ES-'.$u->id, 'avatar' => null];
+            $result = ['public_id' => 'ES-'.$u->id, 'avatar' => app(ProfileAvatarService::class)->profileReferenceLocked($viewer, $owner)];
             $values = ['birthday' => optional($u->birthday)->format('Y-m-d'), 'interests' => $u->public_personality, 'resume' => $u->relationship_resume, 'zodiac' => $u->public_zodiac_sign];
             if ($viewer === $owner) { return $result + $values; }
             if ($shared) {
