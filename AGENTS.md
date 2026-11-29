@@ -1,6 +1,16 @@
 # EliteSync-v10 当前工程约定
 
-2026-11-28 更新。新会话从 [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md) 顶部、[CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md) 和当前具名 Owner 授权起步。先核实际本地 Git 根、origin、分支、HEAD、工作区和暂存区；GitHub 开发分支仅是脱敏备份与审阅基线，不代表本机实时状态。UI-S4 量化验收已按 PARTIAL 状态交付，当前停在网页 GPT 顾问独立复审和 Owner 决定。接续时读 [UI-S4 交付交接](docs/workflow/SESSION_HANDOFF_20261128_UI_S4_DELIVERY_AND_REVIEW.md)。2026-11-20 阶段 A 及其交接材料均为历史记录，不是当前任务入口；下方历史任务与权限按发生时点理解，适用的通用约定继续遵循。
+2026-11-29 更新。新会话先读 \`docs/workflow/ACTIVE_STATE.md\` 顶部、\`docs/workflow/CURRENT_WORKFLOW.md\` 顶部及最新具名会话交接，再核对本机真实 Git 根、origin、分支、HEAD、工作区和暂存区。当前停点为 SWAS 后端诊断 R2 阶段性交付已获网页 GPT 接受，但生产切换仍受当前数据库/私有媒体配对恢复、DB 只读身份、固定 V2 候选隔离验收和资源容量阻断。最新交接见 [SESSION_HANDOFF_20261129_SWAS_BACKEND_R2_CUTOVER_PREPARATION.md](docs/workflow/SESSION_HANDOFF_20261129_SWAS_BACKEND_R2_CUTOVER_PREPARATION.md)。GitHub 是脱敏归档与审阅基线，不代表本机实时状态。
+
+## 当前执行边界（2026-11-29 最新覆盖）
+
+- LOCAL-FIRST：Owner 决策产品方向和重大/生产操作；本地 Codex 自治执行已批准任务；网页 GPT 独立顾问与集中验收，不接管本地会话。
+- SWAS TLS 续期专项已通过；该具名授权已完成，不扩展为后续生产写权限。R2 生产诊断已完成，当前不授权停服、Nginx 业务规则修改、后端部署、数据库写入/迁移、生产备份/恢复、APK 构建/上传/激活。
+- Owner 允许旧版 EliteSync 专属应用服务在未来计划切换时停止并由 V2 替换；用户数据、私有媒体、审计、必要备份必须保护。DevPilot、LiveKit、Nginx、SSH、TLS、Docker 和未归属服务不得误停。
+- 首发 Production 暂不提供 RTC 与原生语音留言；文字、图片、聊天历史和既有权限保留。正式路线版本 10.1.18，VersionCode 1011804 仍为候选。
+- 下一会话任务方向为固定 V2 候选隔离部署、数据库/媒体配对恢复验证和资源容量验收；必须在新会话下达具名任务单后执行。
+
+> 下方 2026-11-28 UI-S4 专项执行边界及更早状态按历史记录保留；与本节、ACTIVE_STATE 顶部和最新交接冲突时，以最新 Owner 决定为准。
 
 ## 模型与专用角色
 
@@ -15,7 +25,7 @@
 
 仅在 Owner、适用任务规则或技能明确要求分工时委派。默认同时最多两个助手、一级委派。主代理先拆清任务，对写入助手指定互斥文件范围，保留授权判断、产品决策、集成、Git、验收和最终裁决。子代理不得再委派，不执行受保护操作。需要 Astra 独立审查时，按任务指示使用明确选模的通用助手，避免套用固定 Sol 的审查角色。任务中的禁用标记仍优先。Zotero 项目专属强制并行规则与本项目无关。
 
-## 当前的执行边界（2026-11-28 覆盖）
+## 历史执行边界（2026-11-28，已由最新入口覆盖）
 
 当前阶段为 EliteSync V2 UI-S4 量化验收任务已下达、等待本地 Codex 新会话 ACK/执行状态核实。本轮文档归档提交序列为 `0064a724` → `c16c717` → `e4059df`；新会话应查询开发分支实时 HEAD，不把历史归档 SHA 当成本机状态。UI-S4 产品任务起点仍是 UI-S3-R 交付 `b999bcb6cef2d2fe339b761b7054e36dadeeb524` / tree `f29cbfb46b214f441c73c3fc8eb8e4da0fd129e0`。
 

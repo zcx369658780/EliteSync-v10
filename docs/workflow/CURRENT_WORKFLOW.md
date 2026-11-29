@@ -1,3 +1,13 @@
+# 2026-11-29｜SWAS 后端诊断 R2 已接受，等待新会话下达隔离验收任务
+
+- SWAS 后端诊断 R2 阶段性交付已获网页 GPT 接受；API 403（宿主 Nginx 来源 allowlist 拒绝）和 WSS 404（宿主 Nginx 拒绝 Upgrade，Beta Workerman 未启用）均已具名定位。TLS 专项 PASS，但证书到期和 timer 状态须在后续会话重新核对。
+- 当前硬阻断：没有独立 DB 只读身份；现行 schema/migration/发布历史 UNKNOWN；当前数据库与私有媒体配对恢复未验证；SWAS 资源余量仅为截面数据（约497 MiB 可用、无 swap）；V2 Beta revision 早于固定源码。
+- Owner 允许旧版 EliteSync 专属服务在计划切换时停止并由 V2 替换；保护用户数据、私有媒体、审计、必要备份，以及 DevPilot、LiveKit、Nginx、SSH、TLS、Docker 和未归属服务。采用先隔离验收、再计划切换。
+- Owner 接受首发暂不提供 RTC/语音留言；文字、图片、聊天历史及既有权限保留。正式版本 \`10.1.18\`，\`1011804\` 仅候选。
+- 下一会话由网页 GPT 先核对本地真实 Git 与上述交接材料，再下达“固定候选隔离部署、数据库/媒体配对恢复验证、资源容量验收”集中任务单。本段不授权生产部署、停服、数据库迁移、Nginx 改写、APK 构建或发布。
+
+---
+
 # 2026-11-29｜V2 首个正式 Android 首发范围收口停点
 
 - Owner 确认首发暂不提供实时音视频、原生语音留言，后续恢复按另行授权。顾问集中复核 R2 与新增范围源码、测试和权限证据。 [复审索引](../versions/v2/cloud-r0-20261121/first-android-release-20261128/scope-closeout-20261129/V2_RELEASE_SCOPE_CLOSEOUT_SOURCE_EVIDENCE_INDEX.md)

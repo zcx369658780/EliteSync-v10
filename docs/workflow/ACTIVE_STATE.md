@@ -1,3 +1,17 @@
+# CURRENT ENTRY 2026-11-29｜SWAS 后端诊断 R2 顾问验收与新会话交接
+
+**V2_SWAS_BACKEND_DIAGNOSTIC_R2_ADVISOR_ACCEPTED_WITH_BLOCKERS / CURRENT_MATCHED_RESTORE_NOT_VERIFIED / PRODUCTION_CUTOVER_NOT_AUTHORIZED / APK_NOT_BUILT**
+
+- SWAS 后端诊断 R2 六份报告已由网页 GPT 逐份复审，阶段性交付接受。GitHub 开发分支 HEAD \`6024f4677358f43c01949f26112c9258c15b1009\`，tree \`b5b92ab9b0f450ffb638fe1fab86fe4472fdef52\`。 [R2 总报告](../versions/v2/cloud-r0-20261121/first-android-release-20261128/swas-cutover-preparation-r2-20261129/V2_SWAS_BACKEND_DIAGNOSTIC_R2_REPORT.md) · [顾问交接](SESSION_HANDOFF_20261129_SWAS_BACKEND_R2_CUTOVER_PREPARATION.md)
+- API 403 已定位为宿主 Nginx 来源 allowlist 在 Laravel/PHP-FPM 前拒绝；WSS 404 已定位为宿主 Nginx 在转发前拒绝 Upgrade，且 V2 Beta 当前未启用 Workerman。TLS 专项 \`V2_SWAS_TLS_RENEWAL_PASS\`，Android 36 与 Windows 系统信任通过，当前证书报告有效至 2026-12-03 09:23:24（北京时间），新会话须复核 timer/证书现状。
+- 当前 SWAS：2 vCPU/2 GiB/40 GiB，可用内存约497 MiB、无 swap。旧版 EliteSync 专属服务已停用；V2 Beta 容器运行但镜像 revision \`7e0009df...\` 早于固定产品源码 \`57667642...\`。DevPilot、LiveKit、宿主 Nginx/SSH/TLS/Docker 及未归属服务须保护。
+- 当前无独立核实 DB 只读身份；SQL 查询0；当前 schema/migration/发布历史 UNKNOWN；控制台快照0；当前 DB 与私有媒体同一恢复点的隔离恢复未验证，状态 \`CURRENT_MATCHED_RESTORE_NOT_VERIFIED\`。历史备份/恢复不能替代当前恢复资格。
+- Owner 决定：首发暂不提供 RTC 和原生语音留言；文字、图片、历史和现有权限保留。旧版应用服务允许在计划切换时停止并由 V2 替换，但用户数据、私有媒体、审计及必要备份必须保护。采用方案 B：先隔离验收，再计划内切换。
+- 下一会话任务方向已获 Owner 同意：固定 V2 候选隔离部署、当前数据库/媒体配对恢复验证、资源容量验收。**下一张任务单必须在新会话下达，本入口不提前授权执行。**
+- 正式参数：\`com.elitesync / 10.1.18\`；\`1011804\` 仍是候选；最低支持版本、渠道、ForceUpdate、正式签名及线上版本谱系待核。正式 APK \`NOT_BUILT\`，生产部署/旧版停服/DB迁移/上传/激活均未授权。
+
+---
+
 # CURRENT ENTRY 2026-11-29｜V2 首个正式 Android APK 首发范围收口
 
 **V2_RELEASE_SCOPE_CLOSEOUT_DELIVERED / ADVISOR_SOURCE_REVIEW_PENDING**
