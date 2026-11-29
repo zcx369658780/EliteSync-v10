@@ -30,6 +30,31 @@ class _Session extends SessionNotifier {
 }
 
 void main() {
+  testWidgets('the standalone publisher does not load the community feed', (
+    tester,
+  ) async {
+    var feedReads = 0;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionProvider.overrideWith(_Session.new),
+          profileProvider.overrideWith((ref) async => const ProfileUiState()),
+          statusPostPageProvider.overrideWith((ref) async {
+            feedReads++;
+            return const StatusPostPage(items: []);
+          }),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const StatusSquarePage(publishOnly: true),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('发布动态'), findsWidgets);
+    expect(feedReads, 0);
+  });
+
   for (final changeAccount in [false, true]) {
     testWidgets(
       changeAccount

@@ -870,8 +870,12 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
       }
     });
     final t = context.appTokens;
-    final postsAsync = ref.watch(statusPostPageProvider);
-    final pageCursor = ref.watch(statusPageCursorProvider);
+    final postsAsync = widget.publishOnly
+        ? null
+        : ref.watch(statusPostPageProvider);
+    final pageCursor = widget.publishOnly
+        ? null
+        : ref.watch(statusPageCursorProvider);
     final profileAsync = ref.watch(profileProvider);
 
     final prefillIdentity = ref.read(sessionProvider).asData?.value.accessToken;
@@ -902,9 +906,7 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
     return AppScaffold(
       backdrop: widget.publishOnly ? UiS3Backdrop.quiet : UiS3Backdrop.reading,
       showEmptyArt:
-          !widget.publishOnly &&
-          !_feedUnavailable &&
-          postsAsync.asData?.value.items.isEmpty == true,
+          !_feedUnavailable && postsAsync?.asData?.value.items.isEmpty == true,
       appBar: AppTopBar(
         title: widget.publishOnly
             ? '发布动态'
@@ -945,6 +947,9 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
         ],
       ),
       body: RefreshIndicator(
+        notificationPredicate: (notification) =>
+            !widget.publishOnly &&
+            defaultScrollNotificationPredicate(notification),
         onRefresh: () async {
           _refreshPosts(firstPage: true);
           await ref.read(statusPostPageProvider.future);
@@ -1091,7 +1096,7 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
                 SizedBox(height: t.spacing.md),
               ],
             ),
-            if (!widget.publishOnly) _buildFeed(postsAsync, pageCursor),
+            if (postsAsync != null) _buildFeed(postsAsync, pageCursor),
             SliverToBoxAdapter(child: SizedBox(height: t.spacing.huge)),
           ],
         ),
