@@ -13,7 +13,7 @@ import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
 import 'package:flutter_elitesync_module/features/rtc/presentation/providers/rtc_providers.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/widgets/private_video_player.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import '../../domain/entities/chat_send_failure.dart';
 import '../widgets/live_chat_timeline.dart';
@@ -29,6 +29,7 @@ import 'package:flutter_elitesync_module/core/network/interceptors/auth_intercep
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
 import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
 import 'package:flutter_elitesync_module/features/chat/data/gateway/chat_media_gateway.dart';
+import 'package:flutter_elitesync_module/features/chat/data/datasource/live_chat_reader.dart';
 
 final liveChatMediaGatewayProvider = Provider<ChatMediaGateway>(
   (ref) => PlatformChatMediaGateway(apiClient: ref.watch(apiClientProvider)),
@@ -516,6 +517,15 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     if (mounted) await _load();
   }
 
+  LiveChatReader _reader(bool Function() isCurrent, {int? peerId}) =>
+      LiveChatReader(
+        apiClient: ref.read(apiClientProvider),
+        privateMediaClient: () => ref.read(dioProvider),
+        peerId: peerId ?? widget.peerId,
+        cancelToken: _uploadCancellation,
+        isCurrent: isCurrent,
+      );
+
   Future<void> _load({bool refreshImages = false}) async {
     if (_loading ||
         _loadingOlder ||
@@ -584,16 +594,8 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
         return;
       }
       _session = session;
-      final response = await ref
-          .read(apiClientProvider)
-          .get(
-            '/api/v1/messages',
-            query: {'peer_id': widget.peerId, 'limit': 100, 'latest': 1},
-            cancelToken: _uploadCancellation,
-            options: Options(
-              extra: {requestSessionGuardKey: () => current(session)},
-            ),
-          );
+      final reader = _reader(() => current(session));
+      final response = await reader.latest();
       if (!current(session)) return;
       if (response is NetworkSuccess<Map<String, dynamic>> ||
           (response is NetworkFailure<Map<String, dynamic>> &&
@@ -662,20 +664,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
         // A burst can move the live window beyond the loaded tail. Bridge that
         // gap with ascending pages rather than discarding the expanded history.
         while (cursor < newestWindowStart) {
-          final delta = await ref
-              .read(apiClientProvider)
-              .get(
-                '/api/v1/messages',
-                query: {
-                  'peer_id': widget.peerId,
-                  'after_id': cursor,
-                  'limit': 100,
-                },
-                cancelToken: _uploadCancellation,
-                options: Options(
-                  extra: {requestSessionGuardKey: () => current(session)},
-                ),
-              );
+          final delta = await reader.after(cursor);
           if (!current(session)) return;
           if (delta is! NetworkSuccess<Map<String, dynamic>>) {
             if (delta is NetworkFailure<Map<String, dynamic>> &&
@@ -723,11 +712,9 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       }
       final Map<int, Uint8List> freshImages;
       try {
-        freshImages = await _messageImages(
+        freshImages = await reader.images(
           fresh,
-          session,
-          epoch,
-          reuseUnchanged: !refreshImages,
+          reusable: refreshImages ? const {} : _images,
         );
       } catch (error) {
         if (current(session) &&
@@ -757,7 +744,9 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
         if (!images.containsKey(_previewImageId)) _previewImageId = null;
         if (!keepHistory) {
           _historyExpanded = false;
-          _hasOlder = response.data['has_more'] as bool? ?? items.length == 100;
+          _hasOlder =
+              response.data['has_more'] as bool? ??
+              items.length == LiveChatReader.pageSize;
         }
         // A newest-window read cannot acknowledge an unread older page.
         if (!_hasOlder) _historyError = null;
@@ -937,43 +926,6 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       ..sort((a, b) => (a['id'] as num).compareTo(b['id'] as num));
   }
 
-  Future<Map<int, Uint8List>> _messageImages(
-    List<Map<String, dynamic>> messages,
-    SessionState session,
-    int epoch, {
-    bool reuseUnchanged = true,
-  }) async {
-    final images = <int, Uint8List>{};
-    for (final message in messages) {
-      for (final attachment in (message['attachments'] as List? ?? [])) {
-        final asset = attachment['media_asset'];
-        if (asset is! Map || asset['media_type'] != 'image') continue;
-        final id = (asset['id'] as num).toInt();
-        if (images.containsKey(id)) continue;
-        final data = await ref
-            .read(dioProvider)
-            .get<List<int>>(
-              '/api/v1/media/$id/content',
-              cancelToken: _uploadCancellation,
-              options: Options(
-                responseType: ResponseType.bytes,
-                extra: {requestSessionGuardKey: () => _current(session, epoch)},
-              ),
-            );
-        if (!_current(session, epoch)) return {};
-        final incoming = data.data ?? const <int>[];
-        final existing = _images[id];
-        // The GET revalidates access. Reuse only the identical decoded input
-        // so a routine poll does not evict and decode the same image again.
-        images[id] =
-            reuseUnchanged && existing != null && listEquals(existing, incoming)
-            ? existing
-            : Uint8List.fromList(incoming);
-      }
-    }
-    return images;
-  }
-
   Future<void> _loadOlder() async {
     if (_loadingOlder || !_hasOlder || _offline || _messages.isEmpty) {
       return;
@@ -993,20 +945,8 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       _historyError = null;
     });
     try {
-      final response = await ref
-          .read(apiClientProvider)
-          .get(
-            '/api/v1/messages',
-            query: {
-              'peer_id': widget.peerId,
-              'before_id': before,
-              'limit': 100,
-            },
-            cancelToken: _uploadCancellation,
-            options: Options(
-              extra: {requestSessionGuardKey: () => _current(session, epoch)},
-            ),
-          );
+      final reader = _reader(() => _current(session, epoch));
+      final response = await reader.before(before);
       if (!_current(session, epoch)) return;
       if (response is! NetworkSuccess<Map<String, dynamic>>) {
         if (response is NetworkFailure<Map<String, dynamic>> &&
@@ -1026,7 +966,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
           .whereType<Map<String, dynamic>>()
           .where((item) => (item['id'] as num).toInt() < before)
           .toList();
-      final images = await _messageImages(items, session, epoch);
+      final images = await reader.images(items, reusable: _images);
       if (!_current(session, epoch)) return;
       setState(() {
         _messages = _mergeMessages(items, _messages);
@@ -1034,7 +974,8 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
         _historyExpanded = true;
         _hasOlder =
             items.isNotEmpty &&
-            (response.data['has_more'] as bool? ?? items.length == 100);
+            (response.data['has_more'] as bool? ??
+                items.length == LiveChatReader.pageSize);
       });
       _ackPresented();
     } catch (error) {
@@ -1374,17 +1315,10 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     try {
       // This GET is independent of the history and polling readers. Their
       // cached projection cannot authorize the retry.
-      final readback = await ref
-          .read(apiClientProvider)
-          .get(
-            '/api/v1/messages',
-            query: {'peer_id': attempt.peerUserId, 'latest': 1, 'limit': 100},
-            cancelToken: _uploadCancellation,
-            options: Options(
-              headers: {'Cache-Control': 'no-cache, no-store'},
-              extra: {requestSessionGuardKey: current},
-            ),
-          );
+      final readback = await _reader(
+        current,
+        peerId: attempt.peerUserId,
+      ).confirmation();
       if (!current()) return;
       if (readback is! NetworkSuccess<Map<String, dynamic>> ||
           readback.data['items'] is! List ||
