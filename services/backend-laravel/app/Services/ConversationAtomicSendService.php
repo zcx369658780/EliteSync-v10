@@ -270,6 +270,10 @@ class ConversationAtomicSendService
             if (! $asset || (int) $asset->owner_user_id !== $senderId) {
                 return ['ok' => false, 'status' => 422, 'code' => 'attachment_unavailable'];
             }
+            if (app(SyntheticConnectionScope::class)->targetsFixtureRuntime()
+                && ($asset->media_type !== 'image' || $asset->storage_disk !== 'v1011_relationship')) {
+                return ['ok' => false, 'status' => 422, 'code' => 'private_attachment_required'];
+            }
         }
         foreach ($attachmentIds as $id) {
             if ((string) $assets->get($id)->status !== 'ready') {

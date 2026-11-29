@@ -113,7 +113,8 @@ class ConversationCapabilityService
 
     public function attachmentUploadsAvailable(): bool
     {
-        return ! app(SyntheticConnectionScope::class)->targetsFixtureRuntime();
+        return ! app(SyntheticConnectionScope::class)->targetsFixtureRuntime()
+            || app(StagingSyntheticConnectionScope::class)->privateImagesEnabled();
     }
 
     public function canCreate(int $actorId, int $peerId): bool

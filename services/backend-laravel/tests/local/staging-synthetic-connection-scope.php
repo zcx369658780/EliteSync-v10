@@ -27,14 +27,20 @@ function check(bool $ok, string $label): void
 
 $scope = $app->make(StagingSyntheticConnectionScope::class);
 $live = $app->make(LiveConsentService::class);
+$cloud = in_array('--swas-communication', $argv, true);
+$target = $cloud ? 'elitesync-swas-communication-qa' : 'elitesync-restricted-scope-local';
+$schema = $cloud ? 'elitesync_swas_communication_qa' : 'elitesync_v2_scope_local';
+$serverId = $cloud ? 2621154 : 2621135;
+$origin = $cloud ? 'https://127.0.0.1:18454' : 'https://scope-stage.elitesync.invalid';
+$batch = $cloud ? 'swas-communication-qa' : 'restricted-remote-qa';
 $config = DB::selectOne('SELECT DATABASE() AS db_name, @@server_id AS server_id');
-check($config->db_name === 'elitesync_v2_scope_local' && (int) $config->server_id === 2621135
+check($config->db_name === $schema && (int) $config->server_id === $serverId
     && app()->environment('staging') && User::count() === 0, 'empty isolated staging database');
 $marker = bin2hex(random_bytes(32));
 DB::table('staging_connection_instance')->insert(['id' => 1, 'marker' => $marker]);
 config(['staging_connection.marker_sha256' => hash('sha256', $marker)]);
 
-$make = static function (int $index, array $overrides = []): int {
+$make = static function (int $index, array $overrides = []) use ($batch): int {
     return (int) User::forceCreate(array_replace([
         'name' => 'Synthetic scope '.$index,
         'email' => "scope$index@example.invalid",
@@ -45,31 +51,31 @@ $make = static function (int $index, array $overrides = []): int {
         'account_status' => 'active',
         'is_synthetic' => true,
         'account_type' => 'test',
-        'synthetic_batch' => 'restricted-remote-qa',
+        'synthetic_batch' => $batch,
     ], $overrides))->id;
 };
 [$a, $b, $c, $d, $e] = [$make(1), $make(2), $make(3), $make(4, ['role' => 'admin']), $make(5, ['synthetic_batch' => 'wrong-batch'])];
 $sessions = app(DeviceSessions::class);
 $aToken = $sessions->issue(User::findOrFail($a), 'Synthetic local', true)['access_token'];
 $cToken = $sessions->issue(User::findOrFail($c), 'Synthetic local', true)['access_token'];
-$httpStatus = static function (int $peer, ?string $token = null): int {
+$httpStatus = static function (int $peer, ?string $token = null) use ($origin): int {
     app('auth')->forgetGuards();
     $headers = ['HTTP_ACCEPT' => 'application/json'];
     if ($token !== null) {
         $headers['HTTP_AUTHORIZATION'] = 'Bearer '.$token;
     }
-    $request = Request::create('https://scope-stage.elitesync.invalid/api/v1/messages?peer_id='.$peer, 'GET', [], [], [], $headers);
+    $request = Request::create($origin.'/api/v1/messages?peer_id='.$peer, 'GET', [], [], [], $headers);
 
     return app(HttpKernel::class)->handle($request)->getStatusCode();
 };
 $now = Carbon::now('UTC')->startOfSecond();
 Carbon::setTestNow($now);
 $approval = [
-    'target' => 'elitesync-restricted-scope-local',
-    'schema' => 'elitesync_v2_scope_local',
-    'server_id' => 2621135,
-    'origin' => 'https://scope-stage.elitesync.invalid',
-    'batch' => 'restricted-remote-qa',
+    'target' => $target,
+    'schema' => $schema,
+    'server_id' => $serverId,
+    'origin' => $origin,
+    'batch' => $batch,
     'a' => $a, 'b' => $b,
     'ticket' => 'LOCAL-QA-01',
     'expires_at' => $now->copy()->addHour()->format('Y-m-d\TH:i:s\Z'),
@@ -90,6 +96,7 @@ try {
     check($cli('grant', $approval) !== 0, 'disabled switch rejects CLI grant');
     config(['staging_connection.enabled' => true]);
     check($cli('grant', array_replace($approval, ['server_id' => 2621124])) !== 0, 'wrong manifest server rejected');
+    check($cli('grant', array_replace($approval, ['origin' => 'https://staging.example.invalid'])) !== 0, 'wrong manifest origin rejected');
     check($cli('grant', array_replace($approval, ['b' => $d])) !== 0, 'admin rejected');
     check($cli('grant', array_replace($approval, ['b' => $e])) !== 0, 'cross-batch candidate rejected');
     check($cli('grant', array_replace($approval, ['expires_at' => $now->format('Y-m-d\TH:i:s\Z')])) !== 0, 'expired approval rejected');
@@ -115,8 +122,10 @@ try {
     check($gates['live_read_allowed'] && $gates['live_send_allowed'], 'active Connection and bilateral MC authorize HTTP policy');
     check($httpStatus($b, $aToken) === 200, 'HTTP paired granted actor receives authorized initial read');
     check(! app(ConversationCapabilityService::class)->canWebSocket($a, $b), 'candidate WSS remains disabled');
+    check(app(ConversationCapabilityService::class)->attachmentUploadsAvailable() === $cloud, 'only communication QA exposes private image attachments');
     config(['staging_connection.marker_sha256' => str_repeat('0', 64)]);
     check(! $scope->allowsPair($a, $b) && ! $live->gates($a, $b)['live_send_allowed'], 'mismatched database marker fails closed');
+    check(! app(ConversationCapabilityService::class)->attachmentUploadsAvailable(), 'invalid marker cannot enable private image attachments');
     config(['staging_connection.marker_sha256' => hash('sha256', $marker)]);
     Carbon::setTestNow($now->copy()->addHour());
     check(! $scope->allowsPair($a, $b) && ! $live->gates($a, $b)['live_read_allowed'], 'expired grant fails closed');

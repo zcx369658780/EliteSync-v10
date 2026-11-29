@@ -11,7 +11,7 @@ final class StagingSyntheticConnectionScopeCommand extends Command
 {
     protected $signature = 'qa:staging-connection-pair {action : grant or revoke} {manifest : Private JSON approval file}';
 
-    protected $description = 'Change one synthetic pair grant in the isolated local Staging rehearsal';
+    protected $description = 'Change one synthetic pair grant in a qualified isolated Staging environment';
 
     public function handle(StagingSyntheticConnectionScope $scope): int
     {

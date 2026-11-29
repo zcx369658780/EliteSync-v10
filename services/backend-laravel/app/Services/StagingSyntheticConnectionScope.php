@@ -9,19 +9,45 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
-/** Local restricted-staging rehearsal. A grant supplies no Connection or consent. */
+/** Restricted Staging qualification. A grant supplies no Connection or consent. */
 final class StagingSyntheticConnectionScope
 {
-    private const TARGET = 'elitesync-restricted-scope-local';
-    private const ORIGIN = 'https://scope-stage.elitesync.invalid';
-    private const SCHEMA = 'elitesync_v2_scope_local';
-    private const SERVER_ID = 2621135;
-    private const DB_USER = 'elitesync_scope_app';
-    private const BATCH = 'restricted-remote-qa';
+    private const COMMUNICATION_QA = 'elitesync-swas-communication-qa';
+
+    private const TARGETS = [
+        'elitesync-restricted-scope-local' => [
+            'origin' => 'https://scope-stage.elitesync.invalid',
+            'schema' => 'elitesync_v2_scope_local',
+            'server_id' => 2621135,
+            'batch' => 'restricted-remote-qa',
+            'db_user' => 'elitesync_scope_app',
+        ],
+        self::COMMUNICATION_QA => [
+            'origin' => 'https://127.0.0.1:18454',
+            'schema' => 'elitesync_swas_communication_qa',
+            'server_id' => 2621154,
+            'batch' => 'swas-communication-qa',
+            'db_user' => 'elitesync_communication_qa',
+        ],
+    ];
 
     public function targetsRuntime(): bool
     {
-        return app()->environment('staging') && config('staging_connection.instance') === self::TARGET;
+        return $this->target() !== null;
+    }
+
+    public function privateImagesEnabled(): bool
+    {
+        return config('staging_connection.instance') === self::COMMUNICATION_QA && $this->enabled();
+    }
+
+    private function target(): ?array
+    {
+        $instance = config('staging_connection.instance');
+
+        return app()->environment('staging') && is_string($instance)
+            ? (self::TARGETS[$instance] ?? null)
+            : null;
     }
 
     public function allowsActor(int $actor): bool
@@ -93,15 +119,16 @@ final class StagingSyntheticConnectionScope
     private function enabled(): bool
     {
         $hash = config('staging_connection.marker_sha256');
-        if (! $this->targetsRuntime() || config('staging_connection.enabled') !== true
-            || config('app.url') !== self::ORIGIN || ! is_string($hash) || ! preg_match('/\A[a-f0-9]{64}\z/', $hash)) {
+        $target = $this->target();
+        if ($target === null || config('staging_connection.enabled') !== true
+            || config('app.url') !== $target['origin'] || ! is_string($hash) || ! preg_match('/\A[a-f0-9]{64}\z/', $hash)) {
             return false;
         }
 
         try {
             $db = DB::connection();
-            if ($db->getDriverName() !== 'mariadb' || $db->getDatabaseName() !== self::SCHEMA
-                || $db->getConfig('username') !== self::DB_USER || $db->getConfig('host') !== 'scope-db'
+            if ($db->getDriverName() !== 'mariadb' || $db->getDatabaseName() !== $target['schema']
+                || $db->getConfig('username') !== $target['db_user'] || $db->getConfig('host') !== 'scope-db'
                 || (int) $db->getConfig('port') !== 3306 || $db->getConfig('url') || $db->getConfig('unix_socket')
                 || $db->getConfig('read') || $db->getConfig('write')) {
                 return false;
@@ -110,8 +137,8 @@ final class StagingSyntheticConnectionScope
                 "SELECT DATABASE() AS db_name, @@server_id AS server_id, VERSION() AS db_version, SUBSTRING_INDEX(CURRENT_USER(), '@', 1) AS db_user",
                 [], false
             );
-            if (! $identity || $identity->db_name !== self::SCHEMA || $identity->db_user !== self::DB_USER
-                || (int) $identity->server_id !== self::SERVER_ID || ! preg_match('/\A10\.11\..*MariaDB/i', $identity->db_version)) {
+            if (! $identity || $identity->db_name !== $target['schema'] || $identity->db_user !== $target['db_user']
+                || (int) $identity->server_id !== $target['server_id'] || ! preg_match('/\A10\.11\..*MariaDB/i', $identity->db_version)) {
                 return false;
             }
             $marker = $db->table('staging_connection_instance')->where('id', 1)->useWritePdo()->value('marker');
@@ -126,7 +153,7 @@ final class StagingSyntheticConnectionScope
     private function eligible(int $a, int $b, bool $lock = false): bool
     {
         return User::query()->whereKey([$a, $b])->where('is_synthetic', true)->where('account_type', 'test')
-            ->where('synthetic_batch', self::BATCH)->where('role', 'user')->where('disabled', false)
+            ->where('synthetic_batch', $this->target()['batch'])->where('role', 'user')->where('disabled', false)
             ->where('account_status', 'active')->orderBy('id')
             ->when($lock, fn ($query) => $query->lockForUpdate())->get(['id'])->count() === 2;
     }
@@ -138,8 +165,12 @@ final class StagingSyntheticConnectionScope
 
     private function manifestMatches(array $data, string $action): bool
     {
-        $identity = ['target' => self::TARGET, 'schema' => self::SCHEMA, 'server_id' => self::SERVER_ID,
-            'origin' => self::ORIGIN, 'batch' => self::BATCH];
+        $target = $this->target();
+        if ($target === null) {
+            return false;
+        }
+        $identity = ['target' => config('staging_connection.instance'), 'schema' => $target['schema'],
+            'server_id' => $target['server_id'], 'origin' => $target['origin'], 'batch' => $target['batch']];
         $expectedKeys = [...array_keys($identity), 'a', 'b', 'ticket'];
         if ($action === 'grant') {
             $expectedKeys[] = 'expires_at';

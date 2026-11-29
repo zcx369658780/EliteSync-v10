@@ -1,0 +1,96 @@
+name: elitesync-swas-communication-qa
+
+services:
+  scope-db:
+    image: ${QA_DB_IMAGE:?Set a locally verified MariaDB 10.11 image}
+    command:
+      - --server-id=2621154
+      - --innodb-buffer-pool-size=32M
+      - --max-connections=12
+      - --performance-schema=OFF
+    environment:
+      MARIADB_DATABASE: elitesync_swas_communication_qa
+      MARIADB_USER: elitesync_communication_qa
+      MARIADB_PASSWORD_FILE: /run/secrets/r0_db_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets: [r0_db_password, db_root_password]
+    networks: [private]
+    volumes: [database:/var/lib/mysql]
+    mem_limit: 208m
+    cpus: 0.60
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 35
+
+  app:
+    image: ${QA_APP_IMAGE:?Set the image for the fixed source revision}
+    environment:
+      APP_ENV: staging
+      APP_DEBUG: 'false'
+      APP_URL: https://127.0.0.1:18454
+      SECURITY_ENFORCE_HTTPS: 'true'
+      APP_DB_CONNECTION: mariadb
+      DB_HOST: scope-db
+      DB_PORT: '3306'
+      DB_DATABASE: elitesync_swas_communication_qa
+      DB_USERNAME: elitesync_communication_qa
+      APP_CACHE_STORE: database
+      APP_SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      LOG_CHANNEL: stderr
+      MEDIA_STORAGE_DISK: v1011_relationship
+      STAGING_INSTANCE_ID: elitesync-swas-communication-qa
+      STAGING_SYNTHETIC_SCOPE_ENABLED: 'true'
+      STAGING_SCOPE_MARKER_SHA256: ${QA_SCOPE_MARKER_SHA256:?Set the instance marker digest}
+      V1007_LOCAL_RESTORATION: 'false'
+      V1009_RTC_ENABLED: 'false'
+      V1012_TEST_ISSUER_ENABLED: 'false'
+      MATCHING_FOUNDATION_WEBSOCKET_ENABLED: 'false'
+    networks: [private]
+    volumes: [media:/var/www/html/storage]
+    secrets: [r0_db_password, r0_app_key]
+    depends_on:
+      scope-db:
+        condition: service_healthy
+    mem_limit: 128m
+    cpus: 0.65
+
+  https:
+    image: ${QA_NGINX_IMAGE:?Set a locally verified Nginx image}
+    networks: [private, ingress]
+    depends_on: [app]
+    ports: ["127.0.0.1:18454:8443"]
+    secrets: [tls_certificate, tls_key]
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    mem_limit: 32m
+    cpus: 0.15
+
+networks:
+  private:
+    internal: true
+  ingress: {}
+
+volumes:
+  database: {}
+  media: {}
+
+secrets:
+  r0_db_password:
+    file: ./private/db-app
+  db_root_password:
+    file: ./private/db-root
+  r0_app_key:
+    file: ./private/app-key
+  tls_certificate:
+    file: ./private/tls.crt
+  tls_key:
+    file: ./private/tls.key
