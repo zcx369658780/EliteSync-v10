@@ -61,6 +61,8 @@ class AppVersionController extends Controller
         $clientVersion = (string) $data['version_name'];
         $clientCode = (int) ($data['version_code'] ?? 0);
 
+        $allowLocal = ReleaseManagement::allowsLocalDownload($platform, $channel);
+        $allowConfigFallback = $platform !== 'android' || $allowLocal;
         $release = null;
         try {
             $release = AppReleaseVersion::query()
@@ -71,11 +73,11 @@ class AppVersionController extends Controller
                 ->orderByDesc('id')
                 ->first();
         } catch (Throwable) {
-            // Fallback to config-only mode when DB is temporarily unavailable.
+            // Formal Android is unavailable without a confirmed active database record.
             $release = null;
         }
 
-        $default = config("app_update.$platform", []);
+        $default = $allowConfigFallback ? config("app_update.$platform", []) : [];
         $latestVersionName = (string) ($release->version_name ?? ($default['latest_version_name'] ?? $clientVersion));
         $latestVersionCode = (int) ($release->version_code ?? ($default['latest_version_code'] ?? $clientCode));
         $downloadUrl = (string) ($release->download_url ?? ($default['download_url'] ?? ''));
@@ -84,7 +86,6 @@ class AppVersionController extends Controller
         $minSupported = (string) ($release->min_supported_version_name ?? ($default['min_supported_version_name'] ?? $latestVersionName));
         $forceFlag = (bool) ($release->force_update ?? ($default['force_update'] ?? false));
 
-        $allowLocal = ReleaseManagement::allowsLocalDownload($platform, $channel);
         $verifiedMetadata = $allowLocal || (ReleaseManagement::validDownloadUrl($downloadUrl)
             && ReleaseManagement::validSha256($sha256)
             && $this->compareVersion($minSupported, $latestVersionName) <= 0);
@@ -99,7 +100,7 @@ class AppVersionController extends Controller
         return response()->json([
             'platform' => $platform,
             'channel' => $channel,
-            'source' => $release !== null ? 'database' : 'config',
+            'source' => $release !== null ? 'database' : ($allowConfigFallback ? 'config' : 'unavailable'),
             'client_version_name' => $clientVersion,
             'client_version_code' => $clientCode,
             'latest_version_name' => $latestVersionName,

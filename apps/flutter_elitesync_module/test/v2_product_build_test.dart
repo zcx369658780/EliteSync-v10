@@ -1,45 +1,66 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const api = 'https://release.example.invalid/';
-  const ws = 'wss://release.example.invalid/';
+  const api = 'https://8.8.4.4/';
+  const ws = 'wss://8.8.4.4/';
   const native = {'apiBaseUrl': api, 'wsBaseUrl': ws, 'debugBuild': 'false'};
 
-  test(
-    'checked release bootstrap uses the exact matching API and WSS origins',
-    () {
-      expect(
-        resolveV2ProductionOrigins(api: api, ws: ws, hostBootstrap: native),
-        (api: api, ws: ws),
+  ({String api, String ws}) resolve(String api, String ws) =>
+      resolveV2ProductionOrigins(
+        api: api,
+        ws: ws,
+        hostBootstrap: {
+          'apiBaseUrl': api,
+          'wsBaseUrl': ws,
+          'debugBuild': 'false',
+        },
       );
-    },
-  );
 
-  test('release bootstrap rejects QA, cleartext and mismatched origins', () {
-    for (final pair in [
-      ('https://127.0.0.1:18444/', ws),
-      ('http://release.example.invalid/', ws),
-      (api, 'ws://release.example.invalid/'),
-      (api, 'wss://different.example.invalid/'),
-      (api, 'wss://release.example.invalid:1212/'),
+  test('production uses the shared canonical public IPv4 policy', () {
+    final cases =
+        jsonDecode(
+              File(
+                '../../tools/android-release/ipv4-policy-fixtures.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    for (final host in cases['public'] as List) {
+      expect(resolve('https://$host/', 'wss://$host/').api, 'https://$host/');
+    }
+    for (final host in [
+      ...cases['blocked'] as List,
+      ...cases['malformed'] as List,
     ]) {
       expect(
-        () => resolveV2ProductionOrigins(
-          api: pair.$1,
-          ws: pair.$2,
-          hostBootstrap: {
-            ...native,
-            'apiBaseUrl': pair.$1,
-            'wsBaseUrl': pair.$2,
-          },
-        ),
+        () => resolve('https://$host/', 'wss://$host/'),
         throwsStateError,
+        reason: '$host',
       );
+    }
+  });
+
+  test('release bootstrap rejects QA, cleartext and noncanonical origins', () {
+    for (final pair in [
+      ('http://8.8.4.4/', ws),
+      (api, 'ws://8.8.4.4/'),
+      (api, 'wss://1.1.1.1/'),
+      (api, 'wss://8.8.4.4:443/'),
+      (api, 'wss://8.8.4.4:1212/'),
+      ('https://8.8.4.4/api', ws),
+      ('https://8.8.4.4/?x=1', ws),
+      ('https://8.8.4.4/#tag', ws),
+      ('https://user@8.8.4.4/', ws),
+      ('https://release.example.invalid/', 'wss://release.example.invalid/'),
+    ]) {
+      expect(() => resolve(pair.$1, pair.$2), throwsStateError);
     }
     for (final host in [
       {...native, 'functionCertificate': 'fixture'},
-      {...native, 'apiBaseUrl': 'https://different.example.invalid/'},
+      {...native, 'apiBaseUrl': 'https://1.1.1.1/'},
       {...native, 'debugBuild': 'true'},
       <String, String>{},
     ]) {

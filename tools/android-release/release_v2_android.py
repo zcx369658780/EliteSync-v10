@@ -3,23 +3,28 @@
 
 import argparse
 import base64
+from contextlib import closing
+from datetime import datetime, timezone
 import hashlib
+from http.client import HTTPSConnection, HTTPException
+from ipaddress import IPv4Address, IPv4Network
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
 import shlex
 import shutil
+import ssl
 import subprocess
 import tarfile
 import tempfile
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OPERATIONS = ("plan", "build", "verify", "upload", "stage", "activate", "rollback", "cleanup")
+OPERATIONS = ("plan", "build", "verify", "upload", "stage", "first-activate", "activate", "rollback",
+              "suspend", "recover", "cleanup")
 REMOTE_ACTIONS = OPERATIONS[3:]
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+[a-z]*\Z")
 HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\Z")
@@ -64,33 +69,84 @@ def require_program(name):
     return executable
 
 
-def origin(value, scheme):
-    parsed = urlsplit(value)
-    name = parsed.hostname or ""
-    need(len(name) <= 253 and HOST.fullmatch(name)
-         and not name.endswith((".localhost", ".local", ".internal"))
-         and value == f"{scheme}://{name}/", f"{scheme.upper()} requires a canonical DNS origin.")
+# Keep these special-use exclusions aligned with Android, Dart and PHP.
+NON_PUBLIC_IPV4 = tuple(IPv4Network(value) for value in (
+    "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8",
+    "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24",
+    "192.31.196.0/24", "192.52.193.0/24", "192.88.99.0/24", "192.168.0.0/16",
+    "192.175.48.0/24", "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24",
+    "224.0.0.0/4", "240.0.0.0/4",
+))
+
+
+def origin(value, scheme, *, ipv4_only=False):
+    name = urlsplit(value).hostname or ""
+    need(value == f"{scheme}://{name}/", f"{scheme.upper()} requires a canonical origin on port 443.")
+    try:
+        ip = IPv4Address(name)
+    except ValueError:
+        need(not ipv4_only and len(name) <= 253 and HOST.fullmatch(name)
+             and not name.endswith((".localhost", ".local", ".internal")),
+             f"{scheme.upper()} requires an approved {'public IPv4' if ipv4_only else 'DNS or public IPv4'} origin.")
+    else:
+        need(str(ip) == name and not any(ip in network for network in NON_PUBLIC_IPV4),
+             f"{scheme.upper()} requires a canonical public IPv4 address.")
     return name
 
 
-def checked_config(path):
+def require_tls(receipt, uri, scheme, *, ipv4_only=False):
+    host = origin(uri, scheme, ipv4_only=ipv4_only)
+    need(isinstance(receipt, dict) and receipt.get("origin") == uri
+         and isinstance(receipt.get("reference"), str) and receipt["reference"].strip()
+         and receipt.get("systemTrustVerified") is True,
+         f"Current system TLS trust evidence is required for the exact {scheme.upper()} origin.")
+    digest = receipt.get("certificateSha256", "")
+    need(isinstance(digest, str) and DIGEST.fullmatch(digest), "Invalid TLS certificate SHA-256 evidence.")
+    try:
+        start = datetime.fromisoformat(receipt["notBefore"])
+        end = datetime.fromisoformat(receipt["notAfter"])
+        valid = start <= datetime.now(timezone.utc) < end
+    except (KeyError, ValueError, TypeError):
+        valid = False
+    need(valid, "TLS certificate evidence must record a current validity interval with time zones.")
+    if re.fullmatch(r"[0-9.]+", host):
+        sans = receipt.get("ipAddressSans")
+        need(isinstance(sans, list) and host in sans, "TLS evidence must contain the exact iPAddress SAN.")
+    else:
+        need(receipt.get("dnsSanVerified") is True, "TLS evidence must verify the DNS SAN.")
+    return digest.lower()
+
+
+def checked_config(path, *, suspension=False):
     need(path, "Provide an Owner-confirmed configuration outside Git with --config.")
     config = json.loads(private_path(path, file=True).read_text(encoding="utf-8-sig"))
     need(isinstance(config, dict), "Release configuration must be an object.")
+    need(isinstance(config.get("approvalReference"), str) and config["approvalReference"].strip(),
+         "Approved release parameter reference is missing.")
+    code = config.get("versionCode")
+    need(type(code) is int and 0 < code <= 2147483647, "Invalid Android versionCode.")
+    if suspension:
+        need(config.get("channel") == "stable" and DIGEST.fullmatch(config.get("apkSha256", "")),
+             "Suspension requires an approved stable version and its exact APK SHA-256.")
+        return config
     for key in ("approvalReference", "endpointEvidence", "sourceCommit", "versionName", "versionCode",
                 "minSupportedVersionName", "changelog", "channel", "forceUpdate",
                 "apiOrigin", "wsOrigin", "signerSha256", "downloadOrigin"):
         need(key in config, f"Missing approved field {key}.")
-    need(isinstance(config["approvalReference"], str) and config["approvalReference"].strip(),
-         "Approved release parameter reference is missing.")
-    need(isinstance(config["endpointEvidence"], dict), "Missing endpoint verification record.")
     attested = config["endpointEvidence"]
-    need(attested.get("status") == "VERIFIED" and attested.get("reference")
-         and attested.get("apiOrigin") == config["apiOrigin"] and attested.get("wsOrigin") == config["wsOrigin"],
-         "Need the approved current DNS, TLS and WSS evidence for these exact origins.")
-    need(origin(config["apiOrigin"], "https") == origin(config["wsOrigin"], "wss"),
-         "The WSS bearer must stay on the approved API host.")
-    origin(config["downloadOrigin"], "https")
+    need(isinstance(attested, dict) and attested.get("status") == "VERIFIED"
+         and isinstance(attested.get("reference"), str) and attested["reference"].strip(),
+         "Need approved current endpoint evidence.")
+    api = origin(config["apiOrigin"], "https", ipv4_only=True)
+    ws = origin(config["wsOrigin"], "wss", ipv4_only=True)
+    need(api == ws, "The WSS bearer must stay on the approved API IPv4.")
+    require_tls(attested.get("apiTls"), config["apiOrigin"], "https", ipv4_only=True)
+    require_tls(attested.get("wsTls"), config["wsOrigin"], "wss", ipv4_only=True)
+    need(attested["apiTls"].get("androidSystemTrustVerified") is True
+         and attested["wsTls"].get("androidSystemTrustVerified") is True
+         and attested["wsTls"].get("authorizedUpgradeVerified") is True,
+         "Verified Android system TLS trust and an authorized WSS Upgrade are required.")
+    require_tls(attested.get("downloadTls"), config["downloadOrigin"], "https")
     need(re.fullmatch(r"[0-9a-f]{40}", config["sourceCommit"]), "An exact approved source commit is required.")
     for key in ("versionName", "minSupportedVersionName"):
         need(VERSION.fullmatch(config[key]) and len(config[key]) <= 32, f"Invalid {key}.")
@@ -98,7 +154,6 @@ def checked_config(path):
         fields = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)([a-z]*)", value).groups()
         return tuple(map(int, fields[:3])) + (len(fields[3]), fields[3])
     need(order(config["minSupportedVersionName"]) <= order(config["versionName"]), "Minimum version exceeds target.")
-    need(type(config["versionCode"]) is int and 0 < config["versionCode"] <= 2147483647, "Invalid Android versionCode.")
     need(re.fullmatch(r"[a-z][a-z0-9-]{0,31}", config["channel"]) and config["channel"] != "development",
          "Use a formal release channel.")
     need(type(config["forceUpdate"]) is bool, "ForceUpdate needs an explicit boolean.")
@@ -199,6 +254,11 @@ def build(config, output, sdk):
     )
     env["ELITESYNC_RELEASE_APPROVAL_REFERENCE"] = config["approvalReference"]
     env["ELITESYNC_RELEASE_ENDPOINT_EVIDENCE_REFERENCE"] = config["endpointEvidence"]["reference"]
+    for label in ("API", "WSS"):
+        tls = config["endpointEvidence"]["apiTls" if label == "API" else "wsTls"]
+        env[f"ELITESYNC_RELEASE_{label}_TLS_REFERENCE"] = tls["reference"]
+        env[f"ELITESYNC_RELEASE_{label}_TLS_SHA256"] = tls["certificateSha256"]
+        env[f"ELITESYNC_RELEASE_{label}_IP_SAN"] = urlsplit(tls["origin"]).hostname
     env["ELITESYNC_RELEASE_KEYSTORE"] = str(private_path(get_env("ELITESYNC_RELEASE_KEYSTORE"), file=True))
     need(Path(env["ELITESYNC_RELEASE_KEYSTORE"]).name.lower() != "debug.keystore", "Debug keystore rejected.")
     for key in ("ELITESYNC_RELEASE_STORE_PASSWORD", "ELITESYNC_RELEASE_KEY_PASSWORD", "ELITESYNC_RELEASE_KEY_ALIAS"):
@@ -312,16 +372,22 @@ ln -- "$tmp" "$dest"
                         payload=stream, locked=True)
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
-def verify_download(url, digest):
-    opener = build_opener(NoRedirect(), ProxyHandler({}))
-    with opener.open(url, timeout=45) as response:
-        need(response.status == 200, "Expected a direct HTTPS 200 for the immutable artifact.")
-        checksum = hashlib.file_digest(response, "sha256").hexdigest()
+def verify_download(url, digest, certificate_sha256):
+    parsed = urlsplit(url)
+    host = origin(f"https://{parsed.netloc}/", "https")
+    need(parsed.scheme == "https" and not (parsed.query or parsed.fragment), "Expected an exact HTTPS download URL.")
+    context = ssl.create_default_context()
+    context.hostname_checks_common_name = False
+    with closing(HTTPSConnection(host, timeout=45, context=context)) as connection:
+        connection.auto_open = False
+        connection.connect()
+        peer = connection.sock.getpeercert(binary_form=True)
+        need(hashlib.sha256(peer).hexdigest() == certificate_sha256.lower(),
+             "Download TLS certificate SHA-256 differs from the approved receipt.")
+        connection.request("GET", parsed.path)
+        with connection.getresponse() as response:
+            need(response.status == 200, "Expected a direct HTTPS 200 for the immutable artifact.")
+            checksum = hashlib.file_digest(response, "sha256").hexdigest()
     need(checksum == digest, "Public HTTPS artifact SHA-256 differs from the approved APK.")
 
 
@@ -339,37 +405,78 @@ def artifact_url(config, name):
     return url
 
 
+def verify_hosted_apk(url, name, digest, remote, config):
+    need(remote.hash(name) == digest, "Remote APK SHA-256 mismatch.")
+    verify_download(url, digest, config["endpointEvidence"]["downloadTls"]["certificateSha256"])
+
+
+def verify_rollback_baseline(row, remote, config):
+    url = row["download_url"]
+    digest = (row.get("sha256") or "").lower()
+    name = PurePosixPath(urlsplit(url).path).name
+    baseline = config.get("rollbackEvidence") or {}
+    need(baseline.get("reference") and baseline.get("downloadUrl") == url
+         and str(baseline.get("sha256", "")).lower() == digest
+         and str(baseline.get("certificateSha256", "")).lower() == config["signerSha256"].lower(),
+         "Require an independently verified rollback receipt bound to the previous APK and signing identity.")
+    need(STATIC_APK_NAME.fullmatch(name) and url == config["downloadOrigin"] + "downloads/" + name
+         and DIGEST.fullmatch(digest), "Previous APK is not a verified rollback artifact.")
+    verify_hosted_apk(url, name, digest, remote, config)
+
+
 def run_remote(args, config, sdk):
     action = args.operation
+    need(config["channel"] == "stable",
+         "This public release tool supports stable only. Invitees require access-controlled distribution.")
     need(args.confirm == f"{action}:android:{config['channel']}:{config['versionCode']}",
          "This remote phase requires its own explicit --confirm value.")
     if action == "cleanup":
-        # Cleanup is deliberately a separate, separately approved implementation
-        # against unreferenced files and a verified remaining rollback.
         return cleanup(args, config)
-    receipt = verify(args.apk, config, sdk, require_approved_hash=True)
-    digest = receipt["sha256"]
-    name = apk_name(config, digest)
-    if action == "rollback":
-        url = config.get("downloadUrl", "")
-        name = PurePosixPath(urlsplit(url).path).name
-        need(STATIC_APK_NAME.fullmatch(name) and url == config["downloadOrigin"] + "downloads/" + name,
-             "The approved previous APK must be an exact static HTTPS artifact.")
+
+    approval_args = []
+    if action == "first-activate":
+        for field, option in (("firstReleaseApprovalReference", "first-release-approval"),
+                              ("firstReleaseRecoveryPlanReference", "recovery-plan")):
+            value = config.get(field)
+            need(isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}", value),
+                 "First activation requires separate Owner approval and recovery plan references.")
+            approval_args.append(f"--{option}={value}")
+        need(config.get("expectedActiveCode") == 0 and config["forceUpdate"] is False,
+             "First activation requires expected active code 0 and ForceUpdate=false.")
+
+    if action == "suspend":
+        # Stopping updates must work during an APK or download TLS outage.
+        digest = config["apkSha256"].lower()
+        remote = Remote(config)
     else:
-        url = artifact_url(config, name)
-    remote = Remote(config)
-    if action == "upload":
-        remote.upload(args.apk, name, digest)
-    need(remote.hash(name) == digest, "Remote APK SHA-256 mismatch.")
-    verify_download(url, digest)
-    if action == "upload":
-        return {"phase": action, "downloadUrl": url, "sha256": digest}
+        receipt = verify(args.apk, config, sdk, require_approved_hash=True)
+        digest = receipt["sha256"]
+        name = apk_name(config, digest)
+        if action == "rollback":
+            url = config.get("downloadUrl", "")
+            name = PurePosixPath(urlsplit(url).path).name
+            need(STATIC_APK_NAME.fullmatch(name) and url == config["downloadOrigin"] + "downloads/" + name,
+                 "The approved previous APK must be an exact static HTTPS artifact.")
+        else:
+            url = artifact_url(config, name)
+        remote = Remote(config)
+        if action == "upload":
+            remote.upload(args.apk, name, digest)
+        verify_hosted_apk(url, name, digest, remote, config)
+        if action == "upload":
+            return {"phase": action, "downloadUrl": url, "sha256": digest}
+
     plan = remote.backend("plan")
     require_active(plan, config)
     reason = config.get("operationReason", "").strip()
     need(bool(reason) and len(reason) <= 500, "Provide an audit reason and operator reference.")
-    if action != "stage":
-        pool = plan["staged_versions"] if action == "activate" else plan["rollback_versions"]
+    active = plan.get("active")
+    if action == "suspend":
+        need(active and active["version_code"] == config["versionCode"]
+             and (active.get("sha256") or "").lower() == digest,
+             "Suspension requires the exact active version and APK SHA-256.")
+    elif action != "stage":
+        pool = plan["rollback_versions"] if action == "rollback" else plan["staged_versions"]
         match = next((row for row in pool if row["version_code"] == config["versionCode"]), None)
         approved = {"version_name": config["versionName"],
                     "min_supported_version_name": config["minSupportedVersionName"],
@@ -379,25 +486,24 @@ def run_remote(args, config, sdk):
         need(match and all((str(match.get(key, "")).lower() if key == "sha256" else match.get(key)) == value
                            for key, value in approved.items()),
              "Target release record differs from the approved metadata or verified artifact.")
-    if action == "activate":
-        active = plan.get("active")
-        need(active, "First stable activation needs an independently established recoverable baseline.")
-        old_url = active["download_url"]
-        old_sha = active["sha256"].lower()
-        old_name = PurePosixPath(urlsplit(old_url).path).name
-        baseline = config.get("rollbackEvidence") or {}
-        need(baseline.get("reference") and baseline.get("downloadUrl") == old_url
-             and str(baseline.get("sha256", "")).lower() == old_sha
-             and str(baseline.get("certificateSha256", "")).lower() == config["signerSha256"].lower(),
-             "Require an independently verified rollback receipt bound to the active APK and signing identity.")
-        need(STATIC_APK_NAME.fullmatch(old_name) and old_url == config["downloadOrigin"] + "downloads/" + old_name
-             and DIGEST.fullmatch(old_sha) and remote.hash(old_name) == old_sha,
-             "Current active APK is not a verified rollback artifact.")
-        verify_download(old_url, old_sha)
+
+    if action == "first-activate":
+        need(not active and "last_published" in plan and plan["last_published"] is None
+             and plan.get("first_activation_recorded") is False,
+             "First activation requires no active record, published history or previous first activation in stable.")
+    elif action == "activate":
+        need(active, "Regular activation needs a verified same-signer active baseline.")
+        verify_rollback_baseline(active, remote, config)
+    elif action == "recover":
+        previous = plan.get("last_published")
+        need(not active and plan.get("suspended") and previous and config["versionCode"] > previous["version_code"],
+             "Recovery requires an audited suspension and a code greater than all published stable codes.")
+        verify_rollback_baseline(plan["suspended"], remote, config)
+
     common = [f"--version-code={config['versionCode']}", f"--sha256={digest}",
               f"--expected-revision={config['expectedRevision']}",
               f"--expected-active-code={config['expectedActiveCode']}", f"--reason={reason}",
-              f"--confirm={args.confirm}"]
+              f"--confirm={args.confirm}", *approval_args]
     if action == "stage":
         notes = base64.b64encode(config["changelog"].encode()).decode()
         common += [f"--version-name={config['versionName']}", f"--download-url={url}",
@@ -444,7 +550,7 @@ rm -- "$path"
         digest = row["sha256"].lower()
         need(url == config["downloadOrigin"] + "downloads/" + name and remote.hash(name) == digest,
              "Active or retained rollback file could not be verified.")
-        verify_download(url, digest)
+        verify_download(url, digest, config["endpointEvidence"]["downloadTls"]["certificateSha256"])
     remote.invoke("sh", ["-c", script, "cleanup", remote.artisan, remote.channel, str(remote.downloads),
                          args.cleanup_name, str(config["expectedRevision"]), str(config["expectedActiveCode"])],
                   locked=True)
@@ -473,8 +579,8 @@ def main(argv=None):
             return 0
         if args.operation in REMOTE_ACTIONS:
             need(args.confirm is not None, "Remote activity requires explicit per-phase authorization.")
-        config = checked_config(args.config)
-        sdk = None if args.operation == "cleanup" else sdk_root(args.sdk_root)
+        config = checked_config(args.config, suspension=args.operation == "suspend")
+        sdk = None if args.operation in ("cleanup", "suspend") else sdk_root(args.sdk_root)
         if args.operation == "build":
             result = build(config, args.output_dir, sdk)
         elif args.operation == "verify":
@@ -483,7 +589,7 @@ def main(argv=None):
             result = run_remote(args, config, sdk)
         print(json.dumps(result, indent=2))
         return 0
-    except (ValueError, OSError, KeyError, TypeError, zipfile.BadZipFile, subprocess.SubprocessError) as error:
+    except (ValueError, OSError, KeyError, TypeError, HTTPException, zipfile.BadZipFile, subprocess.SubprocessError) as error:
         parser.exit(1, f"Release gate failed ({type(error).__name__}). " +
                     (str(error) + "\n" if isinstance(error, ValueError) else "Check the local inputs or verified endpoint.\n"))
 

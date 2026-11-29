@@ -64,11 +64,41 @@ final class ReleaseManagement
             return false;
         }
 
-        return $allowLocal || (($parts['port'] ?? 443) === 443
-            && ! isset($parts['query'])
-            && strlen($host) <= 253
+        if ($allowLocal) {
+            return true;
+        }
+        if (isset($parts['query']) || ($parts['port'] ?? 443) !== 443) {
+            return false;
+        }
+        if (self::isPublicIpv4($host)) {
+            return ! isset($parts['port'])
+                && preg_match('/\Ahttps:\/\/'.preg_quote($host, '/').'(?=\/|\z)/D', $url) === 1;
+        }
+
+        return strlen($host) <= 253
             && preg_match('/\A(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\z/D', $host)
-            && ! preg_match('/\.(?:localhost|local|internal)\z/D', $host));
+            && ! preg_match('/\.(?:localhost|local|internal)\z/D', $host);
+    }
+
+    private static function isPublicIpv4(string $host): bool
+    {
+        $octet = '(?:0|[1-9][0-9]{0,2})';
+        if (! preg_match('/\A'.$octet.'(?:\.'.$octet.'){3}\z/D', $host)) {
+            return false;
+        }
+        [$a, $b, $c, $d] = array_map('intval', explode('.', $host));
+
+        return max($a, $b, $c, $d) <= 255
+            && ! in_array($a, [0, 10, 127], true) && $a < 224
+            && ! ($a === 100 && $b >= 64 && $b <= 127)
+            && ! ($a === 169 && $b === 254)
+            && ! ($a === 172 && $b >= 16 && $b <= 31)
+            && ! ($a === 192 && $b === 168)
+            && ! ($a === 198 && ($b === 18 || $b === 19))
+            && ! in_array("$a.$b.$c", [
+                '192.0.0', '192.0.2', '192.31.196', '192.52.193',
+                '192.88.99', '192.175.48', '198.51.100', '203.0.113',
+            ], true);
     }
 
     public static function validSha256(string $value): bool
@@ -82,6 +112,9 @@ final class ReleaseManagement
         $revision = (int) (DB::table('admin_versions')->where('key', $this->key($platform, $channel))->value('revision') ?? 0);
         $releases = $this->query($platform, $channel)->orderByDesc('version_code')->get();
         $active = $this->active($releases);
+        $lastPublished = $releases->first(fn ($row) => $row->published_at !== null);
+        $suspended = $active === null && $platform === 'android' && $channel === 'stable'
+            ? $this->suspendedRelease($releases) : null;
         $attributes = $proposed === null ? null
             : $this->validateMetadata($proposed, self::allowsLocalDownload($platform, $channel));
         if ($attributes !== null) {
@@ -94,6 +127,10 @@ final class ReleaseManagement
             'channel' => $channel,
             'revision' => $revision,
             'active' => $active === null ? null : $this->snapshot($active),
+            'last_published' => $lastPublished === null ? null : $this->snapshot($lastPublished),
+            'first_activation_recorded' => $platform === 'android' && $channel === 'stable'
+                && $this->firstActivationRecorded(),
+            'suspended' => $suspended === null ? null : $this->snapshot($suspended),
             'proposed_version_code' => $attributes === null ? null : (int) $attributes['version_code'],
             'referenced_filenames' => $this->referencedFilenames(),
             'staged_versions' => $releases->filter(fn ($row) => ! $row->is_active && $row->published_at === null)
@@ -127,15 +164,28 @@ final class ReleaseManagement
     }
 
     public function transition(string $platform, string $channel, string $action, int $targetCode, string $sha256,
-        int $revision, int $activeCode, string $reason): AppReleaseVersion
+        int $revision, int $activeCode, string $reason, ?string $firstApproval = null,
+        ?string $recoveryPlan = null): AppReleaseVersion
     {
         $this->validateScope($platform, $channel);
-        if (! in_array($action, ['activate', 'rollback'], true) || $targetCode < 1 || ! self::validSha256($sha256)) {
-            throw ValidationException::withMessages(['target' => '请选择激活或回滚操作及目标版本号和 SHA-256。']);
+        $stableAndroid = $platform === 'android' && $channel === 'stable';
+        $actions = $stableAndroid ? ['activate', 'rollback', 'first-activate', 'suspend', 'recover'] : ['activate', 'rollback'];
+        if (! in_array($action, $actions, true) || $targetCode < 1 || ! self::validSha256($sha256)) {
+            throw ValidationException::withMessages(['target' => '请选择有效发布操作及目标版本号和 SHA-256。']);
+        }
+
+        $approval = [];
+        if ($action === 'first-activate') {
+            $approval = Validator::make(['owner_approval' => $firstApproval, 'recovery_plan' => $recoveryPlan], [
+                'owner_approval' => ['required', 'regex:/\A[A-Za-z0-9][A-Za-z0-9._:\/-]{0,127}\z/D'],
+                'recovery_plan' => ['required', 'regex:/\A[A-Za-z0-9][A-Za-z0-9._:\/-]{0,127}\z/D'],
+            ])->validate();
+        } elseif ($firstApproval !== null || $recoveryPlan !== null) {
+            throw ValidationException::withMessages(['action' => '首发批准仅用于首次激活。']);
         }
 
         return $this->write($platform, $channel, $action, null, [], null, $this->reason($reason),
-            $revision, $activeCode, $targetCode, strtoupper($sha256));
+            $revision, $activeCode, $targetCode, strtoupper($sha256), $approval);
     }
 
     private function validateScope(string $platform, string $channel): void
@@ -227,6 +277,25 @@ final class ReleaseManagement
         return $active->first();
     }
 
+    private function firstActivationRecorded(): bool
+    {
+        return DB::table('admin_operation_audits')->where('action', 'release.cli.first-activate')->exists();
+    }
+
+    private function suspendedRelease(Collection $rows): ?AppReleaseVersion
+    {
+        $published = $rows->filter(fn ($row) => $row->published_at !== null)->keyBy('id');
+        $lastTransition = DB::table('admin_operation_audits')
+            ->whereIn('action', ['release.cli.first-activate', 'release.cli.activate', 'release.cli.rollback',
+                'release.cli.suspend', 'release.cli.recover'])
+            ->where('target_type', 'app_release')
+            ->whereIn('target_id', $published->keys()->map(fn ($key) => (string) $key)->all())
+            ->latest('id')->first(['action', 'target_id']);
+
+        return $lastTransition?->action === 'release.cli.suspend'
+            ? $published->get((int) $lastTransition->target_id) : null;
+    }
+
     private function key(string $platform, string $channel): string
     {
         return 'releases:'.$platform.':'.$channel;
@@ -239,10 +308,10 @@ final class ReleaseManagement
 
     private function write(string $platform, string $channel, string $action, ?int $id, array $attributes,
         ?int $actor, string $reason, int $expected, ?int $activeCode = null, ?int $targetCode = null,
-        ?string $expectedSha = null): AppReleaseVersion
+        ?string $expectedSha = null, array $approval = []): AppReleaseVersion
     {
         return DB::transaction(function () use ($platform, $channel, $action, $id, $attributes, $actor,
-            $reason, $expected, $activeCode, $targetCode, $expectedSha) {
+            $reason, $expected, $activeCode, $targetCode, $expectedSha, $approval) {
             $key = $this->key($platform, $channel);
             DB::table('admin_versions')->insertOrIgnore(['key' => $key, 'revision' => 0]);
             $lock = DB::table('admin_versions')->where('key', $key)->lockForUpdate()->first();
@@ -272,19 +341,39 @@ final class ReleaseManagement
                 }
                 $release->fill($attributes);
                 abort_if($release->exists && ! $release->isDirty(), 409, '版本元数据未发生变化。');
-            } elseif ($action === 'deactivate') {
+            } elseif ($action === 'deactivate' || $action === 'suspend') {
                 abort_unless($release->is_active, 409, '该发布已处于目标状态。');
+                if ($action === 'suspend') {
+                    abort_unless($release->published_at !== null
+                        && hash_equals(strtoupper((string) $release->sha256), $expectedSha), 409, '暂停仅适用于摘要匹配的活动发布。');
+                }
                 $release->is_active = false;
             } else {
                 abort_if($release->is_active, 409, '目标已经是活动版本。');
                 $metadata = $this->validateMetadata($release->attributesToArray(), self::allowsLocalDownload($platform, $channel));
                 if ($targetCode !== null) {
                     abort_unless(hash_equals($metadata['sha256'], $expectedSha), 409, '目标版本的摘要与已核验文件不一致。');
-                    if ($action === 'activate') {
-                        abort_if($release->published_at !== null, 409, '已发布记录请使用回滚操作。');
-                        $this->assertNewer($active, $metadata);
-                    } else {
+                    if ($action === 'rollback') {
                         abort_if($release->published_at === null || $active === null, 409, '回滚需要已发布的旧版本和当前活动版本。');
+                    } else {
+                        abort_if($release->published_at !== null, 409, '目标必须是未发布的暂存版本。');
+                        $lastPublished = $rows->whereNotNull('published_at')->sortByDesc('version_code')->first();
+                        if ($action === 'first-activate') {
+                            abort_if($active !== null || $lastPublished !== null || $metadata['force_update']
+                                || $this->firstActivationRecorded(), 409,
+                                '首发需要空活动版本、无发布历史及关闭强制更新。');
+                        } elseif ($action === 'recover') {
+                            abort_unless($active === null && $lastPublished !== null && $this->suspendedRelease($rows) !== null,
+                                409, '恢复发布需要已审计的暂停记录和空活动版本。');
+                            $this->assertNewer($lastPublished, $metadata);
+                        } else {
+                            abort_if($platform === 'android' && $channel === 'stable' && $active === null, 409,
+                                'Android stable 需使用首发或暂停后的恢复操作。');
+                            $this->assertNewer($active, $metadata);
+                            if ($platform === 'android' && $channel === 'stable') {
+                                $this->assertNewer($lastPublished, $metadata);
+                            }
+                        }
                     }
                 }
                 if ($active !== null) {
@@ -299,7 +388,7 @@ final class ReleaseManagement
             $source = $actor === null ? 'cli' : 'web';
             OperationAudit::record($actor, 'release.'.$source.'.'.$action, 'app_release', $release->id,
                 $reason, $expected, ['revision' => $revision, 'releases' => $before],
-                ['revision' => $revision + 1, 'releases' => $after]);
+                ['revision' => $revision + 1, 'releases' => $after] + $approval);
 
             return $release->refresh();
         }, 3);

@@ -77,7 +77,8 @@ final class FormalReleaseLifecycleTest extends TestCase
         $this->assertFalse($first->is_active);
         $this->assertNull($first->published_at);
         $this->assertSame([], $service->plan('android', 'stable')['rollback_versions']);
-        $service->transition('android', 'stable', 'activate', 1020000, $sha, 1, 0, 'fixture');
+        $service->transition('android', 'stable', 'first-activate', 1020000, $sha, 1, 0, 'fixture',
+            'owner-fixture', 'recovery-fixture');
         $next = $service->stage('android', 'stable', $this->record([
             'version_name' => '10.2.1', 'version_code' => 1020100, 'sha256' => str_repeat('b', 64),
         ]), 2, 1020000, 'fixture');
@@ -100,6 +101,90 @@ final class FormalReleaseLifecycleTest extends TestCase
         $this->assertNotNull($next->published_at);
         $this->assertDatabaseHas('admin_operation_audits', ['action' => 'release.cli.rollback']);
         $this->assertDatabaseCount('admin_operation_audits', 5);
+    }
+
+    public function test_formal_download_accepts_only_canonical_public_ipv4(): void
+    {
+        $cases = json_decode(file_get_contents(dirname(__DIR__, 4).'/tools/android-release/ipv4-policy-fixtures.json'), true, flags: JSON_THROW_ON_ERROR);
+        foreach ($cases['public'] as $host) {
+            $this->assertTrue(ReleaseManagement::validDownloadUrl("https://$host/downloads/fixture.apk"), $host);
+        }
+        foreach (array_merge($cases['blocked'], $cases['malformed']) as $host) {
+            $this->assertFalse(ReleaseManagement::validDownloadUrl("https://$host/downloads/fixture.apk"), $host);
+        }
+        foreach (['http://8.8.4.4/a.apk', 'https://8.8.4.4:8443/a.apk', 'https://8.8.4.4:443/a.apk',
+            'https://user@8.8.4.4/a.apk', 'https://8.8.4.4/a.apk?x=1', 'https://8.8.4.4/a.apk#x'] as $url) {
+            $this->assertFalse(ReleaseManagement::validDownloadUrl($url), $url);
+        }
+        $this->assertTrue(ReleaseManagement::validDownloadUrl('https://downloads.example.invalid/a.apk'));
+    }
+
+    public function test_first_activation_and_suspension_never_recommend_legacy_config(): void
+    {
+        config([
+            'app_update.android.latest_version_name' => '9.9.9',
+            'app_update.android.download_url' => 'https://downloads.example.invalid/legacy.apk',
+            'app_update.android.sha256' => str_repeat('f', 64),
+            'app_update.android.force_update' => true,
+        ]);
+        $request = '/api/v1/app/version/check?platform=android&version_name=1.0.0';
+        $first = $this->record(['min_supported_version_name' => '1.0.0']);
+        $service = app(ReleaseManagement::class);
+        $service->stage('android', 'stable', $first, 0, 0, 'stage fixture');
+        $this->getJson($request)->assertOk()->assertJsonPath('has_update', false)
+            ->assertJsonPath('force_update', false)->assertJsonPath('download_url', '');
+        $options = ['--action' => 'first-activate', '--version-code' => '1020000',
+            '--expected-revision' => '1', '--expected-active-code' => '0', '--sha256' => $first['sha256'],
+            '--reason' => 'first release fixture', '--confirm' => 'first-activate:android:stable:1020000',
+            '--first-release-approval' => 'owner-fixture', '--recovery-plan' => 'recovery-fixture'];
+        $this->artisan('app:release:upsert', array_replace($options, ['--confirm' => 'activate:android:stable:1020000']))
+            ->assertFailed();
+        $this->artisan('app:release:upsert', array_replace($options, ['--first-release-approval' => '']))
+            ->assertFailed();
+        $this->artisan('app:release:upsert', array_replace($options, ['--expected-revision' => '0']))
+            ->assertFailed();
+        $this->artisan('app:release:upsert', array_replace($options, ['--expected-active-code' => '1020000']))
+            ->assertFailed();
+        $this->artisan('app:release:upsert', array_replace($options, ['--sha256' => str_repeat('b', 64)]))
+            ->assertFailed();
+        $this->assertDatabaseCount('admin_operation_audits', 1);
+        $this->artisan('app:release:upsert', $options)->assertSuccessful();
+        $this->assertDatabaseHas('admin_operation_audits', ['action' => 'release.cli.first-activate']);
+        $audit = \Illuminate\Support\Facades\DB::table('admin_operation_audits')->where('action', 'release.cli.first-activate')->first();
+        $this->assertStringContainsString('owner-fixture', $audit->after_state);
+        $this->assertStringContainsString('recovery-fixture', $audit->after_state);
+        $this->getJson($request)->assertOk()->assertJsonPath('has_update', true);
+
+        $service->transition('android', 'stable', 'suspend', 1020000, $first['sha256'], 2, 1020000, 'suspend fixture');
+        $this->assertDatabaseHas('admin_operation_audits', ['action' => 'release.cli.suspend']);
+        $this->getJson($request)->assertOk()->assertJsonPath('has_update', false)
+            ->assertJsonPath('force_update', false)->assertJsonPath('download_url', '');
+        $this->getJson($request.'&channel=internal')->assertOk()->assertJsonPath('download_url', '');
+        $this->assertNotNull(AppReleaseVersion::sole()->published_at);
+
+        $repair = $this->record(['version_name' => '10.2.1', 'version_code' => 1020100]);
+        $service->stage('android', 'stable', $repair, 3, 0, 'stage fix');
+        $this->artisan('app:release:upsert', array_replace($options, [
+            '--version-code' => '1020100', '--expected-revision' => '4',
+            '--confirm' => 'first-activate:android:stable:1020100',
+        ]))->assertFailed();
+        $this->assertDatabaseCount('admin_operation_audits', 4);
+        $service->transition('android', 'stable', 'recover', 1020100, $repair['sha256'], 4, 0, 'publish fix');
+        $this->assertDatabaseHas('admin_operation_audits', ['action' => 'release.cli.recover']);
+        $this->getJson($request)->assertOk()->assertJsonPath('latest_version_name', '10.2.1');
+
+        // A later missing active row must not reuse the previous suspension audit.
+        AppReleaseVersion::query()->where('is_active', true)->update(['is_active' => false]);
+        $this->assertNull($service->plan('android', 'stable')['suspended']);
+    }
+
+    public function test_regular_stable_activation_cannot_establish_first_release(): void
+    {
+        $service = app(ReleaseManagement::class);
+        $first = $this->record();
+        $service->stage('android', 'stable', $first, 0, 0, 'stage fixture');
+        $this->expectException(HttpException::class);
+        $service->transition('android', 'stable', 'activate', 1020000, $first['sha256'], 1, 0, 'fixture');
     }
 
     public function test_stable_update_omits_unsafe_historical_artifact(): void

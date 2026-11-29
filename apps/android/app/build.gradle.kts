@@ -66,15 +66,41 @@ val isV2ProductionRelease = providers.gradleProperty("elitesyncV2ProductionRelea
 fun releaseInput(name: String): String =
     System.getenv(name)?.takeIf { it.isNotBlank() } ?: error("Missing approved release input: $name")
 
+// Use the same canonical IPv4 and special-use exclusions as Dart and the release tool.
+fun isReleasePublicIpv4(host: String): Boolean {
+    val parts = host.split('.')
+    val octet = Regex("(?:0|[1-9][0-9]{0,2})")
+    if (parts.size != 4 || parts.any { !octet.matches(it) || it.toInt() > 255 }) return false
+    val (a, b, c) = parts.map { it.toInt() }
+    return a !in setOf(0, 10, 127) && a < 224 &&
+        !(a == 100 && b in 64..127) &&
+        !(a == 169 && b == 254) &&
+        !(a == 172 && b in 16..31) &&
+        !(a == 192 && b == 168) &&
+        !(a == 198 && b in 18..19) &&
+        "$a.$b.$c" !in setOf(
+            "192.0.0", "192.0.2", "192.31.196", "192.52.193",
+            "192.88.99", "192.175.48", "198.51.100", "203.0.113"
+        )
+}
+
 fun releaseOrigin(name: String, scheme: String): String {
     val origin = releaseInput(name)
-    val parts = runCatching { URI(origin) }.getOrNull()
-    val host = parts?.host.orEmpty()
-    val dns = Regex("""(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}""")
-    require(host.length <= 253 && dns.matches(host) &&
-        listOf(".localhost", ".local", ".internal").none { host.endsWith(it) } &&
-        origin == "$scheme://$host/") { "$name must be a canonical public DNS origin on port 443" }
+    val host = runCatching { URI(origin).host }.getOrNull().orEmpty()
+    require(isReleasePublicIpv4(host) && origin == "$scheme://$host/") {
+        "$name must be a canonical public IPv4 origin on port 443"
+    }
     return origin
+}
+
+fun requireReleaseIpTlsEvidence(service: String, host: String) {
+    releaseInput("ELITESYNC_RELEASE_${service}_TLS_REFERENCE")
+    require(releaseInput("ELITESYNC_RELEASE_${service}_IP_SAN") == host) {
+        "$service TLS evidence must contain the exact iPAddress SAN"
+    }
+    require(Regex("[a-fA-F0-9]{64}").matches(releaseInput("ELITESYNC_RELEASE_${service}_TLS_SHA256"))) {
+        "$service TLS evidence requires a valid certificate SHA-256"
+    }
 }
 
 val productionApi = if (isV2ProductionRelease) releaseOrigin("ELITESYNC_RELEASE_API_ORIGIN", "https") else ""
@@ -94,7 +120,10 @@ val productionVersionCode = if (isV2ProductionRelease) {
     require(Regex("[a-z][a-z0-9-]{0,31}").matches(productionChannel) && productionChannel != "development") {
         "Use an approved formal update channel"
     }
-    require(URI(productionApi).host == URI(productionWs).host) { "Production API and WSS must share the approved host" }
+    val releaseHost = URI(productionApi).host
+    require(releaseHost == URI(productionWs).host) { "Production API and WSS must share the approved public IPv4" }
+    requireReleaseIpTlsEvidence("API", releaseHost)
+    requireReleaseIpTlsEvidence("WSS", releaseHost)
     require(Regex("""\d+\.\d+\.\d+[a-z]*""").matches(productionVersionName) && productionVersionName.length <= 32) {
         "Invalid approved release version name"
     }

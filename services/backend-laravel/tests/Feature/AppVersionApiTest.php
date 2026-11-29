@@ -65,6 +65,27 @@ class AppVersionApiTest extends TestCase
         $this->assertStringNotContainsString('private_db', $encodedResponse);
     }
 
+    public function test_formal_android_database_failure_does_not_offer_the_config_apk(): void
+    {
+        config([
+            'app_update.android.latest_version_name' => '9.9.9',
+            'app_update.android.download_url' => 'https://downloads.example.invalid/legacy.apk',
+            'app_update.android.sha256' => str_repeat('f', 64),
+            'app_update.android.force_update' => true,
+        ]);
+        $resolver = AppReleaseVersion::getConnectionResolver();
+        $unavailable = Mockery::mock(DatabaseManager::class);
+        $unavailable->shouldReceive('connection')->once()->andThrow(new RuntimeException('fixture read unavailable'));
+        AppReleaseVersion::setConnectionResolver($unavailable);
+        try {
+            $this->getJson('/api/v1/app/version/check?platform=android&version_name=1.0.0')
+                ->assertOk()->assertJsonPath('source', 'unavailable')->assertJsonPath('has_update', false)
+                ->assertJsonPath('force_update', false)->assertJsonPath('download_url', '')->assertJsonPath('sha256', '');
+        } finally {
+            AppReleaseVersion::setConnectionResolver($resolver);
+        }
+    }
+
     public function test_version_check_returns_soft_update(): void
     {
         AppReleaseVersion::query()->create([

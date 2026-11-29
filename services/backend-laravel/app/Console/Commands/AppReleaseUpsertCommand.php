@@ -10,7 +10,7 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 final class AppReleaseUpsertCommand extends Command
 {
     protected $signature = 'app:release:upsert
-        {--action=plan : plan, stage, activate or rollback}
+        {--action=plan : plan, stage, first-activate, activate, rollback, suspend or recover}
         {--platform=android : Android or iOS}
         {--channel=stable : Release channel}
         {--version-name= : Version name for staging or a proposed plan}
@@ -24,7 +24,9 @@ final class AppReleaseUpsertCommand extends Command
         {--expected-revision= : Revision from the channel plan}
         {--expected-active-code= : Current version code, 0 for no active DB record}
         {--reason= : Operation reason and operator reference for the audit}
-        {--confirm= : Exact action:platform:channel:version-code}';
+        {--confirm= : Exact action:platform:channel:version-code}
+        {--first-release-approval= : Owner approval reference for the one-time first activation}
+        {--recovery-plan= : Approved restoration plan reference for first activation}';
 
     protected $description = 'Plan or explicitly stage, activate or restore app release metadata.';
 
@@ -37,14 +39,18 @@ final class AppReleaseUpsertCommand extends Command
             $options = ['version-name', 'version-code', 'min-supported-version-name', 'download-url',
                 'sha256', 'changelog', 'changelog-b64', 'force-update'];
             $provided = array_filter($options, fn ($option) => $this->option($option) !== null);
-
+            $firstApproval = $this->option('first-release-approval');
+            $recoveryPlan = $this->option('recovery-plan');
+            if ($action !== 'first-activate' && ($firstApproval !== null || $recoveryPlan !== null)) {
+                throw ValidationException::withMessages(['action' => 'First-release references apply only to first-activate.']);
+            }
             if ($action === 'plan') {
                 $plan = $service->plan($platform, $channel, $provided ? $this->metadata() : null);
                 $this->line(json_encode($plan, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 
                 return self::SUCCESS;
             }
-            if (! in_array($action, ['stage', 'activate', 'rollback'], true)) {
+            if (! in_array($action, ['stage', 'first-activate', 'activate', 'rollback', 'suspend', 'recover'], true)) {
                 throw ValidationException::withMessages(['action' => 'Unknown release action.']);
             }
             $versionCode = $this->intOption('version-code', 1);
@@ -60,7 +66,7 @@ final class AppReleaseUpsertCommand extends Command
             $result = $action === 'stage'
                 ? $service->stage($platform, $channel, $this->metadata(), $revision, $activeCode, $reason)
                 : $service->transition($platform, $channel, $action, $versionCode,
-                    (string) $this->option('sha256'), $revision, $activeCode, $reason);
+                    (string) $this->option('sha256'), $revision, $activeCode, $reason, $firstApproval, $recoveryPlan);
             $this->line(json_encode(['action' => $action, 'version_code' => $result->version_code,
                 'active' => $result->is_active, 'revision' => $revision + 1], JSON_THROW_ON_ERROR));
 
