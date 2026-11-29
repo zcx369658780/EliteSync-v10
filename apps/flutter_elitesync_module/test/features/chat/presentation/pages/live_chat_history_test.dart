@@ -9,6 +9,7 @@ import 'package:flutter_elitesync_module/core/network/api_client.dart';
 import 'package:flutter_elitesync_module/core/network/network_result.dart';
 import 'package:flutter_elitesync_module/core/storage/private_cache_service.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/pages/live_chat_page.dart';
+import 'package:flutter_elitesync_module/features/chat/presentation/widgets/live_chat_timeline.dart';
 import 'package:flutter_elitesync_module/shared/enums/auth_status.dart';
 import 'package:flutter_elitesync_module/shared/models/user_summary.dart';
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
@@ -79,7 +80,9 @@ class _Api extends ApiClient {
               count,
               (i) => <String, dynamic>{
                 'id': firstId + i,
-                'sender_id': includeSenders && i == 6 ? null : (i.isEven ? 2 : 1),
+                'sender_id': includeSenders && i == 6
+                    ? null
+                    : (i.isEven ? 2 : 1),
                 'room_id': roomKey,
                 'message_type': 'text',
                 'has_attachments': false,
@@ -126,7 +129,10 @@ Future<(ProviderContainer, PrivateCacheService)> _mount(
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(theme: AppTheme.light, home: const LiveChatPage(peerId: 2)),
+      child: MaterialApp(
+        theme: AppTheme.light,
+        home: const LiveChatPage(peerId: 2),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -139,7 +145,7 @@ Future<void> _older(WidgetTester tester) async {
     button,
     250,
     scrollable: find.descendant(
-      of: find.byType(ListView),
+      of: find.byType(LiveChatTimeline),
       matching: find.byType(Scrollable),
     ),
   );
@@ -187,7 +193,7 @@ void main() {
       find.byKey(const ValueKey('live-message-2')),
       250,
       scrollable: find.descendant(
-        of: find.byType(ListView),
+        of: find.byType(LiveChatTimeline),
         matching: find.byType(Scrollable),
       ),
     );
@@ -280,10 +286,7 @@ void main() {
         ..firstId = 100;
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();
-      expect(
-        (await cache.readOfflineChatText(2))?.roomKey,
-        'first-room',
-      );
+      expect((await cache.readOfflineChatText(2))?.roomKey, 'first-room');
 
       api.unavailable = false;
       await tester.pump(const Duration(seconds: 3));
@@ -448,7 +451,7 @@ void main() {
         find.text('已显示全部消息'),
         250,
         scrollable: find.descendant(
-          of: find.byType(ListView),
+          of: find.byType(LiveChatTimeline),
           matching: find.byType(Scrollable),
         ),
       );
@@ -468,7 +471,7 @@ void main() {
         List.generate(15, (i) => i + 1),
       );
       expect(api.deltas, [8, 11]);
-      await tester.drag(find.byType(ListView), const Offset(0, -3000));
+      await tester.drag(find.byType(LiveChatTimeline), const Offset(0, -3000));
       await tester.pumpAndSettle();
       expect(find.text('fictional message 15'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

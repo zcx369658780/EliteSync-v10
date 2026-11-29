@@ -13,9 +13,10 @@ import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
 import 'package:flutter_elitesync_module/features/rtc/presentation/providers/rtc_providers.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/widgets/private_video_player.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/material.dart';
 import '../../domain/entities/chat_send_failure.dart';
+import '../widgets/live_chat_timeline.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_elitesync_module/features/chat/domain/entities/chat_send_attempt.dart';
 import 'package:flutter_elitesync_module/features/chat/domain/offline_chat_text.dart';
@@ -515,7 +516,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     if (mounted) await _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load({bool refreshImages = false}) async {
     if (_loading ||
         _loadingOlder ||
         _blockNeedsReadback ||
@@ -616,7 +617,9 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
           cache.revokeObject(_cacheKey);
         }
         _reject(
-          '当前无法读取对话，请检查登录、连接与双方消息同意。',
+          transportUnavailable
+              ? '网络连接中断，当前无法读取对话。联网后可刷新重试。'
+              : '当前无法读取对话，请检查登录、连接与双方消息同意。',
           preserveAttempt:
               response is NetworkFailure<Map<String, dynamic>> &&
               (isTransportUnavailable(response.error) ||
@@ -720,7 +723,12 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       }
       final Map<int, Uint8List> freshImages;
       try {
-        freshImages = await _messageImages(fresh, session, epoch);
+        freshImages = await _messageImages(
+          fresh,
+          session,
+          epoch,
+          reuseUnchanged: !refreshImages,
+        );
       } catch (error) {
         if (current(session) &&
             isTransportUnavailable(error) &&
@@ -738,7 +746,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
           isCurrent: () => current(session),
         );
         if (!current(session)) return;
-        if (!_restoreTextDraft(draft, offline: false)) return;
+        if (!_draftLoaded && !_restoreTextDraft(draft, offline: false)) return;
       }
       _evictImages(retaining: images);
       setState(() {
@@ -932,8 +940,9 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
   Future<Map<int, Uint8List>> _messageImages(
     List<Map<String, dynamic>> messages,
     SessionState session,
-    int epoch,
-  ) async {
+    int epoch, {
+    bool reuseUnchanged = true,
+  }) async {
     final images = <int, Uint8List>{};
     for (final message in messages) {
       for (final attachment in (message['attachments'] as List? ?? [])) {
@@ -952,7 +961,14 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
               ),
             );
         if (!_current(session, epoch)) return {};
-        images[id] = Uint8List.fromList(data.data ?? []);
+        final incoming = data.data ?? const <int>[];
+        final existing = _images[id];
+        // The GET revalidates access. Reuse only the identical decoded input
+        // so a routine poll does not evict and decode the same image again.
+        images[id] =
+            reuseUnchanged && existing != null && listEquals(existing, incoming)
+            ? existing
+            : Uint8List.fromList(incoming);
       }
     }
     return images;
@@ -1207,7 +1223,10 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
           const {401, 403, 404}.contains(result.statusCode)) {
         _cache.revokeObject(_cacheKey);
       }
-      _reject('发送未完成，服务器未授权或当前会话已失效。', preserveAttempt: unknown);
+      _reject(
+        unknown ? '连接不稳定，正在重新核验对话。' : '发送未完成，服务器未授权或当前会话已失效。',
+        preserveAttempt: unknown,
+      );
       setState(
         () => _sendStatus = unknown
             ? '发送结果尚未确认，请按重试；将使用同一个消息编号。'
@@ -1469,6 +1488,8 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     _attachmentRejection = null;
     setState(() {
       _sendStatus = '消息已确认发送';
+      // An in-flight history read must not restore the confirmed draft.
+      _draftLoaded = true;
       _replyId = null;
       _replyLabel = null;
     });
@@ -1749,6 +1770,129 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     );
   }
 
+  Widget _buildMessage(BuildContext context, Map<String, dynamic> m) {
+    final timestamp = DateTime.tryParse(m['created_at']?.toString() ?? '');
+    final senderId = (m['sender_id'] as num?)?.toInt();
+    final sentByMe = senderId != null && senderId == _session?.user?.id;
+    final colors = Theme.of(context).colorScheme;
+    final textColor = sentByMe ? colors.onPrimaryContainer : colors.onSurface;
+    return Align(
+      alignment: sentByMe ? Alignment.centerRight : Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.84,
+        ),
+        child: Card(
+          key: ValueKey('live-message-${m['id']}'),
+          color: sentByMe
+              ? colors.primaryContainer
+              : colors.surfaceContainerLow,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (m['reply'] is Map)
+                  Text(
+                    '引用 · ${m['reply']['summary']}',
+                    style: TextStyle(color: textColor),
+                  ),
+                Text(
+                  m['content']?.toString() ?? '',
+                  style: TextStyle(color: textColor),
+                ),
+                for (final a in (m['attachments'] as List? ?? []))
+                  if (a['media_asset'] is Map)
+                    if (_images[(a['media_asset']['id'] as num).toInt()]
+                        case final bytes?)
+                      InkWell(
+                        key: ValueKey(
+                          'live-chat-image-${a['media_asset']['id']}',
+                        ),
+                        onTap: () => setState(
+                          () => _previewImageId =
+                              (a['media_asset']['id'] as num).toInt(),
+                        ),
+                        child: Image.memory(
+                          bytes,
+                          width: 140,
+                          height: 140,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                for (final a in (m['attachments'] as List? ?? []))
+                  if (a['media_asset'] is Map &&
+                      a['media_asset']['media_type'] == 'video')
+                    TextButton.icon(
+                      onPressed: () =>
+                          _openVideo((a['media_asset']['id'] as num).toInt()),
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: const Text('播放私有视频'),
+                    ),
+                for (final a in (m['attachments'] as List? ?? []))
+                  if (a['media_asset'] is Map &&
+                      a['media_asset']['media_type'] == 'audio')
+                    if (!V2ProductBuild.nativeVoiceMemoAvailable)
+                      const Text('语音留言 · 本版本暂不可播放')
+                    else
+                      TextButton.icon(
+                        onPressed: _offline
+                            ? null
+                            : () => showDialog<void>(
+                                context: context,
+                                builder: (_) => AlertDialog(
+                                  title: const Text('语音留言'),
+                                  content: PrivateAudioPlayer(
+                                    assetId: (a['media_asset']['id'] as num)
+                                        .toInt(),
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(context),
+                                      child: const Text('关闭'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                        icon: const Icon(Icons.play_arrow),
+                        label: Text(
+                          '播放语音 ${((a['media_asset']['duration_ms'] as num? ?? 0) / 1000).toStringAsFixed(1)}秒',
+                        ),
+                      ),
+                if (!_offline && _attempt == null && !_busy)
+                  TextButton(
+                    onPressed: () => setState(() {
+                      _replyId = (m['id'] as num).toInt();
+                      _replyLabel = m['content']?.toString().isNotEmpty == true
+                          ? m['content'].toString()
+                          : '[${m['message_type'] ?? '附件'}]';
+                    }),
+                    child: const Text('引用回复'),
+                  ),
+                if (timestamp != null)
+                  Text(
+                    TimeOfDay.fromDateTime(timestamp.toLocal()).format(context),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: textColor),
+                  ),
+                Text(
+                  sentByMe
+                      ? (m['is_read'] == true ? '我 · 对方已读' : '我 · 已发送，未读')
+                      : (senderId == widget.peerId ? '对方' : '消息'),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: textColor),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.listen(relationshipAuthorityEpochProvider, (_, next) {
@@ -1898,7 +2042,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
                 tooltip: '刷新对话',
                 onPressed: () {
                   setState(() => _avatarRefresh++);
-                  unawaited(_load());
+                  unawaited(_load(refreshImages: true));
                 },
                 icon: const Icon(Icons.refresh),
               ),
@@ -1925,7 +2069,16 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       body: Column(
         children: [
           if (_error != null)
-            Padding(padding: const EdgeInsets.all(12), child: Text(_error!)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              child: Row(
+                children: [
+                  Expanded(child: Text(_error!)),
+                  if (!_blockNeedsReadback)
+                    TextButton(onPressed: _load, child: const Text('重试读取')),
+                ],
+              ),
+            ),
           if (_blockNeedsReadback && _session != null)
             TextButton(
               onPressed: _blockBusy
@@ -2002,154 +2155,35 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
               padding: const EdgeInsets.all(8),
               child: Text(_historyError!),
             ),
+          if (_messages.isEmpty && _error == null && !_offline)
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(_draftLoaded ? '还没有消息' : '正在加载对话…'),
+            ),
           Expanded(
-            child: ListView(
-              key: PageStorageKey<String>(
-                'live-chat-history-${_session?.user?.id}-${widget.peerId}',
-              ),
-              reverse: true,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              children: [
-                ..._messages.reversed.map((m) {
-                  final senderId = (m['sender_id'] as num?)?.toInt();
-                  final sentByMe =
-                      senderId != null && senderId == _session?.user?.id;
-                  final colors = Theme.of(context).colorScheme;
-                  final textColor = sentByMe
-                      ? colors.onPrimaryContainer
-                      : colors.onSurface;
-                  return Align(
-                    alignment: sentByMe
-                        ? Alignment.centerRight
-                        : Alignment.centerLeft,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: MediaQuery.sizeOf(context).width * 0.84,
-                      ),
-                      child: Card(
-                        key: ValueKey('live-message-${m['id']}'),
-                        color: sentByMe
-                            ? colors.primaryContainer
-                            : colors.surfaceContainerLow,
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (m['reply'] is Map)
-                                Text(
-                                  '引用 · ${m['reply']['summary']}',
-                                  style: TextStyle(color: textColor),
-                                ),
-                              Text(
-                                m['content']?.toString() ?? '',
-                                style: TextStyle(color: textColor),
-                              ),
-                              for (final a in (m['attachments'] as List? ?? []))
-                                if (a['media_asset'] is Map)
-                                  if (_images[(a['media_asset']['id'] as num)
-                                          .toInt()]
-                                      case final bytes?)
-                                    InkWell(
-                                      key: ValueKey(
-                                        'live-chat-image-${a['media_asset']['id']}',
-                                      ),
-                                      onTap: () => setState(
-                                        () => _previewImageId =
-                                            (a['media_asset']['id'] as num)
-                                                .toInt(),
-                                      ),
-                                      child: Image.memory(
-                                        bytes,
-                                        width: 140,
-                                        height: 140,
-                                        fit: BoxFit.contain,
-                                      ),
-                                    ),
-                              for (final a in (m['attachments'] as List? ?? []))
-                                if (a['media_asset'] is Map &&
-                                    a['media_asset']['media_type'] == 'video')
-                                  TextButton.icon(
-                                    onPressed: () => _openVideo(
-                                      (a['media_asset']['id'] as num).toInt(),
-                                    ),
-                                    icon: const Icon(Icons.play_circle_outline),
-                                    label: const Text('播放私有视频'),
-                                  ),
-                              for (final a in (m['attachments'] as List? ?? []))
-                                if (a['media_asset'] is Map &&
-                                    a['media_asset']['media_type'] == 'audio')
-                                  if (!V2ProductBuild.nativeVoiceMemoAvailable)
-                                    const Text('语音留言 · 本版本暂不可播放')
-                                  else
-                                    TextButton.icon(
-                                      onPressed: _offline
-                                          ? null
-                                          : () => showDialog<void>(
-                                              context: context,
-                                              builder: (_) => AlertDialog(
-                                                title: const Text('语音留言'),
-                                                content: PrivateAudioPlayer(
-                                                  assetId:
-                                                      (a['media_asset']['id']
-                                                              as num)
-                                                          .toInt(),
-                                                ),
-                                                actions: [
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(context),
-                                                    child: const Text('关闭'),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                      icon: const Icon(Icons.play_arrow),
-                                      label: Text(
-                                        '播放语音 ${((a['media_asset']['duration_ms'] as num? ?? 0) / 1000).toStringAsFixed(1)}秒',
-                                      ),
-                                    ),
-                              if (!_offline && _attempt == null && !_busy)
-                                TextButton(
-                                  onPressed: () => setState(() {
-                                    _replyId = (m['id'] as num).toInt();
-                                    _replyLabel =
-                                        m['content']?.toString().isNotEmpty ==
-                                            true
-                                        ? m['content'].toString()
-                                        : '[${m['message_type'] ?? '附件'}]';
-                                  }),
-                                  child: const Text('引用回复'),
-                                ),
-                              Text(
-                                sentByMe
-                                    ? (m['is_read'] == true
-                                          ? '我 · 对方已读'
-                                          : '我 · 已发送，未读')
-                                    : (senderId == widget.peerId ? '对方' : '消息'),
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: textColor),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-                if (!_offline && _hasOlder)
-                  TextButton(
-                    key: const ValueKey('load-earlier-messages'),
-                    onPressed: _loadingOlder ? null : _loadOlder,
-                    child: Text(_loadingOlder ? '正在加载较早消息…' : '加载更早消息'),
-                  )
-                else if (!_offline && _historyExpanded)
-                  const Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Text('已显示全部消息'),
-                  ),
-              ],
+            child: LiveChatTimeline(
+              key: ValueKey((
+                _session?.user?.id,
+                widget.peerId,
+                _epoch,
+                _roomKey,
+                _offline,
+              )),
+              accountId: _session?.user?.id,
+              messages: _messages,
+              messageBuilder: _buildMessage,
+              historyControl: !_offline && _hasOlder
+                  ? TextButton(
+                      key: const ValueKey('load-earlier-messages'),
+                      onPressed: _loadingOlder ? null : _loadOlder,
+                      child: Text(_loadingOlder ? '正在加载较早消息…' : '加载更早消息'),
+                    )
+                  : !_offline && _historyExpanded
+                  ? const Padding(
+                      padding: EdgeInsets.all(8),
+                      child: Text('已显示全部消息'),
+                    )
+                  : null,
             ),
           ),
           if (!_offline && _replyId != null)

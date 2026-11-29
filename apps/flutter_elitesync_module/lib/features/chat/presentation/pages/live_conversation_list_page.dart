@@ -460,100 +460,130 @@ class _LiveConversationListPageState
         ],
       ),
       body: uiS3Background(
-        ListView(
+        ListView.builder(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 112),
-          children: [
-            if (_cacheStatus != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  _cacheStatus!,
-                  key: const ValueKey('live-private-cache-status'),
+          itemCount: items.length + 1,
+          findChildIndexCallback: (key) {
+            if (key is! ValueKey<int>) return null;
+            final index = items.indexWhere(
+              (row) => row['peer_user_id'] == key.value,
+            );
+            return index < 0 ? null : index + 1;
+          },
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_cacheStatus != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        _cacheStatus!,
+                        key: const ValueKey('live-private-cache-status'),
+                      ),
+                    ),
+                  if (!_foreground) const Text('正在更新会话'),
+                  if (_offlineReadOnly) const Text('离线浏览，联网后可继续聊天'),
+                  Card(
+                    child: SwitchListTile(
+                      title: const Text('查看我隐藏的会话'),
+                      subtitle: const Text('可随时找回，消息会保留'),
+                      value: _hiddenOnly,
+                      onChanged:
+                          _busy || _offlineReadOnly || _trustedContextLocked
+                          ? null
+                          : (value) {
+                              setState(() {
+                                _hiddenOnly = value;
+                                _items = [];
+                              });
+                              _refresh();
+                            },
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  if (_busy && items.isEmpty) const LinearProgressIndicator(),
+                  if (_error != null)
+                    Text(
+                      _error!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  if (showEmpty)
+                    ListTile(
+                      title: Text(_hiddenOnly ? '没有隐藏的会话' : '暂无会话'),
+                      subtitle: _hiddenOnly
+                          ? null
+                          : const Text('双方都同意聊天后，可从关系进度进入会话。'),
+                    ),
+                ],
+              );
+            }
+            final item = items[index - 1];
+            final time = item['last_time']?.toString().trim();
+            return Card(
+              key: ValueKey(item['peer_user_id'] as int),
+              child: ListTile(
+                contentPadding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+                leading: CircleAvatar(
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.primaryContainer,
+                  foregroundColor: Theme.of(
+                    context,
+                  ).colorScheme.onPrimaryContainer,
+                  child: const Icon(Icons.person_outline),
                 ),
-              ),
-            if (!_foreground) const Text('正在更新会话'),
-            if (_offlineReadOnly) const Text('离线浏览，联网后可继续聊天'),
-            Card(
-              child: SwitchListTile(
-                title: const Text('查看我隐藏的会话'),
-                subtitle: const Text('可随时找回，消息会保留'),
-                value: _hiddenOnly,
-                onChanged: _busy || _offlineReadOnly || _trustedContextLocked
-                    ? null
-                    : (value) {
-                        setState(() {
-                          _hiddenOnly = value;
-                          _items = [];
-                        });
-                        _refresh();
-                      },
-              ),
-            ),
-            const SizedBox(height: 12),
-            if (_busy && items.isEmpty) const LinearProgressIndicator(),
-            if (_error != null)
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            if (showEmpty)
-              ListTile(
-                title: Text(_hiddenOnly ? '没有隐藏的会话' : '暂无会话'),
-                subtitle: _hiddenOnly
-                    ? null
-                    : const Text('双方都同意聊天后，可从关系进度进入会话。'),
-              ),
-            for (final item in items)
-              Card(
-                child: ListTile(
-                  contentPadding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-                  leading: CircleAvatar(
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primaryContainer,
-                    foregroundColor: Theme.of(
-                      context,
-                    ).colorScheme.onPrimaryContainer,
-                    child: const Icon(Icons.person_outline),
-                  ),
-                  title: Text(
-                    (item['name'] ?? '会话对象 ${item['peer_user_id']}').toString(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  subtitle: Text(
-                    (item['last_message'] ?? '').toString(),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('未读 ${(item['unread'] as num?)?.toInt() ?? 0}'),
-                      if (!_offlineReadOnly && _conversationId(item) != null)
-                        PopupMenuButton<String>(
-                          tooltip: '会话选项',
-                          onSelected: (_) => _visibility(item),
-                          itemBuilder: (_) => [
-                            PopupMenuItem(
-                              value: 'visibility',
-                              child: Text(_hiddenOnly ? '找回会话入口' : '仅对我隐藏'),
-                            ),
-                          ],
-                        ),
-                    ],
-                  ),
-                  onLongPress: _offlineReadOnly || _conversationId(item) == null
-                      ? null
-                      : () => _visibility(item),
-                  onTap: _hiddenOnly || _offlineReadOnly
-                      ? null
-                      : () =>
-                            context.push('/live-chat/${item['peer_user_id']}'),
+                title: Text(
+                  (item['name'] ?? '会话对象 ${item['peer_user_id']}').toString(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
+                subtitle: Text(
+                  (item['last_message'] ?? '').toString(),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        if (time != null && time.isNotEmpty)
+                          Text(
+                            time,
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                        Text('未读 ${(item['unread'] as num?)?.toInt() ?? 0}'),
+                      ],
+                    ),
+                    if (!_offlineReadOnly && _conversationId(item) != null)
+                      PopupMenuButton<String>(
+                        tooltip: '会话选项',
+                        onSelected: (_) => _visibility(item),
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'visibility',
+                            child: Text(_hiddenOnly ? '找回会话入口' : '仅对我隐藏'),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+                onLongPress: _offlineReadOnly || _conversationId(item) == null
+                    ? null
+                    : () => _visibility(item),
+                onTap: _hiddenOnly || _offlineReadOnly
+                    ? null
+                    : () => context.push('/live-chat/${item['peer_user_id']}'),
               ),
-          ],
+            );
+          },
         ),
         kind: UiS3Backdrop.quiet,
         showEmptyArt: showEmpty && !_hiddenOnly,

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_elitesync_module/app/config/app_env.dart';
 import 'package:flutter_elitesync_module/app/config/app_flavor.dart';
 import 'package:flutter_elitesync_module/core/network/api_client.dart';
+import 'package:flutter_elitesync_module/design_system/theme/app_theme.dart';
 import 'package:flutter_elitesync_module/core/network/network_result.dart';
 import 'package:flutter_elitesync_module/core/storage/local_storage_service.dart';
 import 'package:flutter_elitesync_module/core/storage/private_cache_service.dart';
@@ -155,7 +156,10 @@ Future<_Fixture> _mount(WidgetTester tester) async {
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
-      child: const MaterialApp(home: LiveChatPage(peerId: 2)),
+      child: MaterialApp(
+        theme: AppTheme.light,
+        home: const LiveChatPage(peerId: 2),
+      ),
     ),
   );
   await tester.pumpAndSettle();
