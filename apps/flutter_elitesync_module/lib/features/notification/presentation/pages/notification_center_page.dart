@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_elitesync_module/features/notification/data/datasource/notification_remote_data_source.dart';
@@ -433,7 +434,14 @@ class _NotificationCenterPageState extends ConsumerState<NotificationCenterPage>
     }
   }
 
+  bool _isUnavailableRtc(NotificationItemEntity item) =>
+      !V2ProductBuild.liveRtcAvailable &&
+      (item.kind.startsWith('rtc_call_') ||
+          const {'rtc_call', 'rtc_call_result', 'rtc_incoming_call'}
+              .contains(item.routeName.trim()));
+
   Future<bool> _openNotification(NotificationItemEntity item) async {
+    if (_isUnavailableRtc(item)) return false;
     if (item.isHistorical) {
       _refresh();
       AppFeedback.showInfo(context, '这条通知已失效');
@@ -632,9 +640,10 @@ class _NotificationCenterPageState extends ConsumerState<NotificationCenterPage>
   }
 
   Future<void> _handlePrimaryAction(NotificationItemEntity item) async {
-    if (item.routeName.trim().isEmpty &&
-        _controlledTarget(item) == null &&
-        !NotificationPrivacyContract.isPlatformControlledKind(item.kind)) {
+    if (_isUnavailableRtc(item) ||
+        (item.routeName.trim().isEmpty &&
+            _controlledTarget(item) == null &&
+            !NotificationPrivacyContract.isPlatformControlledKind(item.kind))) {
       await _markReadOnly(item);
       return;
     }
@@ -658,6 +667,19 @@ class _NotificationCenterPageState extends ConsumerState<NotificationCenterPage>
       return ListTile(
         key: ValueKey('notification-card-${item.id}'),
         title: const Text('通知已不可用'),
+      );
+    }
+    if (_isUnavailableRtc(item)) {
+      return ListTile(
+        key: ValueKey('notification-card-${item.id}'),
+        title: const Text('通话通知'),
+        subtitle: const Text('本版本暂不提供实时语音和视频通话。'),
+        trailing: item.isRead
+            ? null
+            : OutlinedButton(
+                onPressed: () => _markReadOnly(item),
+                child: const Text('标记已读'),
+              ),
       );
     }
     final privacyPresentation = NotificationPrivacyContract.inAppPreviewFor(

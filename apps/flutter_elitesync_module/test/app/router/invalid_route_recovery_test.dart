@@ -65,7 +65,31 @@ Future<void> _settleRouter(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 800));
 }
 
+const _productionScope = bool.fromEnvironment('ELITESYNC_V2_PRODUCTION_RELEASE');
+
 void main() {
+  testWidgets(
+    'Production RTC direct and pushed routes show only the unavailable screen',
+    (tester) async {
+      await tester.pumpWidget(_app(initialRoute: '/rtc/incoming/42'));
+      await _settleRouter(tester);
+      expect(find.text('本版本暂不提供实时语音和视频通话。'), findsOneWidget);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(MaterialApp)),
+      );
+      final router = container.read(appRouterProvider);
+      for (final route in ['/rtc/call/42', '/rtc/result/42', '/rtc/permission?mode=video']) {
+        router.go(route);
+        await _settleRouter(tester);
+        expect(find.text('本版本暂不提供实时语音和视频通话。'), findsOneWidget);
+        for (final label in ['接听', '加入通话', '重新连接', '授予权限']) {
+          expect(find.text(label), findsNothing);
+        }
+      }
+      expect(find.text('返回消息'), findsOneWidget);
+    },
+    skip: !_productionScope,
+  );
   testWidgets('invalid initial route offers Home recovery', (tester) async {
     await tester.pumpWidget(_app());
     await _settleRouter(tester);

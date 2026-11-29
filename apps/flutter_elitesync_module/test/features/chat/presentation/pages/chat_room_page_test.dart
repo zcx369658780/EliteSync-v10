@@ -407,7 +407,24 @@ Future<void> _confirmManualSend(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+const _productionScope = bool.fromEnvironment('ELITESYNC_V2_PRODUCTION_RELEASE');
+
 void main() {
+  testWidgets(
+    'Production legacy chat exposes messaging without RTC controls',
+    (tester) async {
+      final source = _CallSource();
+      final permissionVisits = <String>[];
+      await tester.pumpWidget(_callChatApp(source, permissionVisits));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('语音通话'), findsNothing);
+      expect(find.byTooltip('视频通话'), findsNothing);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(source.modes, isEmpty);
+      expect(permissionVisits, isEmpty);
+    },
+    skip: !_productionScope,
+  );
   testWidgets(
     'permission return waits for the same foreground authorization read',
     (tester) async {

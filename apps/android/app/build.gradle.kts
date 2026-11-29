@@ -63,6 +63,26 @@ val isFunctionR1CandidateBuild = providers.gradleProperty("elitesyncFunctionR1Ca
 val isUiS3RBuild = providers.gradleProperty("elitesyncUiS3RQaCandidate").orNull == "true"
 val isUiS4Build = providers.gradleProperty("elitesyncUiS4QaCandidate").orNull == "true"
 val isV2ProductionRelease = providers.gradleProperty("elitesyncV2ProductionRelease").orNull == "true"
+val isProductionManifestAudit = providers.gradleProperty("elitesyncV2ManifestAudit").orNull == "true"
+if (isProductionManifestAudit) {
+    val manifestTask = ":app:processReleaseManifestForPackage"
+    require(isV2ProductionRelease && gradle.startParameter.taskNames == listOf(manifestTask) &&
+        gradle.startParameter.excludedTaskNames.isEmpty() && !gradle.startParameter.isConfigurationCacheRequested) {
+        "Manifest audit accepts only the Production merged manifest task without task exclusions or configuration cache"
+    }
+    val manifestTasks = setOf(
+        ":app:preBuild", ":app:preReleaseBuild", ":app:extractDeepLinksRelease",
+        ":app:createReleaseCompatibleScreenManifests", ":app:generateReleaseResValues",
+        ":app:processReleaseMainManifest", ":app:processReleaseManifest", manifestTask,
+    )
+    gradle.taskGraph.whenReady {
+        val unexpected = allTasks.map { it.path }.filterNot { it in manifestTasks }
+        check(unexpected.isEmpty()) { "Unexpected manifest audit tasks: ${unexpected.joinToString()}" }
+    }
+    layout.buildDirectory.set(layout.projectDirectory.dir("build/production-manifest-audit"))
+}
+val requiresProductionSigner = isV2ProductionRelease && !isProductionManifestAudit
+
 fun releaseInput(name: String): String =
     System.getenv(name)?.takeIf { it.isNotBlank() } ?: error("Missing approved release input: $name")
 
@@ -132,7 +152,7 @@ val productionVersionCode = if (isV2ProductionRelease) {
     value
 } else 0
 
-val releaseStore = if (isV2ProductionRelease) {
+val releaseStore = if (requiresProductionSigner) {
     val file = File(releaseInput("ELITESYNC_RELEASE_KEYSTORE")).canonicalFile
     require(file.isFile && !file.name.equals("debug.keystore", ignoreCase = true) &&
         !file.toPath().startsWith(rootProject.projectDir.parentFile.parentFile.canonicalFile.toPath()) &&
@@ -141,9 +161,9 @@ val releaseStore = if (isV2ProductionRelease) {
     }
     file
 } else null
-val releaseAlias = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_KEY_ALIAS") else ""
-val releaseStorePassword = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_STORE_PASSWORD") else ""
-val releaseKeyPassword = if (isV2ProductionRelease) releaseInput("ELITESYNC_RELEASE_KEY_PASSWORD") else ""
+val releaseAlias = if (requiresProductionSigner) releaseInput("ELITESYNC_RELEASE_KEY_ALIAS") else ""
+val releaseStorePassword = if (requiresProductionSigner) releaseInput("ELITESYNC_RELEASE_STORE_PASSWORD") else ""
+val releaseKeyPassword = if (requiresProductionSigner) releaseInput("ELITESYNC_RELEASE_KEY_PASSWORD") else ""
 if (releaseStore != null) {
     val approvedSigner = releaseInput("ELITESYNC_RELEASE_SIGNER_SHA256").lowercase()
     val signingStore = runCatching { KeyStore.getInstance(releaseStore, releaseStorePassword.toCharArray()) }
@@ -350,7 +370,7 @@ val syncFlutterAar by tasks.registering(Exec::class) {
 }
 
 tasks.named("preBuild") {
-    if (!flutterSourceDebug) dependsOn(syncFlutterAar)
+    if (!flutterSourceDebug && !isProductionManifestAudit) dependsOn(syncFlutterAar)
 }
 
 android {
@@ -496,7 +516,7 @@ android {
         release {
             isDebuggable = false
             isMinifyEnabled = isV2ProductionRelease
-            if (isV2ProductionRelease) signingConfig = signingConfigs.getByName("v2Production")
+            if (requiresProductionSigner) signingConfig = signingConfigs.getByName("v2Production")
             buildConfigField("String", "API_BASE_URL", "\"${if (isV2ProductionRelease) productionApi else "https://slowdate.top/"}\"")
             buildConfigField("String", "WS_BASE_URL", "\"${if (isV2ProductionRelease) productionWs else "wss://slowdate.top/"}\"")
             buildConfigField("String", "BAIDU_MAP_AK", "\"${if (isV2ProductionRelease) "" else baiduAkFromProp}\"")
@@ -519,6 +539,9 @@ android {
     sourceSets {
         getByName("main") {
             jniLibs.srcDirs("libs")
+        }
+        if (isV2ProductionRelease) {
+            getByName("release").manifest.srcFile("src/productionRelease/AndroidManifest.xml")
         }
     }
 

@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/core/telemetry/frontend_telemetry.dart';
 import 'package:flutter_elitesync_module/app/router/app_route_names.dart';
 import 'package:flutter_elitesync_module/design_system/components/bars/app_top_bar.dart';
@@ -543,7 +544,7 @@ class _AuthorizedChatRoomPageState
   Future<void> _startVideoCall() => _startCall(mode: 'video');
 
   Future<void> _startCall({required String mode}) async {
-    if (_startingCall) return;
+    if (!V2ProductBuild.liveRtcAvailable || _startingCall) return;
     final peerId = _peerId;
     if (peerId <= 0) {
       AppFeedback.showError(context, '当前会话无法发起通话');
@@ -1299,16 +1300,18 @@ class _AuthorizedChatRoomPageState
                 ref.invalidate(chatRoomMessagesProvider(_messagesRequest)),
             icon: const Icon(Icons.refresh_rounded),
           ),
-          IconButton(
-            tooltip: '语音通话',
-            onPressed: _startingCall ? null : _startVoiceCall,
-            icon: const Icon(Icons.call_outlined),
-          ),
-          IconButton(
-            tooltip: '视频通话',
-            onPressed: _startingCall ? null : _startVideoCall,
-            icon: const Icon(Icons.videocam_outlined),
-          ),
+          if (V2ProductBuild.liveRtcAvailable)
+            IconButton(
+              tooltip: '语音通话',
+              onPressed: _startingCall ? null : _startVoiceCall,
+              icon: const Icon(Icons.call_outlined),
+            ),
+          if (V2ProductBuild.liveRtcAvailable)
+            IconButton(
+              tooltip: '视频通话',
+              onPressed: _startingCall ? null : _startVideoCall,
+              icon: const Icon(Icons.videocam_outlined),
+            ),
           PopupMenuButton<String>(
             tooltip: '安全',
             onSelected: (value) async {

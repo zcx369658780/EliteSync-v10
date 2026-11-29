@@ -300,7 +300,44 @@ void _expectNoD7CForbiddenVisibleCopy() {
   }
 }
 
+const _productionScope = bool.fromEnvironment('ELITESYNC_V2_PRODUCTION_RELEASE');
+
 void main() {
+  testWidgets('Production preserves legacy RTC notice with only a mark-read action', (tester) async {
+    final notifications = FakeNotificationRemoteDataSource();
+    const item = NotificationItemEntity(
+      id: 880,
+      kind: 'rtc_call_invite',
+      title: '通话通知',
+      body: '',
+      payload: {},
+      routeName: 'rtc_call',
+      routeArgs: {'call_id': 42},
+      isRead: false,
+      createdAt: '2026-11-29T00:00:00Z',
+    );
+    await tester.pumpWidget(_wrap(const NotificationCenterPage(), overrides: [
+      appEnvProvider.overrideWithValue(
+        const AppEnv(
+          flavor: AppFlavor.prod,
+          appName: 'EliteSync',
+          apiBaseUrl: 'https://8.8.4.4/',
+          useMockData: false,
+        ),
+      ),
+      sessionProvider.overrideWith(_CurrentSession.new),
+      notificationRemoteDataSourceProvider.overrideWithValue(notifications),
+      notificationListProvider.overrideWith((ref) async => [item]),
+      notificationUnreadCountProvider.overrideWith((ref) async => 1),
+    ]));
+    await tester.pumpAndSettle();
+    final card = find.byKey(const ValueKey('notification-card-880'));
+    expect(find.descendant(of: card, matching: find.text('本版本暂不提供实时语音和视频通话。')), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.byType(OutlinedButton)), findsOneWidget);
+    await tester.tap(find.descendant(of: card, matching: find.text('标记已读')));
+    await tester.pumpAndSettle();
+    expect(notifications.markedReadIds, [880]);
+  }, skip: !_productionScope);
   testWidgets(
     'read task shows the server deadline then Back returns to its channel',
     (tester) async {

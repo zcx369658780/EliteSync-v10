@@ -329,7 +329,7 @@ Future<void> main() async {
                 )),
       useMockData: false,
       useLiveKitRtc:
-          !V2ProductBuild.production &&
+          V2ProductBuild.liveRtcAvailable &&
           !functionBuild &&
           (rtcRestoration || !restoration),
       disableChatSocket: functionBuild,

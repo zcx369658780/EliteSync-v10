@@ -109,6 +109,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : AppRouteNames.home;
       }
 
+      if (!V2ProductBuild.liveRtcAvailable &&
+          (path == '/rtc' || path.startsWith('/rtc/'))) {
+        return AppRouteNames.rtcUnavailable;
+      }
+
       final isMatchEntry =
           path == AppRouteNames.progressMatch ||
           path == AppRouteNames.match ||
@@ -310,6 +315,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const PersonalShowcasePage()),
       ),
+      if (!V2ProductBuild.liveRtcAvailable)
+        GoRoute(
+          path: AppRouteNames.rtcUnavailable,
+          builder: (context, state) => Scaffold(
+            appBar: AppBar(title: const Text('实时通话')),
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('本版本暂不提供实时语音和视频通话。'),
+                  TextButton(
+                    onPressed: () => context.go(AppRouteNames.messages),
+                    child: const Text('返回消息'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       GoRoute(
         path: '${AppRouteNames.rtcCall}/:callId',
         pageBuilder: (context, state) {

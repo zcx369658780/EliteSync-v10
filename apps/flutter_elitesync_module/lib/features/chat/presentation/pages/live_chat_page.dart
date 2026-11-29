@@ -1,3 +1,4 @@
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/app_scaffold.dart';
 import 'package:flutter_elitesync_module/design_system/components/layout/ui_s3_canvas.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/widgets/voice_memo_panel.dart';
@@ -494,7 +495,8 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
   }
 
   Future<void> _voiceMemo() async {
-    if (_busy ||
+    if (!V2ProductBuild.nativeVoiceMemoAvailable ||
+        _busy ||
         _draftBusy ||
         !_attachmentControlsAvailable ||
         _attempt != null) {
@@ -1695,6 +1697,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
   }
 
   Future<void> _call(String mode) async {
+    if (!V2ProductBuild.liveRtcAvailable) return;
     final session = ref.read(sessionProvider).asData?.value;
     if (session == null ||
         !session.isLoggedIn ||
@@ -1878,17 +1881,18 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
                         if (mounted) await _load();
                       },
               ),
-              IconButton(
-                tooltip: '语音留言',
-                icon: const Icon(Icons.mic_none),
-                onPressed:
-                    _busy ||
-                        _draftBusy ||
-                        !_attachmentControlsAvailable ||
-                        _attempt != null
-                    ? null
-                    : _voiceMemo,
-              ),
+              if (V2ProductBuild.nativeVoiceMemoAvailable)
+                IconButton(
+                  tooltip: '语音留言',
+                  icon: const Icon(Icons.mic_none),
+                  onPressed:
+                      _busy ||
+                          _draftBusy ||
+                          !_attachmentControlsAvailable ||
+                          _attempt != null
+                      ? null
+                      : _voiceMemo,
+                ),
 
               IconButton(
                 tooltip: '刷新对话',
@@ -1898,20 +1902,22 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
                 },
                 icon: const Icon(Icons.refresh),
               ),
-              IconButton(
-                onPressed: _busy || _draftBusy || !_writeControlsAvailable
-                    ? null
-                    : () => _call('voice'),
-                tooltip: '语音通话',
-                icon: const Icon(Icons.call_outlined),
-              ),
-              IconButton(
-                onPressed: _busy || _draftBusy || !_writeControlsAvailable
-                    ? null
-                    : () => _call('video'),
-                tooltip: '视频通话',
-                icon: const Icon(Icons.videocam_outlined),
-              ),
+              if (V2ProductBuild.liveRtcAvailable)
+                IconButton(
+                  onPressed: _busy || _draftBusy || !_writeControlsAvailable
+                      ? null
+                      : () => _call('voice'),
+                  tooltip: '语音通话',
+                  icon: const Icon(Icons.call_outlined),
+                ),
+              if (V2ProductBuild.liveRtcAvailable)
+                IconButton(
+                  onPressed: _busy || _draftBusy || !_writeControlsAvailable
+                      ? null
+                      : () => _call('video'),
+                  tooltip: '视频通话',
+                  icon: const Icon(Icons.videocam_outlined),
+                ),
             ],
           ),
         ),
@@ -2074,33 +2080,36 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
                               for (final a in (m['attachments'] as List? ?? []))
                                 if (a['media_asset'] is Map &&
                                     a['media_asset']['media_type'] == 'audio')
-                                  TextButton.icon(
-                                    onPressed: _offline
-                                        ? null
-                                        : () => showDialog<void>(
-                                            context: context,
-                                            builder: (_) => AlertDialog(
-                                              title: const Text('语音留言'),
-                                              content: PrivateAudioPlayer(
-                                                assetId:
-                                                    (a['media_asset']['id']
-                                                            as num)
-                                                        .toInt(),
-                                              ),
-                                              actions: [
-                                                TextButton(
-                                                  onPressed: () =>
-                                                      Navigator.pop(context),
-                                                  child: const Text('关闭'),
+                                  if (!V2ProductBuild.nativeVoiceMemoAvailable)
+                                    const Text('语音留言 · 本版本暂不可播放')
+                                  else
+                                    TextButton.icon(
+                                      onPressed: _offline
+                                          ? null
+                                          : () => showDialog<void>(
+                                              context: context,
+                                              builder: (_) => AlertDialog(
+                                                title: const Text('语音留言'),
+                                                content: PrivateAudioPlayer(
+                                                  assetId:
+                                                      (a['media_asset']['id']
+                                                              as num)
+                                                          .toInt(),
                                                 ),
-                                              ],
+                                                actions: [
+                                                  TextButton(
+                                                    onPressed: () =>
+                                                        Navigator.pop(context),
+                                                    child: const Text('关闭'),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                    icon: const Icon(Icons.play_arrow),
-                                    label: Text(
-                                      '播放语音 ${((a['media_asset']['duration_ms'] as num? ?? 0) / 1000).toStringAsFixed(1)}秒',
+                                      icon: const Icon(Icons.play_arrow),
+                                      label: Text(
+                                        '播放语音 ${((a['media_asset']['duration_ms'] as num? ?? 0) / 1000).toStringAsFixed(1)}秒',
+                                      ),
                                     ),
-                                  ),
                               if (!_offline && _attempt == null && !_busy)
                                 TextButton(
                                   onPressed: () => setState(() {

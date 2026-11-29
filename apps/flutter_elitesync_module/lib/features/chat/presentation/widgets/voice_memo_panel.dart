@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/core/audio/communication_audio_focus.dart';
 import 'package:flutter_elitesync_module/core/network/interceptors/auth_interceptor.dart';
 import 'package:flutter_elitesync_module/core/network/network_result.dart';
@@ -12,7 +13,7 @@ import 'package:flutter_elitesync_module/features/relationships_v1011/relationsh
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
 import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
 
-class VoiceMemoPanel extends ConsumerStatefulWidget {
+class VoiceMemoPanel extends StatelessWidget {
   const VoiceMemoPanel({super.key, required this.peerId, required this.onSend});
 
   final int peerId;
@@ -22,10 +23,28 @@ class VoiceMemoPanel extends ConsumerStatefulWidget {
   final Future<bool> Function(int assetId) onSend;
 
   @override
-  ConsumerState<VoiceMemoPanel> createState() => _VoiceMemoPanelState();
+  Widget build(BuildContext context) =>
+      V2ProductBuild.nativeVoiceMemoAvailable
+      ? _VoiceMemoControls(peerId: peerId, onSend: onSend)
+      : const SafeArea(
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Text('本版本暂不提供语音留言。'),
+          ),
+        );
 }
 
-class _VoiceMemoPanelState extends ConsumerState<VoiceMemoPanel>
+class _VoiceMemoControls extends ConsumerStatefulWidget {
+  const _VoiceMemoControls({required this.peerId, required this.onSend});
+
+  final int peerId;
+  final Future<bool> Function(int assetId) onSend;
+
+  @override
+  ConsumerState<_VoiceMemoControls> createState() => _VoiceMemoPanelState();
+}
+
+class _VoiceMemoPanelState extends ConsumerState<_VoiceMemoControls>
     with WidgetsBindingObserver {
   final _voice = const VoiceMemoGateway();
   final _cancel = CancelToken();

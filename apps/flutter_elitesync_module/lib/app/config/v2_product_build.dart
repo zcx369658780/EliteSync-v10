@@ -3,6 +3,8 @@ abstract final class V2ProductBuild {
   static const production = bool.fromEnvironment(
     'ELITESYNC_V2_PRODUCTION_RELEASE',
   );
+  static const liveRtcAvailable = !production;
+  static const nativeVoiceMemoAvailable = !production;
   static const releaseChannel = String.fromEnvironment(
     'ELITESYNC_RELEASE_CHANNEL',
     defaultValue: 'stable',

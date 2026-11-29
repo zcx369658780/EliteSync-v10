@@ -55,6 +55,7 @@ abstract class AppRouteNames {
   static const rtcIncomingCall = '/rtc/incoming';
   static const rtcCallResult = '/rtc/result';
   static const rtcPermission = '/rtc/permission';
+  static const rtcUnavailable = '/rtc-unavailable';
 
   static const editProfile = '/profile/edit';
   static const settings = '/profile/settings';

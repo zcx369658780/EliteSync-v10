@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_elitesync_module/app/config/v2_product_build.dart';
 import 'package:flutter_elitesync_module/features/relationships_v1011/relationship_api.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -9,14 +10,26 @@ import 'package:flutter_elitesync_module/features/chat/data/gateway/voice_memo_g
 import 'package:flutter_elitesync_module/shared/providers/app_providers.dart';
 import 'package:flutter_elitesync_module/shared/providers/session_provider.dart';
 
-class PrivateAudioPlayer extends ConsumerStatefulWidget {
+class PrivateAudioPlayer extends StatelessWidget {
   const PrivateAudioPlayer({super.key, required this.assetId});
   final int assetId;
+
   @override
-  ConsumerState<PrivateAudioPlayer> createState() => _PrivateAudioPlayerState();
+  Widget build(BuildContext context) => V2ProductBuild.nativeVoiceMemoAvailable
+      ? _PrivateAudioControls(assetId: assetId)
+      : const Text('本版本暂不提供语音留言。');
 }
 
-class _PrivateAudioPlayerState extends ConsumerState<PrivateAudioPlayer>
+class _PrivateAudioControls extends ConsumerStatefulWidget {
+  const _PrivateAudioControls({required this.assetId});
+  final int assetId;
+
+  @override
+  ConsumerState<_PrivateAudioControls> createState() =>
+      _PrivateAudioPlayerState();
+}
+
+class _PrivateAudioPlayerState extends ConsumerState<_PrivateAudioControls>
     with WidgetsBindingObserver {
   final _gateway = const VoiceMemoGateway();
   final _owner = Object();

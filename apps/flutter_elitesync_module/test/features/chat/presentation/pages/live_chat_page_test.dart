@@ -23,6 +23,7 @@ import 'package:flutter_elitesync_module/shared/enums/auth_status.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/pages/live_chat_page.dart';
 import 'package:flutter_elitesync_module/features/relationships_v1011/relationship_api.dart';
 import 'package:flutter_elitesync_module/features/chat/presentation/widgets/voice_memo_panel.dart';
+import 'package:flutter_elitesync_module/features/chat/presentation/widgets/private_audio_player.dart';
 import 'package:flutter_elitesync_module/features/chat/data/gateway/chat_media_gateway.dart';
 import 'package:flutter_elitesync_module/core/network/interceptors/auth_interceptor.dart';
 
@@ -158,6 +159,7 @@ class _MediaApi extends ApiClient {
   final DateTime? leaseIssuedAt;
   bool unavailable = false;
   bool includeImage = false;
+  bool includeHistoricalAudio = false;
   int messageCount = 1;
   bool denied = false;
   bool denySend = false;
@@ -212,7 +214,8 @@ class _MediaApi extends ApiClient {
                 'sender_id': 2,
                 'is_read': true,
                 'message_type': includeImage && i == 0 ? 'image' : 'text',
-                'has_attachments': includeImage && i == 0,
+                'has_attachments': (includeImage && i == 0) ||
+                    (includeHistoricalAudio && i == 1),
                 'content': i == 0
                     ? 'retained conversation'
                     : 'later message $i',
@@ -220,6 +223,10 @@ class _MediaApi extends ApiClient {
                   if (includeImage && i == 0)
                     {
                       'media_asset': {'id': 42, 'media_type': 'image'},
+                    },
+                  if (includeHistoricalAudio && i == 1)
+                    {
+                      'media_asset': {'id': 43, 'media_type': 'audio', 'duration_ms': 1800},
                     },
                 ],
               },
@@ -595,7 +602,71 @@ Future<void> _show(
   await tester.pump();
 }
 
+const _productionScope = bool.fromEnvironment('ELITESYNC_V2_PRODUCTION_RELEASE');
+
 void main() {
+  testWidgets('Production preserves text and image while retiring call and voice controls', (tester) async {
+    final api = _MediaApi()
+      ..includeImage = true
+      ..includeHistoricalAudio = true
+      ..messageCount = 2;
+    final gateway = _RetryGateway()..failureStatus = null;
+    final dio = Dio()..interceptors.add(InterceptorsWrapper(
+      onRequest: (options, handler) {
+        expect(options.path, '/api/v1/media/42/content');
+        handler.resolve(Response<List<int>>(
+          requestOptions: options,
+          statusCode: 200,
+          data: base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII='),
+        ));
+      },
+    ));
+    await _show(tester, api, dio: dio, gateway: gateway);
+    await tester.pumpAndSettle();
+    for (final tooltip in ['语音留言', '语音通话', '视频通话']) {
+      expect(find.byTooltip(tooltip), findsNothing);
+    }
+    expect(find.textContaining('播放语音 '), findsNothing);
+    expect(find.text('语音留言 · 本版本暂不可播放'), findsOneWidget);
+    expect(find.text('retained conversation'), findsOneWidget);
+    expect(find.byKey(const ValueKey('live-chat-image-42')), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'production fixture text');
+    await tester.tap(find.text('发送'));
+    await tester.pumpAndSettle();
+    expect(api.bodies.single['content'], 'production fixture text');
+    await tester.tap(find.byTooltip('发送图片'));
+    await tester.pumpAndSettle();
+    expect(gateway.picks, 1);
+    expect(api.bodies.last['attachment_ids'], isNotEmpty);
+    await tester.pumpWidget(const SizedBox());
+  }, skip: !_productionScope);
+
+  testWidgets('Production direct audio widgets expose no tools or native calls', (tester) async {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const voice = MethodChannel('elitesync/voice_memo');
+    const permission = MethodChannel('flutter.baseflow.com/permissions/methods');
+    final calls = <String>[];
+    for (final channel in [voice, permission]) {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    }
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: Column(children: [
+        VoiceMemoPanel(peerId: 2, onSend: (_) async => throw StateError('Unexpected send')),
+        const PrivateAudioPlayer(assetId: 43),
+      ])),
+    ));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('本版本暂不提供语音留言。'), findsNWidgets(2));
+    expect(find.byType(TextButton), findsNothing);
+    expect(find.byType(FilledButton), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    expect(calls, isEmpty);
+    expect(tester.takeException(), isNull);
+  }, skip: !_productionScope);
   testWidgets('Block with an unknown result reads authority before allowing another write', (
     tester,
   ) async {
