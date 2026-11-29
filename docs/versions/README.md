@@ -1,3 +1,11 @@
+# EliteSync V2 版本导航
+
+当前状态以 [ACTIVE_STATE](../workflow/ACTIVE_STATE.md)为准。正式 Android 路线版本为 `10.1.18`，`1011804` 仍为待批准候选。Owner 已接受 UI-S4 实际体验，工程验收保持 `PARTIAL`。正式 APK `NOT_BUILT`，Production `NO_GO`。[Owner 决定](../decisions/OWNER_V2_SWAS_BACKEND_REPLACEMENT_AND_TLS_SCOPE_20261129.md) · [UI-S4 最终报告](v2/cloud-r0-20261121/ui-s4-20261128/V2_UI_S4_QUANTITATIVE_UX_ACCEPTANCE_REPORT.md)
+
+下方 v10.1.x 登记按原日期保留。
+
+---
+
 # EliteSync-v10 版本登记入口
 
 **2026-10-21最新：v10.1.4已分别通过[Astra功能验收](v10.1.4/acceptance.md)与[单次安全集成独立验收](v10.1.4/integration_acceptance.md)，均为`ACCEPTED_WITH_OBSERVATIONS`。** 接受的完整apps/services已精确集成main，39/39产品路径与原接受Tree一致；[唯一集成报告](v10.1.4/integration.md)原件归档。v10.1.5尚未获Owner授权；真实Safety运营及法定保留期、实人供应商/支付、项目源GitHub原ZIP字节镜像仍是独立待决，最新首读[ACTIVE_STATE](../workflow/ACTIVE_STATE.md)。下方旧“待派发/未接受”按原时点保留为历史。

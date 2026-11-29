@@ -1,3 +1,5 @@
+> **LEGACY / HISTORICAL｜历史产品决定**。以下原文按形成时点保留。当前进度查阅 [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)，现行 Owner 决定查阅 [OWNER_DECISION_LOG](docs/decisions/OWNER_DECISION_LOG.md)，协作方式查阅 [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)。
+
 # EliteSync-v10 当前产品与交付决定
 
 ## 2026-11-28 UI-S4 Owner 授权执行索引

@@ -1,6 +1,6 @@
 # EliteSync 当前工作流 V2.0
 
-以[项目运行规则 V2.0](PROJECT_OPERATING_RULES_V2.md)及后续具名 Owner 决定为准。
+以[项目运行规则 V2.0](PROJECT_OPERATING_RULES_V2.md)及后续具名 Owner 决定为准。GitHub `main` 为唯一权威分支，正式工作区用本地 `clean` 跟踪 `origin/main`。
 
 1. **启动。** 本地 Codex 核对工程根、remote、分支、HEAD、工作区与暂存区，读取 [AGENTS](../../AGENTS.md)、[当前状态](ACTIVE_STATE.md)及本轮授权。GitHub 作为固定备份和证据的来源。
 2. **明确产品任务。** Owner 确定方向与重大取舍。网页 GPT 产品顾问明确目标用户流程、页面和交互、可见状态、业务限制与实际体验验收条件。

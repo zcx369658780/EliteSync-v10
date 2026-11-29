@@ -2,6 +2,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-11-29 | [Main Promotion](../workflow/ACTIVE_STATE.md)。Owner 接受治理清理结果，指定正式本地工作区并授权通过普通 PR 合并提升 V2。聊天系统现代化为后续方向，待 Owner 确认后具名启动。 |
 | 2026-11-29 | [项目运行规则 V2.0](../workflow/PROJECT_OPERATING_RULES_V2.md)确认成熟组件优先、本地 Codex 工程自治和网页 GPT 实际体验验收。Laravel 长期保留，配套稳定备份等重构、联调和 Owner 接受后更新。 |
 | 2026-11-29 | [SWAS 后端替换与 TLS 范围](OWNER_V2_SWAS_BACKEND_REPLACEMENT_AND_TLS_SCOPE_20261129.md)。先隔离验收，再计划内切换并保护用户数据、私有媒体和审计。首发暂缓 RTC 与原生语音留言，正式版本编号待批准。已完成的 TLS 和只读诊断权限按各自范围结清。 |
 | 2026-11-29 | [UI-S4 实际体验和发布准备](OWNER_V2_UI_S4_EXPERIENCE_AND_RELEASE_READINESS_R1_20261129.md)。Owner 接受实际体验，工程仍为 PARTIAL，正式构建和发布受具名授权。 |

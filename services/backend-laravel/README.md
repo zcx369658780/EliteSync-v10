@@ -1,3 +1,11 @@
+# EliteSync Laravel 后端
+
+当前源码锁定 Laravel 13 和 PHP 8.4，持久化目标为 MariaDB 10.11。[Composer 依赖](composer.json)、[依赖锁](composer.lock)、[API 路由](routes/api.php)、[管理端路由](routes/web.php)、[数据库迁移](database/migrations)与[测试](tests)随源码维护。当前环境的待验证事项与运行授权见 [V2 工程状态](../../docs/workflow/ACTIVE_STATE.md)。
+
+## LEGACY / HISTORICAL｜旧运行记录
+
+以下 v10.1.6 本机启动与迁移记录、早期 Laravel 11 / MySQL 8 环境建议按原时点保留。当前任务使用对应的具名环境回执。
+
 # EliteSync Backend
 
 当前锁定 Laravel 13、PHP 8.4，稳定本地开发服务使用持久 MariaDB 10.11。以下早期 Laravel 11 / MySQL 8 环境说明保留为历史记录。

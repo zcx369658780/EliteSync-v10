@@ -1,3 +1,5 @@
+> **LEGACY / HISTORICAL｜历史状态快照**。以下原文按形成时点保留。当前进度查阅 [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)，现行 Owner 决定查阅 [OWNER_DECISION_LOG](docs/decisions/OWNER_DECISION_LOG.md)，协作方式查阅 [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)。
+
 # EliteSync-v10 当前状态
 
 **2026-10-21唯一当前入口：** [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)。v10.1.2已由Astra功能接受，完整接受产品已安全集成main，当前集中候选等待Astra独立集成验收；[唯一集成报告](docs/versions/v10.1.2/integration.md)。项目源ZIP未取得，仅语义候选/BYTE_MIRROR_UNVERIFIED；本轮运行NOT_RUN、v10.1.3未启动。下列各个“当前”均为原时点历史快照，不再堆叠新当前长段。

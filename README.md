@@ -7,4 +7,4 @@ EliteSync 提供慢约、匹配和关系理解，包含 Flutter 客户端、Andr
 - [Flutter 客户端](apps/flutter_elitesync_module)和 [Android Host](apps/android)
 - [Laravel 后端](services/backend-laravel)，含 API 路由、数据库迁移、依赖锁和必要测试
 
-当前清理分支以已核实的 V2 开发候选为基线。稳定版本采用经 Owner 接受的 Flutter、Android Host 与 Laravel 配套源码快照。
+GitHub `main` 是正式开发基线，工作区与运行停点见[当前工程状态](docs/workflow/ACTIVE_STATE.md)。稳定版本采用经 Owner 接受的 Flutter、Android Host 与 Laravel 配套源码快照。
