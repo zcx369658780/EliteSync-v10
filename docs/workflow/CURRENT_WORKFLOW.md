@@ -1,3 +1,10 @@
+# 2026-11-29｜V2 首个正式 Android 首发范围收口停点
+
+- Owner 确认首发暂不提供实时音视频、原生语音留言，后续恢复按另行授权。顾问集中复核 R2 与新增范围源码、测试和权限证据。 [复审索引](../versions/v2/cloud-r0-20261121/first-android-release-20261128/scope-closeout-20261129/V2_RELEASE_SCOPE_CLOSEOUT_SOURCE_EVIDENCE_INDEX.md)
+- Owner 仍需批准正式构建、版本 code、生产网络、签名、渠道与更新参数。实体手机、生产动作及 APK 交付继续按具名授权。 [Owner 参数](../versions/v2/cloud-r0-20261121/first-android-release-20261128/scope-closeout-20261129/V2_FIRST_ANDROID_RELEASE_OWNER_PARAMETERS_SCOPE_CLOSEOUT.md)
+
+---
+
 # 2026-11-29｜首个正式 Android APK 发布准备 R2 停点
 
 - R2 本地定向验证完成，等待网页 GPT 对精确源码复核。Owner 待决 ECS 公网 IPv4 与生产只读核验、真实签名谱系、最低支持版本、渠道以及 LiveKit RTC/语音留言的正式交付口径。 [R2 参数](../versions/v2/cloud-r0-20261121/first-android-release-20261128/r2-20261129/V2_FIRST_ANDROID_RELEASE_OWNER_PARAMETERS_R2.md)

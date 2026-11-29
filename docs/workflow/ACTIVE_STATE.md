@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-11-29｜V2 首个正式 Android APK 首发范围收口
+
+**V2_RELEASE_SCOPE_CLOSEOUT_DELIVERED / ADVISOR_SOURCE_REVIEW_PENDING**
+
+- Owner 已接受 R2，首发范围排除实时音视频通话及原生语音留言。保留文字、图片、历史、原有权限与关系门禁。Production 与 UI-S4 QA 各自通过定向验证。 [范围矩阵](../versions/v2/cloud-r0-20261121/first-android-release-20261128/scope-closeout-20261129/V2_PRODUCTION_FEATURE_AVAILABILITY_MATRIX.md)
+- 首发范围源码 `576676421522b16d30693b0a261bb375c07880a5` / tree `18bed68a50976a0a9a5e1d7db6b49c8b6edcd1ec`。Production 合并 Manifest 无 RECORD_AUDIO、CAMERA 和广泛存储，QA 留原权限。版本 `10.1.18`，`1011804` 待核线上及已装序。 [总报告](../versions/v2/cloud-r0-20261121/first-android-release-20261128/scope-closeout-20261129/V2_FIRST_ANDROID_RELEASE_SCOPE_CLOSEOUT_REPORT.md)
+- 等待顾问独立审阅 R2 及范围增量。正式 APK `NOT_BUILT`，发布 `PRODUCTION_PUBLISH_NOT_AUTHORIZED`。UI-S4 PARTIAL 与 D01/D10 等保留。
+
+---
+
 # CURRENT ENTRY 2026-11-29｜V2 首个正式 Android APK 发布准备 R2
 
 **V2_RELEASE_READINESS_R2_DELIVERED / ADVISOR_REVIEW_PENDING / OWNER_PARAMETERS_PENDING**
