@@ -270,7 +270,7 @@ class PrivateCacheService {
         if (verifiedResume != null &&
             oldNamespace == nextNamespace &&
             resumeOwner?['version'] == 1) {
-          objects = await _manifest(namespace: oldNamespace);
+          objects = (await _manifest(namespace: oldNamespace)).objects;
           if (!current()) return false;
           for (final object in objects) {
             if (object != 'lifestyle-discovery-draft:v1' &&
@@ -414,14 +414,17 @@ class PrivateCacheService {
       key != 'manifest' &&
       key != 'manifest-recovery';
 
-  Future<Set<String>> _manifest({String? namespace}) async {
+  Future<({Set<String> objects, bool copiesMatch})> _manifest({
+    String? namespace,
+  }) async {
     final target = namespace ?? _namespace;
-    if (target == null) return {};
+    if (target == null) return (objects: <String>{}, copiesMatch: false);
+    final primary = await _secure.read('$target:manifest');
+    final recovery = await _secure.read('$target:manifest-recovery');
     final objects = <String>{};
     var found = false;
     var parsed = false;
-    for (final key in ['$target:manifest', '$target:manifest-recovery']) {
-      final raw = await _secure.read(key);
+    for (final raw in [primary, recovery]) {
       if (raw == null) continue;
       found = true;
       try {
@@ -453,7 +456,7 @@ class PrivateCacheService {
         throw const FormatException('No valid private cache index remains.');
       }
     }
-    return objects;
+    return (objects: objects, copiesMatch: parsed && primary == recovery);
   }
 
   /// Successful online current-read grants this exact object for this process.
@@ -541,21 +544,27 @@ class PrivateCacheService {
         }
         final manifest = await _manifest();
         if (!current()) return false;
-        if (manifest.length > 128) {
+        final objects = manifest.objects;
+        if (objects.length > 128) {
           throw const FormatException(
             'Recovered cache exceeds write capacity.',
           );
         }
         // Recovery first, then primary, then object. Saving also consumes the
         // union so a missing primary cannot erase older recovery-owned objects.
-        if (!manifest.contains(objectKey) && manifest.length >= 128) {
+        final alreadyIndexed = objects.contains(objectKey);
+        if (!alreadyIndexed && objects.length >= 128) {
           return false;
         }
-        manifest.add(objectKey);
-        await _secure.write(recoveryManifestKey, jsonEncode(manifest.toList()));
-        if (!current()) return false;
-        await _secure.write(manifestKey, jsonEncode(manifest.toList()));
-        if (!current()) return false;
+        // Matching persisted copies already make an existing object reachable.
+        if (!alreadyIndexed || !manifest.copiesMatch) {
+          objects.add(objectKey);
+          final index = jsonEncode(objects.toList());
+          await _secure.write(recoveryManifestKey, index);
+          if (!current()) return false;
+          await _secure.write(manifestKey, index);
+          if (!current()) return false;
+        }
         // Establish cleanup reachability before writing any private content.
         // Empty logins and failures before the indexes do not create a locator.
         final ownerRecord = jsonEncode({
@@ -666,7 +675,7 @@ class PrivateCacheService {
             !_canUse(offline: false)) {
           return null;
         }
-        final objects = await _manifest();
+        final objects = (await _manifest()).objects;
         if (generation != _generation) return null;
         return objects.contains(objectKey);
       } catch (_) {
@@ -846,7 +855,7 @@ class PrivateCacheService {
       if (storedOwner != null && storedOwner != namespace) {
         return const PrivateCachePurgeReceipt(PrivateCachePurgeStatus.failed);
       }
-      final manifest = await _manifest(namespace: namespace);
+      final manifest = (await _manifest(namespace: namespace)).objects;
       for (final object in manifest) {
         final key = '$namespace:${Uri.encodeComponent(object)}';
         await _secure.delete(key);

@@ -6,9 +6,14 @@ import 'package:flutter_elitesync_module/core/storage/secure_storage_service.dar
 
 class _MemorySecure extends SecureStorageService {
   final values = <String, String>{};
+  final writes = <String>[];
   bool refuseDelete = false;
   @override
-  Future<void> write(String key, String value) async => values[key] = value;
+  Future<void> write(String key, String value) async {
+    writes.add(key);
+    values[key] = value;
+  }
+
   @override
   Future<String?> read(String key) async => values[key];
   @override
@@ -89,6 +94,74 @@ void main() {
   const namespace = 'v1015_private:a1:dsynthetic-device';
   const primary = '$namespace:manifest';
   const recovery = '$namespace:manifest-recovery';
+
+  test(
+    'refreshing an indexed object does not rewrite intact indexes',
+    () async {
+      final secure = _MemorySecure();
+      final now = DateTime.utc(2026, 11, 29);
+      final cache = PrivateCacheService.forTesting(secure, wallNow: () => now);
+      expect(
+        await cache.establishLogin(userId: 1, retention: _receipt(now)),
+        isTrue,
+      );
+      expect(
+        await cache.saveAuthorized('live-list', {
+          'items': [1],
+        }),
+        isTrue,
+      );
+
+      secure.writes.clear();
+      expect(
+        await cache.saveAuthorized('live-list', {
+          'items': [1, 2],
+        }),
+        isTrue,
+      );
+      expect(secure.writes, [_ownerLocatorKey, '$namespace:live-list']);
+      expect(await cache.readOnlineAuthorized('live-list'), {
+        'items': [1, 2],
+      });
+    },
+  );
+
+  test(
+    'refreshing an indexed object restores a missing recovery index',
+    () async {
+      final secure = _MemorySecure();
+      final now = DateTime.utc(2026, 11, 29);
+      final cache = PrivateCacheService.forTesting(secure, wallNow: () => now);
+      expect(
+        await cache.establishLogin(userId: 1, retention: _receipt(now)),
+        isTrue,
+      );
+      expect(
+        await cache.saveAuthorized('live-list', {
+          'items': [1],
+        }),
+        isTrue,
+      );
+      await cache.saveAuthorized('draft', {'text': 'synthetic'});
+      secure.values.remove(recovery);
+
+      secure.writes.clear();
+      expect(
+        await cache.saveAuthorized('live-list', {
+          'items': [2],
+        }),
+        isTrue,
+      );
+      expect(secure.writes, [
+        recovery,
+        primary,
+        _ownerLocatorKey,
+        '$namespace:live-list',
+      ]);
+      expect(jsonDecode(secure.values[recovery]!), ['live-list', 'draft']);
+      expect(secure.values[recovery], secure.values[primary]);
+    },
+  );
 
   test('trusted login clock includes time spent deleting older cache', () async {
     final secure = _BlockingSecure();
