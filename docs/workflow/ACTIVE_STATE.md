@@ -2,7 +2,7 @@
 
 - 路线版本为 `10.1.18`，正式 applicationId 为 `com.elitesync`。Owner 确认采用新的正式签名谱系，并要求暂缓 APK 发布。签名库已在本机生成，Owner 指定的本机加密副本已通过字节摘要和证书复核。正式 versionCode 仍待线上历史和兼容核对。
 - [V2 发布入口](../../tools/android-release/release_android_update_aliyun.ps1)和[发布工具](../../tools/android-release/release_v2_android.py)已更新。隔离环境依次生成 Flutter ARM64 AAR 和非调试 Android Release APK，验证签名、优化后网络安全资源和编译入口。该次验证使用一次性测试签名及测试地址。
-- 阿里云公网 HTTPS 复测通过系统 TLS 校验，健康与版本接口均返回 `403`。本轮已冻结后端源码身份。生产切换仍等待当前数据库和私有媒体同一恢复点、隔离复原证据及具名切换窗口。阿里云隔离通信验收保留在下方。
+- 阿里云公网 HTTPS 复测通过系统 TLS 校验，健康与版本接口均返回 `403`。Owner 授权后，于 23:16 建立当前 Beta 数据库与私有媒体同一恢复点，约 5 秒后恢复源服务。隔离恢复的 SQL 重新导出与原件逐字节一致，两条有效媒体记录均有对应文件。固定候选 `c65911a64adcc8f02f1b82d661ffb08e8542ca4f` 在隔离库完成两项迁移演练。备份与隔离副本保留在同一服务器，Beta 回环 TLS 证书已过期。入口切换、WSS 验收和正式 APK 发布仍待完成。
 
 # CURRENT ENTRY 2026-11-29｜V2 阿里云隔离通信验收
 
