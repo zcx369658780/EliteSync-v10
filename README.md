@@ -1,9 +1,10 @@
-# EliteSync-v10
+# EliteSync
 
-EliteSync-v10 is the architecture-reset slow-dating / relationship decision support project. It has existing implementation and bounded historical evidence; migration and design acceptance do not imply production readiness.
+EliteSync 提供慢约、匹配和关系理解，包含 Flutter 客户端、Android Host、Laravel 后端和 Web 管理端。
 
-Start with [DOC_INDEX_CURRENT](DOC_INDEX_CURRENT.md), [current workflow](docs/workflow/CURRENT_WORKFLOW.md), [current state](CURRENT_STATE.md) and [project memory](docs/memory/navigation.md). Web GPT 6 Astra manages version planning, independent final acceptance and retrospectives; Owner retains direction; designated Codex implements frozen versions autonomously. Old Sources and previous Work/dot routes are historical snapshots.
+从[开发入口](DOC_INDEX_CURRENT.md)查看[项目运行规则 V2.0](docs/workflow/PROJECT_OPERATING_RULES_V2.md)、[当前工程状态](docs/workflow/ACTIVE_STATE.md)和[协作工作流](docs/workflow/CURRENT_WORKFLOW.md)。
 
-Canonical source paths: apps/flutter_elitesync_module (Flutter), apps/android (Android host), services/backend-laravel (Laravel). MariaDB is a declared database context, not proof of a running qualified production service. D:/EliteSync is historical 9.x, not the v10 authority.
+- [Flutter 客户端](apps/flutter_elitesync_module)和 [Android Host](apps/android)
+- [Laravel 后端](services/backend-laravel)，含 API 路由、数据库迁移、依赖锁和必要测试
 
-This transition publishes documentation only. Existing local code/evidence can differ from GitHub; see current state. No new version, experiment, production deployment or paused-task resumption is started. The next phase requires Owner's manual start.
+当前清理分支以已核实的 V2 开发候选为基线。稳定版本采用经 Owner 接受的 Flutter、Android Host 与 Laravel 配套源码快照。

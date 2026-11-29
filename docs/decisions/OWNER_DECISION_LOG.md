@@ -1,0 +1,11 @@
+# 仍影响后续工作的 Owner 决定
+
+| 日期 | 当前有效决定 |
+| --- | --- |
+| 2026-11-29 | [项目运行规则 V2.0](../workflow/PROJECT_OPERATING_RULES_V2.md)确认成熟组件优先、本地 Codex 工程自治和网页 GPT 实际体验验收。Laravel 长期保留，配套稳定备份等重构、联调和 Owner 接受后更新。 |
+| 2026-11-29 | [SWAS 后端替换与 TLS 范围](OWNER_V2_SWAS_BACKEND_REPLACEMENT_AND_TLS_SCOPE_20261129.md)。先隔离验收，再计划内切换并保护用户数据、私有媒体和审计。首发暂缓 RTC 与原生语音留言，正式版本编号待批准。已完成的 TLS 和只读诊断权限按各自范围结清。 |
+| 2026-11-29 | [UI-S4 实际体验和发布准备](OWNER_V2_UI_S4_EXPERIENCE_AND_RELEASE_READINESS_R1_20261129.md)。Owner 接受实际体验，工程仍为 PARTIAL，正式构建和发布受具名授权。 |
+| 2026-11-27 | [RC-D 产品决定](OWNER_V2_RC_D_FINAL_PRODUCT_DECISIONS_20261127.md)。维持受控官方内容、排盘兼容、对象权利及依法处理限制。正式匹配身份门禁保留，首期用站内通知。 |
+| 2026-11-22 | [P0.4.2 离线历史方案](OWNER_V2_P0_4_2_OFFLINE_HISTORY_OPTION_B_20261122.md)。维持 Owner 已批准的限时同代文本与重联校验边界。 |
+
+未决事项和授权停点见[当前状态](../workflow/ACTIVE_STATE.md)。原决定及历史验收按各自证据保留。
