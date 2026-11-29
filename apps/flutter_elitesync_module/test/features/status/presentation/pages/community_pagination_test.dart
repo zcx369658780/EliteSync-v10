@@ -225,6 +225,67 @@ void main() {
     );
   }
   testWidgets(
+    'community builds visible posts lazily and fetches only on explicit paging',
+    (tester) async {
+      final api = Api((q) async {
+        if (q['cursor'] != null) return page(21);
+        return {
+          'items': [
+            for (var id = 1; id <= 20; id++) (page(id)['items'] as List).single,
+          ],
+          'meta': {'has_more': true, 'next_cursor': '20'},
+        };
+      });
+      final c = containerFor(api);
+      addTearDown(c.dispose);
+      await c.read(sessionProvider.future);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: ProviderScope(
+            overrides: [
+              profileProvider.overrideWith(
+                (ref) async => const ProfileUiState(),
+              ),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.light,
+              home: const StatusSquarePage(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('page-1'),
+        250,
+        scrollable: scrollable,
+      );
+      expect(find.text('page-20'), findsNothing);
+      final next = find.byKey(const Key('community-next-page'));
+      await tester.scrollUntilVisible(
+        next,
+        650,
+        maxScrolls: 30,
+        scrollable: scrollable,
+      );
+      expect(api.queries, [
+        {'limit': 20},
+      ]);
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      expect(api.queries.last, {'limit': 20, 'cursor': '20'});
+      await tester.scrollUntilVisible(
+        find.text('page-21'),
+        250,
+        scrollable: scrollable,
+      );
+      expect(find.text('page-20'), findsNothing);
+    },
+  );
+
+  testWidgets(
     'explicit next page replaces content and empty page returns home',
     (tester) async {
       tester.view.physicalSize = const Size(900, 2400);

@@ -24,6 +24,7 @@ import 'package:flutter_elitesync_module/design_system/components/states/app_loa
 import 'package:flutter_elitesync_module/design_system/components/tags/app_choice_chip.dart';
 import 'package:flutter_elitesync_module/design_system/theme/app_theme_extensions.dart';
 import 'package:flutter_elitesync_module/features/profile/presentation/providers/profile_providers.dart';
+import 'package:flutter_elitesync_module/features/status/data/datasource/status_remote_data_source.dart';
 import 'package:flutter_elitesync_module/features/status/domain/entities/status_post_entity.dart';
 import 'package:flutter_elitesync_module/features/status/presentation/providers/status_posts_provider.dart';
 import 'package:flutter_elitesync_module/features/status/presentation/widgets/status_post_card.dart';
@@ -118,6 +119,120 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
       position.jumpTo(offset.clamp(0.0, position.maxScrollExtent));
     });
     WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  Widget _buildFeed(AsyncValue<StatusPostPage> postsAsync, String? cursor) {
+    final spacing = context.appTokens.spacing;
+    final returnToFirstPage = OutlinedButton(
+      key: const Key('community-first-page'),
+      onPressed: () => _refreshPosts(firstPage: true),
+      child: const Text('返回社区首屏'),
+    );
+    return AppInfoSectionCard.sliver(
+      title: '近期动态',
+      subtitle: '显示你有权限阅读的作品',
+      leadingIcon: Icons.dynamic_feed_rounded,
+      child: postsAsync.when(
+        skipLoadingOnReload: false,
+        skipLoadingOnRefresh: false,
+        loading: () =>
+            const SliverToBoxAdapter(child: AppLoadingSkeleton(lines: 5)),
+        error: (e, _) => SliverToBoxAdapter(
+          child: AppErrorState(
+            title: _feedUnavailable ? '当前动态已不可用' : '好友动态读取未完成',
+            description: _feedUnavailable
+                ? '旧内容已清除，请读取当前有权动态。'
+                : '网络或当前受众授权尚未完成，请刷新后重试。',
+            retryLabel: _feedUnavailable ? '读取当前动态' : '重新加载当前页',
+            onRetry: _refreshPosts,
+          ),
+        ),
+        data: (page) {
+          if (_feedUnavailable) {
+            return SliverToBoxAdapter(
+              child: AppEmptyState(
+                title: '当前动态已不可用',
+                description: '已清除旧内容，请读取当前有权动态。',
+                actionLabel: '读取当前动态',
+                onAction: () => _refreshPosts(firstPage: true),
+              ),
+            );
+          }
+          final posts = page.items;
+          if (posts.isEmpty) {
+            return SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  AppEmptyState(
+                    title: '当前没有有权读取的动态',
+                    description: '仅显示本人或当前好友明确分享的内容；空页不代表可查看陌生人。',
+                    actionLabel: '返回首页',
+                    onAction: () => context.go(AppRouteNames.home),
+                  ),
+                  if (cursor != null) returnToFirstPage,
+                ],
+              ),
+            );
+          }
+          final nextCursor = page.nextCursor;
+          return SliverMainAxisGroup(
+            slivers: [
+              SliverList.builder(
+                key: ValueKey(cursor),
+                itemCount: posts.length,
+                itemBuilder: (_, index) {
+                  final post = posts[index];
+                  return Padding(
+                    key: ValueKey(post.id),
+                    padding: EdgeInsets.only(bottom: spacing.sm),
+                    child: StatusPostCard(
+                      post: post,
+                      onOpenDetail: UiS3Design.enabled
+                          ? () => _openPostDetail(post)
+                          : null,
+                      onTapAuthor: () => _openAuthor(post),
+                      onContinueUnderstand: () => _openAuthor(post),
+                      onViewProfile: () => _openAuthor(post),
+                      onSaveForLater: () => _savePostForLater(post),
+                      onLowPressureChat: () => _openLowPressureChatPath(post),
+                      onLikeToggle: () => _toggleLike(post),
+                      onReport: post.canDelete ? null : () => _reportPost(post),
+                      onChangeAudience: post.canDelete
+                          ? () => _changeAudience(post)
+                          : null,
+                      onRequestDataDeletion: post.canDelete
+                          ? () => openObjectDataRights(
+                              context,
+                              'work',
+                              post.id.toString(),
+                            )
+                          : null,
+                      onDelete: post.canDelete ? () => _deletePost(post) : null,
+                    ),
+                  );
+                },
+              ),
+              SliverToBoxAdapter(
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    if (cursor != null) returnToFirstPage,
+                    if (page.hasMore && nextCursor != null)
+                      OutlinedButton(
+                        key: const Key('community-next-page'),
+                        onPressed: () => ref
+                            .read(statusPageCursorProvider.notifier)
+                            .nextPage(nextCursor),
+                        child: const Text('加载下一页（替换当前页）'),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   Future<void> _publish({bool checkOnly = false}) async {
@@ -834,244 +949,150 @@ class _StatusSquarePageState extends ConsumerState<StatusSquarePage> {
           _refreshPosts(firstPage: true);
           await ref.read(statusPostPageProvider.future);
         },
-        child: ListView(
+        child: CustomScrollView(
           key: PageStorageKey(
             widget.publishOnly ? 'status-publish' : 'status-feed',
           ),
-          padding: EdgeInsets.fromLTRB(0, t.spacing.sm, 0, t.spacing.huge),
-          children: [
-            if (!UiS3Design.enabled) ...[
-              AppInfoSectionCard(
-                title: '谁能看见',
-                subtitle: '受众仅自己或双向好友，展示与治理分开',
-                leadingIcon: Icons.layers_outlined,
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: const [
-                    _TierChip(label: '好友层', description: '双向好友可见'),
-                    _TierChip(label: '私密层', description: '仅自己可见'),
-                  ],
-                ),
-              ),
-              SizedBox(height: t.spacing.md),
-            ],
-            if (widget.publishOnly || !UiS3Design.enabled)
-              AppInfoSectionCard(
-                title: '发布动态',
-                subtitle: '默认向双向好友发布，评论也仅向双向好友开放',
-                leadingIcon: Icons.publish_rounded,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppTextField(
-                      controller: _titleController,
-                      label: '标题',
-                      hint: '例如：今晚想找个人散步',
-                      maxLength: 40,
-                    ),
-                    SizedBox(height: t.spacing.sm),
-                    AppTextField(
-                      controller: _bodyController,
-                      label: '内容',
-                      hint: '写下一个轻松、自然的状态',
-                      maxLength: 240,
-                      minLines: 3,
-                      maxLines: 5,
-                    ),
-                    SizedBox(height: t.spacing.sm),
-                    AppTextField(
-                      controller: _locationController,
-                      label: '城市（可留空）',
-                      hint: '只写城市，不填写精确地址或联系方式',
-                      maxLength: 60,
-                    ),
-                    SizedBox(height: t.spacing.sm),
-                    Wrap(
-                      spacing: t.spacing.xs,
-                      runSpacing: t.spacing.xs,
-                      children: [
-                        AppChoiceChip(
-                          label: '双向好友',
-                          selected: _audience == 'FRIENDS',
-                          onTap: () => setState(() => _audience = 'FRIENDS'),
-                        ),
-                        AppChoiceChip(
-                          label: '仅自己',
-                          selected: _audience == 'SELF',
-                          onTap: () => setState(() {
-                            _audience = 'SELF';
-                            if (_commentPolicy != 'OFF') _commentPolicy = null;
-                          }),
-                        ),
-                        AppChoiceChip(
-                          label: '登录用户',
-                          selected: _audience == 'PUBLIC_AUTHENTICATED',
-                          onTap: () => setState(
-                            () => _audience = 'PUBLIC_AUTHENTICATED',
-                          ),
-                        ),
+          controller: _feedScroll,
+          slivers: [
+            SliverList.list(
+              children: [
+                SizedBox(height: t.spacing.sm),
+                if (!UiS3Design.enabled) ...[
+                  AppInfoSectionCard(
+                    title: '谁能看见',
+                    subtitle: '受众仅自己或双向好友，展示与治理分开',
+                    leadingIcon: Icons.layers_outlined,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: const [
+                        _TierChip(label: '好友层', description: '双向好友可见'),
+                        _TierChip(label: '私密层', description: '仅自己可见'),
                       ],
                     ),
-                    SizedBox(height: t.spacing.sm),
-                    DropdownButton<String>(
-                      value: _commentPolicy ?? 'DEFAULT',
-                      isExpanded: true,
-                      items: [
-                        DropdownMenuItem(
-                          value: 'DEFAULT',
-                          child: Text(
-                            _audience == 'SELF' ? '默认关闭评论' : '默认仅双向好友可评论',
-                          ),
-                        ),
-                        for (final value in [
-                          'OFF',
-                          if (_audience != 'SELF') ...[
-                            'FRIENDS_ONLY',
-                            'ALL_ELIGIBLE',
-                          ],
-                        ])
-                          DropdownMenuItem(
-                            value: value,
-                            child: Text(statusCommentPolicyLabel(value)),
-                          ),
-                      ],
-                      onChanged: _submitting
-                          ? null
-                          : (value) => setState(
-                              () => _commentPolicy = value == 'DEFAULT'
-                                  ? null
-                                  : value,
-                            ),
-                    ),
-                    _buildCoverPreview(context),
-                    SizedBox(height: t.spacing.sm),
-                    FilledButton.icon(
-                      onPressed: _submitting ? null : _publish,
-                      icon: _submitting
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.send_rounded),
-                      label: Text(_submitting ? '发布中...' : '发布状态'),
-                    ),
-                    TextButton(
-                      onPressed: _submitting
-                          ? null
-                          : () => _publish(checkOnly: true),
-                      child: const Text('核对上次发布'),
-                    ),
-                  ],
-                ),
-              ),
-            SizedBox(height: t.spacing.md),
-            if (!widget.publishOnly)
-              AppInfoSectionCard(
-                title: '近期动态',
-                subtitle: '显示你有权限阅读的作品',
-                leadingIcon: Icons.dynamic_feed_rounded,
-                child: postsAsync.when(
-                  skipLoadingOnReload: false,
-                  skipLoadingOnRefresh: false,
-                  loading: () => const AppLoadingSkeleton(lines: 5),
-                  error: (e, _) => AppErrorState(
-                    title: _feedUnavailable ? '当前动态已不可用' : '好友动态读取未完成',
-                    description: _feedUnavailable
-                        ? '旧内容已清除，请读取当前有权动态。'
-                        : '网络或当前受众授权尚未完成，请刷新后重试。',
-                    retryLabel: _feedUnavailable ? '读取当前动态' : '重新加载当前页',
-                    onRetry: _refreshPosts,
                   ),
-                  data: (page) {
-                    if (_feedUnavailable) {
-                      return AppEmptyState(
-                        title: '当前动态已不可用',
-                        description: '已清除旧内容，请读取当前有权动态。',
-                        actionLabel: '读取当前动态',
-                        onAction: () => _refreshPosts(firstPage: true),
-                      );
-                    }
-                    final posts = page.items;
-                    if (posts.isEmpty) {
-                      return Column(
-                        children: [
-                          AppEmptyState(
-                            title: '当前没有有权读取的动态',
-                            description: '仅显示本人或当前好友明确分享的内容；空页不代表可查看陌生人。',
-                            actionLabel: '返回首页',
-                            onAction: () => context.go(AppRouteNames.home),
-                          ),
-                          if (pageCursor != null)
-                            OutlinedButton(
-                              key: const Key('community-first-page'),
-                              onPressed: () => _refreshPosts(firstPage: true),
-                              child: const Text('返回社区首屏'),
-                            ),
-                        ],
-                      );
-                    }
-
-                    return Column(
+                  SizedBox(height: t.spacing.md),
+                ],
+                if (widget.publishOnly || !UiS3Design.enabled)
+                  AppInfoSectionCard(
+                    title: '发布动态',
+                    subtitle: '默认向双向好友发布，评论也仅向双向好友开放',
+                    leadingIcon: Icons.publish_rounded,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        for (final post in posts)
-                          Padding(
-                            padding: EdgeInsets.only(bottom: t.spacing.sm),
-                            child: StatusPostCard(
-                              post: post,
-                              onOpenDetail: UiS3Design.enabled
-                                  ? () => _openPostDetail(post)
-                                  : null,
-                              onTapAuthor: () => _openAuthor(post),
-                              onContinueUnderstand: () => _openAuthor(post),
-                              onViewProfile: () => _openAuthor(post),
-                              onSaveForLater: () => _savePostForLater(post),
-                              onLowPressureChat: () =>
-                                  _openLowPressureChatPath(post),
-                              onLikeToggle: () => _toggleLike(post),
-                              onReport: post.canDelete
-                                  ? null
-                                  : () => _reportPost(post),
-                              onChangeAudience: post.canDelete
-                                  ? () => _changeAudience(post)
-                                  : null,
-                              onRequestDataDeletion: post.canDelete
-                                  ? () => openObjectDataRights(
-                                      context,
-                                      'work',
-                                      post.id.toString(),
-                                    )
-                                  : null,
-                              onDelete: post.canDelete
-                                  ? () => _deletePost(post)
-                                  : null,
-                            ),
-                          ),
+                        AppTextField(
+                          controller: _titleController,
+                          label: '标题',
+                          hint: '例如：今晚想找个人散步',
+                          maxLength: 40,
+                        ),
+                        SizedBox(height: t.spacing.sm),
+                        AppTextField(
+                          controller: _bodyController,
+                          label: '内容',
+                          hint: '写下一个轻松、自然的状态',
+                          maxLength: 240,
+                          minLines: 3,
+                          maxLines: 5,
+                        ),
+                        SizedBox(height: t.spacing.sm),
+                        AppTextField(
+                          controller: _locationController,
+                          label: '城市（可留空）',
+                          hint: '只写城市，不填写精确地址或联系方式',
+                          maxLength: 60,
+                        ),
+                        SizedBox(height: t.spacing.sm),
                         Wrap(
-                          spacing: 8,
+                          spacing: t.spacing.xs,
+                          runSpacing: t.spacing.xs,
                           children: [
-                            if (pageCursor != null)
-                              OutlinedButton(
-                                key: const Key('community-first-page'),
-                                onPressed: () => _refreshPosts(firstPage: true),
-                                child: const Text('返回社区首屏'),
+                            AppChoiceChip(
+                              label: '双向好友',
+                              selected: _audience == 'FRIENDS',
+                              onTap: () =>
+                                  setState(() => _audience = 'FRIENDS'),
+                            ),
+                            AppChoiceChip(
+                              label: '仅自己',
+                              selected: _audience == 'SELF',
+                              onTap: () => setState(() {
+                                _audience = 'SELF';
+                                if (_commentPolicy != 'OFF')
+                                  _commentPolicy = null;
+                              }),
+                            ),
+                            AppChoiceChip(
+                              label: '登录用户',
+                              selected: _audience == 'PUBLIC_AUTHENTICATED',
+                              onTap: () => setState(
+                                () => _audience = 'PUBLIC_AUTHENTICATED',
                               ),
-                            if (page.hasMore && page.nextCursor != null)
-                              OutlinedButton(
-                                key: const Key('community-next-page'),
-                                onPressed: () => ref
-                                    .read(statusPageCursorProvider.notifier)
-                                    .nextPage(page.nextCursor!),
-                                child: const Text('加载下一页（替换当前页）'),
-                              ),
+                            ),
                           ],
                         ),
+                        SizedBox(height: t.spacing.sm),
+                        DropdownButton<String>(
+                          value: _commentPolicy ?? 'DEFAULT',
+                          isExpanded: true,
+                          items: [
+                            DropdownMenuItem(
+                              value: 'DEFAULT',
+                              child: Text(
+                                _audience == 'SELF' ? '默认关闭评论' : '默认仅双向好友可评论',
+                              ),
+                            ),
+                            for (final value in [
+                              'OFF',
+                              if (_audience != 'SELF') ...[
+                                'FRIENDS_ONLY',
+                                'ALL_ELIGIBLE',
+                              ],
+                            ])
+                              DropdownMenuItem(
+                                value: value,
+                                child: Text(statusCommentPolicyLabel(value)),
+                              ),
+                          ],
+                          onChanged: _submitting
+                              ? null
+                              : (value) => setState(
+                                  () => _commentPolicy = value == 'DEFAULT'
+                                      ? null
+                                      : value,
+                                ),
+                        ),
+                        _buildCoverPreview(context),
+                        SizedBox(height: t.spacing.sm),
+                        FilledButton.icon(
+                          onPressed: _submitting ? null : _publish,
+                          icon: _submitting
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.send_rounded),
+                          label: Text(_submitting ? '发布中...' : '发布状态'),
+                        ),
+                        TextButton(
+                          onPressed: _submitting
+                              ? null
+                              : () => _publish(checkOnly: true),
+                          child: const Text('核对上次发布'),
+                        ),
                       ],
-                    );
-                  },
-                ),
-              ),
+                    ),
+                  ),
+                SizedBox(height: t.spacing.md),
+              ],
+            ),
+            if (!widget.publishOnly) _buildFeed(postsAsync, pageCursor),
+            SliverToBoxAdapter(child: SizedBox(height: t.spacing.huge)),
           ],
         ),
       ),
