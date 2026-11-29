@@ -76,6 +76,11 @@ class AppVersionController extends Controller
             // Formal Android is unavailable without a confirmed active database record.
             $release = null;
         }
+        if ($platform === 'android' && $channel === 'stable'
+            && $clientCode < (int) config('app_update.android.first_release_signing_code', 0)) {
+            // A legacy installation cannot upgrade in place across signing identities.
+            $release = null;
+        }
 
         $default = $allowConfigFallback ? config("app_update.$platform", []) : [];
         $latestVersionName = (string) ($release->version_name ?? ($default['latest_version_name'] ?? $clientVersion));

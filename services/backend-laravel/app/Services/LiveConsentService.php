@@ -37,14 +37,47 @@ final class LiveConsentService
 
     public function availableForActor(int $actor): bool
     {
+        if ($this->productionChatMode()) {
+            return $this->productionAdmits($actor);
+        }
+
         return $this->enabled() || app(SyntheticConnectionScope::class)->allowsActor($actor)
             || app(MariaDbFixtureIdentity::class)->credential($actor) !== null;
     }
 
     public function enabledForPair(int $actor, int $peer): bool
     {
+        if ($this->productionChatMode()) {
+            return $actor !== $peer && $this->productionAdmits($actor, $peer);
+        }
+
         return $this->enabled() || app(SyntheticConnectionScope::class)->allowsPair($actor, $peer)
             || app(MariaDbFixtureIdentity::class)->allowsPair($actor, $peer);
+    }
+
+    public function productionChatMode(): bool
+    {
+        return app()->environment('production');
+    }
+
+    private function productionAdmits(int ...$ids): bool
+    {
+        $allowlist = config('restoration.production_chat_accounts');
+        if (! is_string($allowlist) || ! preg_match('/\A[1-9][0-9]*(?:,[1-9][0-9]*)*\z/D', $allowlist)) {
+            return false;
+        }
+        if (array_diff(array_map('strval', $ids), explode(',', $allowlist))) {
+            return false;
+        }
+
+        $users = User::whereIn('id', $ids)->orderBy('id');
+        if (DB::transactionLevel() > 0) {
+            $users->lockForUpdate();
+        }
+
+        return $users->get(['id', 'disabled', 'is_synthetic', 'account_type', 'account_status'])
+            ->filter(static fn (User $user) => ! $user->disabled && ! $user->is_synthetic
+                && $user->account_type === 'normal' && $user->account_status === 'active')->count() === count($ids);
     }
 
     public function match(int $actor, int $peer, bool $lock = false): ?DatingMatch

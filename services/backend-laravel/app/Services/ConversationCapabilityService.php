@@ -48,7 +48,7 @@ class ConversationCapabilityService
         }
 
         $allowed = $roomKey !== null && ! $blocked && ! $syntheticDenied && ($match !== null || $live->connection($actorId, $peerId) !== null) && ! $departed;
-        if ($inFixture || $live->enabled()) {
+        if ($inFixture || $live->enabled() || $live->productionChatMode()) {
             $allowed = $allowed && ($live->gates($actorId, $peerId)['live_send_allowed'] ?? false);
         }
 
@@ -93,7 +93,7 @@ class ConversationCapabilityService
 
         $canRead = $roomKey !== null && ! $blocked && app(SocialPolicy::class)->pairAllowed($actorId, $peerId) && ($conversation !== null || $releasedMatch);
         $canMutate = $roomKey !== null && ! $blocked && ! $syntheticDenied && $releasedMatch;
-        if ($inFixture || $live->enabled()) {
+        if ($inFixture || $live->enabled() || $live->productionChatMode()) {
             $gates = $live->gates($actorId, $peerId);
             $canRead = $canRead && ($gates['live_read_allowed'] ?? false);
             $canMutate = $canMutate && ($gates['live_send_allowed'] ?? false);

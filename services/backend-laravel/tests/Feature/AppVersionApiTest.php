@@ -107,6 +107,25 @@ class AppVersionApiTest extends TestCase
             ->assertJsonPath('latest_version_name', '0.01.02');
     }
 
+    public function test_legacy_android_installations_are_not_offered_an_incompatible_signing_lineage(): void
+    {
+        config(['app_update.android.first_release_signing_code' => 1011804]);
+        AppReleaseVersion::query()->create([
+            'platform' => 'android', 'channel' => 'stable', 'version_name' => '10.1.19',
+            'version_code' => 1011900, 'min_supported_version_name' => '10.1.18',
+            'download_url' => 'https://slowdate.top/downloads/elitesync-10.1.19.apk',
+            'sha256' => str_repeat('a', 64), 'force_update' => false, 'is_active' => true,
+        ]);
+
+        foreach (['&version_code=80400', ''] as $suffix) {
+            $this->getJson('/api/v1/app/version/check?platform=android&version_name=0.08.04'.$suffix)
+                ->assertOk()->assertJsonPath('has_update', false)->assertJsonPath('force_update', false)
+                ->assertJsonPath('download_url', '')->assertJsonPath('sha256', '');
+        }
+        $this->getJson('/api/v1/app/version/check?platform=android&version_name=10.1.18&version_code=1011804')
+            ->assertOk()->assertJsonPath('has_update', true)->assertJsonPath('force_update', false);
+    }
+
     public function test_version_check_returns_force_update_when_below_min_supported(): void
     {
         AppReleaseVersion::query()->create([

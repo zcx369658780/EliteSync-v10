@@ -164,6 +164,56 @@ final class ConversationGenerationIsolationTest extends TestCase
         $this->assertDatabaseHas('chat_messages', ['id' => $oldMessage['id'], 'room_id' => $old['room_key']]);
     }
 
+    public function test_production_chat_requires_named_admission_and_current_bilateral_consent(): void
+    {
+        $this->app->instance('env', 'production');
+        config(['restoration.enabled' => false, 'media.disk' => 'v1011_relationship']);
+        Storage::fake('v1011_relationship');
+        $a = User::factory()->create(['phone' => '19900004301', 'is_synthetic' => false]);
+        $b = User::factory()->create(['phone' => '19900004302', 'is_synthetic' => false]);
+        $outsider = User::factory()->create(['phone' => '19900004303', 'is_synthetic' => false]);
+        $this->befriend($a, $b, 'production-approved-pair');
+        $this->befriend($a, $outsider, 'production-unapproved-peer');
+
+        $service = app(LiveConsentService::class);
+        Sanctum::actingAs($a);
+        $messages = '/api/v1/messages?peer_id='.$b->id;
+        $this->getJson($messages)->assertNotFound();
+        config(['restoration.production_chat_accounts' => $a->id.','.$b->id]);
+        $this->assertTrue($service->availableForActor($a->id));
+        $this->assertFalse($service->availableForActor($outsider->id));
+        $this->postJson('/api/v1/connections/'.$outsider->id.'/connection', [
+            'action' => 'request', 'expected_revision' => 0,
+        ])->assertNotFound();
+        $this->getJson($messages)->assertNotFound();
+        $cn = $service->transition($a->id, $b->id, 'connection', 'request', 0)['connection'];
+        $service->transition($b->id, $a->id, 'connection', 'accept', 1, $cn['id']);
+        $service->transition($a->id, $b->id, 'consent', 'request', 0, $cn['id']);
+        $this->getJson($messages)->assertNotFound();
+        $state = $service->transition($b->id, $a->id, 'consent', 'accept', 1, $cn['id']);
+
+        $asset = $this->upload($a);
+        $this->send($a, $b, 'production test text and attachment', ['attachment_ids' => [$asset]]);
+        $ws = app(ChatWebsocketAuthorizationService::class);
+        $token = $b->createToken('release-test', ['chat:ws']);
+        $bearer = 'Bearer '.$token->plainTextToken;
+        $this->assertSame($state['room_key'], $ws->authorize($bearer, $b->id, $a->id)['room_key'] ?? null);
+        Sanctum::actingAs($b);
+        $content = '/api/v1/media/'.$asset.'/content';
+        $this->get($content)->assertOk();
+        Sanctum::actingAs($outsider);
+        $this->get($content)->assertNotFound();
+
+        config(['restoration.production_chat_accounts' => (string) $a->id]);
+        $this->assertFalse($ws->reauthorize($token->accessToken->id, $b->id, $a->id, $state['room_key']));
+        Sanctum::actingAs($b);
+        $this->get($content)->assertNotFound();
+        config(['restoration.production_chat_accounts' => $a->id.','.$b->id]);
+        $service->transition($a->id, $b->id, 'consent', 'revoke', 2, $cn['id'], $state['consent']['id']);
+        $this->get($content)->assertNotFound();
+        $this->assertNull($ws->authorize($bearer, $b->id, $a->id));
+    }
+
     private function befriend(User $a, User $b, string $key): void
     {
         Sanctum::actingAs($b);

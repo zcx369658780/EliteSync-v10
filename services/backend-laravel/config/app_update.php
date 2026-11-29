@@ -2,6 +2,7 @@
 
 return [
     'android' => [
+        'first_release_signing_code' => (int) env('ANDROID_FIRST_RELEASE_SIGNING_CODE', 0),
         'latest_version_name' => env('ANDROID_LATEST_VERSION_NAME', '0.07.04'),
         'latest_version_code' => (int) env('ANDROID_LATEST_VERSION_CODE', 70400),
         'min_supported_version_name' => env('ANDROID_MIN_SUPPORTED_VERSION_NAME', '0.01.01'),

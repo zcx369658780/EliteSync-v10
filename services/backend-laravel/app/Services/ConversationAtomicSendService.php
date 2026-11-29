@@ -44,12 +44,13 @@ class ConversationAtomicSendService
         }
 
         $assets = MediaAsset::query()->whereIn('id', $attachmentIds)->get()->keyBy('id');
+        $consent = app(LiveConsentService::class);
         foreach ($attachmentIds as $id) {
             $asset = $assets->get($id);
             if (! $asset || (int) $asset->owner_user_id !== $senderId) {
                 return ['ok' => false, 'status' => 422, 'code' => 'attachment_unavailable'];
             }
-            if (app(LiveConsentService::class)->enabled() && ! in_array($asset->storage_disk, ['v1007', 'v1009', 'v1011_relationship'], true)) {
+            if (($consent->enabled() || $consent->productionChatMode()) && ! in_array($asset->storage_disk, ['v1007', 'v1009', 'v1011_relationship'], true)) {
                 return ['ok' => false, 'status' => 422, 'code' => 'private_attachment_required'];
             }
         }
@@ -262,7 +263,8 @@ class ConversationAtomicSendService
             return ['ok' => false, 'status' => 422, 'code' => 'fixture_text_only'];
         }
         $assets = MediaAsset::query()->whereIn('id', $attachmentIds)->lockForUpdate()->get()->keyBy('id');
-        if (app(LiveConsentService::class)->enabled() && $assets->contains(fn ($asset) => ! in_array($asset->storage_disk, ['v1007', 'v1009', 'v1011_relationship'], true))) {
+        $consent = app(LiveConsentService::class);
+        if (($consent->enabled() || $consent->productionChatMode()) && $assets->contains(fn ($asset) => ! in_array($asset->storage_disk, ['v1007', 'v1009', 'v1011_relationship'], true))) {
             return ['ok' => false, 'status' => 422, 'code' => 'private_attachment_required'];
         }
         foreach ($attachmentIds as $id) {

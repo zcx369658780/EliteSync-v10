@@ -43,7 +43,9 @@ class MediaController extends Controller
     {
         $scope = app(SyntheticConnectionScope::class);
         $fixture = $scope->targetsFixtureRuntime();
-        $private = app(LiveConsentService::class)->enabled() || $fixture;
+        $live = app(LiveConsentService::class);
+        $private = $live->enabled() || $fixture
+            || ($live->productionChatMode() && $live->availableForActor((int) $request->user()->id));
         $disk = config('media.disk');
         if ($fixture) {
             abort_unless($scope->allowsActor((int) $request->user()->id) && $disk === 'v1011_relationship', 404);
@@ -221,7 +223,7 @@ class MediaController extends Controller
         $viewer = auth('sanctum')->user();
         $service = app(LiveConsentService::class);
         $scope = app(SyntheticConnectionScope::class);
-        if (! $viewer || (! $service->enabled() &&
+        if (! $viewer || (! $service->enabled() && ! $service->productionChatMode() &&
             (! $scope->allowsActor((int) $viewer->id) || ! $scope->allowsActor($owner)))) {
             return response()->json(['message' => 'media asset unavailable'], 404);
         }
@@ -234,6 +236,8 @@ class MediaController extends Controller
 
         return DB::transaction(function () use ($viewer, $service, $scope, $id, $owner, $participants) {
             app(\App\Services\JourneyStore::class)->users($participants,true);
+            abort_if($service->productionChatMode() &&
+                (! $service->availableForActor((int) $viewer->id) || ! $service->availableForActor($owner)), 404, 'unavailable');
             abort_if($scope->targetsFixtureRuntime() &&
                 (! $scope->allowsActor((int) $viewer->id) || ! $scope->allowsActor($owner)), 404, 'unavailable');
             $users = User::whereIn('id', $participants)->orderBy('id')->lockForUpdate()->get()->keyBy('id');

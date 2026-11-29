@@ -23,7 +23,7 @@ class ConversationDomainService
     public function currentRoomKey(int $actor, int $peer): ?string
     {
         $live = app(LiveConsentService::class);
-        if ($live->enabled() || app(SyntheticConnectionScope::class)->targetsFixtureRuntime()
+        if ($live->productionChatMode() || $live->enabled() || app(SyntheticConnectionScope::class)->targetsFixtureRuntime()
             || $live->enabledForPair($actor, $peer)) {
             return $live->liveRoomKey($actor, $peer);
         }
