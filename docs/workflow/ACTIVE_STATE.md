@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-11-30｜V2 正式阿里云部署交接
+
+- Owner 确认首发版本 `10.1.18`、新正式签名谱系和具名聊天名单，并要求先验证 Android 模拟器，再使用实体手机。四名管理员已在 Beta 启用。
+- 同点数据库与私有媒体备份、隔离恢复和两项迁移、MariaDB 首发元数据演练均已验证。当前 QA 包在两台模拟器通过隔离阿里云登录、双向文字、私有图、冷启动与撤权；固定后端的隔离 Workerman 授权连接与撤权断连也已通过。
+- 真实阿里云切换、公网 Android TLS 和 WSS、正式 APK 构建与发布均待完成。待发布源码与需保护回执仍在本机。 [部署交接](SESSION_HANDOFF_20261130_ELITESYNC_V2_ALIYUN_DEPLOY.md)
+
 # CURRENT ENTRY 2026-11-29｜V2 阿里云隔离通信验收
 
 - **通信开发基线。** Owner 确认本轮验收限阿里云隔离 HTTPS 接口。固定源码 `c65911a64adcc8f02f1b82d661ffb08e8542ca4f` 验证双账号登录、双向文字和私有图片、原编号重试、会话退出及撤权拒绝。已修复关系私图的内容 URL，隔离服务验收后停止并保留数据卷。公网 App 直连、实体机和 WSS 待另行验收，`MEETING_DEMO_BLOCKED` 继续有效。 [工程报告](../versions/v2/cloud-r0-20261121/V2_SWAS_COMMUNICATION_QA_REPORT_20261129.md)
