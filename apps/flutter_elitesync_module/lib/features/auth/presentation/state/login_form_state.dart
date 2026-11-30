@@ -12,7 +12,7 @@ class LoginFormState {
   final String? submitError;
 
   bool get isPhoneValid => RegExp(r'^1\d{10}$').hasMatch(phone);
-  bool get isPasswordValid => password.length >= 8;
+  bool get isPasswordValid => password.length >= 6;
   bool get canSubmit => isPhoneValid && isPasswordValid && !isSubmitting;
 
   LoginFormState copyWith({
