@@ -1,3 +1,8 @@
+# CURRENT ENTRY 2026-11-30｜产品体验取证已交付
+
+- Issue #12 的指定开发包 `com.elitesync.v2uis4qa / 1011818`（源码 `fa83cc13`）已完成隔离模拟器取证。20 张原始 PNG 覆盖 22 个编号，三组录屏保留本机。等待网页 GPT 产品体验验收与 Owner 接受。 [固定版 Manifest](https://github.com/zcx369658780/EliteSync-v10/blob/5b048b44b593543301e98ce3d8b3df352cab93af/docs/evidence/product-ux-20261129/SCREENSHOT_MANIFEST.md) · [Issue 交付回复](https://github.com/zcx369658780/EliteSync-v10/issues/12#issuecomment-7273778327)
+- 正式 Android stable `10.1.18 / 1011804` 已在阿里云发布，正式包及配套源码已备份。生产继续关闭注册，登录、互动及聊天沿用具名验收来源。 [正式发布与取证交接](SESSION_HANDOFF_20261130_STABLE_AND_UX.md)
+
 # CURRENT ENTRY 2026-11-30｜Android 10.1.18 stable 已发布
 
 - 正式包 `com.elitesync / 10.1.18 / 1011804`（ARM64）已在阿里云 stable 首发激活，生产修订为 2。最低支持 10.1.18，关闭强制更新。公网完整下载的 SHA-256 为 `70f3642d23ba926929a38bac498f533ee4da890ae4938b5eadc2b655cf97ff88`。同版与旧签名客户端的版本查询均符合预期。
