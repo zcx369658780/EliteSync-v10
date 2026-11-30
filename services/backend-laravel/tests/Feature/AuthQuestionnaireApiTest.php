@@ -6,11 +6,13 @@ use App\Models\QuestionnaireAnswer;
 use App\Models\QuestionnaireAttempt;
 use App\Models\QuestionnaireQuestion;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\UsesSyntheticRegistrationAgreement;
 use Tests\TestCase;
 
 class AuthQuestionnaireApiTest extends TestCase
 {
     use RefreshDatabase;
+    use UsesSyntheticRegistrationAgreement;
 
     public function test_register_login_questionnaire_flow(): void
     {
@@ -31,7 +33,7 @@ class AuthQuestionnaireApiTest extends TestCase
             'name' => 'zcxve',
             'birthday' => '1998-08-15',
             'realname_verified' => true,
-        ])->assertCreated()->json();
+        ] + $this->syntheticRegistrationAcceptance())->assertCreated()->json();
 
         $token = $register['access_token'];
 
@@ -133,7 +135,7 @@ class AuthQuestionnaireApiTest extends TestCase
             'name' => 'v2-user',
             'birthday' => '1999-09-16',
             'realname_verified' => true,
-        ])->assertCreated()->json();
+        ] + $this->syntheticRegistrationAcceptance())->assertCreated()->json();
 
         $token = $register['access_token'];
         $questionId = (int) QuestionnaireQuestion::query()

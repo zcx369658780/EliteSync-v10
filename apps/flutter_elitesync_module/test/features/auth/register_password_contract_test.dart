@@ -19,6 +19,9 @@ void main() {
   test('registration still requires a separate agreement choice', () {
     const state = RegisterFormState(phone: '10000061201', password: 'Abc12345');
     expect(state.canSubmit, isFalse);
-    expect(state.copyWith(isAgreementAccepted: true).canSubmit, isTrue);
+    expect(
+      state.copyWith(acceptedAgreementRevision: 'fictional-revision').canSubmit,
+      isTrue,
+    );
   });
 }

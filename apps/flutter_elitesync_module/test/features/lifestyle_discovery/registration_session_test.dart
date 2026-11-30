@@ -46,7 +46,7 @@ class RegistrationApi extends ApiClient {
 
 void main() {
   test(
-    'registration consumes returned session with device binding and no identity claims',
+    'registration accepts the online session without granting offline access',
     () async {
       SharedPreferences.setMockInitialValues({});
       final secure = MemorySecure();
@@ -62,13 +62,16 @@ void main() {
       final session = await repository.register(
         phone: '19900115001',
         password: 'Fictional115pass',
+        agreementRevision: 'fictional-agreement-revision',
       );
       expect(session.user.id, 42);
       expect(session.accessToken, 'fictional-access');
       expect(api.sent!['device_id'], isNotEmpty);
+      expect(api.sent!['agreement_accepted'], true);
+      expect(api.sent!['agreement_revision'], 'fictional-agreement-revision');
       expect(api.sent!.containsKey('realname_verified'), false);
       expect(api.sent!.containsKey('birthday'), false);
-      expect(PrivateCacheService.forStorage(secure).accountId, 42);
+      expect(PrivateCacheService.forStorage(secure).accountId, isNull);
     },
   );
 }

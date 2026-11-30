@@ -13,11 +13,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Tests\Concerns\UsesSyntheticRegistrationAgreement;
 use Tests\TestCase;
 
 class V1011AccountSecurityTest extends TestCase
 {
     use RefreshDatabase;
+    use UsesSyntheticRegistrationAgreement;
 
     private function member(array $extra = []): User
     {
@@ -253,9 +255,9 @@ class V1011AccountSecurityTest extends TestCase
 
     public function test_self_reported_identity_is_not_a_verified_identity(): void
     {
-        $this->withoutMiddleware();
         $response = $this->postJson('/api/v1/auth/register', ['phone' => '13712345678',
-            'password' => 'Password123', 'name' => 'Normal member', 'realname_verified' => true]);
+            'password' => 'Password123', 'name' => 'Normal member', 'realname_verified' => true]
+            + $this->syntheticRegistrationAcceptance());
         $response->assertCreated()->assertJsonPath('user.realname_verified', false);
         $this->assertFalse(User::where('phone', '13712345678')->firstOrFail()->realname_verified);
     }

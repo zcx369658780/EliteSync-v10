@@ -6,6 +6,7 @@ class RegisterRequestDto {
     required this.realnameVerified,
     this.nickname,
     this.deviceId,
+    this.agreementRevision,
   });
 
   final String phone;
@@ -14,6 +15,7 @@ class RegisterRequestDto {
   final bool realnameVerified;
   final String? nickname;
   final String? deviceId;
+  final String? agreementRevision;
 
   Map<String, dynamic> toJson() {
     return {
@@ -24,6 +26,10 @@ class RegisterRequestDto {
       'name': nickname,
       'nickname': nickname,
       if (deviceId != null) 'device_id': deviceId,
+      if (agreementRevision != null) ...{
+        'agreement_accepted': true,
+        'agreement_revision': agreementRevision,
+      },
     };
   }
 }

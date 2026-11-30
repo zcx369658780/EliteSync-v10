@@ -3,7 +3,7 @@ class RegisterFormState {
     this.phone = '',
     this.password = '',
     this.nickname = '',
-    this.isAgreementAccepted = false,
+    this.acceptedAgreementRevision,
     this.isSubmitting = false,
     this.submitError,
     this.successMessage,
@@ -12,7 +12,7 @@ class RegisterFormState {
   final String phone;
   final String password;
   final String nickname;
-  final bool isAgreementAccepted;
+  final String? acceptedAgreementRevision;
   final bool isSubmitting;
   final String? submitError;
   final String? successMessage;
@@ -26,13 +26,17 @@ class RegisterFormState {
       _letter.hasMatch(password) &&
       _number.hasMatch(password);
   bool get canSubmit =>
-      isPhoneValid && isPasswordValid && isAgreementAccepted && !isSubmitting;
+      isPhoneValid &&
+      isPasswordValid &&
+      acceptedAgreementRevision != null &&
+      !isSubmitting;
 
   RegisterFormState copyWith({
     String? phone,
     String? password,
     String? nickname,
-    bool? isAgreementAccepted,
+    String? acceptedAgreementRevision,
+    bool clearAgreement = false,
     bool? isSubmitting,
     String? submitError,
     String? successMessage,
@@ -43,7 +47,9 @@ class RegisterFormState {
       phone: phone ?? this.phone,
       password: password ?? this.password,
       nickname: nickname ?? this.nickname,
-      isAgreementAccepted: isAgreementAccepted ?? this.isAgreementAccepted,
+      acceptedAgreementRevision: clearAgreement
+          ? null
+          : acceptedAgreementRevision ?? this.acceptedAgreementRevision,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       submitError: clearError ? null : (submitError ?? this.submitError),
       successMessage: clearSuccess

@@ -34,8 +34,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   Future<AuthSession> _authenticate(
-    Future<LoginResponseDto> Function(String) request,
-  ) async {
+    Future<LoginResponseDto> Function(String) request, {
+    bool establishesTrustedLogin = true,
+  }) async {
     final loginEpoch = _local.beginLoginAttempt();
     await _local.prepareLoginAttempt(loginEpoch);
     final deviceId = await _local.getOrCreateDeviceId();
@@ -67,7 +68,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
     await _local.persistSession(
       session,
-      retention: response.sessionRetention,
+      retention: establishesTrustedLogin ? response.sessionRetention : null,
       expectedEpoch: loginEpoch,
       expectedDeviceId: deviceId,
     );
@@ -85,6 +86,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phone,
     required String password,
     String? nickname,
+    String? agreementRevision,
   }) {
     return _authenticate(
       (deviceId) => _remote.register(
@@ -95,8 +97,10 @@ class AuthRepositoryImpl implements AuthRepository {
           realnameVerified: false,
           deviceId: deviceId,
           nickname: nickname,
+          agreementRevision: agreementRevision,
         ),
       ),
+      establishesTrustedLogin: false,
     );
   }
 

@@ -11,11 +11,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Tests\Concerns\UsesSyntheticRegistrationAgreement;
 use Tests\TestCase;
 
 class V1015TrustedLoginTest extends TestCase
 {
     use RefreshDatabase;
+    use UsesSyntheticRegistrationAgreement;
 
     private function member(): User
     {
@@ -48,7 +50,7 @@ class V1015TrustedLoginTest extends TestCase
     public function test_registration_does_not_create_a_successful_login_or_offline_receipt(): void
     {
         $reply = $this->postJson('/api/v1/auth/register', ['phone' => '13811111502',
-            'password' => 'Password123'])->assertCreated();
+            'password' => 'Password123'] + $this->syntheticRegistrationAcceptance())->assertCreated();
         $reply->assertJsonPath('session_retention', null);
         $family = DB::table('device_sessions')->where('id', $reply->json('session_id'))->first();
         $this->assertNull($family->trusted_login_at);

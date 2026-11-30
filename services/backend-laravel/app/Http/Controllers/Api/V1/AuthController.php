@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Accounts\AccountClosure;
 use App\Services\Accounts\DeviceSessions;
-use App\Services\ChineseZodiacService;
+use App\Services\Accounts\RegistrationAgreement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -71,28 +71,42 @@ class AuthController extends Controller
         ];
     }
 
-    public function register(Request $request, ChineseZodiacService $zodiacService): JsonResponse
+    public function registrationAgreement(RegistrationAgreement $agreements): JsonResponse
+    {
+        $agreement = $agreements->current();
+
+        return response()->json($agreement === null ? ['available' => false] : ['available' => true, ...$agreement])
+            ->header('Cache-Control', 'private, no-store');
+    }
+
+    public function register(Request $request): JsonResponse
     {
         $data = $request->validate([
             'phone' => ['required', 'string', 'max:32', 'unique:users,phone'],
             'device_id' => ['nullable', 'string', 'min:8', 'max:128'],
             'password' => ['required', 'string', Password::min(8)->letters()->numbers()],
             'name' => ['nullable', 'string', 'max:255'],
-            'birthday' => ['nullable', 'date_format:Y-m-d'],
-            'realname_verified' => ['sometimes', 'boolean'],
         ]);
 
-        return DB::transaction(function () use ($data, $zodiacService) {
+        $agreement = $request->attributes->get('registration_agreement');
+
+        return DB::transaction(function () use ($data, $agreement) {
             $user = User::create([
                 'phone' => $data['phone'],
                 'name' => $data['name'] ?? null,
-                'birthday' => $data['birthday'] ?? null,
-                'zodiac_animal' => $zodiacService->fromBirthdayString($data['birthday'] ?? null),
                 'realname_verified' => false,
                 'password' => Hash::make($data['password']),
             ]);
 
-            $tokens = app(DeviceSessions::class)->issue($user, 'Mobile', true, $data['device_id'] ?? null);
+            DB::table('registration_agreement_acceptances')->insert([
+                'user_id' => $user->id,
+                'agreement_sha256' => $agreement['revision'],
+                'user_agreement_version' => $agreement['user_agreement']['version'],
+                'privacy_policy_version' => $agreement['privacy_policy']['version'],
+                'accepted_at' => now('UTC'),
+            ]);
+
+            $tokens = app(DeviceSessions::class)->issue($user, 'Mobile', false, $data['device_id'] ?? null);
 
             return response()->json([
                 'user' => $this->userPayload($user),

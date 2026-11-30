@@ -15,11 +15,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
+use Tests\Concerns\UsesSyntheticRegistrationAgreement;
 use Tests\TestCase;
 
 final class V10115LifestyleDiscoveryTest extends TestCase
 {
     use RefreshDatabase;
+    use UsesSyntheticRegistrationAgreement;
 
     private const URL = '/api/v1/profile/lifestyle-discovery';
 
@@ -37,13 +39,14 @@ final class V10115LifestyleDiscoveryTest extends TestCase
             'questionnaire_version' => 'lifestyle_v1', 'request_key' => (string) Str::uuid()], $extra);
     }
 
-    public function test_registration_returns_device_bound_trusted_session_without_extra_identity_inputs(): void
+    public function test_registration_returns_device_bound_online_session_without_extra_identity_inputs(): void
     {
         $reply = $this->postJson('/api/v1/auth/register', ['phone' => '19900115001',
-            'password' => 'Fictional115pass', 'device_id' => 'b1-fictional-device'])->assertCreated();
+            'password' => 'Fictional115pass', 'device_id' => 'b1-fictional-device'] + $this->syntheticRegistrationAcceptance())->assertCreated();
         $this->assertNotEmpty($reply->json('access_token'));
-        $this->assertSame('b1-fictional-device', $reply->json('session_retention.device_id'));
-        $this->assertNotNull($reply->json('session_retention.login_at'));
+        $this->assertNull($reply->json('session_retention'));
+        $this->assertDatabaseHas('device_sessions', ['id' => $reply->json('session_id'),
+            'device_id' => 'b1-fictional-device', 'trusted_login_at' => null]);
         $this->assertNull($reply->json('user.birthday'));
         $this->assertFalse((bool) $reply->json('user.realname_verified'));
     }

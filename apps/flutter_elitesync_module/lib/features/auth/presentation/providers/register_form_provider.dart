@@ -1,8 +1,11 @@
 import '../../../../shared/providers/session_provider.dart';
 import '../../../../shared/models/user_summary.dart';
+import 'package:flutter_elitesync_module/core/error/app_exception.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_elitesync_module/features/auth/presentation/providers/auth_guard_provider.dart';
 import 'package:flutter_elitesync_module/features/auth/presentation/state/register_form_state.dart';
+
+import 'registration_agreement_provider.dart';
 
 class RegisterFormNotifier extends Notifier<RegisterFormState> {
   @override
@@ -32,16 +35,17 @@ class RegisterFormNotifier extends Notifier<RegisterFormState> {
     );
   }
 
-  void onAgreementChanged(bool value) {
+  void onAgreementChanged(String? revision) {
     state = state.copyWith(
-      isAgreementAccepted: value,
+      acceptedAgreementRevision: revision,
+      clearAgreement: revision == null,
       clearError: true,
       clearSuccess: true,
     );
   }
 
-  Future<bool> submit() async {
-    if (!state.canSubmit) {
+  Future<bool> submit(String revision) async {
+    if (!state.canSubmit || state.acceptedAgreementRevision != revision) {
       state = state.copyWith(submitError: '请先填写正确手机号、密码并勾选协议');
       return false;
     }
@@ -61,9 +65,12 @@ class RegisterFormNotifier extends Notifier<RegisterFormState> {
             phone: state.phone,
             password: state.password,
             nickname: state.nickname.isEmpty ? null : state.nickname,
+            agreementRevision: revision,
           );
 
-      if (!sessionNotifier.isCurrentAuthentication(intent)) return false;
+      if (!ref.mounted || !sessionNotifier.isCurrentAuthentication(intent)) {
+        return false;
+      }
       ref.read(registrationWelcomeProvider.notifier).set(true);
       await sessionNotifier.setAuthenticated(
         expectedIntent: intent,
@@ -76,19 +83,35 @@ class RegisterFormNotifier extends Notifier<RegisterFormState> {
           role: session.user.role,
         ),
       );
-      if (!sessionNotifier.isCurrentAuthentication(intent)) return false;
-      state = state.copyWith(isSubmitting: false, successMessage: '注册成功');
+      if (!ref.mounted || !sessionNotifier.isCurrentAuthentication(intent)) {
+        return false;
+      }
+      state = state.copyWith(
+        password: '',
+        isSubmitting: false,
+        successMessage: '注册成功',
+      );
       return true;
     } catch (e) {
+      if (!ref.mounted) return false;
       final msg = ref.read(authErrorMapperProvider).mapToUserMessage(e);
-      state = state.copyWith(isSubmitting: false, submitError: msg);
+      final changed =
+          e is AppException &&
+          (e.code == 'REGISTRATION_AGREEMENT_CHANGED' ||
+              e.code == 'REGISTRATION_AGREEMENT_UNAVAILABLE');
+      state = state.copyWith(
+        isSubmitting: false,
+        submitError: msg,
+        clearAgreement: changed,
+      );
+      if (changed) ref.invalidate(registrationAgreementProvider);
       return false;
     }
   }
 }
 
 final registerFormProvider =
-    NotifierProvider<RegisterFormNotifier, RegisterFormState>(
+    NotifierProvider.autoDispose<RegisterFormNotifier, RegisterFormState>(
       RegisterFormNotifier.new,
     );
 

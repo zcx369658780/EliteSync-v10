@@ -7,6 +7,7 @@ abstract class AuthRepository {
     required String phone,
     required String password,
     String? nickname,
+    String? agreementRevision,
   });
 
   Future<void> logout();
