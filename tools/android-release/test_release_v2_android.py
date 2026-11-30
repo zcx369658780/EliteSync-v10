@@ -16,6 +16,33 @@ spec.loader.exec_module(release)
 
 
 class ReleaseSafetyTest(unittest.TestCase):
+    def test_backend_uses_fixed_wrapper_and_preserves_locking(self):
+        remote = object.__new__(release.Remote)
+        remote.backend_command = ("sudo", "-n", "--", "/usr/local/libexec/product-release")
+        remote.channel = "stable"
+        with patch.object(remote, "invoke", return_value=b'{"revision": 0}') as invoke:
+            self.assertEqual(remote.backend("plan"), {"revision": 0})
+            self.assertEqual(remote.backend("stage", ("--version-code=1011804",)), {"revision": 0})
+
+        prefix = ["-n", "--", "/usr/local/libexec/product-release", "app:release:upsert"]
+        self.assertEqual(invoke.call_args_list[0].args,
+                         ("sudo", [*prefix, "--action=plan", "--platform=android", "--channel=stable"]))
+        self.assertEqual(invoke.call_args_list[0].kwargs, {"locked": False})
+        self.assertEqual(invoke.call_args_list[1].args,
+                         ("sudo", [*prefix, "--action=stage", "--platform=android", "--channel=stable",
+                                   "--version-code=1011804"]))
+        self.assertEqual(invoke.call_args_list[1].kwargs, {"locked": True})
+
+    def test_backend_configuration_has_one_explicit_command(self):
+        self.assertEqual(release.release_backend_command({"artisanPath": "/srv/backend/artisan"}),
+                         ("php", "/srv/backend/artisan"))
+        self.assertEqual(release.release_backend_command({"backendWrapperPath": "/usr/local/libexec/product-release"}),
+                         ("sudo", "-n", "--", "/usr/local/libexec/product-release"))
+        for settings in ({}, {"artisanPath": "/srv/artisan", "backendWrapperPath": "/usr/local/libexec/release"},
+                         {"backendWrapperPath": "/usr/local/../release"}):
+            with self.subTest(settings=settings), self.assertRaises(ValueError):
+                release.release_backend_command(settings)
+
     def test_optimized_network_xml_is_resolved_from_the_manifest_resource(self):
         manifest = b"A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f120002"
         resources = (b"    resource 0x7f120001 xml/other\n        () (file) res/a.xml type=XML\n"

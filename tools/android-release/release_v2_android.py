@@ -322,9 +322,19 @@ def build(config, output, sdk):
 
 
 def verified_remote_path(value):
-    need(REMOTE_PATH.fullmatch(value) and not {".", ".."}.intersection(PurePosixPath(value).parts),
+    need(isinstance(value, str) and REMOTE_PATH.fullmatch(value)
+         and str(PurePosixPath(value)) == value and ".." not in PurePosixPath(value).parts,
          "Remote paths must be canonical absolute paths.")
     return value
+
+
+def release_backend_command(settings):
+    has_artisan = "artisanPath" in settings
+    need(has_artisan != ("backendWrapperPath" in settings),
+         "Configure exactly one remote artisanPath or backendWrapperPath.")
+    if has_artisan:
+        return ("php", verified_remote_path(settings["artisanPath"]))
+    return ("sudo", "-n", "--", verified_remote_path(settings["backendWrapperPath"]))
 
 
 class Remote:
@@ -346,14 +356,15 @@ class Remote:
         pinned = "SHA256:" + base64.b64encode(digest).decode().rstrip("=")
         need(pinned == settings["sshHostKeySha256"], "Known_hosts does not match the approved fingerprint.")
         algorithm = "rsa-sha2-512,rsa-sha2-256" if kind == "ssh-rsa" else kind
-        self.args = [require_program("ssh"), "-F", "none", "-o", "StrictHostKeyChecking=yes",
+        self.args = [require_program("ssh"), "-T", "-F", "none", "-o", "StrictHostKeyChecking=yes",
                      "-o", f'UserKnownHostsFile="{known.as_posix()}"', "-o", "GlobalKnownHostsFile=none",
                      "-o", "UpdateHostKeys=no", "-o", f"HostKeyAlgorithms={algorithm}", "-o", "BatchMode=yes",
-                     "-o", "IdentitiesOnly=yes", "-o", "ClearAllForwardings=yes", "-o", "ConnectTimeout=15",
+                     "-o", "IdentitiesOnly=yes", "-o", "IdentityAgent=none",
+                     "-o", "PreferredAuthentications=publickey", "-o", "ClearAllForwardings=yes", "-o", "ConnectTimeout=15",
                      "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "-i",
                      identity, f"{user}@{host}"]
         self.downloads = PurePosixPath(verified_remote_path(settings["downloadDirectory"]))
-        self.artisan = verified_remote_path(settings["artisanPath"])
+        self.backend_command = release_backend_command(settings)
         self.lock = verified_remote_path(settings["lockPath"])
         need(not PurePosixPath(self.lock).is_relative_to(self.downloads), "Release lock must be outside served files.")
         self.channel = config["channel"]
@@ -365,8 +376,9 @@ class Remote:
         return cmd([*self.args, shlex.join(invocation)], payload=payload)
 
     def backend(self, action, args=()):
-        result = self.invoke("php", [self.artisan, "app:release:upsert", f"--action={action}",
-                                    "--platform=android", f"--channel={self.channel}", *args],
+        program, *prefix = self.backend_command
+        result = self.invoke(program, [*prefix, "app:release:upsert", f"--action={action}",
+                                      "--platform=android", f"--channel={self.channel}", *args],
                              locked=action != "plan")
         return json.loads(result)
 
@@ -552,13 +564,13 @@ def cleanup(args, config):
     # Only unlink an orphan. Published and staged records remain recoverable.
     script = """
 set -eu
-artisan=$1
-channel=$2
-dir=$3
-name=$4
-revision=$5
-active=$6
-plan=$(php "$artisan" app:release:upsert --action=plan --platform=android --channel="$channel")
+channel=$1
+dir=$2
+name=$3
+revision=$4
+active=$5
+shift 5
+plan=$("$@" app:release:upsert --action=plan --platform=android --channel="$channel")
 printf '%s' "$plan" | php -r '
     $p=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
     if ($p["revision"]!==(int)$argv[1] || ($p["active"]["version_code"]??0)!==(int)$argv[2]
@@ -582,8 +594,9 @@ rm -- "$path"
         need(url == config["downloadOrigin"] + "downloads/" + name and remote.hash(name) == digest,
              "Active or retained rollback file could not be verified.")
         verify_download(url, digest, config["endpointEvidence"]["downloadTls"]["certificateSha256"])
-    remote.invoke("sh", ["-c", script, "cleanup", remote.artisan, remote.channel, str(remote.downloads),
-                         args.cleanup_name, str(config["expectedRevision"]), str(config["expectedActiveCode"])],
+    remote.invoke("sh", ["-c", script, "cleanup", remote.channel, str(remote.downloads),
+                         args.cleanup_name, str(config["expectedRevision"]), str(config["expectedActiveCode"]),
+                         *remote.backend_command],
                   locked=True)
     return {"phase": "cleanup", "removedOrphan": args.cleanup_name}
 
