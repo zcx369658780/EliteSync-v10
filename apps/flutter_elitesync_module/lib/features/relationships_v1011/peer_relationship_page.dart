@@ -53,6 +53,9 @@ class _PeerState extends SessionBoundPage<PeerRelationshipPage> {
   @override
   Widget build(BuildContext context) {
     final actor = ref.watch(sessionProvider).asData?.value.user?.id;
+    final connection = data?['connection'];
+    final connectionIsActive =
+        connection is Map && connection['state'] == 'CN_ACTIVE';
     return frame('好友资料与独立授权', [
       const Text('好友只影响所选受众。双方另行确认连接（CN）与消息同意（MC）后，服务器才能开放普通交流。撤销可停止新的交流。'),
       OutlinedButton(
@@ -79,54 +82,56 @@ class _PeerState extends SessionBoundPage<PeerRelationshipPage> {
           Text(
             '${kind == 'connection' ? '连接' : '消息同意'}：${relationshipStateLabel((data![kind] as Map)['state'])}',
           ),
-          Wrap(
-            spacing: 8,
-            children: [
-              for (final action in _actions(
-                data![kind] as Map,
-                kind == 'consent',
-                actor,
-              ))
-                OutlinedButton(
-                  onPressed: busy
-                      ? null
-                      : () async {
-                          _profile = null;
-                          await mutate(
-                            'POST',
-                            '/connections/${widget.peerId}/$kind',
-                            {
-                              'action': action,
-                              'expected_connection_id':
-                                  (data!['connection'] as Map)['id'],
-                              'expected_consent_id':
-                                  (data!['consent'] as Map)['id'],
-                              'expected_revision':
-                                  (data![kind] as Map)['revision'],
-                            },
-                          );
-                        },
-                  child: Text(
-                    {
-                      'request':
-                          kind == 'consent' &&
-                              (data![kind] as Map)['id'] != null
-                          ? '重新申请消息同意'
-                          : kind == 'connection' &&
-                                (data![kind] as Map)['id'] != null
-                          ? '发起新的连接申请'
-                          : '发起申请',
-                      'accept': '接受',
-                      'decline': '拒绝',
-                      'withdraw': '撤回',
-                      'pause': '暂停连接',
-                      'close': '关闭连接',
-                      'revoke': '撤销消息同意',
-                    }[action]!,
+          if (kind == 'consent' && !connectionIsActive)
+            const Text('连接生效后可申请消息同意。')
+          else
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final action in _actions(
+                  data![kind] as Map,
+                  kind == 'consent',
+                  actor,
+                ))
+                  OutlinedButton(
+                    onPressed: busy
+                        ? null
+                        : () async {
+                            _profile = null;
+                            await mutate(
+                              'POST',
+                              '/connections/${widget.peerId}/$kind',
+                              {
+                                'action': action,
+                                'expected_connection_id':
+                                    (data!['connection'] as Map)['id'],
+                                'expected_consent_id':
+                                    (data!['consent'] as Map)['id'],
+                                'expected_revision':
+                                    (data![kind] as Map)['revision'],
+                              },
+                            );
+                          },
+                    child: Text(
+                      {
+                        'request': kind == 'consent'
+                            ? (data![kind] as Map)['id'] == null
+                                  ? '发起消息同意申请'
+                                  : '重新申请消息同意'
+                            : (data![kind] as Map)['id'] == null
+                            ? '发起连接申请'
+                            : '发起新的连接申请',
+                        'accept': '接受',
+                        'decline': '拒绝',
+                        'withdraw': '撤回',
+                        'pause': '暂停连接',
+                        'close': '关闭连接',
+                        'revoke': '撤销消息同意',
+                      }[action]!,
+                    ),
                   ),
-                ),
-            ],
-          ),
+              ],
+            ),
         ],
       if (data?['gates'] is Map)
         Text(

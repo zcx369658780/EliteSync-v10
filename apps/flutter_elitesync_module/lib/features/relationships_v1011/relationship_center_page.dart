@@ -136,13 +136,14 @@ class _RelationshipCenterState
     // A token is private to this page's account; clear when its projection clears.
     if (data == null) _issuedToken = null;
     final requests = rows(data?['requests']);
+    final requestsEnabled = data?['requests_enabled'] == true;
     final actor = ref.watch(sessionProvider).asData?.value.user?.id;
     return frame('好友与请求', [
       const Text('好友、消息请求与连接/消息同意分别成立。接受请求不会开放普通私信、附件或通话。'),
       SwitchListTile(
         title: const Text('接收新请求'),
-        subtitle: const Text('默认关闭；开启后仍需有效邀请或服务端认可的上下文'),
-        value: data?['requests_enabled'] == true,
+        subtitle: const Text('开启后可以生成定向邀请。你仍需确认收到的申请。'),
+        value: requestsEnabled,
         onChanged: busy || data == null
             ? null
             : (value) => mutate('POST', '/social/preferences', {
@@ -160,7 +161,7 @@ class _RelationshipCenterState
       ),
       const SizedBox(height: 12),
       OutlinedButton(
-        onPressed: busy ? null : _invite,
+        onPressed: busy || !requestsEnabled ? null : _invite,
         child: const Text('生成定向邀请'),
       ),
       if (_issuedToken != null) ...[

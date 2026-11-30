@@ -41,6 +41,74 @@ class FakeApi extends RelationshipApi {
 }
 
 void main() {
+  testWidgets('friend invitations require the recipient to enable requests', (
+    tester,
+  ) async {
+    var receivesRequests = false;
+    var invitationCalls = 0;
+    final api = FakeApi((method, path, body) async {
+      if (path == '/social/preferences') {
+        receivesRequests = body?['requests_enabled'] == true;
+      }
+      if (path == '/social/invites') {
+        invitationCalls++;
+        return {'token': 'synthetic-friend-invitation'};
+      }
+      return {'requests_enabled': receivesRequests};
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionProvider.overrideWith(TestSession.new),
+          relationshipApiProvider.overrideWithValue(api),
+        ],
+        child: const MaterialApp(home: RelationshipCenterPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final invitation = find.widgetWithText(OutlinedButton, '生成定向邀请');
+    expect(tester.widget<OutlinedButton>(invitation).onPressed, isNull);
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(tester.widget<OutlinedButton>(invitation).onPressed, isNotNull);
+    await tester.tap(invitation);
+    await tester.pumpAndSettle();
+    expect(invitationCalls, 1);
+    expect(find.text('synthetic-friend-invitation'), findsOneWidget);
+  });
+
+  testWidgets('message consent can only start after the connection is active', (
+    tester,
+  ) async {
+    var connectionIsActive = false;
+    final api = FakeApi(
+      (method, path, body) async => {
+        'connection': {
+          'state': connectionIsActive ? 'CN_ACTIVE' : 'CN_NONE',
+          'revision': 0,
+        },
+        'consent': {'state': 'MC_NONE', 'revision': 0},
+        'gates': {},
+      },
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionProvider.overrideWith(TestSession.new),
+          relationshipApiProvider.overrideWithValue(api),
+        ],
+        child: const MaterialApp(home: PeerRelationshipPage(peerId: 2)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('连接生效后可申请消息同意。'), findsOneWidget);
+    expect(find.text('发起消息同意申请'), findsNothing);
+    connectionIsActive = true;
+    await tester.tap(find.byTooltip('刷新'));
+    await tester.pumpAndSettle();
+    expect(find.text('发起消息同意申请'), findsOneWidget);
+  });
+
   testWidgets(
     'successful peer projection is cleared when authority refresh returns unavailable',
     (tester) async {

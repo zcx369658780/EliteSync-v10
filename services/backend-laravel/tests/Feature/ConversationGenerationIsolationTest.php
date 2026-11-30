@@ -193,11 +193,19 @@ final class ConversationGenerationIsolationTest extends TestCase
         $state = $service->transition($b->id, $a->id, 'consent', 'accept', 1, $cn['id']);
 
         $asset = $this->upload($a);
-        $this->send($a, $b, 'production test text and attachment', ['attachment_ids' => [$asset]]);
+        $sent = $this->send($a, $b, 'production test text and attachment', ['attachment_ids' => [$asset]]);
         $ws = app(ChatWebsocketAuthorizationService::class);
         $token = $b->createToken('release-test', ['chat:ws']);
         $bearer = 'Bearer '.$token->plainTextToken;
         $this->assertSame($state['room_key'], $ws->authorize($bearer, $b->id, $a->id)['room_key'] ?? null);
+        foreach ([$a->id, $b->id] as $memberId) {
+            $member = DB::table('conversation_members')->where('conversation_id', $sent['conversation_id'])
+                ->where('user_id', $memberId);
+            $member->update(['left_at' => now()]);
+            $this->assertNull($ws->authorize($bearer, $b->id, $a->id));
+            $this->assertFalse($ws->reauthorize($token->accessToken->id, $b->id, $a->id, $state['room_key']));
+            $member->update(['left_at' => null]);
+        }
         Sanctum::actingAs($b);
         $content = '/api/v1/media/'.$asset.'/content';
         $this->get($content)->assertOk();
@@ -209,9 +217,17 @@ final class ConversationGenerationIsolationTest extends TestCase
         Sanctum::actingAs($b);
         $this->get($content)->assertNotFound();
         config(['restoration.production_chat_accounts' => $a->id.','.$b->id]);
-        $service->transition($a->id, $b->id, 'consent', 'revoke', 2, $cn['id'], $state['consent']['id']);
+        $revoked = $service->transition($a->id, $b->id, 'consent', 'revoke', 2, $cn['id'], $state['consent']['id'])['consent'];
         $this->get($content)->assertNotFound();
         $this->assertNull($ws->authorize($bearer, $b->id, $a->id));
+
+        $next = $service->transition($a->id, $b->id, 'consent', 'request', $revoked['revision'], $cn['id'], $revoked['id'])['consent'];
+        $current = $service->transition($b->id, $a->id, 'consent', 'accept', $next['revision'], $cn['id'], $next['id']);
+        $this->assertNotSame($state['room_key'], $current['room_key']);
+        $this->assertSame($current['room_key'], $ws->authorize($bearer, $b->id, $a->id)['room_key'] ?? null);
+        $this->assertFalse($ws->reauthorize($token->accessToken->id, $b->id, $a->id, $state['room_key']));
+        $this->assertDatabaseCount('conversations', 1);
+        $this->get($content)->assertNotFound();
     }
 
     private function befriend(User $a, User $b, string $key): void

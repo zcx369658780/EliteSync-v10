@@ -74,7 +74,8 @@ class ConversationCapabilityService
             ->orWhere(fn ($q) => $q->where('blocker_id', $peerId)->where('blocked_user_id', $actorId))->exists();
         $roomKey = app(ConversationDomainService::class)->currentRoomKey($actorId, $peerId);
         $conversation = $roomKey === null ? null : Conversation::query()->where('room_key', $roomKey)
-            ->whereHas('members', fn ($q) => $q->where('user_id', $actorId)->whereNull('left_at'))->first();
+            ->withExists(['members as has_active_actor' => fn ($q) => $q->where('user_id', $actorId)->whereNull('left_at')])
+            ->first();
         $releasedMatchQuery = DatingMatch::query()->where('drop_released', true)->where(fn ($q) => $q
             ->where(fn ($pair) => $pair->where('user_a', $actorId)->where('user_b', $peerId))
             ->orWhere(fn ($pair) => $pair->where('user_a', $peerId)->where('user_b', $actorId)));
@@ -91,7 +92,8 @@ class ConversationCapabilityService
             : (! app(MatchingDebugModeService::class)->includeSyntheticUsers()
                 && (bool) User::query()->whereKey($peerId)->value('is_synthetic'));
 
-        $canRead = $roomKey !== null && ! $blocked && app(SocialPolicy::class)->pairAllowed($actorId, $peerId) && ($conversation !== null || $releasedMatch);
+        $canRead = $roomKey !== null && ! $blocked && app(SocialPolicy::class)->pairAllowed($actorId, $peerId)
+            && ($conversation?->has_active_actor || $releasedMatch);
         $canMutate = $roomKey !== null && ! $blocked && ! $syntheticDenied && $releasedMatch;
         if ($inFixture || $live->enabled() || $live->productionChatMode()) {
             $gates = $live->gates($actorId, $peerId);
@@ -99,14 +101,18 @@ class ConversationCapabilityService
             $canMutate = $canMutate && ($gates['live_send_allowed'] ?? false);
         }
 
+        // The first authorized send creates the current generation's conversation and members.
+        $canSubscribe = ! $inFixture && $canMutate && ($conversation === null
+            ? $live->productionChatMode() && $canRead
+            : $conversation->has_active_actor && $conversation->members()->where('user_id', $peerId)->whereNull('left_at')->exists());
+
         return [
             'can_list' => true,
             'can_read' => $canRead,
             'can_create' => $canMutate,
             'can_send' => $canMutate,
             'room_key' => $canRead ? $roomKey : null,
-            'can_ws' => ! $inFixture && $canMutate && $conversation !== null
-                && $conversation->members()->where('user_id', $peerId)->whereNull('left_at')->exists(),
+            'can_ws' => $canSubscribe,
             'reason_code' => $blocked ? 'moderation_blocked' : ($syntheticDenied ? 'relationship_unavailable' : (! $releasedMatch ? 'relationship_unavailable' : null)),
         ];
     }
