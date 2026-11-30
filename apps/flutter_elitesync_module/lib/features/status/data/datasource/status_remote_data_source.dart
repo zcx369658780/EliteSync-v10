@@ -280,6 +280,20 @@ class StatusRemoteDataSource {
         .toList(growable: false);
   }
 
+  Future<List<({int id, String title, String body})>>
+  fetchGuestCommunity() async {
+    final result = await _currentRead('/api/v1/home/guest-community');
+    return [
+      for (final item in result['items'] as List? ?? const [])
+        if (item case {
+          'id': final int id,
+          'title': final String title,
+          'body': final String body,
+        } when id > 0)
+          (id: id, title: title, body: body),
+    ];
+  }
+
   Future<StatusPostEntity> fetchStatusPost(int postId) async {
     if (useMock) {
       final match = StatusMock.posts.firstWhere(

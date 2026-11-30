@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\StatusPost;
+use App\Services\PostAudience;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -29,6 +31,36 @@ class HomeController extends Controller
         abort_if($article !== null && ! isset($items[$article]), 404, 'unavailable');
 
         return response()->json($article === null ? ['items' => array_values($items)] : ['item' => $items[$article]])
+            ->header('Cache-Control', 'no-store');
+    }
+
+    public function guestCommunity(?int $postId = null): JsonResponse
+    {
+        $approvals = config('home_content.guest_community_approvals');
+        $approvedIds = array_filter(array_keys(is_array($approvals) ? $approvals : []), fn ($id) => is_int($id) && $id > 0);
+        $posts = StatusPost::query()
+            ->whereIn('id', $approvedIds)
+            ->when($postId !== null, fn ($query) => $query->whereKey($postId))
+            ->where('audience', PostAudience::PUBLIC_AUTHENTICATED)
+            ->where('is_deleted', false)
+            ->whereNull('cover_media_asset_id')
+            ->whereHas('author', fn ($query) => $query->where('disabled', false)
+                ->where('account_status', 'active')->where('moderation_status', 'normal'))
+            ->orderByDesc('id')->get(['id', 'title', 'body', 'audience_revision']);
+
+        $items = [];
+        foreach ($posts as $post) {
+            $approval = $approvals[$post->id];
+            if (! is_array($approval) || ($approval['revision'] ?? null) !== (int) $post->audience_revision
+                || ! is_string($approval['text_sha256'] ?? null)
+                || ! hash_equals($approval['text_sha256'], hash('sha256', $post->title."\0".$post->body))) {
+                continue;
+            }
+            $items[] = ['id' => (int) $post->id, 'title' => $post->title, 'body' => $post->body];
+        }
+        abort_if($postId !== null && $items === [], 404, 'unavailable');
+
+        return response()->json($postId === null ? ['items' => $items] : ['item' => $items[0]])
             ->header('Cache-Control', 'no-store');
     }
 

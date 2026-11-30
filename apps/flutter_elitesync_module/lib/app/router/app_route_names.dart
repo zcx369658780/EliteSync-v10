@@ -50,6 +50,7 @@ abstract class AppRouteNames {
   static const statusSquare = '/status/square';
   static const statusDetail = '/status/post';
   static const publicEditorial = '/editorial';
+  static const guestCommunity = '/guest-community';
   static const statusAuthor = '/status/author';
   static const rtcCall = '/rtc/call';
   static const rtcIncomingCall = '/rtc/incoming';

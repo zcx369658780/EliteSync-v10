@@ -187,6 +187,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       TextButton(
                         onPressed: () =>
+                            context.push(AppRouteNames.guestCommunity),
+                        child: const Text('以访客身份阅读公开社区'),
+                      ),
+                      TextButton(
+                        onPressed: () =>
                             context.push(AppRouteNames.publicEditorial),
                         child: const Text('以访客身份阅读官方专题'),
                       ),

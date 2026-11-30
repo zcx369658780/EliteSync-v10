@@ -145,6 +145,48 @@ final class V2PhaseBContentTest extends TestCase
         $this->assertDatabaseCount('status_posts', 1);
     }
 
+    public function test_guest_community_only_reads_the_approved_revision_and_members_interact(): void
+    {
+        $author = User::factory()->create(['phone' => (string) Str::uuid()]);
+        $reader = User::factory()->create(['phone' => (string) Str::uuid()]);
+        $create = fn (string $title, string $audience) => StatusPost::create([
+            'author_user_id' => $author->id, 'title' => $title, 'body' => 'Original text', 'audience' => $audience,
+            'visibility' => 'private', 'audience_revision' => 1, 'comment_policy' => 'ALL_ELIGIBLE',
+        ]);
+        $approved = $create('Approved example', 'PUBLIC_AUTHENTICATED');
+        $unapproved = $create('Members only', 'PUBLIC_AUTHENTICATED');
+        $friend = $create('Friends only', 'FRIENDS');
+        $outdated = $create('Changed example', 'PUBLIC_AUTHENTICATED');
+        $approval = fn ($post) => ['revision' => 1, 'text_sha256' => hash('sha256', $post->title."\0".$post->body)];
+        config(['home_content.guest_community_approvals' => [
+            $approved->id => $approval($approved), $friend->id => $approval($friend),
+            $outdated->id => ['revision' => 1, 'text_sha256' => str_repeat('0', 64)],
+        ]]);
+        $entry = ['id' => $approved->id, 'title' => $approved->title, 'body' => $approved->body];
+        $url = '/api/v1/home/guest-community';
+        $this->getJson($url)->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+            ->assertExactJson(['items' => [$entry]]);
+        $this->getJson("$url/{$approved->id}")->assertOk()->assertExactJson(['item' => $entry]);
+        foreach ([$unapproved, $friend, $outdated] as $other) {
+            $this->getJson("$url/{$other->id}")->assertNotFound();
+        }
+        $post = "/api/v1/status/posts/{$approved->id}";
+        $comments = "/api/v1/status-posts/{$approved->id}/comments";
+        $this->postJson("$post/likes")->assertUnauthorized();
+        $this->getJson($comments)->assertUnauthorized();
+        $this->postJson($comments, ['body' => 'Guest attempt'])->assertUnauthorized();
+
+        $this->actingAs($author, 'sanctum');
+        $parent = $this->postJson($comments, ['body' => 'Opening question', 'idempotency_key' => 'guest-topic'])
+            ->assertCreated()->json('id');
+        $this->actingAs($reader, 'sanctum')->getJson($post)->assertOk()->assertJsonPath('item.title', $approved->title);
+        $this->postJson("$post/likes")->assertOk();
+        $this->postJson($comments, ['body' => 'Member reply', 'parent_id' => $parent, 'idempotency_key' => 'member-reply'])
+            ->assertCreated()->assertJsonPath('parent_id', $parent);
+        $approved->update(['audience_revision' => 2]);
+        $this->getJson("$url/{$approved->id}")->assertNotFound();
+    }
+
     public function test_public_body_never_expands_old_cover_comment_or_notification_authority(): void
     {
         config(['restoration.enabled' => true]);

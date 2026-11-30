@@ -12,6 +12,10 @@ final editorialArticlesProvider = FutureProvider.autoDispose((ref) {
   return ref.watch(statusRemoteDataSourceProvider).fetchEditorial();
 }, retry: (_, _) => null);
 
+final guestCommunityProvider = FutureProvider.autoDispose((ref) {
+  return ref.watch(statusRemoteDataSourceProvider).fetchGuestCommunity();
+}, retry: (_, _) => null);
+
 final _channelProvider = FutureProvider.autoDispose
     .family<StatusPostPage, (String, String, String?, int, int)>((
       ref,
@@ -165,6 +169,12 @@ class _HomeContentChannelsState extends ConsumerState<HomeContentChannels>
         ),
         if (_channel == 'featured')
           ListTile(
+            title: const Text('公开社区'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRouteNames.guestCommunity),
+          ),
+        if (_channel == 'featured')
+          ListTile(
             title: const Text('官方专题'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRouteNames.publicEditorial),
@@ -210,6 +220,61 @@ class _HomeContentChannelsState extends ConsumerState<HomeContentChannels>
           child: const Text('发布和管理我的作品'),
         ),
       ],
+    );
+  }
+}
+
+class GuestCommunityPage extends ConsumerWidget {
+  const GuestCommunityPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final posts = ref.watch(guestCommunityProvider);
+    final signedIn =
+        ref.watch(sessionProvider).asData?.value.isLoggedIn == true;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('公开社区'),
+        actions: [
+          IconButton(
+            tooltip: '刷新公开社区',
+            icon: const Icon(Icons.refresh),
+            onPressed: () => ref.invalidate(guestCommunityProvider),
+          ),
+        ],
+      ),
+      body: posts.when(
+        skipLoadingOnRefresh: false,
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => const Center(child: Text('暂时无法读取公开社区，请刷新。')),
+        data: (items) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (!signedIn)
+              TextButton(
+                onPressed: () => context.go(AppRouteNames.login),
+                child: const Text('登录后参与互动'),
+              ),
+            if (items.isEmpty) const Text('目前没有公开动态。'),
+            for (final post in items)
+              ExpansionTile(
+                title: Text(post.title),
+                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(post.body),
+                  if (signedIn)
+                    TextButton(
+                      onPressed: () => context.push(
+                        '${AppRouteNames.statusDetail}/${post.id}',
+                      ),
+                      child: const Text('打开作品'),
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

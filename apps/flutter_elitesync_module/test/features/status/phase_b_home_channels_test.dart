@@ -20,6 +20,12 @@ class _Session extends SessionNotifier {
   );
 }
 
+class _Guest extends SessionNotifier {
+  @override
+  SessionState build() =>
+      const SessionState(status: AuthStatus.unauthenticated);
+}
+
 Dio _fixtureTransport(Map<String, dynamic> Function(RequestOptions) handler) {
   final dio = Dio(BaseOptions(baseUrl: 'https://fixture.invalid'));
   dio.interceptors.add(
@@ -39,6 +45,47 @@ Dio _fixtureTransport(Map<String, dynamic> Function(RequestOptions) handler) {
 }
 
 void main() {
+  for (final signedIn in [false, true]) {
+    testWidgets(
+      'public community renders the approved body, signedIn=$signedIn',
+      (tester) async {
+        final dio = _fixtureTransport((request) {
+          expect(request.path, '/api/v1/home/guest-community');
+          return {
+            'items': [
+              {'id': 7, 'title': '公开文字样例', 'body': '已批准正文'},
+            ],
+          };
+        });
+        addTearDown(dio.close);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              sessionProvider.overrideWith(
+                signedIn ? _Session.new : _Guest.new,
+              ),
+              statusRemoteDataSourceProvider.overrideWithValue(
+                StatusRemoteDataSource(
+                  apiClient: ApiClient(dio: dio),
+                  useMock: false,
+                ),
+              ),
+            ],
+            child: const MaterialApp(home: GuestCommunityPage()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('公开文字样例'));
+        await tester.pumpAndSettle();
+        expect(find.text('已批准正文'), findsOneWidget);
+        expect(find.text('打开作品'), signedIn ? findsOneWidget : findsNothing);
+        expect(find.text('登录后参与互动'), signedIn ? findsNothing : findsOneWidget);
+        expect(find.text('提交评论'), findsNothing);
+        expect(find.text('点赞'), findsNothing);
+      },
+    );
+  }
+
   testWidgets('visitor editorial renders only official title and body', (
     tester,
   ) async {

@@ -82,6 +82,8 @@ Route::prefix('v1')->group(function () {
 
     Route::get('/home/editorial/{article?}', [HomeController::class, 'publicEditorial'])
         ->where('article', '[a-zA-Z0-9_-]{1,80}');
+    Route::get('/home/guest-community/{postId?}', [HomeController::class, 'guestCommunity'])
+        ->where('postId', '[1-9][0-9]{0,17}')->middleware('throttle:60,1');
 
     Route::get('/media/{assetId}/content', [MediaController::class, 'content'])
         ->whereNumber('assetId')->middleware(['auth:sanctum', 'account.active']);

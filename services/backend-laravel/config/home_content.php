@@ -3,6 +3,7 @@
 return [
     // Editorial rows need an approved source_ref and explicit guest approval.
     'public_editorial' => [],
+    'guest_community_approvals' => json_decode((string) env('ELITESYNC_GUEST_COMMUNITY_APPROVALS', '[]'), true),
     'editor_recommendations' => [],
     'ranker' => [
         // true: use weighted ranking; false: keep insertion order.

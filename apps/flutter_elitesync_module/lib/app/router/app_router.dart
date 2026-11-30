@@ -94,6 +94,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isPublic =
           path == AppRouteNames.splash ||
           path == AppRouteNames.publicEditorial ||
+          path == AppRouteNames.guestCommunity ||
           isAuthPage ||
           isDevFixtureRoute;
 
@@ -285,6 +286,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRouteNames.publicEditorial,
         builder: (context, state) => const PublicEditorialPage(),
+      ),
+      GoRoute(
+        path: AppRouteNames.guestCommunity,
+        builder: (context, state) => const GuestCommunityPage(),
       ),
       GoRoute(
         path: '${AppRouteNames.statusDetail}/:id',
