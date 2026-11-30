@@ -141,6 +141,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
   Future<void> _retentionTick() async {
     if (!_foreground ||
         _timeLocked ||
+        _session?.onlineOnly == true ||
         (!_hadTrustedCache && _messages.isEmpty)) {
       return;
     }
@@ -449,6 +450,23 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     return true;
   }
 
+  Future<bool> _loadAuthorizedDraft(
+    SessionState session,
+    bool Function() current,
+  ) async {
+    if (session.onlineOnly) {
+      _draftLoaded = true;
+      return true;
+    }
+    final draft = await _cache.readAfterCurrentAuthorization(
+      _draftKey,
+      expectedAccountId: session.user!.id,
+      isCurrent: current,
+    );
+    return current() &&
+        (_draftLoaded || _restoreTextDraft(draft, offline: false));
+  }
+
   void _ackPresented() {
     final session = _session;
     final epoch = _epoch;
@@ -544,7 +562,9 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
         _current(session, epoch) &&
         revalidation == cache.onlineRevalidationEpoch;
     Future<bool> showOfflineText(SessionState session) async {
-      if (!cache.enterOfflineForChatText(widget.peerId)) return false;
+      if (session.onlineOnly || !cache.enterOfflineForChatText(widget.peerId)) {
+        return false;
+      }
       // Close online-only content before waiting on the secure store.
       if (!_offline) {
         _evictImages();
@@ -697,18 +717,20 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       // The current history response authorizes the text lease independently
       // of subsequent media downloads. A transport loss during those downloads
       // must not discard the fresh text or expose previously decoded images.
-      final saved = await cache.saveAuthorizedChatText(
-        widget.peerId,
-        _offlineSnapshot(visible, response.data['offline_text_grant']),
-        expectedAccountId: session.user?.id,
-        isCurrent: () => current(session),
-      );
-      if (!current(session)) return;
-      _hadTrustedCache = saved;
-      if (!saved || !cache.isUnlocked) {
-        _reject('可信登录或加密保存未能核验，私密内容已锁定，请重新在线登录。');
-        setState(() => _timeLocked = true);
-        return;
+      if (!session.onlineOnly) {
+        final saved = await cache.saveAuthorizedChatText(
+          widget.peerId,
+          _offlineSnapshot(visible, response.data['offline_text_grant']),
+          expectedAccountId: session.user?.id,
+          isCurrent: () => current(session),
+        );
+        if (!current(session)) return;
+        _hadTrustedCache = saved;
+        if (!saved || !cache.isUnlocked) {
+          _reject('可信登录或加密保存未能核验，私密内容已锁定，请重新在线登录。');
+          setState(() => _timeLocked = true);
+          return;
+        }
       }
       final Map<int, Uint8List> freshImages;
       try {
@@ -726,15 +748,11 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       }
       if (!current(session)) return;
       final images = keepHistory ? {..._images, ...freshImages} : freshImages;
-      if (!_draftLoaded) {
-        final draft = await _cache.readAfterCurrentAuthorization(
-          _draftKey,
-          expectedAccountId: session.user!.id,
-          isCurrent: () => current(session),
-        );
-        if (!current(session)) return;
-        if (!_draftLoaded && !_restoreTextDraft(draft, offline: false)) return;
+      if (!_draftLoaded &&
+          !await _loadAuthorizedDraft(session, () => current(session))) {
+        return;
       }
+      if (!current(session)) return;
       _evictImages(retaining: images);
       setState(() {
         _messages = visible;
@@ -998,7 +1016,9 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     }
     final session = _session;
     final epoch = _epoch;
-    if (session == null || !_current(session, epoch)) return;
+    if (session == null || session.onlineOnly || !_current(session, epoch)) {
+      return;
+    }
     final text = _text.text;
     if (text.length > 5000) {
       setState(() => _draftStatus = '草稿最多保存5000个字符。');
@@ -1188,25 +1208,29 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     int epoch,
     ChatSendAttempt attempt, {
     String? attachmentRejection,
-  }) => _cache.saveAuthorized(
-    _draftKey,
-    {
-      'text': attempt.content,
-      'room_key': _roomKey,
-      'pending_attempt': {
-        'client_message_id': attempt.clientMessageId,
-        'peer_user_id': attempt.peerUserId,
-        'content': attempt.content,
-        'attachment_ids': attempt.attachmentIds.toList(),
-        if (attempt.replyToMessageId != null)
-          'reply_to_message_id': attempt.replyToMessageId,
-        if (attachmentRejection != null)
-          'attachment_rejection': attachmentRejection,
+  }) async {
+    // An online-only session keeps the immutable attempt in this page's memory.
+    if (session.onlineOnly) return _current(session, epoch) && !_offline;
+    return _cache.saveAuthorized(
+      _draftKey,
+      {
+        'text': attempt.content,
+        'room_key': _roomKey,
+        'pending_attempt': {
+          'client_message_id': attempt.clientMessageId,
+          'peer_user_id': attempt.peerUserId,
+          'content': attempt.content,
+          'attachment_ids': attempt.attachmentIds.toList(),
+          if (attempt.replyToMessageId != null)
+            'reply_to_message_id': attempt.replyToMessageId,
+          if (attachmentRejection != null)
+            'attachment_rejection': attachmentRejection,
+        },
       },
-    },
-    expectedAccountId: session.user!.id,
-    isCurrent: () => _current(session, epoch) && !_offline,
-  );
+      expectedAccountId: session.user!.id,
+      isCurrent: () => _current(session, epoch) && !_offline,
+    );
+  }
 
   Future<void> _recordAttachmentRejection(
     SessionState session,
@@ -1258,14 +1282,16 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     }
     setState(() => _draftBusy = true);
     try {
-      final saved = attempt.content.isEmpty
-          ? await _cache.removeObject(_draftKey)
-          : await _cache.saveAuthorized(
-              _draftKey,
-              {'text': attempt.content},
-              expectedAccountId: session.user!.id,
-              isCurrent: () => _current(session, epoch) && !_offline,
-            );
+      final saved =
+          session.onlineOnly ||
+          (attempt.content.isEmpty
+              ? await _cache.removeObject(_draftKey)
+              : await _cache.saveAuthorized(
+                  _draftKey,
+                  {'text': attempt.content},
+                  expectedAccountId: session.user!.id,
+                  isCurrent: () => _current(session, epoch) && !_offline,
+                ));
       if (!_current(session, epoch)) return;
       if (!saved) throw StateError('Rejected attempt cleanup not confirmed');
       setState(() {
@@ -1429,7 +1455,7 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
     });
     _text.clear();
     try {
-      if (!await _cache.removeObject(_draftKey)) {
+      if (!session.onlineOnly && !await _cache.removeObject(_draftKey)) {
         throw StateError('Confirmed draft cleanup was superseded.');
       }
     } catch (_) {
@@ -1589,13 +1615,13 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
       // read also authorizes restoring that draft, even while full history
       // and image loading are still in flight.
       if (!_draftLoaded) {
-        final draft = await _cache.readAfterCurrentAuthorization(
-          _draftKey,
-          expectedAccountId: session.user!.id,
-          isCurrent: () => _current(session, epoch),
-        );
-        if (!_current(session, epoch)) return;
-        if (!_restoreTextDraft(draft, offline: false)) return;
+        if (!await _loadAuthorizedDraft(
+              session,
+              () => _current(session, epoch),
+            ) ||
+            !_current(session, epoch)) {
+          return;
+        }
         // An older unconfirmed submission must keep its original payload.
         if (_attempt != null) return;
       }
@@ -2144,34 +2170,35 @@ class _LiveChatPageState extends ConsumerState<LiveChatPage>
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(_draftStatus!),
             ),
-          Wrap(
-            children: [
-              TextButton(
-                onPressed:
-                    !_draftLoaded ||
-                        _draftBusy ||
-                        _busy ||
-                        _attempt != null ||
-                        !_writeControlsAvailable ||
-                        _timeLocked
-                    ? null
-                    : () => _saveDraft(),
-                child: Text(_draftBusy ? '正在处理草稿…' : '保存草稿'),
-              ),
-              TextButton(
-                onPressed:
-                    !_draftLoaded ||
-                        _draftBusy ||
-                        _busy ||
-                        _attempt != null ||
-                        !_writeControlsAvailable ||
-                        _timeLocked
-                    ? null
-                    : () => _saveDraft(clear: true),
-                child: const Text('清除草稿'),
-              ),
-            ],
-          ),
+          if (_session?.onlineOnly != true)
+            Wrap(
+              children: [
+                TextButton(
+                  onPressed:
+                      !_draftLoaded ||
+                          _draftBusy ||
+                          _busy ||
+                          _attempt != null ||
+                          !_writeControlsAvailable ||
+                          _timeLocked
+                      ? null
+                      : () => _saveDraft(),
+                  child: Text(_draftBusy ? '正在处理草稿…' : '保存草稿'),
+                ),
+                TextButton(
+                  onPressed:
+                      !_draftLoaded ||
+                          _draftBusy ||
+                          _busy ||
+                          _attempt != null ||
+                          !_writeControlsAvailable ||
+                          _timeLocked
+                      ? null
+                      : () => _saveDraft(clear: true),
+                  child: const Text('清除草稿'),
+                ),
+              ],
+            ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(4, 4, 8, 8),

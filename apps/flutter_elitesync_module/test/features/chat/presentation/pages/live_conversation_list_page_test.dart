@@ -29,6 +29,16 @@ class _Session extends SessionNotifier {
   );
 }
 
+class _OnlineOnlySession extends _Session {
+  @override
+  SessionState build() => const SessionState(
+    status: AuthStatus.authenticated,
+    accessToken: 'synthetic-only',
+    user: UserSummary(id: 1, phone: 'synthetic'),
+    onlineOnly: true,
+  );
+}
+
 class _Api extends ApiClient {
   _Api() : super(dio: Dio());
   bool fail = false;
@@ -108,14 +118,15 @@ Future<PrivateCacheService> _show(
   WidgetTester tester,
   _Api api, {
   double textScale = 1,
+  bool onlineOnly = false,
 }) async {
-  final secure = await syntheticPrivateLogin();
+  final secure = onlineOnly ? SyntheticPrivateStore() : await syntheticPrivateLogin();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         secureStorageProvider.overrideWithValue(secure),
         apiClientProvider.overrideWithValue(api),
-        sessionProvider.overrideWith(_Session.new),
+        sessionProvider.overrideWith(onlineOnly ? _OnlineOnlySession.new : _Session.new),
       ],
       child: MaterialApp(
         builder: (context, child) => MediaQuery(
@@ -133,6 +144,22 @@ Future<PrivateCacheService> _show(
 }
 
 void main() {
+  testWidgets('online-only registration can read the current list without an offline copy', (tester) async {
+    final api = _Api();
+    final cache = await _show(tester, api, onlineOnly: true);
+    expect(find.text('服务器消息'), findsOneWidget);
+    expect(cache.isUnlocked, isFalse);
+    api.offline = true;
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    expect(find.text('服务器消息'), findsNothing);
+    api.offline = false;
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    expect(find.text('服务器消息'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets(
     'current 404 explains unavailable conversations without an unknown result',
     (tester) async {

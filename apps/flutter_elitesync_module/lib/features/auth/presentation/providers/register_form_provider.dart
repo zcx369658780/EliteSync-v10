@@ -74,6 +74,7 @@ class RegisterFormNotifier extends Notifier<RegisterFormState> {
       ref.read(registrationWelcomeProvider.notifier).set(true);
       await sessionNotifier.setAuthenticated(
         expectedIntent: intent,
+        onlineOnly: true,
         accessToken: session.accessToken,
         refreshToken: session.refreshToken,
         user: UserSummary(

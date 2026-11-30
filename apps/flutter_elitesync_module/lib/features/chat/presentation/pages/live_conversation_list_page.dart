@@ -129,7 +129,7 @@ class _LiveConversationListPageState
     if (!_foreground) return;
     final session = _session;
     final epoch = _epoch;
-    if (session == null) return;
+    if (session == null || session.onlineOnly) return;
     final purge = await _cache.purgeExpired();
     if (!_current(session, epoch)) return;
     if (!_cache.isUnlocked ||
@@ -270,13 +270,15 @@ class _LiveConversationListPageState
       if (!current(session)) return;
       if (!session.isLoggedIn) throw StateError('请登录后读取会话。');
       _session = session;
-      if (_trustedContextLocked && !_cache.isUnlocked) return;
-      final purge = await _cache.purgeExpired();
-      if (!current(session)) return;
-      if (purge.status == PrivateCachePurgeStatus.completed ||
-          purge.status == PrivateCachePurgeStatus.failed) {
-        _lockDisplay(_purgeMessage(purge), purgeStatus: purge.status);
-        return;
+      if (!session.onlineOnly) {
+        if (_trustedContextLocked && !_cache.isUnlocked) return;
+        final purge = await _cache.purgeExpired();
+        if (!current(session)) return;
+        if (purge.status == PrivateCachePurgeStatus.completed ||
+            purge.status == PrivateCachePurgeStatus.failed) {
+          _lockDisplay(_purgeMessage(purge), purgeStatus: purge.status);
+          return;
+        }
       }
       final startedOffline = cache.isOffline;
       final response = await ref
@@ -307,6 +309,13 @@ class _LiveConversationListPageState
       if (response is NetworkFailure<Map<String, dynamic>>) {
         if (response.statusCode == null &&
             isTransportUnavailable(response.error)) {
+          if (session.onlineOnly) {
+            _items = [];
+            _offlineReadOnly = false;
+            _cacheStatus = null;
+            _error = '网络连接中断，联网后可重新读取会话。';
+            return;
+          }
           if (route?.isCurrent == false && !cache.isOffline) {
             // A covered list must not switch the shared cache offline while
             // the active chat is saving a separately verified text receipt.
@@ -323,8 +332,12 @@ class _LiveConversationListPageState
             (response.statusCode == 408 ||
                 response.statusCode == 429 ||
                 (response.statusCode ?? 0) >= 500)) {
-          if (!_cache.isUnlocked) {
-            _lockDisplay(_purgeMessage(purge));
+          if (session.onlineOnly) {
+            _items = [];
+            _cacheStatus = null;
+            _error = '暂时无法更新会话，请稍后重试。';
+          } else if (!_cache.isUnlocked) {
+            _lockDisplay('无法确认可信登录与设备时间，私有内容已锁定，请重新在线登录。');
           } else {
             _error = '暂时无法更新会话，请稍后重试。';
           }
@@ -364,6 +377,13 @@ class _LiveConversationListPageState
       // reset that can invalidate a retained foreground chat's in-flight save.
       // Actual offline recovery must still discard all old read grants.
       final changedRoom = cache.observeRetainedListRooms(rooms);
+      if (!current(session)) return;
+      if (session.onlineOnly) {
+        _items = items;
+        _offlineReadOnly = false;
+        _cacheStatus = null;
+        return;
+      }
       if (cache.isOffline) {
         // A pre-loss list success can retire a changed generation. It cannot
         // otherwise prove that the foreground conversation is back online.

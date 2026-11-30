@@ -21,6 +21,7 @@ class SessionState {
     this.accessToken,
     this.refreshToken,
     this.notice,
+    this.onlineOnly = false,
   });
 
   final AuthStatus status;
@@ -28,6 +29,7 @@ class SessionState {
   final String? accessToken;
   final String? refreshToken;
   final String? notice;
+  final bool onlineOnly;
 
   bool get isLoggedIn => status == AuthStatus.authenticated;
 
@@ -42,6 +44,7 @@ class SessionState {
       user: user ?? this.user,
       accessToken: accessToken ?? this.accessToken,
       refreshToken: refreshToken ?? this.refreshToken,
+      onlineOnly: onlineOnly,
     );
   }
 
@@ -255,6 +258,7 @@ class SessionNotifier extends AsyncNotifier<SessionState> {
     String? refreshToken,
     UserSummary? user,
     int? expectedIntent,
+    bool onlineOnly = false,
   }) {
     final intent = expectedIntent ?? ++_authenticationIntent;
     return _serialize(() async {
@@ -269,7 +273,10 @@ class SessionNotifier extends AsyncNotifier<SessionState> {
       final local = ref.read(localStorageProvider);
 
       final cache = PrivateCacheService.forStorage(secure);
-      if (cache.accountId != null && cache.accountId != user?.id) cache.lock();
+      if (onlineOnly ||
+          (cache.accountId != null && cache.accountId != user?.id)) {
+        cache.lock();
+      }
       final expectedCacheAccount = cache.accountId;
       if (!await local.purgeLegacyPrivateCache()) {
         cache.lock();
@@ -306,6 +313,7 @@ class SessionNotifier extends AsyncNotifier<SessionState> {
           user: user,
           accessToken: accessToken,
           refreshToken: refreshToken,
+          onlineOnly: onlineOnly,
         ),
       );
     });

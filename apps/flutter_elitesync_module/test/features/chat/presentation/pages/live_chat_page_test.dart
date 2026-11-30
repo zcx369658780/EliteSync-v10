@@ -50,6 +50,15 @@ class _AvatarSession extends _Session {
   );
 }
 
+class _OnlineOnlySession extends _Session {
+  @override
+  SessionState build() => const SessionState(
+    status: AuthStatus.authenticated,
+    user: UserSummary(id: 1, phone: 'fictional'),
+    onlineOnly: true,
+  );
+}
+
 class _Api extends ApiClient {
   _Api() : super(dio: Dio());
   final pending = Completer<NetworkResult<Map<String, dynamic>>>();
@@ -569,13 +578,14 @@ Future<void> _show(
   SyntheticPrivateStore? secureStore,
   int peerId = 2,
   double textScale = 1,
+  bool onlineOnly = false,
 }) async {
   final secure = secureStore ?? await syntheticPrivateLogin();
   final container = ProviderContainer(
     overrides: [
       secureStorageProvider.overrideWithValue(secure),
       apiClientProvider.overrideWithValue(api),
-      sessionProvider.overrideWith(_Session.new),
+      sessionProvider.overrideWith(onlineOnly ? _OnlineOnlySession.new : _Session.new),
       if (gateway != null)
         liveChatMediaGatewayProvider.overrideWithValue(gateway),
       if (dio != null) dioProvider.overrideWithValue(dio),
@@ -605,6 +615,27 @@ Future<void> _show(
 const _productionScope = bool.fromEnvironment('ELITESYNC_V2_PRODUCTION_RELEASE');
 
 void main() {
+  testWidgets('online-only registration can chat without retaining private data', (tester) async {
+    final api = _MediaApi();
+    final store = SyntheticPrivateStore();
+    await _show(tester, api, secureStore: store, onlineOnly: true);
+    await tester.pumpAndSettle();
+    expect(find.text('retained conversation'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'online only');
+    await tester.tap(find.text('发送'));
+    await tester.pumpAndSettle();
+    expect(api.bodies.single['content'], 'online only');
+    await tester.pump(const Duration(seconds: 4));
+    expect(find.text('retained conversation'), findsOneWidget);
+    api.unavailable = true;
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(find.text('retained conversation'), findsNothing);
+    expect(find.textContaining('网络连接中断'), findsOneWidget);
+    expect(store.values, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Production preserves text and image while retiring call and voice controls', (tester) async {
     final api = _MediaApi()
       ..includeImage = true
