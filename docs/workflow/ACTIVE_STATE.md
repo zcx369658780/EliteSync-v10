@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-01｜UI 设计冻结，发布资格补验待启动
+
+- **Owner 决定：** P1–P5 已接受；Issue #16 的整体收口已获 GPT 产品体验评审接受，Owner 明确同意冻结 UI 设计。本次交接不启动新的任务，不授权正式发布。Issue #16 保持开放，整体候选最终接受及下一任务具名启动留至新会话。 [交接](SESSION_HANDOFF_20261201_UI_FREEZE_RELEASE_READINESS.md) · [顾问评审](https://github.com/zcx369658780/EliteSync-v10/issues/16#issuecomment-7297177204)
+- **本地候选：** 1011823 / 54ae7ab5b7cd81f01ac00d04e1ffad3a3c70189c，SHA-256 cf8582c56475f1ebe4b287e65a66b5876ab9452e2d968dbd4f9db6ae5075f21b；两配置各130 PASS/2 SKIP/0 FAIL，首发标志单测通过（Codex报告）；20张原始图已由顾问查看。 [固定报告](https://github.com/zcx369658780/EliteSync-v10/blob/e19e1ea816a80614cb4348a69a8fb26219848531/docs/evidence/product-ux-finalization-20261201/REPORT.md)
+- **正式 stable：** 10.1.18 / 1011804，源码 edd6a299462682ee72ca1b51e734e100272fcbae；注册关闭，具名验收来源限制保留。10.1.19仅规划，RELEASE_BLOCKED_PARTIAL。实体机/隔离WSS待具名条件，TalkBack PARTIAL，正式关系、正式原位升级/回退及生产资格未验。 [Release](https://github.com/zcx369658780/EliteSync-v10/releases/tag/v10.1.18)
+- **下一停点：** 新会话再下达 TASK-ELITESYNC-RELEASE-READINESS-10119-001；仅发布前资格补验，不大规模改UI。GitHub main为唯一远端；本地实际候选由Codex核验，不能用远端旧源码覆盖。以下为历史记录，不能当作当前状态。
+
+---
+
 # CURRENT ENTRY 2026-12-01｜产品体验整体收口候选待评审
 
 - Issue #16 已交付隔离 QA 候选 1011823、20 张原始截图及本机录屏。发布准备度为 BLOCKED/PARTIAL。具名实体机和隔离 WSS 待补验，TalkBack 待完成读屏复核。GPT 产品体验验收、Owner 最终接受及正式发布决策待完成。 [固定报告和截图](https://github.com/zcx369658780/EliteSync-v10/blob/e19e1ea816a80614cb4348a69a8fb26219848531/docs/evidence/product-ux-finalization-20261201/REPORT.md)

@@ -2,6 +2,9 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-01 | [UI设计冻结与会话交接](../workflow/SESSION_HANDOFF_20261201_UI_FREEZE_RELEASE_READINESS.md)。Owner接受P5，P1–P5均已接受；整体收口顾问通过，Owner同意冻结UI。下一补验任务在新会话下达；正式发布仍未授权。 |
+| 2026-12-01 | [P4接受](https://github.com/zcx369658780/EliteSync-v10/issues/14#issuecomment-7294936941) · [P5接受](https://github.com/zcx369658780/EliteSync-v10/issues/15#issuecomment-7295766797)。保留已接受成果与后续验证边界。 |
+| 2026-11-30 | [P1–P3接受](https://github.com/zcx369658780/EliteSync-v10/issues/13#issuecomment-7281989407)。社区、聊天、公共UI阶段性交付获Owner接受，正式发布另行授权。 |
 | 2026-11-30 | Owner 批准阿里云后端切换及 Android `10.1.18 / 1011804 / stable` 正式签名和发布。最低支持 10.1.18，关闭强制更新。首发聊天使用已批准的具名名单，沿用 Connection、双方 Messaging Consent、私有图片权限及撤权。RTC 和原生语音留言暂缓。 |
 | 2026-11-30 | 注册成功直接在线进入 App，可信离线权限需密码登录。协议审阅稿用于开发，正式协议待内测前补齐，生产注册继续关闭。公开社区允许访客阅读获准正文，手机互动验收使用 Owner 已有账号。 |
 | 2026-11-30 | Owner 启动 Issue #12，仅以指定开发包进行产品运行取证。交付可公开的截图和 Manifest，录屏保留本机。后续产品修改等待网页 GPT 体验验收及 Owner 接受。 |
