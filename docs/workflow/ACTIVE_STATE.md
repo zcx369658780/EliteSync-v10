@@ -1,3 +1,10 @@
+# CURRENT ENTRY 2026-12-01｜10.1.19 发布资格补验 R3
+
+- GPT 顾问将 R2 评审为 `ACCEPTED_WITH_BLOCKERS`。R3 以 R2 独立 QA 1011824 / `b1bfa8f2` 续接，保持原 1011823 Owner 接受记录，发布准备度维持 `RELEASE_BLOCKED_PARTIAL`。已确认 USB 实机可识别，等待具名安装、端点和其他受保护事项。Issue #16 开放。
+- 生产只读复核已覆盖约 30 小时容量历史，本机未见可靠的自动数据库和私有媒体配对备份调度。现网证书仍有效至北京时间 12 月 6 日 21:28:21，12 月 4 日 21:28 为未换证时的处置评估点。 [R3 检查点](../versions/release-readiness-10119-20261201/R3_CHECKPOINT.md)
+
+---
+
 # CURRENT ENTRY 2026-12-01｜10.1.19 发布资格补验 R2
 
 - Owner 接受上一阶段报告，维持 UI 冻结及 `RELEASE_BLOCKED_PARTIAL`。10.1.19 暂不开放未经实测的正式关系实人核验与确认。Issue #16 开放，stable 仍为 10.1.18 / 1011804，生产注册关闭。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md) · [Issue #16](https://github.com/zcx369658780/EliteSync-v10/issues/16)
