@@ -1,3 +1,10 @@
+# CURRENT ENTRY 2026-12-02｜10.1.19 发布资格补验 R3 实机复验
+
+- 独立 QA `1011825 / 6712e4db` 已经 Owner 具名批准更新到原 USB 手机，设备 APK 摘要吻合。回执丢失后单次写入、刷新核对及聊天门禁通过隔离实机复验。请求状态中文化和输入框 Android TalkBack 焦点标签已补验。冻结 UI 的 Owner 接受记录沿用 `1011823 / 54ae7ab5`。
+- 维持 `RELEASE_BLOCKED_PARTIAL`。真实 WSS、同签名备机升级与前向恢复、实际生产配对恢复仍待具名条件。证书仍有效至北京时间 12 月 6 日 21:28:21。生产注册关闭，正式关系核验与确认暂缓开放。Issue #16 开放。[R3 综合检查点](../versions/release-readiness-10119-20261201/R3_CHECKPOINT.md)
+
+---
+
 # CURRENT ENTRY 2026-12-02｜10.1.19 发布资格补验 R3
 
 - GPT 顾问将 R2 评审为 `ACCEPTED_WITH_BLOCKERS`。R3 以独立 QA 1011824 / `b1bfa8f2` 续接，保持原 1011823 Owner 接受记录，发布准备度维持 `RELEASE_BLOCKED_PARTIAL`。USB 实机独立 QA 已安装并核对摘要，代表性本机隔离旅程已补验。真实隔离 WSS 与其他受保护事项仍待具名确认。Issue #16 开放。 [实体机报告](../versions/release-readiness-10119-20261201/R3_DEVICE_REPORT.md)
