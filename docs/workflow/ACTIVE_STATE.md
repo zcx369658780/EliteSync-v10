@@ -1,3 +1,10 @@
+# CURRENT ENTRY 2026-12-01｜10.1.19 发布资格补验 R2
+
+- Owner 接受上一阶段报告，维持 UI 冻结及 `RELEASE_BLOCKED_PARTIAL`。10.1.19 暂不开放未经实测的正式关系实人核验与确认。Issue #16 开放，stable 仍为 10.1.18 / 1011804，生产注册关闭。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md) · [Issue #16](https://github.com/zcx369658780/EliteSync-v10/issues/16)
+- 独立 QA 1011824 / `b1bfa8f2` 修复中文返回和菜单关闭标签，已做模拟器运行验证。合成数据库及私有媒体配对恢复通过。生产公网证书有效至北京时间 2026-12-06 21:28:21，续期已调度，新证书生效与容量余量待判定。具名实体机/WSS、可听 TalkBack、正式升级与前向恢复、真实生产配对恢复仍待补验或授权。 [R2 报告](../versions/release-readiness-10119-20261201/R2_REPORT.md)
+
+---
+
 # CURRENT ENTRY 2026-12-01｜10.1.19 发布资格补验已启动
 
 - Owner 接受 1011823 / 54ae7ab5 作为冻结 UI 的整体产品候选，正式下达 TASK-ELITESYNC-RELEASE-READINESS-10119-001。Issue #16 保持开放。当前发布准备度 RELEASE_BLOCKED_PARTIAL，停于 Owner 发布决策前。 [固定交接](SESSION_HANDOFF_20261201_UI_FREEZE_RELEASE_READINESS.md) · [Issue #16](https://github.com/zcx369658780/EliteSync-v10/issues/16)
