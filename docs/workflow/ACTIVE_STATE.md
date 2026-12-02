@@ -6,6 +6,7 @@
 - 1011826 原 USB 实机补验访客文章和返回、匹配接受与拒绝弹窗、拉黑取消及退出。确认单方接受仍等待对方，聊天和正式关系确认门禁保持。完整焦点顺序及 1011826 听读回执待核，TalkBack 整体 `PARTIAL`。
 - Owner 确立 `ACCESSIBILITY_KEEP / APP_AUTO_TTS_DEFER`。保留系统 TalkBack 兼容及中文无障碍支持，App 内自动朗读延后。1011826 历史证据为 `PARTIAL`，完整验收标记 `DEFERRED_TO_FINAL_RELEASE_CANDIDATE`。
 - 维持 `RELEASE_BLOCKED_PARTIAL`。同签名升级和前向恢复的版本谱系已核对，Owner 目前仅有原 USB 手机，实际演练待专用备机、隔离端点及签名安装授权。Owner 允许内测前数据库直接在本机受限目录备份，取消 BitLocker 前置条件。11 月 30 日实际生产备份在具名本机隔离目标通过配对恢复，121 张表的重新导出与原 SQL 一致，两份媒体可按既有 Laravel 权限读回。外部自动配对调度仍未知。41 小时采样显示内存余量偏薄，拟发布负载容量仍未知。12 月 2 日 18:38 公网仍为原证书，有效至北京时间 12 月 6 日 21:28:21。注册关闭，正式关系核验与确认暂缓，Issue #16 开放。[R4 报告](../versions/release-readiness-10119-20261201/R4_REPORT.md)
+- 本会话的进度、有效 Owner 决定和下一授权停点见[最新 R4 交接](SESSION_HANDOFF_20261202_RELEASE_READINESS_AFTER_PAIR_RESTORE.md)。
 
 ---
 
