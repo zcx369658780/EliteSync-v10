@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-02｜每周慢约 P2 工程交付
+
+- P1 候选 1011827 / `61f776ff` 已通过 GPT 顾问实际截图评审并获 Owner 阶段接受。Owner 批准 P2 匹配周期与等待体验。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- P2 独立候选 `com.elitesync.v2weeklydatingp2qa / 1011828 / d05d1444` 已完成工程自验。已在模拟器和本机隔离 Laravel 验证 S1–S7，27 项定向回归通过。等待 GPT 顾问体验评审与 Owner 阶段接受。 [P2 报告与截图](../evidence/weekly-dating-p2-20261202/P2_REPORT.md)
+- 正式 stable 为 10.1.18 / 1011804，生产注册关闭，10.1.19 维持 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放。
+
+---
+
 # CURRENT ENTRY 2026-12-02｜10.1.19 发布资格补验 R4 收尾
 
 - GPT 将 R3 评为 `ACCEPTED_WITH_BLOCKERS`。运行候选沿用独立 QA `1011825 / 6712e4db`。R4 归类 14 项历史连接页失败为旧 UI 断言，更新测试后 24 项通过。真实本机 HTTPS 路由回归通过，覆盖双方分别同意及撤权后旧入口拒绝。
