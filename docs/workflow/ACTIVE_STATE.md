@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-03｜每周慢约 P3 工程交付
+
+- GPT 顾问已完成 P2 实际体验评审，Owner 接受候选 1011828 / `d05d1444`，并批准 P3 候选展示与关系理解。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- P3 独立候选 `com.elitesync.v2weeklydatingp3qa / 1011829 / 0ec089f1` 已完成定向回归及隔离模拟器自验。等待 GPT 顾问体验评审与 Owner 阶段接受。 [P3 报告与原图](../evidence/weekly-dating-p3-20261203/P3_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 维持 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，正式关系实人核验及确认暂缓，Issue #16 开放。
+
+---
+
 # CURRENT ENTRY 2026-12-02｜每周慢约 P2 工程交付
 
 - P1 候选 1011827 / `61f776ff` 已通过 GPT 顾问实际截图评审并获 Owner 阶段接受。Owner 批准 P2 匹配周期与等待体验。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
