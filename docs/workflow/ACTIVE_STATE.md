@@ -1,3 +1,10 @@
+# CURRENT ENTRY 2026-12-02｜10.1.19 发布资格补验 R4
+
+- GPT 将 R3 评为 `ACCEPTED_WITH_BLOCKERS`。运行候选沿用独立 QA `1011825 / 6712e4db`。R4 归类 14 项历史连接页失败为旧 UI 断言，更新测试后 24 项通过。真实本机 HTTPS 路由回归通过，覆盖双方分别同意及撤权后旧入口拒绝。
+- 维持 `RELEASE_BLOCKED_PARTIAL`。生产容量只读抽样扩至 41 小时，公网证书仍有效至北京时间 12 月 6 日 21:28:21。真实双端 WSS、同签名备机升级、实际生产配对恢复仍待具名条件。注册关闭，正式关系核验与确认暂缓，Issue #16 开放。[R4 报告](../versions/release-readiness-10119-20261201/R4_REPORT.md)
+
+---
+
 # CURRENT ENTRY 2026-12-02｜R3 顾问接受，R4 续接待验收
 
 - Owner 已接受冻结 UI 1011823 / 54ae7ab5，启动 TASK-ELITESYNC-RELEASE-READINESS-10119-001；R2 决定、具名独立 QA 手机更新等已存 Owner 决策日志。R3 顾问 ACCEPTED_WITH_BLOCKERS，建议 1011825 / 6712e4db 为补验基线。UI 冻结不变，Issue #16 OPEN，正式 stable 10.1.18 / 1011804，10.1.19 RELEASE_BLOCKED_PARTIAL。
