@@ -1,12 +1,13 @@
-# CURRENT ENTRY 2026-12-02｜10.1.19 发布资格补验 R4
+# CURRENT ENTRY 2026-12-02｜10.1.19 发布资格补验 R4 收尾
 
 - GPT 将 R3 评为 `ACCEPTED_WITH_BLOCKERS`。运行候选沿用独立 QA `1011825 / 6712e4db`。R4 归类 14 项历史连接页失败为旧 UI 断言，更新测试后 24 项通过。真实本机 HTTPS 路由回归通过，覆盖双方分别同意及撤权后旧入口拒绝。
 - Owner 同意 A/B/C/D 推荐路线。1011825 在具名 USB 实机通过本机隔离同页断网恢复，约 3 秒显示补读消息。Owner 确认可听中文 TalkBack，完整焦点顺序仍待核对。阿里云 stable 仍运行，旧注册专用双端环境已停。
 - 独立 WSS QA 1011826 / `3f7448e1` 已在原 USB 手机并行安装并读回摘要。手机和模拟器在本机隔离 Workerman 实测双向文字、私图、断线补读、账号切换、撤权及拉黑，均通过对应双端验收。
 - 1011826 原 USB 实机补验访客文章和返回、匹配接受与拒绝弹窗、拉黑取消及退出。确认单方接受仍等待对方，聊天和正式关系确认门禁保持。完整焦点顺序及 1011826 听读回执待核，TalkBack 整体 `PARTIAL`。
 - Owner 确立 `ACCESSIBILITY_KEEP / APP_AUTO_TTS_DEFER`。保留系统 TalkBack 兼容及中文无障碍支持，App 内自动朗读延后。1011826 历史证据为 `PARTIAL`，完整验收标记 `DEFERRED_TO_FINAL_RELEASE_CANDIDATE`。
-- 维持 `RELEASE_BLOCKED_PARTIAL`。同签名升级和前向恢复的版本谱系已核对，Owner 目前仅有原 USB 手机，实际演练待专用备机、隔离端点及签名安装授权。Owner 允许内测前数据库直接在本机受限目录备份，取消 BitLocker 前置条件。11 月 30 日实际生产备份在具名本机隔离目标通过配对恢复，121 张表的重新导出与原 SQL 一致，两份媒体可按既有 Laravel 权限读回。外部自动配对调度仍未知。41 小时采样显示内存余量偏薄，拟发布负载容量仍未知。12 月 2 日 18:38 公网仍为原证书，有效至北京时间 12 月 6 日 21:28:21。注册关闭，正式关系核验与确认暂缓，Issue #16 开放。[R4 报告](../versions/release-readiness-10119-20261201/R4_REPORT.md)
-- 本会话的进度、有效 Owner 决定和下一授权停点见[最新 R4 交接](SESSION_HANDOFF_20261202_RELEASE_READINESS_AFTER_PAIR_RESTORE.md)。
+- R4-B 实际配对恢复通过，GPT 顾问与 Owner 均已接受，正式结案。验收材料自 12 月 2 日 Owner 接受起留本机 7 天。外部自动配对调度仍未知。内测前数据库的常规本机受限备份按长期政策执行。[Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- 维持 `RELEASE_BLOCKED_PARTIAL`，UI 冻结，stable 10.1.18 / 1011804，注册关闭，正式关系核验与确认暂缓，Issue #16 开放。A 同签名升级和前向恢复维持 `BLOCKED`，待专用备机、隔离端点和具名签名安装授权。容量保持 `PARTIAL`，拟发布负载容量仍未知。
+- 北京时间 12 月 2 日 19:26，公网仍提供原证书，有效至 12 月 6 日 21:28:21。12 月 4 日 21:28 仍未换证时提交专项诊断及最小操作授权。后续发布资格按 [R4 收尾与验收矩阵](../versions/release-readiness-10119-20261201/R4_REPORT.md) 续接。
 
 ---
 
