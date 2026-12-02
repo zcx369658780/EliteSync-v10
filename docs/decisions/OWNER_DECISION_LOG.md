@@ -2,6 +2,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-02 | Owner 同意 10.1.19 R4 的隔离双端、专用备机演练准备、配对备份恢复准备与实机听读路线，并确认 1011825 实机可听中文 TalkBack。实际签名、覆盖备机和生产备份解密恢复待具名对象及范围确认。 [R4 报告](../versions/release-readiness-10119-20261201/R4_REPORT.md) |
 | 2026-12-02 | Owner 具名批准将 com.elitesync.v2productfinalqa / 1011825 / 6712e4db 更新到本轮同一台 USB 手机的独立 QA 安装，用于联系请求与中文 TalkBack 补验。正式发布仍待独立决定。 [R3 检查点](../versions/release-readiness-10119-20261201/R3_CHECKPOINT.md) |
 | 2026-12-01 | Owner 接受 10.1.19 发布资格阶段报告，继续原任务，维持 `RELEASE_BLOCKED_PARTIAL` 与 UI 冻结。授权局部可用性修复、具名独立 QA 补验、生产容量及 TLS 等元数据只读核验和合成配对恢复。正式签名、专用备机演练、生产数据和发布须具名决策。10.1.19 暂不开放未实测的正式关系实人核验与确认，保留门禁。Issue #16 开放，生产注册关闭。 [R2 记录](../versions/release-readiness-10119-20261201/R2_REPORT.md) |
 | 2026-12-01 | Owner 正式接受 1011823 / 54ae7ab5 为冻结 UI 的整体产品候选，并启动 TASK-ELITESYNC-RELEASE-READINESS-10119-001。Issue #16 保持开放，正式版本、签名和发布待具名决定。 [当前状态](../workflow/ACTIVE_STATE.md) |
