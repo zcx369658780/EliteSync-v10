@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-03｜每周慢约 P4 工程交付
+
+- GPT 顾问已完成 P3 体验评审，Owner 接受候选 1011829 / `0ec089f1`，批准 P4 双方选择与联系建立。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- P4 独立候选 `com.elitesync.v2weeklydatingp4qa / 1011830 / 90c47874` 已完成双端模拟器自验。等待 GPT 顾问体验评审与 Owner 阶段接受。 [P4 报告与原图](../evidence/weekly-dating-p4-20261203/P4_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 维持 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，正式关系实人核验与确认暂缓，Issue #16 开放。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜每周慢约 P3 工程交付
 
 - GPT 顾问已完成 P2 实际体验评审，Owner 接受候选 1011828 / `d05d1444`，并批准 P3 候选展示与关系理解。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
