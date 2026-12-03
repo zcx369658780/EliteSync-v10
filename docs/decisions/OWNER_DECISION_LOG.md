@@ -4,6 +4,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-03 | GPT 顾问与 Owner 接受双人关系理解 R2 候选 `com.elitesync.v2relationshipunderstandingr2qa / 1011834 / eb3753e2`，状态 `R2_ENGINEERING_COMPLETE / ADVISOR_ACCEPTED / OWNER_ACCEPTED`。Owner 批准 R3，限隔离 QA 的本人确认人格表达、独立双边授权及中性沟通话题。Owner 将 R4 双人玄学匹配列为核心产品亮点，具体范围及数据授权留待独立任务。 [R2 固定证据](../evidence/relationship-understanding-r2-20261203/R2_REPORT.md) |
 | 2026-12-03 | GPT 顾问与 Owner 接受双人关系理解 R1 独立候选 `com.elitesync.v2relationshipunderstandingr1qa / 1011833 / 44d36ca1`。Owner 同意进入 R2，并要求任务单在下一网页会话下达；本次仅交接。R1 仅隔离 QA 五类生活方式用途授权，实际报告留至 R2，真实用户资料及其他用途未获授权。 [R1 报告](../evidence/relationship-understanding-r1-20261203/R1_REPORT.md) |
 | 2026-12-03 | GPT 顾问与 Owner 接受拉黑名单管理 S0 候选 `com.elitesync.v2blockmanagements0qa / 1011832 / 451bd32c`，专项结项。Owner 批准双人关系理解 R1，仅在有效联系内对生活方式比较分别授权，受众限双方，任一方可撤回。完整比较结果与其他用途留待后续决策。 [S0 证据](../evidence/block-management-s0-20261203/S0_REPORT.md) |
 | 2026-12-03 | GPT 顾问与 Owner 已接受每周慢约 P5 候选 `com.elitesync.v2weeklydatingp5qa / 1011831 / 9662eb23`，P1–P5 专题结项。Owner 批准 TASK-ELITESYNC-BLOCK-MANAGEMENT-001 / S0，补齐 App 本人拉黑名单和解除功能。双人关系理解仅做盘点，重新匹配与联系请求有效期的产品规则保留待决。 [P5 证据](../evidence/weekly-dating-p5-20261203/P5_REPORT.md) |

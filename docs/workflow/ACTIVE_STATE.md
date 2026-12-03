@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜双人关系理解 R3
+
+- GPT 顾问和 Owner 已接受 R2 候选 `1011834 / eb3753e2`。Owner 已批准 TASK-ELITESYNC-RELATIONSHIP-UNDERSTANDING-001 / R3，并将 R4 双人玄学匹配列为后续核心产品亮点。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- R3 范围为隔离 QA 内本人确认的人格表达、独立双边用途授权及中性沟通话题。
+- 独立候选 `com.elitesync.v2relationshipunderstandingr3qa / 1011835 / f1aa1220` 已完成隔离双端工程自验，状态 `R3_ENGINEERING_COMPLETE / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`。 [R3 报告与原图](../evidence/relationship-understanding-r3-20261203/R3_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，Issue #16 开放，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜双人关系理解 R2
 
 - R1 已获 GPT 顾问和 Owner 接受。网页 GPT 产品顾问已下达 TASK-ELITESYNC-RELATIONSHIP-UNDERSTANDING-001 / R2，Owner 已批准进入本阶段。 [R1 接受与交接](SESSION_HANDOFF_20261203_RELATIONSHIP_UNDERSTANDING_R1_R2.md)
