@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜双人关系理解 R1 已接受，R2 待新会话下达
+
+- 每周慢约 P1–P5（1011827–1011831）及拉黑名单 S0（1011832 / 451bd32c）均已获 GPT 顾问与 Owner 接受并结项。
+- GPT 顾问已实际查看 R1 八张原图，Owner 接受独立候选 1011833 / `44d36ca1`。R1 有效联系内五类生活方式的专项双边授权与撤回通过隔离 QA，未生成比较报告，真实用户资料处理仍未授权。[R1 固定证据](../evidence/relationship-understanding-r1-20261203/R1_REPORT.md)
+- Owner 同意进入 TASK-ELITESYNC-RELATIONSHIP-UNDERSTANDING-001 / R2，但明确任务单在下一网页会话下达；本次只交接。建议 R2 仅复用五类已授权偏好即时比较，其他用途不扩大。详见[最新交接](SESSION_HANDOFF_20261203_RELATIONSHIP_UNDERSTANDING_R1_R2.md)。
+- 正式 stable 10.1.18 / 1011804，10.1.19 RELEASE_BLOCKED_PARTIAL，Issue #16 OPEN，生产注册关闭，正式关系实人核验与确认、RTC 和原生语音留言暂缓。R4-B 已结案；同签名升级/前向恢复 BLOCKED，容量 PARTIAL，完整 TalkBack DEFERRED。TLS 独立跟踪，12 月 4 日 21:28 未换证处置评估点不变。内测前简化备份及 V2.0 工作流继续有效。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜双人关系理解 R1
 
 - GPT 顾问和 Owner 已接受拉黑名单管理 S0 候选 1011832 / `451bd32c`，专项结项。 [S0 报告与原图](../evidence/block-management-s0-20261203/S0_REPORT.md)
