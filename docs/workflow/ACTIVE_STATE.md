@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜拉黑名单管理 S0
+
+- GPT 顾问和 Owner 已接受每周慢约 P1–P5。P5 候选 1011831 / `9662eb23`，每周慢约专题结项。 [P5 报告与原图](../evidence/weekly-dating-p5-20261203/P5_REPORT.md)
+- Owner 批准 TASK-ELITESYNC-BLOCK-MANAGEMENT-001 / S0。范围为本人拉黑名单、解除拉黑与现行权限核对，双人关系理解仅盘点。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- S0 独立候选 `com.elitesync.v2blockmanagements0qa / 1011832 / 451bd32c` 完成双端自验，等待 GPT 顾问体验评审与 Owner 阶段接受。 [S0 报告与原图](../evidence/block-management-s0-20261203/S0_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 维持 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，正式关系实人核验及确认暂缓，Issue #16 开放。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜每周慢约 P5 工程交付
 
 - GPT 顾问已完成 P4 体验评审，Owner 接受候选 1011830 / `90c47874`，批准 P5 匹配生命周期收口。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
