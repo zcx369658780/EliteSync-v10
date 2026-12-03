@@ -2,7 +2,7 @@
 
 - Owner 与顾问接受 R4-A 合成 QA 和 MATCH-V1-P1，批准 R4-B 八字及 MATCH-V1-P2 只读研究。传统规则专业评审延至 R4-D 完成。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
 - `MATCH_V1_P2_CANDIDATE_STRATEGY_READY / ADVISOR_REVIEW_PENDING`。五档合成池比较保留现行评分，验证批量建图及最大权重／人数优先差异。 [影子策略报告](../evidence/matching-v1-p2-20261203/MATCH_V1_P2_REPORT.md)
-- 两条支线分别交付。真实出生资料启用仍阻断，匹配研究参数未校准，现行策略继续生效。
+- `R4_B_ENGINEERING_COMPLETE / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`（合成 QA）。候选 `1011838 / df04ce04` 双端验证四柱、五行、干支依据及撤权。真实出生资料启用仍阻断，Android 低版本待验。 [八字报告与原图](../evidence/relationship-understanding-r4-b-20261203/R4_B_REPORT.md)
 - 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放，生产注册关闭，TLS 独立跟踪。
 
 ---
