@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜R4-B 与 MATCH-V1-P2
+
+- Owner 与顾问接受 R4-A 合成 QA 和 MATCH-V1-P1，批准 R4-B 八字及 MATCH-V1-P2 只读研究。传统规则专业评审延至 R4-D 完成。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- `MATCH_V1_P2_CANDIDATE_STRATEGY_READY / ADVISOR_REVIEW_PENDING`。五档合成池比较保留现行评分，验证批量建图及最大权重／人数优先差异。 [影子策略报告](../evidence/matching-v1-p2-20261203/MATCH_V1_P2_REPORT.md)
+- 两条支线分别交付。真实出生资料启用仍阻断，匹配研究参数未校准，现行策略继续生效。
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放，生产注册关闭，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜R4-A 与 MATCH-V1-P1
 
 - `R4_A_ENGINEERING_COMPLETE / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`（合成 QA）。独立候选 `1011836 / 8e575718` 双端验证双环比较盘、相位矩阵、授权撤回和 API 36 最近任务预览。真实出生资料启用仍阻断，降精度投影残余反推风险与 Android 支持域待处理。 [报告与原图](../evidence/relationship-understanding-r4-a-20261203/R4_A_REPORT.md)

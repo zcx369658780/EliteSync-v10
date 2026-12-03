@@ -4,6 +4,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-03 | R4-A 为 `R4_A_ADVISOR_ACCEPTED_WITH_BLOCKERS / OWNER_ACCEPTED_FOR_SYNTHETIC_QA`，候选 `1011836 / 8e575718`。MATCH-V1-P1 为 `MATCH_V1_P1_ADVISOR_ACCEPTED / OWNER_ACCEPTED / PARAMETERS_UNCALIBRATED`。Owner 批准并行开展 R4-B 合成八字 QA 与 MATCH-V1-P2 服务端候选策略研究。传统规则专业评审安排在 R4-D 全部完成后，真实预测效度仍为 `UNVALIDATED`。真实出生资料启用和正式匹配策略替换各自保留具名授权。 [R4-A 固定证据](https://github.com/zcx369658780/EliteSync-v10/commit/c17f3e690e9cabda60acb42e00019c7d92b4eaed) · [MATCH-V1-P1 固定证据](https://github.com/zcx369658780/EliteSync-v10/commit/e2df8aaddb370dab02c0821c7297c56758007c3d) |
 | 2026-12-03 | Owner 接受 R4-P0 和 MATCH-V1-P0，并批准 R4-A 与 MATCH-V1-P1 并行。匹配研究参数保持 `PARAMETERS_UNCALIBRATED`。R4-A 限合成双人西占计算、授权投影和隔离 App 验收，MATCH-V1-P1 限合成 Laravel 快照的只读对照。真实出生资料的共享精度、真实用户研究和正式策略替换须另行授权。 [P0 固定证据](https://github.com/zcx369658780/EliteSync-v10/commit/c10ea0b1e0ab0e35272dc8bfb81971fec987c8b4) |
 | 2026-12-03 | Owner 正式接受双人关系理解 R3 候选 `1011835 / f1aa1220`，批准 R4-P0 与 MATCH-V1-P0 并行。双人玄学匹配是旗舰功能之一。未来正式匹配算法在服务端执行。内测前依据现有理论与婚恋研究设计初版，内测后经单独授权用实际数据检验与校准。本轮限能力盘点、方案和合成原型。 [R3 固定证据](https://github.com/zcx369658780/EliteSync-v10/commit/bb65aa40574ebabb50306726d974ab9ac6da745c) |
 | 2026-12-03 | GPT 顾问与 Owner 接受双人关系理解 R2 候选 `com.elitesync.v2relationshipunderstandingr2qa / 1011834 / eb3753e2`，状态 `R2_ENGINEERING_COMPLETE / ADVISOR_ACCEPTED / OWNER_ACCEPTED`。Owner 批准 R3，限隔离 QA 的本人确认人格表达、独立双边授权及中性沟通话题。Owner 将 R4 双人玄学匹配列为核心产品亮点，具体范围及数据授权留待独立任务。 [R2 固定证据](../evidence/relationship-understanding-r2-20261203/R2_REPORT.md) |
