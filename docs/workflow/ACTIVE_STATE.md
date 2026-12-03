@@ -1,5 +1,6 @@
 # CURRENT ENTRY 2026-12-03｜R4-A 与 MATCH-V1-P1
 
+- `R4_A_ENGINEERING_COMPLETE / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`（合成 QA）。独立候选 `1011836 / 8e575718` 双端验证双环比较盘、相位矩阵、授权撤回和 API 36 最近任务预览。真实出生资料启用仍阻断，降精度投影残余反推风险与 Android 支持域待处理。 [报告与原图](../evidence/relationship-understanding-r4-a-20261203/R4_A_REPORT.md)
 - Owner 和 GPT 顾问已接受两项 P0。Owner 批准西方星盘双人比较盘及 Laravel 合成影子匹配并行。匹配参数仍为 `PARAMETERS_UNCALIBRATED`。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
 - `MATCH_V1_P1_SHADOW_VALIDATION_COMPLETE / ADVISOR_REVIEW_PENDING`。四组合成 Laravel 冻结快照的只读对照完成，等待加分仍为 `IMPLEMENTED / BENEFIT_NOT_DEMONSTRATED`。 [影子验证报告](../evidence/matching-v1-p1-20261203/MATCH_V1_P1_REPORT.md)
 - 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放，生产注册关闭，TLS 独立跟踪。
