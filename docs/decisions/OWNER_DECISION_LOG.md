@@ -4,6 +4,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-03 | GPT 顾问已完成每周慢约 P4 体验评审，Owner 阶段接受 `com.elitesync.v2weeklydatingp4qa / 1011830 / 90c47874`。Owner 批准 P5，范围为提案终态、联系与聊天退出、拉黑和解除、匹配历史及下一轮参与。联系请求有效期等产品规则留待 Owner 决策。 [P4 产品体验证据](../evidence/weekly-dating-p4-20261203/P4_REPORT.md) |
 | 2026-12-03 | GPT 顾问已完成每周慢约 P3 体验评审，Owner 阶段接受 `com.elitesync.v2weeklydatingp3qa / 1011829 / 0ec089f1`。Owner 批准 P4，范围为双方独立选择、联系建立、分别确认聊天许可及文字会话衔接。 [P3 产品体验证据](../evidence/weekly-dating-p3-20261203/P3_REPORT.md) |
 | 2026-12-02 | GPT 顾问已完成每周慢约 P2 实际体验评审，Owner 阶段接受候选 `com.elitesync.v2weeklydatingp2qa / 1011828 / d05d1444`。Owner 批准 P3，范围为候选资料、关系理解入口和提案回应体验。资料共享、匹配资格及披露范围沿用既有授权。 [P2 产品体验证据](../evidence/weekly-dating-p2-20261202/P2_REPORT.md) |
 | 2026-12-02 | GPT 顾问已完成每周慢约 P1 的实际截图评审，Owner 阶段接受候选 `com.elitesync.v2weeklydatingqa / 1011827 / 61f776ff`。Owner 同时批准 P2，范围为匹配轮次与等待体验。匹配规则、资格判定、参与授权与 P3 继续按当前决策边界执行。 [P1 产品体验证据](../evidence/weekly-dating-p1-20261202/P1_REPORT.md) |
