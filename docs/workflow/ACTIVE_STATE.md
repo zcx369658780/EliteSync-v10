@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜双人关系理解 R2
+
+- R1 已获 GPT 顾问和 Owner 接受。网页 GPT 产品顾问已下达 TASK-ELITESYNC-RELATIONSHIP-UNDERSTANDING-001 / R2，Owner 已批准进入本阶段。 [R1 接受与交接](SESSION_HANDOFF_20261203_RELATIONSHIP_UNDERSTANDING_R1_R2.md)
+- R2 范围为隔离 QA 的五类生活方式即时比较，绑定双方当前联系及各自资料版本。
+- R2 独立候选 `com.elitesync.v2relationshipunderstandingr2qa / 1011834 / eb3753e2` 完成双端自验，等待 GPT 顾问体验评审与 Owner 阶段接受。 [R2 报告与原图](../evidence/relationship-understanding-r2-20261203/R2_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 维持 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，Issue #16 开放，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜双人关系理解 R1 已接受，R2 待新会话下达
 
 - 每周慢约 P1–P5（1011827–1011831）及拉黑名单 S0（1011832 / 451bd32c）均已获 GPT 顾问与 Owner 接受并结项。
