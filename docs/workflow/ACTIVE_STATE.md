@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜R4-P0 与 MATCH-V1-P0
+
+- Owner 已接受 R3 候选 `1011835 / f1aa1220`，批准本轮两项 P0。双人玄学匹配是旗舰功能之一，未来正式匹配算法在服务端执行。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- `R4_P0_PROPOSAL_READY / MATCH_V1_PROTOTYPE_READY / ADVISOR_REVIEW_PENDING`。三套个人计算及既有西占双盘已做合成组件核验。完整双边共享、出生资料反推评估、Android 最近任务防护及八字版本归并留待专项。 [R4-P0 方案](../evidence/relationship-understanding-r4-p0-20261203/R4_P0_REPORT.md)
+- ES-MATCH-V1.0-P0 已在本机独立目录完成合成运行。真实资料采集、训练及现行策略替换须独立授权。 [MATCH-V1-P0 报告](../evidence/relationship-understanding-r4-p0-20261203/MATCH_V1_P0_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，Issue #16 开放，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜双人关系理解 R3
 
 - GPT 顾问和 Owner 已接受 R2 候选 `1011834 / eb3753e2`。Owner 已批准 TASK-ELITESYNC-RELATIONSHIP-UNDERSTANDING-001 / R3，并将 R4 双人玄学匹配列为后续核心产品亮点。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
