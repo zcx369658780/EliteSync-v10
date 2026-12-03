@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-03｜双人关系理解 R1
+
+- GPT 顾问和 Owner 已接受拉黑名单管理 S0 候选 1011832 / `451bd32c`，专项结项。 [S0 报告与原图](../evidence/block-management-s0-20261203/S0_REPORT.md)
+- Owner 批准 TASK-ELITESYNC-RELATIONSHIP-UNDERSTANDING-001 / R1。范围为有效联系内的双人生活方式比较用途、双方独立授权及撤回。比较结果留至 R2。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- R1 独立候选 `com.elitesync.v2relationshipunderstandingr1qa / 1011833 / 44d36ca1` 完成双端自验，等待 GPT 顾问体验评审与 Owner 阶段接受。 [R1 报告与原图](../evidence/relationship-understanding-r1-20261203/R1_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 维持 `RELEASE_BLOCKED_PARTIAL`，生产注册关闭，正式关系实人核验及确认暂缓，Issue #16 开放。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜拉黑名单管理 S0
 
 - GPT 顾问和 Owner 已接受每周慢约 P1–P5。P5 候选 1011831 / `9662eb23`，每周慢约专题结项。 [P5 报告与原图](../evidence/weekly-dating-p5-20261203/P5_REPORT.md)
