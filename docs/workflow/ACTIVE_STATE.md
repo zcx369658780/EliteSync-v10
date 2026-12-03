@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-04｜R4-C 与 MATCH-V1-P3
+
+- 顾问及 Owner 已接受 R4-B 合成 QA、MATCH-V1-P2。已交付 R4-C 紫微合成 QA 和 MATCH-V1-P3 隔离 Laravel/MariaDB 集成证据。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- `R4_C_ENGINEERING_PARTIAL / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`。合成 QA `1011839 / 5b4e6a67`，隔离后端 `2249a3ec`，实际双端十二宫、授权撤回和 API 36 最近任务保护已核验。真实出生资料启用仍阻断。 [紫微报告及原图](../evidence/relationship-understanding-r4-c-20261204/R4_C_REPORT.md)
+- `MATCH_V1_P3_ISOLATED_INTEGRATION_PARTIAL / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`。隔离 Laravel/MariaDB 已跑通全局分配和候选生命周期。剩余规模化全流程及长时并发验证见报告，研究参数未校准。 [匹配集成报告](../evidence/matching-v1-p3-20261204/MATCH_V1_P3_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放，生产注册关闭，TLS 独立跟踪。正式匹配继续采用现行策略。本轮停于顾问及 Owner 评审。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜R4-B 与 MATCH-V1-P2
 
 - Owner 与顾问接受 R4-A 合成 QA 和 MATCH-V1-P1，批准 R4-B 八字及 MATCH-V1-P2 只读研究。传统规则专业评审延至 R4-D 完成。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
