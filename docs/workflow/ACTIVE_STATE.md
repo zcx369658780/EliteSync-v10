@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-03｜R4-A 与 MATCH-V1-P1
+
+- Owner 和 GPT 顾问已接受两项 P0。Owner 批准西方星盘双人比较盘及 Laravel 合成影子匹配并行。匹配参数仍为 `PARAMETERS_UNCALIBRATED`。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- `MATCH_V1_P1_SHADOW_VALIDATION_COMPLETE / ADVISOR_REVIEW_PENDING`。四组合成 Laravel 冻结快照的只读对照完成，等待加分仍为 `IMPLEMENTED / BENEFIT_NOT_DEMONSTRATED`。 [影子验证报告](../evidence/matching-v1-p1-20261203/MATCH_V1_P1_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放，生产注册关闭，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-03｜R4-P0 与 MATCH-V1-P0
 
 - Owner 已接受 R3 候选 `1011835 / f1aa1220`，批准本轮两项 P0。双人玄学匹配是旗舰功能之一，未来正式匹配算法在服务端执行。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
