@@ -2,6 +2,7 @@
 
 - `R4_D2_ADVISOR_ACCEPTED_WITH_BLOCKERS / R4_D2_OWNER_ACCEPTED_WITH_BLOCKERS / R4_E1_OWNER_AUTHORIZED`。R4-D2 原 PARTIAL 及固定证据保留。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
 - `R4_E1_REVIEW_PACKAGE_READY / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING / TRADITIONAL_RULE_REVIEW_PENDING_R4_E2`。独立候选 `1011846 / 72fcbc89` 已取证。专家盲评册、独立答案及意见记录表已本地交付。 [报告与原图](../evidence/relationship-understanding-r4-e1-20261204/R4_E1_REPORT.md)
+- Owner ADDENDUM-02 确定通过正式 APK 和远程 HTTPS 邀请异地专业人士评审。R4-E1 停在顾问与 Owner 接受节点。正式集成包含冻结的 ES-MATCH-V1，沿下一阶段任务单和发布授权推进。 [正式版本准备度](../evidence/relationship-understanding-r4-e1-20261204/R4_E1_REPORT.md#后续正式版本准备度)
 - ES-MATCH-V1 维持隔离工程冻结。正式匹配使用现行贪心。Stable 10.1.18 / 1011804，10.1.19 为 RELEASE_BLOCKED_PARTIAL，Issue #16 OPEN，注册关闭。真实出生资料启用 BLOCKED，TLS 独立跟踪。 [冻结记录](../evidence/matching-v1-p3-r1-20261204/ES_MATCH_V1_FREEZE.md)
 
 ---

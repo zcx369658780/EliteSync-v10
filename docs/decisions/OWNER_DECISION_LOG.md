@@ -4,6 +4,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-04 | **R4-E1 ADDENDUM-02**。Owner 决定异地专业人士通过后续正式 APK 和远程 HTTPS 评审八字、紫微及理想匹配画像。R4-E1 交付后等待顾问和 Owner 接受及下一阶段任务单。后续正式集成纳入已接受功能与冻结的 ES-MATCH-V1，优先评估受邀账号。生产注册继续关闭。真实资料、正式策略激活、生产部署、正式签名及 APK 发布各依对应验收和最终授权。 [正式版本准备度](../evidence/relationship-understanding-r4-e1-20261204/R4_E1_REPORT.md#后续正式版本准备度) |
 | 2026-12-04 | 顾问与 Owner 带阻断接受 R4-D2（`1011844 / 477c96a5`），保留原工程 PARTIAL。Owner 批准 R4-E1 专业评审准备与定向体验收口。真实出生资料继续阻断，ES-MATCH-V1 保留隔离工程冻结。 [R4-D2 固定证据](https://github.com/zcx369658780/EliteSync-v10/commit/088aa74b34e9c3a2589dc579a14456e311904693) |
 | 2026-12-04 | 顾问与 Owner 带阻断接受 R4-D1（`1011840 / e29d28fe`），接受 MATCH-V1-P3-R1 并批准 ES-MATCH-V1 隔离工程冻结。Owner 授权 R4-D2，限合成参考及候选，原则接受主题档作为未来双人真实报告的默认共享候选。真实出生资料仍阻断，生产匹配继续现行贪心。 [固定基线](https://github.com/zcx369658780/EliteSync-v10/commit/90393ff166f3aecf10b1ac5e9bbae7ea06cbaa43) |
 | 2026-12-04 | 顾问与 Owner 接受 R4-C 和 MATCH-V1-P3，均为 `ADVISOR_ACCEPTED_WITH_BLOCKERS / OWNER_ACCEPTED_WITH_BLOCKERS`，保留上一轮原始 PARTIAL。Owner 批准 R4-D1 综合报告与 MATCH-V1-P3-R1 隔离收口，确认原始权重、合格等待机会、轮次级可复现随机决胜的三级词典序。专业评审在 D1、D2 均完成后启动。真实资料处理与正式策略切换仍须专项授权。 [R4-C 与 P3 固定证据](https://github.com/zcx369658780/EliteSync-v10/commit/6c9af9b5808afad97d97c2c21cc435439507dc1d) |
