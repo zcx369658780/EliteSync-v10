@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-04｜R4-D2 与 ES-MATCH-V1 冻结
+
+- R4-D1 顾问及 Owner 带阻断接受，原 PARTIAL 保留。主题档原则接受为未来真实双人共享的默认候选。R4-D2 限合成资料，已获 Owner 授权。 [决定日志](../decisions/OWNER_DECISION_LOG.md)
+- `R4_D2_ENGINEERING_PARTIAL / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING`。独立候选 `1011844 / 477c96a5` 提供三盘合成优选、综合取舍、对照、MBTI 假设分组和专业盲评。跨体系主题归纳、传统规则专业评审及真实资料启用仍有缺口。 [R4-D2 报告及原图](../evidence/relationship-understanding-r4-d2-20261204/R4_D2_REPORT.md)
+- `ES_MATCH_V1_ISOLATED_ENGINEERING_FROZEN`，固定策略 `questionnaire_bilateral_v1017+blossom35-lex-v2`，源码 `21ec3938a7f8443f43d60a70eaada680d5040c1e`。静态登记冻结，正式匹配继续使用现行贪心。 [冻结记录](../evidence/matching-v1-p3-r1-20261204/ES_MATCH_V1_FREEZE.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 OPEN，生产注册关闭。真实出生资料启用阻断，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-D1 与 MATCH-V1-P3-R1
 
 - Owner 与顾问已接受 R4-C 及 MATCH-V1-P3 隔离交付并保留阻断。本轮已提交 R4-D1 综合报告与 MATCH-V1-P3-R1 三级同分规则及隔离收口。 [决定日志](../decisions/OWNER_DECISION_LOG.md)

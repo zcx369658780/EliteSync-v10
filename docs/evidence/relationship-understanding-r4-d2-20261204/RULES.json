@@ -1,0 +1,107 @@
+{
+  "version": "ideal-portrait-experimental-v1",
+  "bounds": {
+    "western": 16,
+    "bazi": 7,
+    "ziwei": 4
+  },
+  "western": [
+    [
+      "w-lights",
+      "日月：表达与情绪",
+      "sun",
+      "moon",
+      6,
+      {
+        "conjunction": 2,
+        "sextile": 2,
+        "square": -2,
+        "trine": 3,
+        "opposition": -1
+      }
+    ],
+    [
+      "w-mercury",
+      "水星：沟通节奏",
+      "mercury",
+      "mercury",
+      5,
+      {
+        "conjunction": 1,
+        "sextile": 1,
+        "square": -2,
+        "trine": 2,
+        "opposition": -1
+      }
+    ],
+    [
+      "w-venus-mars",
+      "金火：好感与行动",
+      "venus",
+      "mars",
+      5,
+      {
+        "conjunction": 1,
+        "sextile": 1,
+        "square": -1,
+        "trine": 2,
+        "opposition": -1
+      }
+    ],
+    [
+      "w-moon-saturn",
+      "月土：照顾与边界",
+      "moon",
+      "saturn",
+      5,
+      {
+        "conjunction": 0,
+        "sextile": 1,
+        "square": -2,
+        "trine": 2,
+        "opposition": -2
+      }
+    ]
+  ],
+  "bazi": {
+    "day_sextile": 3,
+    "day_clash": -3,
+    "day_harm": -2,
+    "stem_combine": 2,
+    "cross_month_day": 1
+  },
+  "ziwei": {
+    "support": 2,
+    "tension": -2
+  },
+  "variants": {
+    "baseline": {
+      "omit": [],
+      "weights": [
+        1,
+        1,
+        1
+      ]
+    },
+    "omit_key": {
+      "omit": [
+        "w-lights",
+        "b-day-branch",
+        "z-support"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ]
+    },
+    "western_focus": {
+      "omit": [],
+      "weights": [
+        2,
+        1,
+        1
+      ]
+    }
+  }
+}
