@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-04｜R4-F1 / F2 正式集成与发布准备
+
+- 顾问及 Owner 带阻断接受 R4-E1。Owner 授权连续推进 F1/F2，原则接受异地受邀评审。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+- `R4_F1_LOCAL_INTEGRATION_VERIFIED / R4_F1_PARTIAL / R4_F2_RELEASE_BLOCKED_PARTIAL / ADVISOR_REVIEW_PENDING`。独立 QA `1011847 / e3e44590` 完成合成评审、本机冻结策略 Worker 与定向故障回归。正式构建参数建议 `com.elitesync / 10.1.20 / 1012000`，已完成 Flutter AAR 和 Android 合并清单。 [F1/F2 准备度](../evidence/relationship-understanding-r4-f1-f2-20261204/R4_F1_F2_REPORT.md)
+- Owner 确认目前只有一个阿里云数据库。具名独立远程环境、正式签名及安装目标待确认，同签名升级、前向恢复、远程 Worker 及异地评审仍阻断。正式 stable 10.1.18 / 1011804，10.1.19 仍为 RELEASE_BLOCKED_PARTIAL，Issue #16 OPEN，公众注册关闭。真实出生资料启用 BLOCKED，正式匹配仍用现行策略，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-E1 专业评审准备
 
 - `R4_D2_ADVISOR_ACCEPTED_WITH_BLOCKERS / R4_D2_OWNER_ACCEPTED_WITH_BLOCKERS / R4_E1_OWNER_AUTHORIZED`。R4-D2 原 PARTIAL 及固定证据保留。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
