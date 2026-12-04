@@ -10,7 +10,11 @@
 
 重构期间保留现有 Laravel 源码和必要运行材料。成熟组件替换达到稳定候选、完成必要联调并经 Owner 接受后，才更新同一稳定版本的 Flutter、Android Host 与 Laravel 配套备份。真实数据、外部服务、费用、生产、签名和发布均依具名授权。
 
-## 2026-12-04 R4-F2-R2 当前执行约定
+## 2026-12-04 R4-F2-R2 即时维护后的执行约定
+
+按 `SINGLE_ACTIVE_RELEASE / LEGACY_COLD_BACKUP` 运行。Beta 默认公网转发已解除，历史 Beta 栈保持可逆冷备停用。单一活动 Stable 10.1.18 已恢复，临时合成入口已撤下。工程回执交顾问复核，正式发布及生产相关动作按各自 Owner 授权执行。 [维护回执](../evidence/relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md)
+
+## 2026-12-04 R4-F2-R2 历史执行约定
 
 阿里云采用 `SINGLE_ACTIVE_RELEASE / LEGACY_COLD_BACKUP`。旧版本按配对数据库、媒体、固定镜像、配置及恢复回执冷备。当前 Beta 的公网默认路由待在批准的维护窗口处置。维护窗口分时复用现有公网入口，合成验收独立于生产迁移及发布。 [现状与回切顺序](../evidence/relationship-understanding-r4-f2-r2-20261204/R4_F2_R2_REPORT.md)
 

@@ -4,6 +4,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-04 | **R4-F2-R2 MAINTENANCE-WINDOW-01**。Owner 接受 R2 冷备阶段交付，批准立即开窗，取消次日原建议。窗口最长 90 分钟，T+65 停止新增验收。授权暂停及恢复 Stable、处置 Beta 默认路由并可逆停用，短时复用现有 443 做具名合成验收。生产迁移、正式策略启用、真实资料、外部账号及正式发布保留专项授权。 [维护回执](../evidence/relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md) |
 | 2026-12-04 | Owner 确认 `SINGLE_ACTIVE_RELEASE / LEGACY_COLD_BACKUP`。接受 R1 正式签名、离线原位升级与前向恢复、本机后端镜像及策略门禁验证。授权核查和冷备旧版，在消除依赖后可逆停用。Stable 中断或正式公网路由变更需明确维护窗口。生产迁移、策略激活和最终发布保留专项授权。 [R4-F2-R2 报告](../evidence/relationship-understanding-r4-f2-r2-20261204/R4_F2_R2_REPORT.md) |
 | 2026-12-04 | Owner 带阻断接受 F1 本机集成，正式版本采用 `10.1.20 / 1012000`。批准阿里云只读核查及可逆合成隔离、本机正式签名、专用模拟器同签名升级和前向恢复、远程合成评审及冻结策略实际验收。购买云资源、生产变更、对外分发、真实出生资料启用及外部账号开放留待独立授权。 [R4-F2-R1 回执](../evidence/relationship-understanding-r4-f2-r1-20261204/R4_F2_R1_REPORT.md) |
 | 2026-12-04 | 顾问与 Owner 带阻断接受 R4-E1，Owner 授权 F1 正式集成及连续 F2 资格验收，原则接受受邀专业评审模式。Owner 确认目前只有一个阿里云数据库，要求 Codex 自行核查可用环境。生产部署、正式签名、正式策略切换、真实资料启用、具名账号开通与发布分别保留最终授权。 [F1/F2 准备度](../evidence/relationship-understanding-r4-f1-f2-20261204/R4_F1_F2_REPORT.md) |

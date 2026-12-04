@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-04｜R4-F2-R2 即时维护已完成
+
+- `MAINTENANCE_WINDOW_COMPLETE / ADVISOR_REVIEW_PENDING / OWNER_FINAL_RELEASE_AUTHORIZATION_PENDING`。北京时间 14:34:11 开窗，15:18:34 验证关闭。Stable 10.1.18 / 1011804 已恢复，公网合成入口已撤下，Beta 默认上游已解除，五个 Beta 容器保持冷备停用。 [维护回执](../evidence/relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md)
+- 正式签名 1012000 公网 Android、合成三盘及盲评、冻结策略远程 Laravel Worker、在线原位升级和 1012001 前向恢复、授权 WSS 双向消息、8 项合成迁移与旧镜像回退已验。单栈合成负载已取样，持续容量与 API 26–35 实机覆盖待补。
+- 生产注册关闭，正式匹配读回现行贪心。真实资料、真实参与资格、外部账号、生产迁移、策略激活和正式发布待各自决定。IP TLS 独立跟踪，Issue #16 OPEN。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-F2-R2 单一活动版本准备
 
 - Owner 确认 `SINGLE_ACTIVE_RELEASE / LEGACY_COLD_BACKUP`。R1 正式签名和离线升级、恢复证据获接受。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
