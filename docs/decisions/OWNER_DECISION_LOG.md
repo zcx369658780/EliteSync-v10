@@ -4,6 +4,7 @@
 
 | 日期 | 当前有效决定 |
 | --- | --- |
+| 2026-12-04 | **R4-F3 顾问终验及简化评审交付**。顾问接受固定 1012000 的全部 12 张画面，私有解盲资料继续受限。Owner 授权创建两名专用普通账号，以正常流程取得双边聊天许可并完成生产 WSS 验收。首位专业评审人员及设备待定，Owner 先收取固定 APK 与合成画像样例 DOCX。 [交付及实测记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md) |
 | 2026-12-04 | **R4-F3 PRODUCTION-CUTOVER-01**。Owner 接受发布前阶段验收，批准 19:35–20:15 正式后端窗口，总窗口不超过 40 分钟，累计停服不超过 25 分钟，暂停后第 18 分钟未满足关键健康检查即回切。后端与匹配策略门禁可分别执行，1012000 对外分发仍须顾问解盲原图复核及既定发布门禁。19:50:24 已完成窗口健康确认。 [生产切换实录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md) |
 | 2026-12-04 | **R4-F3 条件式正式发布授权**。Owner 接受 R4-F2-R2 维护窗口及远程合成工程验收。批准正式后端部署和增量迁移、条件激活 ES-MATCH-V1、条件分发固定 1012000，并允许具名专业人士仅评审合成资料。涉及暂停正式服务须确认本次实际窗口。首批可能为一位同事，账号及设备待确定后签发。公众注册、真实出生资料及真实双人盘共享继续关闭。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md) |
 | 2026-12-04 | **R4-F2-R2 MAINTENANCE-WINDOW-01**。Owner 接受 R2 冷备阶段交付，批准立即开窗，取消次日原建议。窗口最长 90 分钟，T+65 停止新增验收。授权暂停及恢复 Stable、处置 Beta 默认路由并可逆停用，短时复用现有 443 做具名合成验收。生产迁移、正式策略启用、真实资料、外部账号及正式发布保留专项授权。 [维护回执](../evidence/relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md) |

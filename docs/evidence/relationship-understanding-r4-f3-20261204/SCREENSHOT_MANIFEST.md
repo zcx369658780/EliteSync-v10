@@ -25,4 +25,4 @@
 | [1012000-western-double-wheel.png](1012000-western-double-wheel.png) | 同一画像内完整西占双层盘，蓝橙两盘全图 | `c7453af2fe6574188b8bd44154531778461db688561043660b5ed00644175d4b` |
 | [1012000-server-revocation.png](1012000-server-revocation.png) | 服务端撤销授权后，原页清除盘面及规则结果 | `54d86015fd2b04e891a99251cabb99d4d5d0141a8eaabe7fea17bde06a5d68c9` |
 
-顾问在固定提交 8af34c9e5a88cb47febc18a003b4d2d19a0c86d2 独立查看并接受以上五张补图，累计接受 11 张公开原图。生产切换回执复核后，当前状态为 **ADVISOR_VISUAL_REVIEW_11_OF_12_PENDING / SUPPLEMENTARY_CHART_REVIEW_ACCEPTED / NO_APK_REBUILD_REQUESTED**。原维护窗口的 1012000-confirmed-answer.png 已在本机核验并提供给 Owner，待私下转交及顾问独立回传。
+顾问在固定提交 8af34c9e5a88cb47febc18a003b4d2d19a0c86d2 独立查看并接受以上五张补图，累计接受 11 张公开原图。Owner 私下转交原维护窗口的解盲原图，顾问实际查看并接受。当前状态为 **ADVISOR_VISUAL_REVIEW_12_OF_12_ACCEPTED / PRIVATE_CONFIRMED_ANSWER_REVIEW_PASS / ADVISOR_VISUAL_REVIEW_COMPLETE / NO_APK_REBUILD_REQUESTED**。第 12 张原图及答案内容继续保存在受限证据区。
