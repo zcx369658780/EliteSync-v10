@@ -1,8 +1,8 @@
-# CURRENT ENTRY 2026-12-04｜R4-F3 受控发布准备
+# CURRENT ENTRY 2026-12-04｜R4-F3 正式后端已切换
 
-- **R4_F3_PARTIAL / PRODUCTION_WINDOW_1935_AUTHORIZED / SUPPLEMENTARY_CHART_REVIEW_PENDING**。Owner 批准北京时间 19:35–20:15 正式后端窗口，最长停服 25 分钟，暂停后第 18 分钟未通过必要健康检查即回切。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
-- 顾问独立接受 1012000 六张原图的可见范围。已补取紫微十二宫、宫位与规则、西占双层盘和服务端撤权的原图，解盲原图在本机受限证据区。首批按一位可能受邀的同事准备，具体身份、设备和签发待定。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md)
-- 固定后端具名评审、正式慢约资格、策略依赖及 97 → 106 隔离迁移通过定向检查。公网 Stable 仍为 10.1.18 / 1011804，注册关闭，生产贪心，Beta 冷备停用。Issue #16 保持 OPEN。
+- **R4_F3_PRODUCTION_DEPLOYMENT_COMPLETE / ES_MATCH_V1_PRODUCTION_ACTIVATED**。19:35:03 开窗，97 → 106 项生产迁移已核对，单一 10.1.20 配套后端于 19:46:32 接管公网，19:50:24 关闭窗口。实际应用及 Worker 读回冻结策略。正式参与资格签发为零，真实轮次 NOT_RUN。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- **APK_PUBLICATION_BLOCKED / PRIVATE_CONFIRMED_ANSWER_REVIEW_PENDING**。顾问独立接受 1012000 的 11 张公开原图，只剩私有解盲原图待复核。实际具名评审账号及设备待定，生产 WSS 正向握手待合法双向聊天授权。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md)
+- Android Stable 为 10.1.18 / 1011804，无强更。注册和真实出生资料用途关闭，Beta 冷备停用，Issue #16 保持 OPEN。
 
 ---
 
