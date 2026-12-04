@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-04｜R4-F2-R1 10.1.20 发布准备
+
+- Owner 带阻断接受 F1 本机集成，批准 10.1.20 / 1012000、阿里云可逆隔离、正式候选签名、专用模拟器同签名升级和远程合成验收。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+- `R4_F2_R1_PARTIAL / REMOTE_ENVIRONMENT_BLOCKED / OWNER_SIGNER_INPUT_PENDING`。阿里云现有可用内存约 270 MiB，无独立 HTTPS/WSS 入口。冻结策略门禁和后端镜像已在本机合成库验证。正式签名窗口的源码检查已修复，专用模拟器已装包 1011804。 [准备度回执](../evidence/relationship-understanding-r4-f2-r1-20261204/R4_F2_R1_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为历史 RELEASE_BLOCKED_PARTIAL，Issue #16 OPEN，公众注册关闭，真实出生资料启用 BLOCKED。保持现行生产贪心。TLS 公网已换证，自动续期仍独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-F1 / F2 正式集成与发布准备
 
 - 顾问及 Owner 带阻断接受 R4-E1。Owner 授权连续推进 F1/F2，原则接受异地受邀评审。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
