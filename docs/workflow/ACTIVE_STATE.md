@@ -1,8 +1,8 @@
-# CURRENT ENTRY 2026-12-04｜R4-F3 正式后端已切换
+# CURRENT ENTRY 2026-12-04｜R4-F3 顾问最终工程验收通过
 
-- **R4_F3_PRODUCTION_DEPLOYMENT_ADVISOR_ACCEPTED / ES_MATCH_V1_PRODUCTION_ACTIVATION_ADVISOR_ACCEPTED**。顾问核对并接受 97 → 106 项迁移、恢复、拉黑状态回归、单一新版及实际冻结策略。19:50:24 已关闭切换窗口，20:21 读回正式 Worker 策略仍生效。正式参与资格签发为零，真实轮次 NOT_RUN。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
-- **ADVISOR_VISUAL_REVIEW_12_OF_12_ACCEPTED / PRODUCTION_WSS_POSITIVE_PASS / OWNER_LOCAL_APK_READY**。顾问已接受最后一张私有解盲原图。两名专用账号通过正式公网登录和 WSS，正常授权已撤销并停用测试账号。1012000 的 Owner 本机副本已验签，三组合成画像样例已交付准备。首位外部评审账号及设备待定。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md) · [执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
-- Android Stable 为 10.1.18 / 1011804，无强更。注册和真实出生资料用途关闭，Beta 冷备停用，Issue #16 保持 OPEN。
+- **R4_F3_ENGINEERING_ADVISOR_ACCEPTED / ES_MATCH_V1_PRODUCTION_ACTIVATED / REAL_PARTICIPATION_NOT_RUN**。顾问以 `6e8fe33f66331cf002a9a112fe32b3c580e1b910` 为核验快照，接受 10.1.20 生产后端、97 → 106 项迁移、冻结策略实际启用、单一活动版本及 Beta 冷备。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- **ADVISOR_VISUAL_REVIEW_COMPLETE / PRODUCTION_WSS_VALIDATION_PASS / OWNER_LOCAL_ARTIFACT_DELIVERED**。正式签名 APK 1012000、在线原位升级及前向恢复、12 张画面、生产登录及 WSS、测试账号撤权与停用、单人评审容量和 Owner 本机交付均获接受。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md) · [执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- **NAMED_EXPERT_DETAILS_PENDING / EXTERNAL_DISTRIBUTION_NOT_RUN**。常规功能开发暂停。待 Owner 确认首位评审人员和 Android 设备，再按既有条件授权验证、分发固定 1012000 并交付评审材料。Android Stable 为 10.1.18 / 1011804。真实出生资料、真实双人完整命盘共享、公众注册及商业化继续关闭，Issue #16 保持 OPEN。
 
 ---
 

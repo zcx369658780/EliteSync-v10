@@ -1,6 +1,6 @@
 # EliteSync R4-F3 受控发布执行记录
 
-2026-12-04，北京时间。**R4_F3_PRODUCTION_DEPLOYMENT_ADVISOR_ACCEPTED / ES_MATCH_V1_PRODUCTION_ACTIVATION_ADVISOR_ACCEPTED / REAL_PARTICIPATION_NOT_RUN**。10.1.20 正式后端在运行，Android Stable 渠道为 10.1.18 / 1011804。1012000 的顾问画面及授权生产 WSS 验收均通过，固定 APK 已备妥给 Owner，外部受邀交付待具名评审及设备确认。
+2026-12-04，北京时间。**R4_F3_ENGINEERING_ADVISOR_ACCEPTED / OWNER_LOCAL_ARTIFACT_DELIVERED / NAMED_EXPERT_DETAILS_PENDING**。10.1.20 正式后端在运行，Android Stable 渠道为 10.1.18 / 1011804。Owner 已收到固定 1012000 与评审材料，外部受邀分发及真实参与轮次为 NOT_RUN。
 
 ## Owner 授权与顾问回执
 
@@ -92,3 +92,13 @@ APK Stable 仍为 10.1.18 / 1011804，无强更。1012000 单人交付按 Owner 
 ### 专用 WSS 验收及清理
 
 Owner 明确授权创建两名专用普通测试账号。两账号不进入匹配池。好友、连接及聊天许可通过同一生产 Laravel 镜像、正式数据库和私有 HTTPS 上的正常业务请求建立。随后通过实际公网 HTTPS 登录，正式公网 WSS 在两个账号上均完成认证升级。正式 HTTP 应用及 Worker 持续使用原配置，只有 WSS 组件在测试期间加载两名专用账号。测试后通过正常 API 撤销同意，停用两名账号并撤销测试会话，恢复 WSS 原白名单，移除回环入口并核对公网 HTTPS 和正式版本。首次回环准备因 Docker 内部网络未发布端口而提前退出，正式 WSS 当时未切换。
+
+## 顾问最终工程验收
+
+2026-12-04，顾问独立核对 GitHub main 固定提交 `6e8fe33f66331cf002a9a112fe32b3c580e1b910`、本报告及 Issue #16。接受 10.1.20 后端生产部署、97 → 106 项迁移、ES-MATCH-V1 生产启用、单一活动版本及 Beta 冷备。接受固定正式签名 1012000、在线同签名升级及前向恢复、全部 12 张产品画面、正式公网登录及授权 WSS、专用测试账号撤权和停用、单人评审容量证据及 Owner 本机 APK 和材料交付。
+
+工程验收及交付状态分别为 `R4_F3_ENGINEERING_ADVISOR_ACCEPTED`、`ADVISOR_VISUAL_REVIEW_COMPLETE`、`PRODUCTION_WSS_VALIDATION_PASS`、`ES_MATCH_V1_PRODUCTION_ACTIVATED`、`OWNER_LOCAL_ARTIFACT_DELIVERED`、`NAMED_EXPERT_DETAILS_PENDING`、`EXTERNAL_DISTRIBUTION_NOT_RUN`、`REAL_PARTICIPATION_NOT_RUN`。
+
+常规功能开发暂停。Owner 确认首位具名评审及实际 Android 设备后，依次核对设备兼容性、评审账号授权和远程访问条件。按既有条件授权分发固定 1012000，核验接收制品身份与签名，再验证实际入口并交付操作说明、盲评材料和意见表，等待专业反馈。定向核验聚焦实际评审设备和访问。已接受的构建、迁移、WSS 和产品体验证据可直接继承，玄学评价规则沿用冻结版本。
+
+Android Stable 维持 10.1.18 / 1011804。外部受控分发及渠道切换分别登记。真实出生资料、真实双人完整命盘共享、公众注册及商业化继续关闭。Issue #16 保持 OPEN。 [顾问核验的 GitHub 快照](https://github.com/zcx369658780/EliteSync-v10/commit/6e8fe33f66331cf002a9a112fe32b3c580e1b910) · [Issue #16](https://github.com/zcx369658780/EliteSync-v10/issues/16)
