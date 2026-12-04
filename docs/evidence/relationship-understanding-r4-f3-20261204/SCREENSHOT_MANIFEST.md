@@ -11,4 +11,18 @@
 | [1012000-actual-overview-while-portrait-expanded.png](1012000-actual-overview-while-portrait-expanded.png) | 八字结果展开后进入 Android 最近任务 | `29ebd901667bb14bbd81dfbb831ade127086cffb1d14c95a53249b1d6fb27434` |
 | [1012000-ordinary-account-no-review.png](1012000-ordinary-account-no-review.png) | 切换普通合成账号后的界面 | `2e390f77c79e7cceffe426e447ca845f61aac3fcaf6f5122075656c257e06c71` |
 
-2026-12-04，网页 GPT 顾问在固定提交 8fa5940560d0769a82f90629cb95f65009f98cbc 独立查看并接受上列六张 PNG 的可见范围。完整画面门禁为 **ADVISOR_VISUAL_REVIEW_PARTIAL_ACCEPTED**。待补正式包紫微十二宫及宫位详情和规则依据、西占完整双层盘、确认解盲后的结果画面和服务端撤权后的页面。解盲原图留在本机受限证据区，由 Owner 按需私下转交。 [R4-F3 执行记录](R4_F3_RELEASE_REPORT.md)
+2026-12-04，网页 GPT 顾问在固定提交 8fa5940560d0769a82f90629cb95f65009f98cbc 独立查看并接受上列六张 PNG 的可见范围。完整画面门禁为 **ADVISOR_VISUAL_REVIEW_PARTIAL_ACCEPTED**。 [R4-F3 执行记录](R4_F3_RELEASE_REPORT.md)
+
+## 2026-12-04 R4-F3 正式评审门禁补图
+
+下列原图取证于北京时间 19:11–19:12。APK、客户端源码及签名与首组一致。专用 API 36 模拟器实际登录正式评审形态的合成测试账号，后端为 R4-F3 固定镜像，源码 67ee22e5d73e69e04a8107798e9b4201bdde892e，本机 OCI manifest sha256:1c8d65909210b52474223a9b34cf7f46398693a5720ce95996fcfd06bceb8cdf。数据、会话和评审授权都在独立 MariaDB。Android 沿用正式 IP SAN 信任链，通过私有回环连接隔离后端，取证期间正式公网路由照常服务。撤权由同一隔离后端执行。
+
+| 原图 | 复核内容 | PNG SHA-256 |
+| --- | --- | --- |
+| [1012000-ziwei-twelve-palaces.png](1012000-ziwei-twelve-palaces.png) | 合成参考甲完整紫微十二宫，命宫、身宫、星曜和方位 | `5d58c1dbcb4279f3e19c42777e3222fb79c80d7d9aea37bffb2ccaf0817b312f` |
+| [1012000-ziwei-candidate-twelve-palaces.png](1012000-ziwei-candidate-twelve-palaces.png) | 同一画像所选合成对象的完整紫微十二宫 | `a881d143c930284867608af0f78640144c3d4e269fbc13f76f00131dcef41465` |
+| [1012000-ziwei-palace-detail.png](1012000-ziwei-palace-detail.png) | 点选夫妻宫后显示宫干支、星曜、辅星及实际规则触发依据 | `476c85e8976f72ecc9883e0bf0762548d5316172a5e45cba9fe406052d1529ce` |
+| [1012000-western-double-wheel.png](1012000-western-double-wheel.png) | 同一画像内完整西占双层盘，蓝橙两盘全图 | `c7453af2fe6574188b8bd44154531778461db688561043660b5ed00644175d4b` |
+| [1012000-server-revocation.png](1012000-server-revocation.png) | 服务端撤销授权后，原页清除盘面及规则结果 | `54d86015fd2b04e891a99251cabb99d4d5d0141a8eaabe7fea17bde06a5d68c9` |
+
+原维护窗口实际确认解盲的原图留在本机受限证据区，由 Owner 私下提供给顾问。补图已备齐，网页 GPT 顾问的独立复核仍待回执。

@@ -1,7 +1,7 @@
 # CURRENT ENTRY 2026-12-04｜R4-F3 受控发布准备
 
-- **R4_F3_PARTIAL / PRODUCTION_WINDOW_CONFIRMATION_PENDING / SUPPLEMENTARY_CHART_REVIEW_PENDING**。Owner 接受维护及远程合成工程证据，并条件授权生产后端、9 项增量迁移、冻结策略激活、1012000 受控发布和具名合成评审。本次暂停正式服务待具名确认窗口。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
-- 顾问独立接受 1012000 六张原图的可见范围，紫微盘及详情、西占双层盘、解盲、撤权画面待补。首批按一位可能受邀的同事准备，具体身份、设备和签发待定。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md)
+- **R4_F3_PARTIAL / PRODUCTION_WINDOW_1935_AUTHORIZED / SUPPLEMENTARY_CHART_REVIEW_PENDING**。Owner 批准北京时间 19:35–20:15 正式后端窗口，最长停服 25 分钟，暂停后第 18 分钟未通过必要健康检查即回切。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- 顾问独立接受 1012000 六张原图的可见范围。已补取紫微十二宫、宫位与规则、西占双层盘和服务端撤权的原图，解盲原图在本机受限证据区。首批按一位可能受邀的同事准备，具体身份、设备和签发待定。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md)
 - 固定后端具名评审、正式慢约资格、策略依赖及 97 → 106 隔离迁移通过定向检查。公网 Stable 仍为 10.1.18 / 1011804，注册关闭，生产贪心，Beta 冷备停用。Issue #16 保持 OPEN。
 
 ---

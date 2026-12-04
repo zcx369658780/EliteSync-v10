@@ -1,12 +1,12 @@
 # EliteSync R4-F3 受控发布执行记录
 
-2026-12-04，北京时间。当前状态为 **R4_F3_PARTIAL / PRODUCTION_WINDOW_CONFIRMATION_PENDING / SUPPLEMENTARY_CHART_REVIEW_PENDING**。
+2026-12-04，北京时间。当前状态为 **R4_F3_PARTIAL / PRODUCTION_WINDOW_1935_AUTHORIZED / SUPPLEMENTARY_CHART_REVIEW_PENDING**。
 
 ## Owner 授权与顾问回执
 
-Owner 接受 R4-F2-R2 维护窗口及远程合成工程验收。R4-F3 条件授权覆盖正式后端部署、增量迁移、ES-MATCH-V1 激活、1012000 受控分发和具名专业评审。正式停服另待本次窗口确认。首批按一位可能受邀的同事准备，实际身份及设备待定。 [已接受维护证据](../relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md)
+Owner 接受 R4-F2-R2 维护窗口及远程合成工程验收。R4-F3 条件授权覆盖正式后端部署、增量迁移、ES-MATCH-V1 激活、1012000 受控分发和具名专业评审。Owner 明确批准北京时间 19:35–20:15 正式后端窗口，累计停服上限 25 分钟，暂停后第 18 分钟未通过必要健康检查即回切。首批按一位可能受邀的同事准备，实际身份及设备待定。 [已接受维护证据](../relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md)
 
-顾问在固定 GitHub main 提交 8fa5940560d0769a82f90629cb95f65009f98cbc 独立查看六张 1012000 原图并全部接受可见范围。仍待复核紫微十二宫和宫位详情、西占完整双层盘、解盲结果和撤权页面。原维护窗口中已有受限解盲原图可供 Owner 私下提供。顾问维持 **ADVISOR_VISUAL_REVIEW_PARTIAL_ACCEPTED**，当前制品无需重构。 [已复核原图索引](SCREENSHOT_MANIFEST.md)
+顾问在固定 GitHub main 提交 8fa5940560d0769a82f90629cb95f65009f98cbc 独立查看六张 1012000 原图并全部接受可见范围。R4-F3 定向测试已补齐同一固定 APK 的紫微两套完整十二宫、宫位详情与规则依据、西占完整双层盘和服务端撤权后的原图。原维护窗口的解盲原图留在本机受限目录。顾问补充画面仍待独立回执。 [原图索引](SCREENSHOT_MANIFEST.md)
 
 固定 1012000 的正式评审入口可切换预置合成参考甲、乙、合成候选、MBTI 假设和规则变体。评审人可在独立意见表中记录希望补测的合成边界条件。
 
@@ -36,7 +36,7 @@ Owner 接受 R4-F2-R2 维护窗口及远程合成工程验收。R4-F3 条件授�
 
 公网匿名 WSS Upgrade 读回 502，与此前 Stable 的上游提前关闭一致。授权 WSS 两向收发沿用上次合成维护窗口证据，正式切换后授权 WSS 待实测。Issue #16 已读回 OPEN。 [Issue #16](https://github.com/zcx369658780/EliteSync-v10/issues/16)
 
-已暂存候选镜像、配置候选、9 项迁移清单、新旧路由、切换及自动回切脚本。脚本摘要和 Bash 语法通过，旧生产回环 HTTPS 经既有信任根与 IP SAN 验证通过。新路由继承当前入口的来源限制，异地评审启用须核对该具名来源。建议 17:25–18:05 执行，正式服务最长暂停 25 分钟，暂停后第 18 分钟未过关键健康检查即回切。上次维护的首次 Stable 配对备份与读回为 7 秒。本次恢复使用实际开窗后新建并读回的数据库与私有媒体同点备份，以及固定的旧镜像、配置和渠道。新增迁移应用后若需回退，先以兼容旧版本恢复服务并保留现有数据，再按实际情况评估配对恢复。
+已暂存候选镜像、配置候选、9 项迁移清单、新旧路由、切换及自动回切脚本。脚本摘要和 Bash 语法通过，旧生产回环 HTTPS 经既有信任根与 IP SAN 验证通过。新路由继承当前入口的来源限制，异地评审启用须核对该具名来源。正式后端切换已排定在 19:35 启动。上次维护的首次 Stable 配对备份与读回为 7 秒。本次以实际开窗后新建并读回的数据库与私有媒体同点备份、固定旧镜像、配置和渠道作为恢复依据。新增迁移后若需回退，先以兼容旧版本恢复服务并保留现有数据，再按现场情况评估配对恢复。
 
 ## 交付与待验
 
@@ -44,10 +44,10 @@ Owner 本机评审包包含安装和评审说明、仅含盲评册与空白意�
 
 | 事项 | 状态 |
 | --- | --- |
-| 本次停服窗口 | OWNER_CONFIRMATION_PENDING |
+| 本次停服窗口 | OWNER_APPROVED，19:35–20:15，已排定 |
 | 生产配对备份、迁移及后端切换 | NOT_RUN |
 | 生产策略激活、真实参与轮次 | NOT_RUN |
 | 具名账号签发、评审设备 | PENDING_NAMED_DETAILS |
-| 顾问补充画面 | PARTIAL |
+| 顾问补充画面 | SUPPLEMENTARY_SCREENSHOTS_READY / ADVISOR_REVIEW_PENDING |
 | APK 对外分发、实际下载验签、渠道动作 | NOT_RUN |
 | 正式部署后健康及运行观察 | NOT_RUN |
