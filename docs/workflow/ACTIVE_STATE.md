@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-04｜R4-F3 受控发布准备
+
+- **R4_F3_PARTIAL / PRODUCTION_WINDOW_CONFIRMATION_PENDING / SUPPLEMENTARY_CHART_REVIEW_PENDING**。Owner 接受维护及远程合成工程证据，并条件授权生产后端、9 项增量迁移、冻结策略激活、1012000 受控发布和具名合成评审。本次暂停正式服务待具名确认窗口。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- 顾问独立接受 1012000 六张原图的可见范围，紫微盘及详情、西占双层盘、解盲、撤权画面待补。首批按一位可能受邀的同事准备，具体身份、设备和签发待定。 [原图索引](../evidence/relationship-understanding-r4-f3-20261204/SCREENSHOT_MANIFEST.md)
+- 固定后端具名评审、正式慢约资格、策略依赖及 97 → 106 隔离迁移通过定向检查。公网 Stable 仍为 10.1.18 / 1011804，注册关闭，生产贪心，Beta 冷备停用。Issue #16 保持 OPEN。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-F2-R2 即时维护已完成
 
 - `MAINTENANCE_WINDOW_COMPLETE / ADVISOR_REVIEW_PENDING / OWNER_FINAL_RELEASE_AUTHORIZATION_PENDING`。北京时间 14:34:11 开窗，15:18:34 验证关闭。Stable 10.1.18 / 1011804 已恢复，公网合成入口已撤下，Beta 默认上游已解除，五个 Beta 容器保持冷备停用。 [维护回执](../evidence/relationship-understanding-r4-f2-r2-maintenance-window-01-20261204/R4_F2_R2_MAINTENANCE_WINDOW_01_REPORT.md)

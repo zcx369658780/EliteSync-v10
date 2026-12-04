@@ -11,4 +11,4 @@
 | [1012000-actual-overview-while-portrait-expanded.png](1012000-actual-overview-while-portrait-expanded.png) | 八字结果展开后进入 Android 最近任务 | `29ebd901667bb14bbd81dfbb831ade127086cffb1d14c95a53249b1d6fb27434` |
 | [1012000-ordinary-account-no-review.png](1012000-ordinary-account-no-review.png) | 切换普通合成账号后的界面 | `2e390f77c79e7cceffe426e447ca845f61aac3fcaf6f5122075656c257e06c71` |
 
-本组西占证据为同源选择界面，独立西占盘图及紫微十二宫缺少本轮相同固定制品的可公开原图。三套盘面回读见运行报告。解盲后包含答案的画面留在本机受限证据区。顾问画面结论待回填。
+2026-12-04，网页 GPT 顾问在固定提交 8fa5940560d0769a82f90629cb95f65009f98cbc 独立查看并接受上列六张 PNG 的可见范围。完整画面门禁为 **ADVISOR_VISUAL_REVIEW_PARTIAL_ACCEPTED**。待补正式包紫微十二宫及宫位详情和规则依据、西占完整双层盘、确认解盲后的结果画面和服务端撤权后的页面。解盲原图留在本机受限证据区，由 Owner 按需私下转交。 [R4-F3 执行记录](R4_F3_RELEASE_REPORT.md)
