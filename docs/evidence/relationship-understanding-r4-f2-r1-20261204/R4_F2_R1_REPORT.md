@@ -2,7 +2,7 @@
 
 2026-12-04，北京时间。Owner 带阻断接受 F1 本机集成，确认正式候选 10.1.20 / 1012000，授权阿里云只读核查和临时隔离建设、本机正式签名、专用模拟器同签名升级及前向恢复、远程合成评审与匹配验收。生产切换及最终发布另依 Owner 决定。 [F1/F2 基线](https://github.com/zcx369658780/EliteSync-v10/commit/1dfacf1cb35df61359c94e4bfded82f43a35d78f)
 
-**R4_F2_R1_PARTIAL / REMOTE_ENVIRONMENT_BLOCKED / OWNER_RELEASE_AUTHORIZATION_PENDING**
+**R4_F2_R1_PARTIAL / LOCAL_SIGNED_APKS_VERIFIED / OFFLINE_UPGRADE_AND_RECOVERY_PASS / REMOTE_ENVIRONMENT_BLOCKED / OWNER_RELEASE_AUTHORIZATION_PENDING**
 
 ## 阿里云与 TLS
 
@@ -22,9 +22,16 @@
 
 ## 正式签名、同签名升级和隐私
 
-- 签名库及证书已核对。首次在本机窗口输入后，口令验证和证书指纹核验通过。导入 APK 校验工具时生成的 Python 缓存触发了工作树洁净检查，签名前中止。缓存已移出源码，窗口已避免写入字节码并重新启动。正式签名 **OWNER_INPUT_PENDING**，等待在新窗口重新输入签名库口令。
-- 正式候选身份为 `com.elitesync / 10.1.20 / 1012000`。专用前向恢复计划采用 stable 源码和独立演练版本 `10.1.20a / 1012001`。两份实际签名 APK 和最终摘要待生成。
-- 原 stable APK 摘要 `70f3642d23ba926929a38bac498f533ee4da890ae4938b5eadc2b655cf97ff88`，apksigner 确认同一历史证书 `57c27d5cb722e0f6d05965a9e61b35988c1b084d1b2999fd46812e0dcc1b2dd4`。独立 API 36 AVD 已在飞行模式安装、启动 stable，设置合成验证用应用语言。1012000 原位覆盖与 1012001 恢复均 **NOT_RUN**，登录和资料保留仍待隔离服务。API 26–35、厂商系统及正式包活跃内容的最近任务保护也待验证。当前未生成可绑定正式候选的运行截图。
+两份实际 APK 通过发行包身份、签名、版本、ARM64、明文和备份策略审计。正式候选的合成盲评案例和答案由服务端按权限提供。签名证书 SHA-256 为 `57c27d5cb722e0f6d05965a9e61b35988c1b084d1b2999fd46812e0dcc1b2dd4`，与 stable 一致。首次因校验工具生成 Python 缓存而中止的签名已修复，第二次本机签名通过。
+
+| 制品 | 构建源码 | APK SHA-256 |
+| --- | --- | --- |
+| stable 10.1.18 / 1011804 | `edd6a299462682ee72ca1b51e734e100272fcbae` | `70f3642d23ba926929a38bac498f533ee4da890ae4938b5eadc2b655cf97ff88` |
+| 正式候选 10.1.20 / 1012000 | `e3e445905452b619f7f0cb82770cd3015c5b2d42` | `5323f72c4b6a1f30cd4ce9df0b8407fd9765fae5bf52aa2df0fefb12f8998aeb` |
+| 专用恢复演练 10.1.20a / 1012001 | `edd6a299462682ee72ca1b51e734e100272fcbae` | `c516450a1bf60f2e625b629f5287871136f0c0388a27d36ad9a255694eca1fb6` |
+
+- **PASS，限 API 36 专用模拟器离线安装及启动**。同一 `com.elitesync` 实际完成 1011804 → 1012000 → 1012001 两次同签名覆盖安装。两次均保留 Android 应用 ID、首次安装时间和应用语言设置，覆盖后应用均能启动。恢复包按 stable 源码构建，用于专用模拟器演练。 [原图及摘要](SCREENSHOT_MANIFEST.md)
+- **NOT_RUN**。带登录状态、业务资料及聊天缓存的升级与恢复，正式包活跃命盘的最近任务保护、远程 Android HTTPS/WSS 及 API 26–35 实机行为仍待隔离联调。离线演练使用访客状态。正式制品与恢复包均留本机。
 
 ## 恢复与发布停点
 
