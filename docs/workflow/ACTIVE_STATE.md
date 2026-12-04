@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-04｜R4-E1 专业评审准备
+
+- `R4_D2_ADVISOR_ACCEPTED_WITH_BLOCKERS / R4_D2_OWNER_ACCEPTED_WITH_BLOCKERS / R4_E1_OWNER_AUTHORIZED`。R4-D2 原 PARTIAL 及固定证据保留。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
+- `R4_E1_REVIEW_PACKAGE_READY / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING / TRADITIONAL_RULE_REVIEW_PENDING_R4_E2`。独立候选 `1011846 / 72fcbc89` 已取证。专家盲评册、独立答案及意见记录表已本地交付。 [报告与原图](../evidence/relationship-understanding-r4-e1-20261204/R4_E1_REPORT.md)
+- ES-MATCH-V1 维持隔离工程冻结。正式匹配使用现行贪心。Stable 10.1.18 / 1011804，10.1.19 为 RELEASE_BLOCKED_PARTIAL，Issue #16 OPEN，注册关闭。真实出生资料启用 BLOCKED，TLS 独立跟踪。 [冻结记录](../evidence/matching-v1-p3-r1-20261204/ES_MATCH_V1_FREEZE.md)
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-D2 与 ES-MATCH-V1 冻结
 
 - R4-D1 顾问及 Owner 带阻断接受，原 PARTIAL 保留。主题档原则接受为未来真实双人共享的默认候选。R4-D2 限合成资料，已获 Owner 授权。 [决定日志](../decisions/OWNER_DECISION_LOG.md)
