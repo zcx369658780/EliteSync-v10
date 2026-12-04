@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-04｜R4-D1 与 MATCH-V1-P3-R1
+
+- Owner 与顾问已接受 R4-C 及 MATCH-V1-P3 隔离交付并保留阻断。本轮已提交 R4-D1 综合报告与 MATCH-V1-P3-R1 三级同分规则及隔离收口。 [决定日志](../decisions/OWNER_DECISION_LOG.md)
+- R4-D1 为 R4_D1_ENGINEERING_PARTIAL / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING。候选 1011840 / e29d28fe 已验证双端综合报告、在途撤权、账号切换和主动结束联系。真实出生资料阻断。 [综合报告及原图](../evidence/relationship-understanding-r4-d1-20261204/R4_D1_REPORT.md)
+- MATCH-V1-P3-R1 为 MATCH_V1_P3_R1_ENGINEERING_COMPLETE / STRATEGY_FREEZE_REVIEW_PENDING。候选 questionnaire_bilateral_v1017+blossom35-lex-v2 完成 128 人全流程、同轮重试及无候选结案。等待冻结评审，正式策略继续使用既有贪心。 [隔离收口报告](../evidence/matching-v1-p3-r1-20261204/MATCH_V1_P3_R1_REPORT.md)
+- 正式 stable 10.1.18 / 1011804，10.1.19 为 `RELEASE_BLOCKED_PARTIAL`，Issue #16 开放，生产注册关闭。真实出生资料启用阻断，正式匹配继续使用现有策略，TLS 独立跟踪。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-C 与 MATCH-V1-P3
 
 - 顾问及 Owner 已接受 R4-B 合成 QA、MATCH-V1-P2。已交付 R4-C 紫微合成 QA 和 MATCH-V1-P3 隔离 Laravel/MariaDB 集成证据。 [Owner 决策](../decisions/OWNER_DECISION_LOG.md)
