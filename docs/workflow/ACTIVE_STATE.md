@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-04｜R4-F2-R2 单一活动版本准备
+
+- Owner 确认 `SINGLE_ACTIVE_RELEASE / LEGACY_COLD_BACKUP`。R1 正式签名和离线升级、恢复证据获接受。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+- `BETA_COLD_BACKUP_VERIFIED / BETA_STOP_BLOCKED_BY_PUBLIC_ROUTE / R4_F2_R2_MAINTENANCE_AUTHORIZATION_PENDING`。Beta 配对备份验证通过，公网默认路由仍依赖 Beta。单一 10.1.20 容量、远程合成评审和 Worker 完整轮次待分时实测。 [R4-F2-R2 报告](../evidence/relationship-understanding-r4-f2-r2-20261204/R4_F2_R2_REPORT.md)
+- Stable 10.1.18 / 1011804，生产贪心、注册关闭、真实出生资料启用 BLOCKED。Issue #16 OPEN。IP TLS 跟踪独立于旧域名续期。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-F2-R1 10.1.20 发布准备
 
 - Owner 带阻断接受 F1 本机集成，批准 10.1.20 / 1012000、阿里云可逆隔离、正式候选签名、专用模拟器同签名升级和远程合成验收。 [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
