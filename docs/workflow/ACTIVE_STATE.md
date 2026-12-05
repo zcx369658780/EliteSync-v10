@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-05｜Android Stable 10.1.20 / 1012002 正式发布
+
+- **ANDROID_STABLE_1012002_PUBLISHED / PUBLIC_DOWNLOAD_SIGNATURE_PASS**。Owner 明确批准公开 Stable。北京时间 02:00:18 激活，渠道修订 2 → 3 → 4。最低支持版本 10.1.18，关闭强更。已核对旧客户端更新、新版无重复更新、旧签名谱系隔离及公开下载验签。 [官方下载](https://101.133.161.203/downloads/elitesync-10.1.20-1012002-813679ada55252bfde38a2084c7159453a9dfbbc5c66975b1c5099aac00f233a.apk) · [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- **OWNER_DEVICE_FINAL_SMOKE_PASS**。核对 REDMI K80 Ultra 上已安装的 1012002 与发布 APK 字节身份一致，实机补验首页及匹配页资格提示、三盘读回和消息页入口。既有顾问验收、授权 WSS 与 1012003 离线前向恢复证据有效。
+- **NAMED_EXPERT_DETAILS_PENDING / REAL_PARTICIPATION_NOT_RUN**。专业评审沿用专用受邀账号，首位具名评审待确认。真实出生资料、完整双人命盘共享、公众注册及商业化继续关闭。Issue #16 保持 OPEN。
+
+---
+
 # CURRENT ENTRY 2026-12-05｜1012002 顾问定向验收与 1012003 隔离恢复
 
 - **ADVISOR_VISUAL_REVIEW_1012002_2_OF_2_ACCEPTED / NO_APK_REBUILD_REQUIRED_FOR_REVIEWED_UI**。顾问查看 REDMI K80 Ultra 实机截图，接受首页「参与状态」及匹配页「资料准备与参与」的无资格提示。专业评审沿用独立受邀账号，慢约参与资格单独授权。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
