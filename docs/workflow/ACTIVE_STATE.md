@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-05｜1012002 顾问定向验收与 1012003 隔离恢复
+
+- **ADVISOR_VISUAL_REVIEW_1012002_2_OF_2_ACCEPTED / NO_APK_REBUILD_REQUIRED_FOR_REVIEWED_UI**。顾问查看 REDMI K80 Ultra 实机截图，接受首页「参与状态」及匹配页「资料准备与参与」的无资格提示。专业评审沿用独立受邀账号，慢约参与资格单独授权。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
+- **1012003_OFFLINE_FORWARD_RECOVERY_PASS**。API 36 专用离线模拟器完成 1012002 → 1012003 同签名覆盖安装。应用可启动，应用 ID、首次安装时间和简体中文设置保留。1012003 限本机恢复演练。
+- **NAMED_EXPERT_DETAILS_PENDING / EXTERNAL_DISTRIBUTION_NOT_RUN**。首位评审、Android 设备和远程访问条件待确认，随后按受邀机制签发专用账号、分发固定 1012002 并核验接收制品。Android Stable 为 10.1.18 / 1011804。Issue #16 OPEN。
+
+---
+
 # CURRENT ENTRY 2026-12-04｜R4-F3 顾问最终工程验收通过
 
 - **R4_F3_ENGINEERING_ADVISOR_ACCEPTED / ES_MATCH_V1_PRODUCTION_ACTIVATED / REAL_PARTICIPATION_NOT_RUN**。顾问以 `6e8fe33f66331cf002a9a112fe32b3c580e1b910` 为核验快照，接受 10.1.20 生产后端、97 → 106 项迁移、冻结策略实际启用、单一活动版本及 Beta 冷备。 [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
