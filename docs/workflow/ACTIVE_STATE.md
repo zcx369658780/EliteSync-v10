@@ -3,6 +3,7 @@
 - **ANDROID_STABLE_1012002_PUBLISHED / PUBLIC_DOWNLOAD_SIGNATURE_PASS**。Owner 明确批准公开 Stable。北京时间 10:00:18 激活，渠道修订 2 → 3 → 4。最低支持版本 10.1.18，关闭强更。已核对旧客户端更新、新版无重复更新、旧签名谱系隔离及公开下载验签。 [官方下载](https://101.133.161.203/downloads/elitesync-10.1.20-1012002-813679ada55252bfde38a2084c7159453a9dfbbc5c66975b1c5099aac00f233a.apk) · [R4-F3 执行记录](../evidence/relationship-understanding-r4-f3-20261204/R4_F3_RELEASE_REPORT.md)
 - **OWNER_DEVICE_FINAL_SMOKE_PASS**。核对 REDMI K80 Ultra 上已安装的 1012002 与发布 APK 字节身份一致，实机补验首页及匹配页资格提示、三盘读回和消息页入口。既有顾问验收、授权 WSS 与 1012003 离线前向恢复证据有效。
 - **NAMED_EXPERT_DETAILS_PENDING / REAL_PARTICIPATION_NOT_RUN**。专业评审沿用专用受邀账号，首位具名评审待确认。真实出生资料、完整双人命盘共享、公众注册及商业化继续关闭。Issue #16 保持 OPEN。
+- **EXPERT_BLIND_CHART_BOOK_OWNER_DELIVERED / EXPERT_FEEDBACK_PENDING**。已向 Owner 交付四对合成命盘盲评 DOCX。首次具名 App 评审和同事反馈待确认。 [本次会话交接](SESSION_HANDOFF_20261205_R4_F3_STABLE_1012002.md)
 
 ---
 
