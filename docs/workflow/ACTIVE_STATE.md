@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-12｜10.1.21 UX-3 定向修正 · QA 1012105
+
+- **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / ENGINEERING_QA_COMPLETE**。顾问已接受 UX-1、UX-2、UX-4，提出的两项 UX-3 阻塞在独立 QA 双模拟器通过。关闭通知仍可处理匹配、聊天许可及关系探索。旧修订自动重读并保留有效选择，双方各有一次有效决定。[最终 QA 报告与操作成本修订](../evidence/ux-simplification-20261212/UX_10121_FINAL_QA.md)
+- **ADVISOR_FINAL_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**。本次工程完成限于顾问回执范围。UX-0 和 UX-5 原包基线保留 PARTIAL。先回应端按约 30 秒周期同步，隔离遥测两条 422 待查。源码、QA 包与合成影像留本机。
+- Stable 10.1.20 / 1012002 不变。生产、真实资料、公众注册和正式发布未获本回执授权。算法及专业意见状态沿用，TLS 自然轮换和公网业务覆盖未复核。
+
 # CURRENT ENTRY 2026-12-12｜10.1.21 轻交互独立 QA 1012103
 
 - **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / ENGINEERING_QA_PARTIAL**。Owner 已批准本地迭代，专业意见继续等待。双模拟器已验证互选聊天、仅联系后另行授权、互动入口、按对象分享和撤权。旧版测量用同源码隔离重建，非正式 APK。 [工程报告与十条操作对照](../evidence/ux-simplification-20261212/UX_10121_QA.md)
