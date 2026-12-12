@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-12｜10.1.21 QA 1012105 顾问终审通过，保留限制
+
+- **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / ADVISOR_PRODUCT_REVIEW_ACCEPTED_WITH_LIMITATIONS**。顾问确认 UX-3 两项阻塞均解除，UX-1 至 UX-4 均已接受。UX-0 与 UX-5 保留严格原包基线 PARTIAL。[顾问终审回执与制品身份](../evidence/ux-simplification-20261212/UX_10121_ADVISOR_ACCEPTANCE.md)
+- **ENGINEERING_QA_COMPLETE_FOR_DEFINED_SCOPE / OWNER_ACCEPTANCE_PENDING**。先回应端约 30 秒同步、两条隔离遥测 422、大规模联系人分页和长时负载未验证均为非阻断观察。等待 Owner 最终接受及后续发布决定。
+- 1012105 仅为隔离 QA 候选。正式 Stable 保持 10.1.20 / 1012002。生产部署、正式签名和公开发布未获授权。匹配策略、玄学权重和真实出生资料权限不变。
+
 # CURRENT ENTRY 2026-12-12｜10.1.21 UX-3 定向修正 · QA 1012105
 
 - **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / ENGINEERING_QA_COMPLETE**。顾问已接受 UX-1、UX-2、UX-4，提出的两项 UX-3 阻塞在独立 QA 双模拟器通过。关闭通知仍可处理匹配、聊天许可及关系探索。旧修订自动重读并保留有效选择，双方各有一次有效决定。[最终 QA 报告与操作成本修订](../evidence/ux-simplification-20261212/UX_10121_FINAL_QA.md)
