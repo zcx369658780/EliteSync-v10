@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 R2-A 已执行 · R2_A_BLOCKED / RELEASE_BLOCKED
+
+- [R2-A 集中验收](../versions/v10.1.21/release_readiness_r2a.md)。正式签名 1012106、前向恢复 1012107 仅本机留存。三台隔离模拟器完成四种新旧组合与同签名升级恢复。Owner 明确允许合资格互选双方仅联系，聊天仍须具名准入和独立同意。修复旧旧互选首次申请 404，不自动赋权。
+- **阻断**。两件实包手动检查均未提交版本码，无法通过正式渠道来源门槛。本地修正 b87adf2c 已测，尚未签名。原版 1012002 的后续可信分发方式仍待决定。生产版本 1012002、106 项迁移已核实。专用续期任务成功，自然换证未证实，证书至北京时间 12 月 17 日 09:17:50，匿名健康 403，未确认当前配对备份。Issue #16 保持 OPEN。
+- 等待顾问评审、Owner 对新增签名编号和后续生产切换的独立决定。未授权生产变更、迁移、渠道切换、发布、试用或 10.1.22。UI 冻结、ES-MATCH-V1、玄学权重和真实资料边界保持。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 R1 顾问及 Owner 带限制接受 · R2-A 已授权 · RELEASE_BLOCKED
 
 - **R1_ADVISOR_ACCEPTED_WITH_LIMITATIONS / R1_OWNER_ACCEPTED_WITH_LIMITATIONS / LOCAL_COMPATIBILITY_VERIFIED**。[顾问与Owner回执](../versions/v10.1.21/r1_advisor_acceptance.md)；原R1报告保留，实际新旧APK联网、正式设备升级与生产验证尚未执行。UI冻结与1012105接受保持。
