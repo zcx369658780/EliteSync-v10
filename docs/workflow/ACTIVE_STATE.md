@@ -1,3 +1,10 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 R1 本地配套候选通过 · RELEASE_BLOCKED
+
+- **TASK-ELITESYNC-10.1.21-RELEASE-READINESS-001-R1 / LOCAL_COMPATIBILITY_VERIFIED**。[集中报告](../versions/v10.1.21/release_readiness_r1.md)记录本机源码 6e983be5、四种新旧组合、按对象普通资料、MariaDB 106→107、应用回切与独立还原。客户端证据限组件及隔离接口投影回放，未做安装包互测。
+- **等待顾问复核及 Owner 下一阶段决定**。本轮本地授权已执行。生产 10.1.20 / 1012002 未变，仍缺新契约。1012105 带限制接受及 UI 冻结保持。未授权正式构建、签名、设备、部署、试用、发布或 10.1.22。公众注册、真实资料处理和商业化保持关闭。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 发布准备已执行 · RELEASE_BLOCKED
 
 - **TASK-ELITESYNC-10.1.21-RELEASE-READINESS-001**。旧后端隔离复现两种接受动作与回执 422、按对象公开 404。旧动作无法自动建立联系。未到签名或发布决定门禁。[P0–P6 集中验收](../versions/v10.1.21/release_readiness.md)
