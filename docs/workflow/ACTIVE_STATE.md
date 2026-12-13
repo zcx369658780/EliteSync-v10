@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-13｜TLS/健康只读核验已派发 · R2-A2 已派发 · RELEASE_BLOCKED
+
+- **TASK-ELITESYNC-OPS-TLS-HEALTH-001 / OPS_OWNER_DISPATCHED / READ_ONLY_ONLY**。[正式只读任务书](../operations/TASK-ELITESYNC-OPS-TLS-HEALTH-001.md)。优先核验现有 Stable 10.1.20 / 1012002 的公网证书是否自然换发、续期任务、HTTPS/TLS、健康元数据、迁移账本、配对备份元数据及资源截面。上次证书有效期记录为北京时间2026-12-17 09:17:50；历史403不能判定整体服务健康/故障。不得续期、改配置、重启、部署、写生产、读用户内容或备份内容；遇权限不足标UNKNOWN并请求最小授权。
+- **TASK-ELITESYNC-10.1.21-MANUAL-UPDATE-AND-INVITE-STATE-001-R2-A2 / R2_A2_OWNER_DISPATCHED / LOCAL_IMPLEMENTATION_AUTHORIZED**。[正式任务书](../versions/v10.1.21/task_order_r2a2.md)。完成旧邀请页“双边授权尚未成立”状态表达、官方手动更新用户指南/技术附录，并评估 App 内通知中心更新提醒作为手动更新的补充。仅本地源码、自动化/组件测试、合成数据和本地预览；不构建新正式Release、不签名、不改生产、不发布。
+- **App 内更新提醒边界**：现有 Flutter/Laravel 通知中心及 system 类别可作为本地可行性评估基础；后端 `REAL_PUSH_PROVIDER_PENDING`，无真实推送供应商/SDK/endpoint/secret，设备注册仅 local/testing test_only。先评估旧1012002能否读通知、能否安全定向；不可唯一识别旧版时不得假装定向或广播真实用户。OS级 FCM/APNs、设备token、权限请求、供应商、费用及外部数据传输均未授权。
+- **旧用户更新路径**：Owner已选择B官方手动更新；App内通知中心提醒只作为补充候选，不替代可信官方下载和Android同签名校验。历史1012002下载地址不是10.1.21候选地址；新候选公网下载、公告及渠道激活未授权。
+- 正式 Stable 仍为10.1.20 / 1012002；1012108 / 1012109仅为本机隔离签名候选。**RELEASE_BLOCKED**。生产部署、数据库迁移/写入、生产服务/版本服务修改、渠道切换、APK上传/公开发布、真实用户试用、R2-B及10.1.22均未授权。UI继续冻结，ES-MATCH-V1、玄学公式/权重及真实资料边界不变。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜R2-A1 顾问接受（保留限制）· Owner 已选择官方手动更新 · RELEASE_BLOCKED
 
 - **R2_A1_ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_DECISIONS_RECORDED / RELEASE_BLOCKED**。[顾问评审及Owner决策回执](../versions/v10.1.21/r2a1_advisor_acceptance.md)。顾问接受固定报告已验证范围；未直接检查本机 APK/43张原始截图与录屏，API 26–27、真实下载等限制保留。

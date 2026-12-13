@@ -1,4 +1,5 @@
 # EliteSync V2 版本导航
+**2026-12-13 当前：** 正式 Stable 10.1.20 / 1012002；10.1.21 / 1012105 隔离 QA 获顾问及 Owner 带限制接受，UI 冻结。R1、R2-A、R2-A1 已完成各自限定验收；[R2-A1 顾问评审及 Owner 决策](v10.1.21/r2a1_advisor_acceptance.md)已归档，Owner 选择 B 官方手动更新，旧邀请页要求明确显示双方授权尚未成立，TLS/生产健康独立处理。当前已派发 [TLS/生产健康只读核验](../operations/TASK-ELITESYNC-OPS-TLS-HEALTH-001.md) 和 [R2-A2客户端收口](v10.1.21/task_order_r2a2.md)；R2-A2将评估 App 内通知中心系统提醒作为手动更新补充，真实OS push provider/FCM/APNs未授权。1012108/1012109未公开分发；整版仍为 RELEASE_BLOCKED。公众注册关闭，生产部署/迁移、渠道切换及公开发布均未授权。[当前状态](../workflow/ACTIVE_STATE.md) · [长期路线 V4.0](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)。
 
 **2026-12-13 当前：** 正式 Stable 10.1.20 / 1012002；10.1.21 / 1012105 隔离 QA 获顾问及 Owner 带限制接受，UI 冻结。R1、R2-A、R2-A1 已分别完成其限定验收；[R2-A1 顾问评审及 Owner 决策](v10.1.21/r2a1_advisor_acceptance.md)已归档，Owner 选择 B 官方手动更新，接受旧邀请单边权限结果但要求页面明确显示双方授权未成立，TLS/生产健康独立处理。[R2-A2客户端任务建议](v10.1.21/task_proposal_r2a2.md)与[TLS/健康独立运维建议](../operations/TASK-ELITESYNC-OPS-TLS-HEALTH-001_PROPOSAL.md)均未派发。1012108/1012109 未公开分发；整版仍为 RELEASE_BLOCKED。公众注册关闭，生产部署/迁移、渠道切换及发布均未授权。[当前状态](../workflow/ACTIVE_STATE.md) · [长期路线 V4.0](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)。
 
