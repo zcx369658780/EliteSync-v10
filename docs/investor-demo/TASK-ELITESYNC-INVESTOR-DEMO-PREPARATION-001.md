@@ -3,20 +3,21 @@
 
 日期：2026-12-13（北京时间）
 状态：`PREPARED / NOT_DISPATCHED / WAITING_FOR_NEXT_AUDIT_ACCEPTANCE / HIGH_PRIORITY`
-路线依据：[EliteSync 产品长期路线图 V4.2](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_2.md)。
+路线依据：[EliteSync 产品长期路线图 V4.3](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md)。
+UI/文案前置任务：[UI/文案两轮优化任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)。
 当前前置任务：[全 APP 页面视觉、文案与字数审计](../product-quality/TASK-ELITESYNC-PRE-COLLEAGUE-UI-COPY-AUDIT-001.md)。
 
 ## 0. 任务定位与派发门槛
 
-Owner 要求在当前全 APP UI/文案/字数审计完成、GPT 顾问完成评审、Owner 对审计结论及必要定向修复作出决定之后，将本专项列为最高优先级之一，准备一次可以实际操作 APP 的投资人演示。
+Owner 要求在UI/文案优化 B2-R1 与 B2-R2 均完成、GPT 顾问完成两轮评审、Owner 接受最终展示基线之后，将本专项列为最高优先级之一，准备一次可以实际操作 APP 的投资人演示。
 
 **派发触发条件：**
-1. 当前全 APP 审计完成并提交完整页面截图、文案统计和审阅 ZIP；
-2. GPT 顾问完成视觉与文案评审；
-3. Owner 对审计结论及必要修复作出接受/决定；
-4. 如 Owner 要求的 P0/P1 修复存在，先完成并接受，再开始本任务。
+1. B2-R1 核心问题定向修复完成，GPT 顾问复核并由 Owner 接受；
+2. B2-R2 全 APP 正常用户可达页面视觉/文案收口完成，GPT 顾问复核并由 Owner 接受；
+3. 任何 Owner 要求的 P0/P1 修复均已完成复验；
+4. Owner 明确派发本投资人演示任务，并指定实体手机、演示 SIM/号码和安全账号交付渠道。
 
-当前只准备任务书，不得提前执行。满足触发条件后由网页 GPT/Owner 明确通知 Codex 开始。本任务不要求同事内部试用已经启动，但投资人演示不是同事试用，也不是普通外部用户试用或用户研究。
+当前只准备任务书，不得提前执行。UI/文案两轮任务尚未派发，投资人演示不得越过这两轮验收门槛。满足触发条件后由网页 GPT/Owner 明确通知 Codex 开始。本任务不要求同事内部试用已经启动，但投资人演示不是同事试用，也不是普通外部用户试用或用户研究。
 
 ## 1. 目标交付
 

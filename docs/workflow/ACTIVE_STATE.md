@@ -1,12 +1,14 @@
-# CURRENT ENTRY 2026-12-13｜同事试用前内部质量审计 PARTIAL，待顾问复核 · COLLEAGUE_TRIAL_PENDING_CONSENSUS · RELEASE_BLOCKED
+# CURRENT ENTRY 2026-12-13｜UI/文案两轮优化任务已准备、未派发 · COLLEAGUE_TRIAL_PENDING_CONSENSUS · RELEASE_BLOCKED
 
-- **TASK-ELITESYNC-PRE-COLLEAGUE-UI-COPY-AUDIT-001 / PRE_COLLEAGUE_UI_COPY_AUDIT_PARTIAL**。[去敏报告与审阅包索引](../product-quality/PRE_COLLEAGUE_UI_COPY_AUDIT_20261213.md) · [任务书](../product-quality/TASK-ELITESYNC-PRE-COLLEAGUE-UI-COPY-AUDIT-001.md)。两份签名包及独立源码预览共 614 张原图，候选界面 59/108，49 个未拍。全量状态覆盖率未知，1333 项文字待核。三盘展开灰块、头像对比度及历史工程表达待复核。ZIP 仅留本机，由 Owner 转交网页 GPT。等待顾问评审与 Owner 阶段决定，未修改产品、未启动试用或演示。
+- **全 APP UI/文案审计 / PRE_COLLEAGUE_UI_COPY_AUDIT_PARTIAL**。[去敏报告](../product-quality/PRE_COLLEAGUE_UI_COPY_AUDIT_20261213.md)。顾问已完成已拍范围审阅：ZIP 1,057 项摘要匹配；59/108候选界面截图，49个未拍；1,333项OCR待核，6,978条仅源码候选不计实际展示。已确认三盘展开灰块、头像图标1.16:1、深色版本卡片及普通页面工程化表达候选。审计作为修复依据，不宣称全量完成。
 - **试用门槛**：同事内部试用尚未达成一致，当前不启动；外部邀请用户测试必须等同事试用完成并形成结论之后，再由 Owner 单独决定。10.1.22 定位仍为产品价值验证，不预设功能清单；新功能必须有真实用户反馈或明确可复现问题证据。
-- **视觉政策**：保留 Owner 已接受的“结构主义＋二次元极简清新”冻结设计合同。审计全页面背景、按钮、卡片、输入框、导航、字体、图标和状态；不要求每页放插画，但整体视觉语言应统一。UI 冻结不阻止审计，审计不授权修改。
+- **UI/文案优化决定**：Owner 已选择两轮推进。第一轮先修三盘灰块、头像低对比度、深色版本卡片及高置信度工程化文案；第二轮完成所有正常用户可达页面的视觉和文字收口。视觉为极简清新、增加几何结构和适量二次元插画；文案自然、简洁、有温度，专业信息放入详情。详见 [V4.3路线图](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md) 和 [两轮优化任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)。任务书已准备，未派发，未修改产品。
 - **文案政策**：普通用户表达自然、简洁；后台工程状态留在专业详情。Codex只提供截图、原文、位置、字数及频次，不自行判定AI风格或改写；交网页 GPT 顾问评审后由 Owner 决定定向修复。
 - 正式 Stable 仍为10.1.20 / 1012002；10.1.21整版 RELEASE_BLOCKED。R2-A2 已 Owner 带限制接受并收口。TLS/生产健康仍是独立未结事项，最近已归档快照不是当前状态证明；本任务不访问或修改生产。公众注册、真实出生资料、真实双人完整命盘、商业化、OS Push及10.1.22实施继续关闭。
 
-- **投资人演示专项 / INVESTOR_DEMO_PREPARED / NOT_DISPATCHED / HIGH_PRIORITY**。Owner 要求当前全 APP 审计验收之后优先准备可现场操作的投资人演示：Codex 使用 Owner 指定的专用实体 Android 手机，按正常手机号/OTP注册流程创建一个独立普通用户演示账号，实测当前范围内所有可展示功能并截图/录屏；GPT 顾问审查并要求必要定向修复复验，直至演示范围达到通过标准；制作可编辑 PPTX、PDF、逐页讲稿和现场 Runbook。详见 [V4.2路线图](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_2.md) 与 [投资人演示任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)。本专项不等于同事/外部用户试用。仅隔离演示环境、合成数据、普通用户权限；不使用开发者白名单、不直写数据库、不接生产、不读真实用户数据、不授权管理员权限。专用手机及手机号/SIM尚须Owner具名指定；不能使用日用设备/私人号码或绕过OTP。任务待当前 UI/文案审计及 Owner 接受后再派发。
+- **投资人演示专项 / INVESTOR_DEMO_PREPARED / NOT_DISPATCHED / HIGH_PRIORITY**。任务书仍为 [投资人演示准备任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)。新前置门槛：UI/文案优化第一轮和第二轮均完成，GPT顾问复核、Owner接受最终展示基线后才派发。演示仍须使用Owner指定专用实体手机、隔离环境、正常注册流程和普通用户账号；不接生产、不使用白名单、不读真实用户数据。专用设备及SIM/号码待Owner指定。
+
+- **UI/文案两轮优化任务状态 / PREPARED / NOT_DISPATCHED / NO_CODE_CHANGE_AUTHORIZED**。当前只归档战略与任务书；Owner明确派发B2-R1前不得修改代码、UI、主题或文案。R1验收后再决定是否派发R2；两轮均接受后才进入投资人演示。
 
 ---
 
