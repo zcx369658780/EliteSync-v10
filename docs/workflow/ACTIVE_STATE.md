@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-13｜R2-A1 顾问接受（保留限制）· Owner 已选择官方手动更新 · RELEASE_BLOCKED
+
+- **R2_A1_ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_DECISIONS_RECORDED / RELEASE_BLOCKED**。[顾问评审及Owner决策回执](../versions/v10.1.21/r2a1_advisor_acceptance.md)。顾问接受固定报告已验证范围；未直接检查本机 APK/43张原始截图与录屏，API 26–27、真实下载等限制保留。
+- **旧版更新路径**：Owner 选择 B——官方手动更新。仅准备普通用户指南与技术核验附录；R2-A1 旧包官方 HTTPS 地址只对应 1012002，不是新版候选链接。公网下载、公告、APK上传及渠道切换均未授权。
+- **旧邀请页观察**：Owner 接受当前权限结果并保留观察；要求明确显示“双方授权尚未成立”。用户仍可记录本人单边决定，但页面不得将其显示为双方授权成功，资料及报告继续不可读取。[R2-A2任务建议](../versions/v10.1.21/task_proposal_r2a2.md)尚未派发。
+- **TLS 与生产健康**：Owner 要求作为独立运维事项处理。[独立运维任务建议](../../operations/TASK-ELITESYNC-OPS-TLS-HEALTH-001_PROPOSAL.md)仅为提案，待Owner派发；历史证书有效期记录为12月17日09:17:50，当前自然换证和健康状态未知。未执行本轮生产检查。
+- 正式 Stable 仍为10.1.20 / 1012002；1012108 / 1012109 仅为本机隔离签名候选。**RELEASE_BLOCKED**。生产部署、数据库迁移/写入、生产服务修改、渠道切换、APK上传/公开发布、真实用户试用及10.1.22均未授权。UI继续冻结；ES-MATCH-V1、玄学公式/权重及真实资料边界不变。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 R2-A1 隔离验收完成 · RELEASE_BLOCKED
 
 - **R2_A1_READY_FOR_ADVISOR_REVIEW / RELEASE_BLOCKED**。[集中报告](../versions/v10.1.21/release_readiness_r2a1.md)与[任务书](../versions/v10.1.21/task_order_r2a1.md)。1012108、1012109 正式签名件仅留本机。真实安装码回读、三条覆盖安装、授权管理和撤权已隔离验证。保留旧邀请可记录本人单边选择但不能读取的观察。
