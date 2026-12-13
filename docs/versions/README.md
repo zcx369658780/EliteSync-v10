@@ -1,6 +1,6 @@
 # EliteSync V2 版本导航
 
-**2026-12-13 当前：** 正式 Stable 10.1.20 / 1012002；10.1.21 / 1012105 隔离 QA 获顾问及 Owner 带限制接受，UI 冻结。下一阶段为 [正式 Stable 发布准备任务书](v10.1.21/task_order.md)，待 Owner 手动派发、未实施。公众注册关闭；正式发布尚未授权。[当前状态](../workflow/ACTIVE_STATE.md) · [长期路线 V4.0](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)。
+**2026-12-13 当前：** 正式 Stable 10.1.20 / 1012002；10.1.21 / 1012105 隔离 QA 获顾问及 Owner 带限制接受，UI 冻结。[正式 Stable 发布准备](v10.1.21/task_order.md) 已执行，[兼容性阻断](v10.1.21/release_readiness.md)。下一轮仅限本地最小向后兼容适配和隔离验证。公众注册关闭；正式发布尚未授权。[当前状态](../workflow/ACTIVE_STATE.md) · [长期路线 V4.0](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)。
 
 以下均为原日期历史登记，不作为当前状态或新的授权。
 

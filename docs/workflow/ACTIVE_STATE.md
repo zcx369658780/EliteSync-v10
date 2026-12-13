@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 发布准备已执行 · RELEASE_BLOCKED
+
+- **TASK-ELITESYNC-10.1.21-RELEASE-READINESS-001**。旧后端隔离复现两种接受动作与回执 422、按对象公开 404。旧动作无法自动建立联系。未到签名或发布决定门禁。[P0–P6 集中验收](../versions/v10.1.21/release_readiness.md)
+- **Owner 决定**。保留 10.1.20 生产环境，下一轮仅授权本地最小向后兼容适配和隔离验证。1012105 带限制接受和 UI 冻结有效。正式构建、签名、设备、生产操作、试用与发布均未授权。
+- 一次匿名核验已用，Stable 1012002、最低 10.1.18、非强更。TLS 有效至北京时间 12 月 17 日 09:17:50，自动轮换未证实。健康入口 403，服务状态未核实。ES-MATCH-V1 及资料权限不变，公众注册关闭。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 Owner 带限制接受 · UI 冻结 · 正式发布准备任务书待派发
 
 - **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / OWNER_ACCEPTED_WITH_LIMITATIONS / UI_DESIGN_FROZEN**。Owner 接受隔离 QA 1012105 的本轮产品体验及规定范围工程证据。顾问 UX-1～UX-4 接受、UX-0/UX-5 限制性接受与历史 PARTIAL 保持。UX-3 两项阻塞闭合；约30秒同步、隔离遥测422、联系人分页与长时负载保留观察。停止常规全局 UI 打磨，仅修复有证据的问题。[顾问回执](../evidence/ux-simplification-20261212/UX_10121_ADVISOR_ACCEPTANCE.md)
