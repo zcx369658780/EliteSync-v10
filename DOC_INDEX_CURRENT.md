@@ -5,7 +5,7 @@
 3. [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)中的协作流程和交付证据。
 4. [Owner 决策日志](docs/decisions/OWNER_DECISION_LOG.md)及链接的具名原件。
 5. [当前长期产品路线图 V4.0](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)（2026-12-13；取代 V3.0 的未来排程，历史保留）。
-6. [10.1.21 正式版本准备任务书](docs/versions/v10.1.21/task_order.md) · [集中验收与兼容阻断](docs/versions/v10.1.21/release_readiness.md) · [R1 本地兼容验收](docs/versions/v10.1.21/release_readiness_r1.md) · [R1 顾问/Owner接受](docs/versions/v10.1.21/r1_advisor_acceptance.md) · [R2-A 任务书](docs/versions/v10.1.21/task_order_r2a.md) · [R2-A 集中验收与阻断](docs/versions/v10.1.21/release_readiness_r2a.md)。 · [R2-A1 正式任务书（已授权，待本地派发）](docs/versions/v10.1.21/task_order_r2a1.md)。
+6. [10.1.21 正式版本准备任务书](docs/versions/v10.1.21/task_order.md) · [集中验收与兼容阻断](docs/versions/v10.1.21/release_readiness.md) · [R1 本地兼容验收](docs/versions/v10.1.21/release_readiness_r1.md) · [R1 顾问/Owner接受](docs/versions/v10.1.21/r1_advisor_acceptance.md) · [R2-A 任务书](docs/versions/v10.1.21/task_order_r2a.md) · [R2-A 集中验收与阻断](docs/versions/v10.1.21/release_readiness_r2a.md)。 · [R2-A1 任务书](docs/versions/v10.1.21/task_order_r2a1.md) · [R2-A1 隔离验收与旧版更新路径待决](docs/versions/v10.1.21/release_readiness_r2a1.md)。
 
 版本候选和历史登记见[版本导航](docs/versions/README.md)。Flutter、Android 与 Laravel 的工程入口见 [README](README.md)。
 

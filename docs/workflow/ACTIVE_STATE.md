@@ -1,3 +1,10 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 R2-A1 隔离验收完成 · RELEASE_BLOCKED
+
+- **R2_A1_READY_FOR_ADVISOR_REVIEW / RELEASE_BLOCKED**。[集中报告](../versions/v10.1.21/release_readiness_r2a1.md)与[任务书](../versions/v10.1.21/task_order_r2a1.md)。1012108、1012109 正式签名件仅留本机。真实安装码回读、三条覆盖安装、授权管理和撤权已隔离验证。保留旧邀请可记录本人单边选择但不能读取的观察。
+- 1012002 不发包名或版本码，受限映射 A 返回未知。工程建议考虑官方手动路径 B，待顾问复核和 Owner 选择。生产 Stable 保持 10.1.20 / 1012002。无生产操作、迁移、渠道变更、分发或试用授权，不启动 R2-B 或 10.1.22。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 R2-A1 已授权 · 更新检查与前向恢复修正 · RELEASE_BLOCKED
 
 - **TASK-ELITESYNC-10.1.21-UPDATE-CHECK-AND-RECOVERY-001-R2-A1 / R2_A1_OWNER_AUTHORIZED / LOCAL_CODEX_DISPATCH_PENDING**。[正式任务书](../versions/v10.1.21/task_order_r2a1.md)。Owner 授权本机正式候选 1012108、前向恢复 1012109 构建及既有正式签名，并授权专用隔离模拟器联网、安装、升级和恢复复验。签名前重新核对 VersionCode 谱系；1012106/1012107 原件保留。
