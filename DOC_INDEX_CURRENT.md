@@ -4,6 +4,8 @@
 2. [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)中的工程停点、阻断与待决授权。
 3. [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)中的协作流程和交付证据。
 4. [Owner 决策日志](docs/decisions/OWNER_DECISION_LOG.md)及链接的具名原件。
+5. [当前长期产品路线图 V4.0](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)（2026-12-13；取代 V3.0 的未来排程，历史保留）。
+6. [10.1.21 正式版本准备任务书](docs/versions/v10.1.21/task_order.md)（待 Owner 手动派发，未实施）。
 
 版本候选和历史登记见[版本导航](docs/versions/README.md)。Flutter、Android 与 Laravel 的工程入口见 [README](README.md)。
 

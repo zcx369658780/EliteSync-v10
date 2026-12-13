@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 Owner 带限制接受 · UI 冻结 · 正式发布准备任务书待派发
+
+- **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / OWNER_ACCEPTED_WITH_LIMITATIONS / UI_DESIGN_FROZEN**。Owner 接受隔离 QA 1012105 的本轮产品体验及规定范围工程证据。顾问 UX-1～UX-4 接受、UX-0/UX-5 限制性接受与历史 PARTIAL 保持。UX-3 两项阻塞闭合；约30秒同步、隔离遥测422、联系人分页与长时负载保留观察。停止常规全局 UI 打磨，仅修复有证据的问题。[顾问回执](../evidence/ux-simplification-20261212/UX_10121_ADVISOR_ACCEPTANCE.md)
+- **TASK-ELITESYNC-10.1.21-RELEASE-READINESS-001 / TASK_PREPARED / OWNER_MANUAL_DISPATCH_PENDING / IMPLEMENTATION_NOT_STARTED**。Owner 确认 [V4.0长期路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)：正式 Stable 更新优先，源码先核身份再决定同步，保持10.1.20生产后端并优先验证兼容性，正式准备完成后再讨论受邀用户试用。[版本任务书](../versions/v10.1.21/task_order.md)
+- Stable 10.1.20 / 1012002、生产后端及 ES-MATCH-V1 不变，Issue #16 OPEN；1012105 非正式签名 APK。公众注册、真实出生资料、真实双人完整命盘及商业化关闭，玄学公式与权重不变；TalkBack 完整专项延期，APP 自动播报暂缓。
+- 当前仅文档归档及制定任务书；本地 Codex 待安全同步回读，尚无本任务工程实施、正式构建/签名、生产部署或发布授权。等待 Owner 手动派发；正式签名、具名设备/受保护资源、公开发布及试用分别授权。下方原验收与待决记录保留为历史。[Owner决定](../decisions/OWNER_DECISION_LOG.md)
+
+---
+
 # CURRENT ENTRY 2026-12-12｜10.1.21 QA 1012105 顾问终审通过，保留限制
 
 - **TASK-ELITESYNC-UX-SIMPLIFICATION-001 / ADVISOR_PRODUCT_REVIEW_ACCEPTED_WITH_LIMITATIONS**。顾问确认 UX-3 两项阻塞均解除，UX-1 至 UX-4 均已接受。UX-0 与 UX-5 保留严格原包基线 PARTIAL。[顾问终审回执与制品身份](../evidence/ux-simplification-20261212/UX_10121_ADVISOR_ACCEPTANCE.md)

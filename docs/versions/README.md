@@ -1,5 +1,11 @@
 # EliteSync V2 版本导航
 
+**2026-12-13 当前：** 正式 Stable 10.1.20 / 1012002；10.1.21 / 1012105 隔离 QA 获顾问及 Owner 带限制接受，UI 冻结。下一阶段为 [正式 Stable 发布准备任务书](v10.1.21/task_order.md)，待 Owner 手动派发、未实施。公众注册关闭；正式发布尚未授权。[当前状态](../workflow/ACTIVE_STATE.md) · [长期路线 V4.0](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_0.md)。
+
+以下均为原日期历史登记，不作为当前状态或新的授权。
+
+---
+
 当前状态以 [ACTIVE_STATE](../workflow/ACTIVE_STATE.md)为准。正式 Android 路线版本为 `10.1.18`，`1011804` 仍为待批准候选。Owner 已接受 UI-S4 实际体验，工程验收保持 `PARTIAL`。正式 APK `NOT_BUILT`，Production `NO_GO`。[Owner 决定](../decisions/OWNER_V2_SWAS_BACKEND_REPLACEMENT_AND_TLS_SCOPE_20261129.md) · [UI-S4 最终报告](v2/cloud-r0-20261121/ui-s4-20261128/V2_UI_S4_QUANTITATIVE_UX_ACCEPTANCE_REPORT.md)
 
 下方 v10.1.x 登记按原日期保留。
