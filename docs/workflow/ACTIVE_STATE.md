@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-13｜R2-A2 Owner 正式接受并收口（保留限制）· TLS 独立未结 · RELEASE_BLOCKED
+
+- **R2_A2_ADVISOR_ACCEPTED_WITH_LIMITATIONS / R2_A2_OWNER_ACCEPTED_WITH_LIMITATIONS / R2_A2_CLOSED**。[Owner 阶段接受回执](../versions/v10.1.21/r2a2_owner_acceptance.md)及[顾问终审回执](../versions/v10.1.21/r2a2_advisor_acceptance.md)。Owner 已正式接受 R2-A2 阶段交付并收口。对比度按钮 5.87559:1；两张目标图各 2,570 像素变化、文字区域外为0。原顾问限制全部保留。
+- **R2-A2 后续状态**：旧邀请本人单边决定与双边授权表达接受；官方手动更新材料接受为本地预览；App 内通知中心提醒仅为合成原型，无法精确识别 1012002 安装设备，真实用户投递/OS Push 未授权。1012108/1012109 仍为未公开隔离制品。
+- **TLS/生产健康仍未结**：[只读报告](../operations/TLS_HEALTH_20261213.md)最近快照为北京时间12月13日14:55–15:06，公网证书当时有效至12月17日09:17:50；续期任务 success/0 但自然换证未证实；匿名健康403、整体健康及当前配对恢复点UNKNOWN。该报告是历史快照，本次未重新访问生产。按独立运维事项处理。
+- 正式 Stable 仍为10.1.20 / 1012002；整版 RELEASE_BLOCKED。R2-A2 阶段接受不等于正式发布接受。生产部署、数据库迁移/写入、生产服务修改、渠道切换、APK上传/公开发布、真实用户试用、OS Push、R2-B及10.1.22均未授权。UI继续冻结，ES-MATCH-V1、玄学公式/权重及真实资料边界不变。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜R2-A2 顾问接受（保留限制）· Owner 阶段接受待确认 · RELEASE_BLOCKED
 
 - **R2_A2_ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_STAGE_ACCEPTANCE_PENDING / RELEASE_BLOCKED**。[顾问终审回执](../versions/v10.1.21/r2a2_advisor_acceptance.md)。顾问已实际检查上传 ZIP：12/12 清单文件 SHA-256 匹配；mixed/both 各 2,570 个像素变化且文字区域外为 0；按钮对比度 5.87559:1。顾问接受 R2-A2 产品体验与局部视觉修正，保留组件级、非实包/真机、源码未完整同步等限制。Owner 同意归档顾问意见，不等于阶段接受。
