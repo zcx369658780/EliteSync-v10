@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-13｜R2-A2 顾问接受（保留限制）· Owner 阶段接受待确认 · RELEASE_BLOCKED
+
+- **R2_A2_ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_STAGE_ACCEPTANCE_PENDING / RELEASE_BLOCKED**。[顾问终审回执](../versions/v10.1.21/r2a2_advisor_acceptance.md)。顾问已实际检查上传 ZIP：12/12 清单文件 SHA-256 匹配；mixed/both 各 2,570 个像素变化且文字区域外为 0；按钮对比度 5.87559:1。顾问接受 R2-A2 产品体验与局部视觉修正，保留组件级、非实包/真机、源码未完整同步等限制。Owner 同意归档顾问意见，不等于阶段接受。
+- **R2-A2 后续状态**：旧邀请本人单边决定与双边授权表达接受；官方手动更新材料接受为本地预览；App 内通知中心提醒仅为合成原型，无法精确识别 1012002 安装设备，真实用户投递/OS Push 未授权。1012108/1012109 仍为未公开隔离制品。
+- **生产 TLS 风险独立保留**：[只读报告](../operations/TLS_HEALTH_20261213.md)最近快照为 12 月 13 日 14:55–15:06，公网证书当时仍有效至北京时间 12 月 17 日 09:17:50；专用续期任务 success/0 但自然换证未证实；匿名健康403、整体健康 UNKNOWN，当前配对恢复点 UNKNOWN。该报告是历史快照，本条未重新执行生产核验。按独立运维事项处理。
+- 正式 Stable 仍为 10.1.20 / 1012002；**RELEASE_BLOCKED**。Owner 阶段接受待确认。生产部署、数据库迁移/写入、生产服务修改、渠道切换、APK上传/公开发布、真实用户试用、R2-B及10.1.22均未授权。UI 继续冻结，ES-MATCH-V1、玄学公式/权重及真实资料边界不变。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜TLS_HEALTH_PARTIAL · R2_A2_READY_FOR_ADVISOR_REVIEW · RELEASE_BLOCKED
 
 - **优先处理证书风险**。[生产只读核验](../operations/TLS_HEALTH_20261213.md)显示 14:55 北京时间公网与主机 443 指纹一致，仍于 12 月 17 日 09:17:50 到期。定时任务成功退出，未观察到新证书。匿名健康 403，整体健康和当前恢复点 UNKNOWN。生产迁移 106 项。下次只读复核及必要变更待 Owner 决定。
