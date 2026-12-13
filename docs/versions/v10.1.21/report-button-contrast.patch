@@ -1,0 +1,19 @@
+diff --git a/apps/flutter_elitesync_module/lib/features/relationships_v1011/scoped_sharing_page.dart b/apps/flutter_elitesync_module/lib/features/relationships_v1011/scoped_sharing_page.dart
+index ed8743c8330263750d3c546bf9b35c7c67bea31f..3ccdd8a2c8228d7b6041849b4b75b6a339bf13dc 100644
+--- a/apps/flutter_elitesync_module/lib/features/relationships_v1011/scoped_sharing_page.dart
++++ b/apps/flutter_elitesync_module/lib/features/relationships_v1011/scoped_sharing_page.dart
+@@ -468,6 +468,14 @@ class _SharingState extends SessionBoundPage<ScopedSharingPage>
+         if (!V2ProductBuild.production)
+           for (final e in systems.entries) systemCard(e.key, e.value),
+         FilledButton.tonal(
++          style: Theme.of(context).brightness == Brightness.light
++              ? ButtonStyle(
++                  foregroundColor: WidgetStateProperty<Color?>.fromMap({
++                    WidgetState.disabled: null,
++                    WidgetState.any: Theme.of(context).colorScheme.onPrimary,
++                  }),
++                )
++              : null,
+           onPressed:
+               busy ||
+                   edits.isNotEmpty ||

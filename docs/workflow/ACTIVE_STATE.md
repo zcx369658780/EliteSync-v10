@@ -1,6 +1,7 @@
 # CURRENT ENTRY 2026-12-13｜TLS_HEALTH_PARTIAL · R2_A2_READY_FOR_ADVISOR_REVIEW · RELEASE_BLOCKED
 
 - **优先处理证书风险**。[生产只读核验](../operations/TLS_HEALTH_20261213.md)显示 14:55 北京时间公网与主机 443 指纹一致，仍于 12 月 17 日 09:17:50 到期。定时任务成功退出，未观察到新证书。匿名健康 403，整体健康和当前恢复点 UNKNOWN。生产迁移 106 项。下次只读复核及必要变更待 Owner 决定。
+- **R2_A2_VISUAL_CONTRAST_FIX_COMPLETE**。[按钮文字对比度复验及源码补丁](../versions/v10.1.21/R2_A2_VISUAL_CONTRAST_FOLLOWUP.md)已归档。两张浅色预览均为 5.88:1，待顾问复核及 Owner 接受。未新建正式制品。
 - **[R2-A2 集中验收](../versions/v10.1.21/release_readiness_r2a2.md)**。旧邀请按用途核对本人选择及双方状态。方案 B 指南与技术附录留本机。旧端系统提醒仅显示通用文案，可在隔离预览打开说明，无法按安装版本可靠定向。未广播或接入 OS 推送。
 - 等待顾问评审与 Owner 决定。Stable 保持 10.1.20 / 1012002。本次无新正式制品，未签名或占用版本码。生产部署、迁移、通知、渠道切换、上传、发布、试用、R2-B 及 10.1.22 均未授权。
 
