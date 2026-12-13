@@ -2,6 +2,14 @@
 
 同一事项以较新的决定为准，较早记录保留当时的验收与授权状态。
 
+## 2026-12-13 Owner 决定：投资人演示专项（高优先级，待下一轮验收后执行）
+
+Owner 表示同事已联系到一位投资人，要求当前全 APP UI/文案/字数审计完成并经 GPT 顾问与 Owner 验收之后，优先让 Codex 准备可实际展示的演讲 PPT，并提供一个专用账号供投资人体验 APP 功能。Codex 必须亲自使用 Owner 指定的专用实体 Android 手机，按正常注册 UI 与手机号/OTP流程注册新演示账号，逐项尝试当前演示范围内所有功能、截图/必要录屏；GPT 顾问审查证据，必要时定向修复并复验，直到演示范围全部达到通过标准。制作 PPTX、PDF、逐页讲稿及现场 Runbook。详见 [V4.2路线图](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_2.md) 和 [投资人演示任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)。
+
+此为受控投资人展示，不等于同事试用或外部邀请用户测试。账号仅限隔离演示环境、合成资料、普通用户权限；不接生产、不读真实用户内容、不使用开发者白名单、不直写数据库、不绕过 OTP、不授予管理员权限。专用手机和手机号/SIM尚须 Owner 具名指定；不默认使用日用手机或私人号码，不产生未授权供应商费用。账号凭据不写 GitHub/PPT/截图/日志，待 Owner 指定安全渠道后单独交付并可重置/回收。
+
+投资人演示任务当前状态为 `PREPARED / NOT_DISPATCHED / WAITING_FOR_NEXT_AUDIT_ACCEPTANCE`；待当前全 APP 审计完成、GPT评审及 Owner 决策后优先派发。当前未创建账号、未使用手机、未制作 PPT，未开展投资人演示。正式 Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、TLS 独立风险及所有生产/发布权限边界不变。
+
 | 日期 | 当前有效决定 |
 | 2026-12-13 | **同事试用前内部质量完善与试用门槛**。Owner 确认同事内部试用尚未达成一致，当前不启动；实质性外部邀请用户测试必须在同事试用完成并形成结论后，再由 Owner 单独决定。等待期间可继续内部质量优化。Owner 授权全 APP 页面视觉、文案和功能字数全量只读审计：Codex 必须逐页实际截图 UI 与所有可见文字，统计每功能/页面中文汉字、英文词、数字、标点、文案条目及展示次数，并提交截图 ZIP 供 GPT 顾问判断 AI/工程解释风格。审计不授权修改源码/UI/文案；GPT评审后由 Owner 决定定向修复。10.1.22 定位产品价值验证，不预设功能；新功能必须有真实反馈或明确问题证据。 [V4.1路线图](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_1.md) · [正式审计任务书](../product-quality/TASK-ELITESYNC-PRE-COLLEAGUE-UI-COPY-AUDIT-001.md) |
 | --- | --- |

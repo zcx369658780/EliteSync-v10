@@ -6,6 +6,8 @@
 - **文案政策**：普通用户表达自然、简洁；后台工程状态留在专业详情。Codex只提供截图、原文、位置、字数及频次，不自行判定AI风格或改写；交网页 GPT 顾问评审后由 Owner 决定定向修复。
 - 正式 Stable 仍为10.1.20 / 1012002；10.1.21整版 RELEASE_BLOCKED。R2-A2 已 Owner 带限制接受并收口。TLS/生产健康仍是独立未结事项，最近已归档快照不是当前状态证明；本任务不访问或修改生产。公众注册、真实出生资料、真实双人完整命盘、商业化、OS Push及10.1.22实施继续关闭。
 
+- **投资人演示专项 / INVESTOR_DEMO_PREPARED / NOT_DISPATCHED / HIGH_PRIORITY**。Owner 要求当前全 APP 审计验收之后优先准备可现场操作的投资人演示：Codex 使用 Owner 指定的专用实体 Android 手机，按正常手机号/OTP注册流程创建一个独立普通用户演示账号，实测当前范围内所有可展示功能并截图/录屏；GPT 顾问审查并要求必要定向修复复验，直至演示范围达到通过标准；制作可编辑 PPTX、PDF、逐页讲稿和现场 Runbook。详见 [V4.2路线图](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_2.md) 与 [投资人演示任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)。本专项不等于同事/外部用户试用。仅隔离演示环境、合成数据、普通用户权限；不使用开发者白名单、不直写数据库、不接生产、不读真实用户数据、不授权管理员权限。专用手机及手机号/SIM尚须Owner具名指定；不能使用日用设备/私人号码或绕过OTP。任务待当前 UI/文案审计及 Owner 接受后再派发。
+
 ---
 
 # CURRENT ENTRY 2026-12-13｜R2-A2 Owner 正式接受并收口（保留限制）· TLS 独立未结 · RELEASE_BLOCKED
