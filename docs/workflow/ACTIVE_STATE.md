@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 R2-A1 已授权 · 更新检查与前向恢复修正 · RELEASE_BLOCKED
+
+- **TASK-ELITESYNC-10.1.21-UPDATE-CHECK-AND-RECOVERY-001-R2-A1 / R2_A1_OWNER_AUTHORIZED / LOCAL_CODEX_DISPATCH_PENDING**。[正式任务书](../versions/v10.1.21/task_order_r2a1.md)。Owner 授权本机正式候选 1012108、前向恢复 1012109 构建及既有正式签名，并授权专用隔离模拟器联网、安装、升级和恢复复验。签名前重新核对 VersionCode 谱系；1012106/1012107 原件保留。
+- **旧版更新路径待评估**。先比较受限服务端兼容映射与官方手动更新两方案，仅在本地隔离验证并给出建议，不替 Owner 选择生产方案。新包按实际 PackageInfo 提交 VersionCode，未知身份不得猜测或发送0。
+- **前向恢复权利要求**。1012109 必须保留新版按对象资料授权管理、邀请状态及撤权能力；不得回退到无法管理新版授权的旧 UI。撤权后旧凭据/第三方访问必须拒绝。
+- **RELEASE_BLOCKED**。生产 Stable 仍为10.1.20 / 1012002。生产部署、生产数据库迁移/写入、生产版本服务修改、渠道切换、APK上传/公开发布、真实用户试用及10.1.22均未授权。UI继续冻结；ES-MATCH-V1、玄学公式/权重及真实资料边界不变。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 R2-A 已执行 · R2_A_BLOCKED / RELEASE_BLOCKED
 
 - [R2-A 集中验收](../versions/v10.1.21/release_readiness_r2a.md)。正式签名 1012106、前向恢复 1012107 仅本机留存。三台隔离模拟器完成四种新旧组合与同签名升级恢复。Owner 明确允许合资格互选双方仅联系，聊天仍须具名准入和独立同意。修复旧旧互选首次申请 404，不自动赋权。
