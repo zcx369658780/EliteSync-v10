@@ -16,7 +16,9 @@ Owner 已带限制接受 1012105 并冻结现有交互设计；仅依据可复�
 
 本阶段目标为正式 Stable 更新准备，公众注册关闭；先核验本地与远端源码身份、保护本地成果再决定同步，优先保持10.1.20生产后端并验证兼容性。用户试用待正式版本准备完成后再讨论。工程自验、顾问定向体验、Owner 阶段接受、正式签名和公开发布分别记录。现行生产及真实资料、算法与费用边界不变。
 
-[10.1.21 任务书](../versions/v10.1.21/task_order.md) 已派发并执行，结果为 [RELEASE_BLOCKED](../versions/v10.1.21/release_readiness.md)。[R1 本地兼容适配与隔离验收](../versions/v10.1.21/release_readiness_r1.md)已完成，等待顾问复核与 Owner 决定。现有生产后端保持不变，整版仍为 RELEASE_BLOCKED。一次匿名核验已执行，其他受保护操作分别授权。
+[10.1.21 任务书](../versions/v10.1.21/task_order.md) 已派发并执行，结果为 [RELEASE_BLOCKED](../versions/v10.1.21/release_readiness.md)。[R1 本地兼容适配与隔离验收](../versions/v10.1.21/release_readiness_r1.md)已完成并获[顾问及 Owner 带限制接受](../versions/v10.1.21/r1_advisor_acceptance.md)。现有生产后端保持不变，整版仍为 RELEASE_BLOCKED。
+
+Owner 已具名授权 [R2-A 正式候选及部署前验收](../versions/v10.1.21/task_order_r2a.md)：本机正式候选和前向恢复APK构建及既有正式签名，专用隔离模拟器联网、升级和恢复，不覆盖日用手机；生产只读预检仅限健康、TLS、版本、迁移、备份及资源元数据，不读取真实用户内容。任务已编制，待Owner手动派发。R2-A结束停在顾问复核及Owner生产切换决定；R2-B部署、数据库迁移、渠道切换、正式发布与试用均须独立授权。不得以旧应用回切或迁移前快照覆盖新版意愿/撤权账本。
 
 ## 2026-12-12 10.1.21 轻交互迭代与交接
 

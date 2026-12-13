@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-13｜10.1.21 R1 顾问及 Owner 带限制接受 · R2-A 已授权 · RELEASE_BLOCKED
+
+- **R1_ADVISOR_ACCEPTED_WITH_LIMITATIONS / R1_OWNER_ACCEPTED_WITH_LIMITATIONS / LOCAL_COMPATIBILITY_VERIFIED**。[顾问与Owner回执](../versions/v10.1.21/r1_advisor_acceptance.md)；原R1报告保留，实际新旧APK联网、正式设备升级与生产验证尚未执行。UI冻结与1012105接受保持。
+- **TASK-ELITESYNC-10.1.21-RELEASE-READINESS-001-R2-A / R2_A_OWNER_AUTHORIZED / OWNER_MANUAL_DISPATCH_PENDING**。[任务书](../versions/v10.1.21/task_order_r2a.md)：允许本机正式候选及前向恢复APK构建、既有正式签名、专用隔离模拟器联网/升级/恢复（不覆盖日用手机），以及限健康、TLS、版本、迁移、备份、资源元数据的生产只读预检，不读取真实用户内容。暂拟1012106/1012107，签名前核对谱系；本次仅归档，未实施。
+- R2-A优先复核现有Stable健康/TLS（上轮证书到期2026-12-17 09:17:50北京时间，自然轮换待核；健康403未确认）、实际制品互测及保留授权账本的恢复方案。完成后停在顾问验收及Owner生产切换决定，不自动启动R2-B。
+- **RELEASE_BLOCKED**。正式Stable 10.1.20 / 1012002、生产后端及ES-MATCH-V1不变，Issue #16 OPEN。生产部署、数据库迁移、渠道切换、公开发布、试用分别待授权；真实出生资料、真实双人完整命盘、公众注册及商业化关闭，玄学权重不变，不启动10.1.22。
+
+---
+
 # CURRENT ENTRY 2026-12-13｜10.1.21 R1 本地配套候选通过 · RELEASE_BLOCKED
 
 - **TASK-ELITESYNC-10.1.21-RELEASE-READINESS-001-R1 / LOCAL_COMPATIBILITY_VERIFIED**。[集中报告](../versions/v10.1.21/release_readiness_r1.md)记录本机源码 6e983be5、四种新旧组合、按对象普通资料、MariaDB 106→107、应用回切与独立还原。客户端证据限组件及隔离接口投影回放，未做安装包互测。
