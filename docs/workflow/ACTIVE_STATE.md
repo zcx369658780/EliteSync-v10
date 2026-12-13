@@ -1,4 +1,12 @@
-# CURRENT ENTRY 2026-12-13｜TLS/健康只读核验已派发 · R2-A2 已派发 · RELEASE_BLOCKED
+# CURRENT ENTRY 2026-12-13｜TLS_HEALTH_PARTIAL · R2_A2_READY_FOR_ADVISOR_REVIEW · RELEASE_BLOCKED
+
+- **优先处理证书风险**。[生产只读核验](../operations/TLS_HEALTH_20261213.md)显示 14:55 北京时间公网与主机 443 指纹一致，仍于 12 月 17 日 09:17:50 到期。定时任务成功退出，未观察到新证书。匿名健康 403，整体健康和当前恢复点 UNKNOWN。生产迁移 106 项。下次只读复核及必要变更待 Owner 决定。
+- **[R2-A2 集中验收](../versions/v10.1.21/release_readiness_r2a2.md)**。旧邀请按用途核对本人选择及双方状态。方案 B 指南与技术附录留本机。旧端系统提醒仅显示通用文案，可在隔离预览打开说明，无法按安装版本可靠定向。未广播或接入 OS 推送。
+- 等待顾问评审与 Owner 决定。Stable 保持 10.1.20 / 1012002。本次无新正式制品，未签名或占用版本码。生产部署、迁移、通知、渠道切换、上传、发布、试用、R2-B 及 10.1.22 均未授权。
+
+---
+
+# 历史派发 2026-12-13｜TLS/健康只读核验已派发 · R2-A2 已派发 · RELEASE_BLOCKED
 
 - **TASK-ELITESYNC-OPS-TLS-HEALTH-001 / OPS_OWNER_DISPATCHED / READ_ONLY_ONLY**。[正式只读任务书](../operations/TASK-ELITESYNC-OPS-TLS-HEALTH-001.md)。优先核验现有 Stable 10.1.20 / 1012002 的公网证书是否自然换发、续期任务、HTTPS/TLS、健康元数据、迁移账本、配对备份元数据及资源截面。上次证书有效期记录为北京时间2026-12-17 09:17:50；历史403不能判定整体服务健康/故障。不得续期、改配置、重启、部署、写生产、读用户内容或备份内容；遇权限不足标UNKNOWN并请求最小授权。
 - **TASK-ELITESYNC-10.1.21-MANUAL-UPDATE-AND-INVITE-STATE-001-R2-A2 / R2_A2_OWNER_DISPATCHED / LOCAL_IMPLEMENTATION_AUTHORIZED**。[正式任务书](../versions/v10.1.21/task_order_r2a2.md)。完成旧邀请页“双边授权尚未成立”状态表达、官方手动更新用户指南/技术附录，并评估 App 内通知中心更新提醒作为手动更新的补充。仅本地源码、自动化/组件测试、合成数据和本地预览；不构建新正式Release、不签名、不改生产、不发布。
