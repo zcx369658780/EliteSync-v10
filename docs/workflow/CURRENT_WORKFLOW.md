@@ -1,5 +1,12 @@
 # EliteSync 当前工作流 V2.0
 
+## 2026-12-14｜R2 视觉阶段取证完成，文案待顾问与 Owner 决定
+
+[R2 阶段报告](../product-quality/UI_COPY_REFINEMENT_R2_STAGE_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)
+
+R1 带限制接受。R2 为 LOCAL_QA_PARTIAL，尚未终审。78/108 个候选有双主题样本，含 20 个新增，直载不等同自然可达。新旧星盘均已复拍。306 项文案待顾问逐项建议和 Owner 接受，未擅改。399 条 OCR 待核，22 项历史低分待复核。Issue #17 另案。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。未授权生产、外测、代注册或演示。
+
+
 ## 2026-12-14｜R1 Owner接受（保留限制），R2正式派发
 
 Owner接受回执：[R1 Owner阶段接受](../product-quality/UI_COPY_REFINEMENT_R1_OWNER_ACCEPTANCE_20261214.md)。R1三项视觉修复、64项文案矩阵及最终11项补充已接受；QA排序6 PASS/6 FAIL作为独立待办 [Issue #17](https://github.com/zcx369658780/EliteSync-v10/issues/17)，后续先研究旧EliteSync仓库历史更新检查契约，未经授权不改版本策略/服务端/生产。
