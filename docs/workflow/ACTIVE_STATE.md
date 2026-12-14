@@ -1,4 +1,4 @@
-# CURRENT ENTRY 2026-12-14｜UI/文案优化 R1 已正式派发 · R2 未派发 · COLLEAGUE_TRIAL_PENDING_CONSENSUS · RELEASE_BLOCKED
+# CURRENT ENTRY 2026-12-14｜UI/文案优化 R1 视觉与候选文案待顾问审阅 · R2 未派发 · COLLEAGUE_TRIAL_PENDING_CONSENSUS · RELEASE_BLOCKED
 
 - **全 APP UI/文案审计 / PRE_COLLEAGUE_UI_COPY_AUDIT_PARTIAL**。[去敏报告](../product-quality/PRE_COLLEAGUE_UI_COPY_AUDIT_20261213.md)。顾问已完成已拍范围审阅：ZIP 1,057 项摘要匹配；59/108候选界面截图，49个未拍；1,333项OCR待核，6,978条仅源码候选不计实际展示。已确认三盘展开灰块、头像图标1.16:1、深色版本卡片及普通页面工程化表达候选。审计作为修复依据，不宣称全量完成。
 - **试用门槛**：同事内部试用尚未达成一致，当前不启动；外部邀请用户测试必须等同事试用完成并形成结论之后，再由 Owner 单独决定。10.1.22 定位仍为产品价值验证，不预设功能清单；新功能必须有真实用户反馈或明确可复现问题证据。
@@ -8,7 +8,7 @@
 
 - **投资人演示专项 / INVESTOR_DEMO_PREPARED / NOT_DISPATCHED / HIGH_PRIORITY**。前置条件现明确为 R1、R2 两轮均经GPT复核及Owner接受。任务书仍为 [投资人演示准备任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)。新前置门槛：UI/文案优化第一轮和第二轮均完成，GPT顾问复核、Owner接受最终展示基线后才派发。演示仍须使用Owner指定专用实体手机、隔离环境、正常注册流程和普通用户账号；不接生产、不使用白名单、不读真实用户数据。专用设备及SIM/号码待Owner指定。
 
-- **UI/文案 R1 正式任务 / UI_COPY_REFINEMENT_R1_DISPATCHED / LOCAL_CODEX_EXECUTION / QA_ONLY**。详见 [R1正式任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。已授权三盘灰块、头像图标对比度、版本中心深色卡片的限定修复及定向测试/QA预览；文案必须先由GPT提出具体方案并经Owner接受后才实施。R1完成后停在顾问验收及Owner接受门禁；R2仍未派发。
+- **UI_COPY_REFINEMENT_ROUND1_READY_FOR_ADVISOR_REVIEW / PASS_WITH_LIMITATION**。[集中去敏报告及本机包摘要](../product-quality/UI_COPY_REFINEMENT_R1_REPORT_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。本机集成源码 873c9efe，三盘状态隔离、默认头像及版本卡主题修复已取证。综合回归 93 通过、1 项原基线隐私页旧标题断言失败。64 项候选待顾问提案及 Owner 逐项确认，未改产品文案，普通用户历史仍有工程记录。R1 未最终接受，不启动 R2、试用或演示。
 
 ---
 
