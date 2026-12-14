@@ -2,6 +2,15 @@
 
 同一事项以较新的决定为准，较早记录保留当时的验收与授权状态。
 
+## 2026-12-14 Owner 决定：正式启动 EliteSync UI/文案优化 R1
+
+Owner 明确授权启动第一轮 R1，并要求正式下达任务单。R1范围：R1-01 八字/紫微展开灰块根因定位与修复；R1-02 头像管理深色主题默认图标对比度；R1-03 版本中心深色主题卡片及普通用户更新说明；R1-04 高置信度工程化文案优化。
+
+执行方式：Codex在保护原工程未提交成果、暂存区和所有worktree的前提下，使用本地受保护源码进行限定修改、测试、静态分析、合成数据验证和Debug/QA预览；按模块提交修改前后截图、根因、差异、测试与SHA-256。R1-04先交完整原文和上下文，由GPT顾问提出具体新文案，Owner接受后Codex才实施；未接受的文案不改。R1完成后停在顾问验收及Owner阶段接受门禁，R2不得自动启动。
+
+不授权正式Release APK构建/正式签名/VersionCode占用，不访问或修改生产、数据库、TLS、版本服务或渠道，不读取真实用户资料/私聊，不启动同事试用、外部邀请测试或投资人演示。正式Stable仍为10.1.20 / 1012002，10.1.21整版RELEASE_BLOCKED；TLS风险独立处理。 [R1正式任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md) · [两轮总任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)
+
+
 ## 2026-12-13 Owner 决定：EliteSync UI/文案两轮优化
 
 Owner 明确选择：

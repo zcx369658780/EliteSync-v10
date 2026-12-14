@@ -2,7 +2,7 @@
 ## UI 与用户文案两轮证据驱动优化任务书
 
 日期：2026-12-13（北京时间）
-状态：`OWNER_DIRECTION_ACCEPTED / TASK_PREPARED / NOT_DISPATCHED / NO_CODE_CHANGE_AUTHORIZED`
+状态：`OWNER_DIRECTION_ACCEPTED / R1_DISPATCHED / R2_NOT_DISPATCHED`
 路线依据：[EliteSync 产品长期路线图 V4.3](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md)。
 审计基线：[PRE-COLLEAGUE UI/COPY 审计报告](PRE_COLLEAGUE_UI_COPY_AUDIT_20261213.md)，固定 GitHub 归档 `58b832aa387ea0d0c7264d97cda3c422415a0e1e`。
 设计合同：[UI-S3 冻结设计合同](../versions/v2/cloud-r0-20261121/ui-s3-20261128/V2_UI_DESIGN_CONTRACT_FINAL.md)。
@@ -16,7 +16,7 @@ Owner 已明确：
 
 目标是使 EliteSync 的视觉语言真正贯穿全部正常用户页面，减少普通用户需要理解的内部工程表达，同时保留准确的业务、隐私、授权和计算限制。
 
-**本任务书当前只制定计划和验收标准，尚未派发，不授权开发。** 在 Owner 另行明确派发 B2-R1 之前，Codex 不得修改任何产品源码、UI、主题、文案、配置或业务逻辑。
+**R1 已于2026-12-14由 Owner 正式派发**，执行范围与门禁见 [R1正式任务单](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。R1 允许限定本地源码修复、定向测试和 QA 预览；R1-04具体新文案仍须 GPT 提案并经 Owner 接受后才能实施。R2 仍未派发，不得提前开始。
 
 UI-S3 设计合同继续冻结。冻结不禁止经 Owner 授权的证据驱动定向修复，但不构成全局重设计授权。
 
@@ -227,9 +227,9 @@ R2 通过标准：
 
 ## 6. 当前停点
 
-本任务书仅为 Owner 已确认方向后的计划文件：
-`PREPARED / NOT_DISPATCHED / NO_CODE_CHANGE_AUTHORIZED`。
-
-先由 Owner 明确派发 B2-R1。R1 完成、GPT 复核和 Owner 接受后，再另行派发 B2-R2。两轮完成并接受后，投资人演示任务才具备 UI/文案前置条件。
+当前状态：
+- B2-R1：`DISPATCHED / LOCAL_CODEX_EXECUTION`，执行 [R1正式任务单](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。
+- B2-R2：`NOT_DISPATCHED`，须等 R1 完成、GPT 复核及 Owner 接受后另行派发。
+- 投资人演示：须等 R1、R2 均完成、GPT复核及 Owner 接受最终展示基线后，才具备 UI/文案前置条件。
 
 END OF TASK

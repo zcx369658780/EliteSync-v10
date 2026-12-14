@@ -2,7 +2,7 @@
 ## UI 与用户文案两轮证据驱动优化 · 投资人演示前置收口
 
 日期：2026-12-13（北京时间）
-状态：`OWNER_DIRECTION_ACCEPTED / UI_COPY_REFINEMENT_PREPARED_NOT_DISPATCHED / INVESTOR_DEMO_WAITING_FOR_UI_COPY_ACCEPTANCE`
+状态：`OWNER_DIRECTION_ACCEPTED / UI_COPY_REFINEMENT_R1_DISPATCHED / R2_PENDING / INVESTOR_DEMO_WAITING_FOR_UI_COPY_ACCEPTANCE`
 适用范围：在 V4.2 基础上，依据 Owner 最新决定，把 UI/文案优化拆为两轮，并将两轮验收列为投资人演示的前置条件。V4.3 取代 V4.2 对未来阶段的排程，不追溯改写 V4.2/V4.1/V4.0、历史验收、Owner 决定或限制。项目治理继续遵守 V2.0 LOCAL-FIRST。
 
 ## 1. Owner 最新产品决定
@@ -10,7 +10,7 @@
 1. UI/文案优化分两轮：第一轮先修复已有证据支持的核心问题；第二轮完成全 APP 视觉和文案收口。
 2. 视觉方向：**极简清新，增加几何结构和适量二次元插画**。构成主义几何是全 APP 的结构语言；二次元插画作为情感表达，按场景适度使用，不要求每页都放人物。
 3. 文案方向：**自然、简洁、有温度；专业信息放入详情**。普通用户首先看到行动、状态和影响；计算依据、参数、版本、来源和技术限制可放在用户主动打开的详情中。
-4. 当前只制定和归档任务书，**尚未授权或启动任何产品代码、UI、主题、文案修改**。执行每一轮前必须由 Owner 单独派发。
+4. Owner 已于2026-12-14正式授权并派发第一轮 B2-R1；授权范围仅限本地源码定向修复、自动化测试、静态分析、合成数据验证和本地 Debug/QA 预览。第二轮 B2-R2 仍未派发。R1-04具体新文案必须先经 GPT 提案、Owner 接受后实施。
 5. 投资人演示必须等两轮 UI/文案优化完成、GPT 顾问评审及 Owner 接受后，才进入实际准备。演示专项继续高优先级，但不得挤过当前质量收口。
 
 ## 2. 长期产品与治理原则
@@ -36,7 +36,7 @@ EliteSync 是 Relationship Decision Support System，以低频、高意图、少
 | 阶段 | 目标 | 进入/退出条件 |
 | --- | --- | --- |
 | B1 全 APP 只读审计 | 页面、截图、文案和字数取证 | 已完成第一轮取证，状态 `PRE_COLLEAGUE_UI_COPY_AUDIT_PARTIAL`；59/108 候选界面截图，仍有49个未拍，不能宣称全量审计完成。 |
-| B2-R1 核心问题定向修复 | 修复三盘灰块、头像图标低对比度、深色版本卡片，以及高置信度工程化文案 | 任务书已准备、尚未派发。先定位根因并由 GPT 提出文案，Owner 确认后实施。完成后停在 GPT 复核及 Owner 接受门禁。 |
+| B2-R1 核心问题定向修复 | 修复三盘灰块、头像图标低对比度、深色版本卡片，以及高置信度工程化文案 | **已于2026-12-14由 Owner 正式派发。** 任务：[R1正式任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。先修视觉核心问题；文案先提案、Owner接受后实施。完成后停在 GPT 复核及 Owner 接受门禁。 |
 | B2-R2 全 APP 体验收口 | 完成正常用户可达页面的视觉语言、主题、组件、信息层级和用户文案收敛；分类关闭49个候选页面缺口 | 仅在 R1 通过并获 Owner 接受后派发。不得为追求页面覆盖而提升管理员/专家权限或启用已关闭功能。完成后停在 GPT 全量复核及 Owner 接受门禁。 |
 | B3 投资人演示准备（高优先级） | 实体手机、正常注册演示账号、全功能实测、PPTX/PDF、讲稿及 Runbook | **新前置门槛：B2-R1 与 B2-R2 均完成，GPT 顾问评审通过，Owner 接受 UI/文案最终展示基线。** 此后优先于常规新功能开发。投资人演示不等于同事/外部用户试用。 |
 | C 同事内部试用 | 在同事达成一致后形成内部体验结论 | 当前 `PENDING_COLLEAGUE_CONSENSUS`，未启动。 |
@@ -76,7 +76,7 @@ EliteSync 是 Relationship Decision Support System，以低频、高意图、少
 
 ## 7. 当前任务与派发状态
 
-[UI/文案两轮优化任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md) 已准备，状态 `PREPARED / NOT_DISPATCHED / NO_CODE_CHANGE_AUTHORIZED`。当前只归档战略、问题清单和验收标准，不修改源码、UI、文案、主题或业务逻辑。
+[UI/文案两轮优化总任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md) 保留总体验收标准；[R1执行任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md) 已正式派发，状态 `R1_DISPATCHED / LOCAL_CODEX_EXECUTION / QA_ONLY`。R1已授权限定源码修复与本地QA验证；R2仍为 `NOT_DISPATCHED`。
 
 B2-R1 通过并经 Owner 接受后，才进入 B2-R2；B2-R2 通过并经 Owner 接受后，才解除投资人演示的 UI/文案前置门槛。
 
