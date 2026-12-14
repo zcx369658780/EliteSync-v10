@@ -2,7 +2,7 @@
 ## R1 Owner接受 · R2全 APP 体验收口启动 · Owner真机体验先于投资人展示
 
 日期：2026-12-14（北京时间）
-状态：`R1_OWNER_ACCEPTED_WITH_LIMITATIONS / R2_DISPATCHED / UPDATE_ORDERING_BACKLOG_ISSUE_17 / INVESTOR_DEMO_WAITING_FOR_OWNER_REAL_DEVICE_REVIEW`
+状态：`R1_OWNER_ACCEPTED_WITH_LIMITATIONS / R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES / R2_COPY_IMPLEMENTATION_TASK_ISSUED / UPDATE_ORDERING_BACKLOG_ISSUE_17 / INVESTOR_DEMO_WAITING_FOR_OWNER_REAL_DEVICE_REVIEW`
 V4.5取代V4.4对未来阶段的排程，不追溯改写历史验收、Owner决定或限制；继续遵守V2.0 LOCAL-FIRST。
 
 ## 1. Owner当前有效决定
@@ -13,6 +13,7 @@ V4.5取代V4.4对未来阶段的排程，不追溯改写历史验收、Owner决�
 4. 视觉方向：极简清新、几何结构与适量二次元插画；不要求每页放人物。文案自然、简洁、有温度；专业信息放入用户主动打开的详情。
 5. 全部UI/文案修改完成并经GPT/Owner验收后，由Owner本人真机正常注册体验并反馈；之后再讨论是否向投资人展示。Codex不得代注册、创建演示账号或制作PPT。
 6. 新功能必须有真实用户反馈、明确可复现问题或其他可审查证据。
+7. Owner已接受R2的315行文案矩阵（306项+9项新增观察），接受版CSV SHA-256 `df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。142项可按门禁实施、96项保留、62项继承R1、5项暂缓、1项排除、9项有条件。实施任务已下达，等待本地Codex ACK；R2整体仍LOCAL_QA_PARTIAL。见 [Owner接受回执](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md) 与 [实施任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)。
 
 ## 2. 当前项目及发布基线
 
@@ -31,7 +32,7 @@ V4.5取代V4.4对未来阶段的排程，不追溯改写历史验收、Owner决�
 | B1 全APP只读审计 | 页面、截图、文字和字数取证 | PARTIAL：59/108候选界面截图，49个未拍；作为R2分类输入。 |
 | B2-R1 核心修复 | 三盘灰块、头像对比度、版本中心深色主题及文案 | `OWNER_ACCEPTED_WITH_LIMITATIONS`，R1收口。 |
 | 独立技术待办 | 版本更新排序/旧仓库契约研究 | Issue #17 OPEN / BACKLOG / RESEARCH_FIRST，不阻断R2。 |
-| B2-R2 全APP收口 | 正常用户可达页面视觉、主题、组件、文案和长页面 | `OWNER_AUTHORIZED / R2_DISPATCHED / QA_ONLY`，当前阶段。 |
+| B2-R2 全APP收口 | 正常用户可达页面视觉、主题、组件、文案和长页面 | `LOCAL_QA_PARTIAL`；315行文案矩阵已Owner接受（带门禁），实施任务已下达，等待本地Codex ACK；22项历史视觉低分及399项OCR待核仍开放。 |
 | B3 Owner真机体验 | Owner本人正常注册并实测，向GPT反馈 | R2顾问验收及Owner接受后进入。 |
 | B4 投资人展示讨论 | 决定是否制作PPT、演示账号和现场演示 | 仅在B3真机体验及反馈后讨论；需Owner另行授权。 |
 | C 同事内部试用 | 同事体验并形成结论 | 等待共识，未启动。 |
