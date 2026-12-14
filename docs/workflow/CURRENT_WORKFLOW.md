@@ -1,3 +1,19 @@
+## 2026-12-14｜R2文案实施阶段Owner接受（保留限制）· 最终收口任务已派发
+
+Owner接受R2文案实施阶段顾问限制性验收结论，并授权进入最终收口。Owner同时授权在本地权威证据核验通过后，删除唯一远端临时分支 `codex/r2-copy-evidence-20261214-0238fbbb`。本决定不代表R2整体接受，也不自动接受新增文案建议。
+
+正式任务：[TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md)。
+
+**Codex接续顺序：**
+1. ACK；fresh核验本地工程根、remote、branch、HEAD、origin/main、staged/unstaged/untracked及全部worktree，保全256项既有未提交成果与65个worktree登记（历史数量仅作核对提示，以现场为准）。
+2. 先完成任务单第1节的本地证据目录与SHA-256完整性核验，核对加密技术附件/密钥存在性（不读取或输出密钥），检查PR依赖和远端分支HEAD。全部通过后，仅删除指定远端证据分支并回读确认；失败则保留分支报告，不扩大清理范围。
+3. 只在本地隔离QA开展最终收口。R2-REVIEW-01/02/03/04/06先调查并准备文案候选，未经Owner对具体文字接受不得实施；R2-REVIEW-05仅允许UI-S3冻结合同内的2×表单小范围间距修正。
+4. 逐项处理399项OCR、22项历史视觉低分及所有门禁；保留原分母和历史失败。C106–109须有效双边合成授权；C263须Owner另行确定真实注销/保留政策；ADD-04–06不启用身份供应商/采集证件，ADD-07–09不绕过双方聊天许可。
+5. 补齐首页/头像真实合成成功流程、密集星盘、低性能设备和TalkBack/读屏证据；锁定最终QA候选身份，只对受影响页面复拍。
+6. 交付逐项登记、文案候选、门禁、回归报告、最终截图/manifest、APK与源码身份及SHA-256；停在GPT顾问终审，不宣告R2整体通过。
+
+**边界：** 仅本地隔离源码、合成数据、Android Debug/QA、定向测试和静态分析。不访问生产、不改数据库/TLS/版本服务/渠道、不正式Release/签名/占VersionCode、不启用外部供应商/OS Push、不使用真实用户资料/出生资料/私聊、不启动同事或外部试用、不由Codex代Owner真机注册、不制作投资人PPT。Stable 10.1.20 / 1012002；10.1.21仍RELEASE_BLOCKED；Issue #17独立。
+
 ## 2026-12-14｜R2 文案已实施 140 项，待顾问阶段复核
 
 [实施报告与选图](../product-quality/r2-copy-20261214/README.md) · [任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)
