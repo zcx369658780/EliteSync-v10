@@ -2,17 +2,17 @@
 ## 投资人现场演示准备：实体手机、正常注册演示账号、全功能实测与演讲 PPT
 
 日期：2026-12-13（北京时间）
-状态：`PREPARED / NOT_DISPATCHED / WAITING_FOR_OWNER_REAL_DEVICE_REVIEW / HIGH_PRIORITY_BUT_DEFERRED`
-路线依据：[EliteSync 产品长期路线图 V4.4](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_4.md)。
+状态：`PREPARED / NOT_DISPATCHED / WAITING_FOR_R2_OWNER_ACCEPTANCE_AND_OWNER_REAL_DEVICE_REVIEW / HIGH_PRIORITY_BUT_DEFERRED`
+路线依据：[EliteSync 产品长期路线图 V4.5](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md)。
 UI/文案前置任务：[UI/文案两轮优化任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)。
-当前前置任务：[全 APP 页面视觉、文案与字数审计](../product-quality/TASK-ELITESYNC-PRE-COLLEAGUE-UI-COPY-AUDIT-001.md)。
+当前前置任务：[R2 全 APP UI/文案收口](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)。
 
 ## 0. 任务定位与派发门槛
 
 Owner要求先完成UI/文案优化B2-R1与B2-R2、GPT顾问评审及Owner接受最终展示基线；随后由Owner本人使用真机按正常流程注册和体验，并向GPT顾问反馈。**只有在Owner真机体验及反馈之后，Owner与GPT再讨论是否向投资人展示，并由Owner另行明确授权后，才可派发本专项。**
 
 **派发触发条件：**
-1. B2-R1 核心问题定向修复完成，GPT 顾问复核并由 Owner 接受；
+1. R1核心问题修复已完成并获Owner带限制接受；
 2. B2-R2 全 APP 正常用户可达页面视觉/文案收口完成，GPT 顾问复核并由 Owner 接受；
 3. 任何 Owner 要求的 P0/P1 修复均已完成复验；
 4. Owner完成全部UI/文案修改后的本人真机注册体验并给出反馈；Owner与GPT讨论是否向投资人展示；Owner另行明确派发本专项并指定演示资源。
