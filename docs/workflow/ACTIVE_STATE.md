@@ -4,6 +4,8 @@
 
 R1 带限制接受。R2 为 LOCAL_QA_PARTIAL，尚未终审。78/108 个候选有双主题样本，含 20 个新增，直载不等同自然可达。新旧星盘均已复拍。306 项文案待顾问逐项建议和 Owner 接受，未擅改。399 条 OCR 待核，22 项历史低分待复核。Issue #17 另案。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。未授权生产、外测、代注册或演示。
 
+**接续停点**　ADVISOR_COPY_PENDING / OWNER_DECISION_PENDING。Owner 指定星盘也要统一到 UI-S3 几何构成与适量二次元插画方向，现用盘与旧 SVG 已分开取证，尚未获阶段接受。先核对阶段报告中的 c437c00f 审阅包及新回执。未收到具体决定时保留原候选，不重开 R1 或启动发布。
+
 # CURRENT ENTRY 2026-12-14｜R1 Owner接受（保留限制）· R2全APP UI/文案收口已派发 · Issue #17独立待办
 
 [R1 Owner阶段接受回执](../product-quality/UI_COPY_REFINEMENT_R1_OWNER_ACCEPTANCE_20261214.md) · [R2正式任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md) · [版本排序独立待办 Issue #17](https://github.com/zcx369658780/EliteSync-v10/issues/17)
