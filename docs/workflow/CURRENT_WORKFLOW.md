@@ -22,8 +22,6 @@ Owner接受315行矩阵（306项原候选+9项新增观察），接受版CSV SHA
 
 ## HISTORICAL ENTRY 2026-12-14｜R2视觉阶段取证完成（Owner接受文案矩阵前的状态快照）
 
-## HISTORICAL ENTRY 2026-12-14｜R2视觉阶段取证完成（Owner接受文案矩阵前的状态快照）
-
 [R2 阶段报告](../product-quality/UI_COPY_REFINEMENT_R2_STAGE_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)
 
 R1 带限制接受。R2 为 LOCAL_QA_PARTIAL，尚未终审。78/108 个候选有双主题样本，含 20 个新增，直载不等同自然可达。新旧星盘均已复拍。306 项文案待顾问逐项建议和 Owner 接受，未擅改。399 条 OCR 待核，22 项历史低分待复核。Issue #17 另案。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。未授权生产、外测、代注册或演示。
