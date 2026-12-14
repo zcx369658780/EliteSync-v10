@@ -2,7 +2,7 @@
 ## UI 与用户文案两轮证据驱动优化任务书
 
 日期：2026-12-13（北京时间）
-状态：`OWNER_DIRECTION_ACCEPTED / R1_DISPATCHED / R2_NOT_DISPATCHED`
+状态：`OWNER_DIRECTION_ACCEPTED / R1_04_COPY_IMPLEMENTATION_DISPATCHED / R1_FINAL_ACCEPTANCE_PENDING / R2_NOT_DISPATCHED`
 路线依据：[EliteSync 产品长期路线图 V4.3](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md)。
 审计基线：[PRE-COLLEAGUE UI/COPY 审计报告](PRE_COLLEAGUE_UI_COPY_AUDIT_20261213.md)，固定 GitHub 归档 `58b832aa387ea0d0c7264d97cda3c422415a0e1e`。
 设计合同：[UI-S3 冻结设计合同](../versions/v2/cloud-r0-20261121/ui-s3-20261128/V2_UI_DESIGN_CONTRACT_FINAL.md)。
@@ -16,7 +16,7 @@ Owner 已明确：
 
 目标是使 EliteSync 的视觉语言真正贯穿全部正常用户页面，减少普通用户需要理解的内部工程表达，同时保留准确的业务、隐私、授权和计算限制。
 
-**R1 已于2026-12-14由 Owner 正式派发**，执行范围与门禁见 [R1正式任务单](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。R1 允许限定本地源码修复、定向测试和 QA 预览；R1-04具体新文案仍须 GPT 提案并经 Owner 接受后才能实施。R2 仍未派发，不得提前开始。
+**R1 已于2026-12-14由 Owner 正式派发。** R1-01至R1-03视觉修复已获GPT顾问接受（综合回归93 PASS/1 FAIL的原基线限制保留）。R1-04的64项文案建议矩阵已由Owner原则接受，现按 [R1-04实施任务](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)执行；C051/C055暂缓事实核验、C064条件实施、C022/C024保留。R1整体仍待文案实施、实屏复核和Owner最终接受；R2未派发。
 
 UI-S3 设计合同继续冻结。冻结不禁止经 Owner 授权的证据驱动定向修复，但不构成全局重设计授权。
 
@@ -115,7 +115,7 @@ UI-S3 设计合同继续冻结。冻结不禁止经 Owner 授权的证据驱动�
 
 ### R1-04 高置信度文案简化
 
-先由 GPT 顾问根据本任务候选提供“原文—建议文案—必要语义—是否进入专业详情”清单，再由 Owner 接受文案方向。Codex 只实施 Owner 接受的明确文本。
+64项GPT顾问建议矩阵已由Owner原则接受。Codex按 [R1-04实施任务](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)及Owner接受矩阵实施，不得扩大范围或自由改写；C051/C055须先核实，C064条件实施，C022/C024保持原文。
 
 首轮优先范围：
 - 首页/匹配资格中“服务器确认……”等内部系统主语；

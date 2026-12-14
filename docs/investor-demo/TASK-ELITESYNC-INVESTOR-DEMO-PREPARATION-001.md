@@ -3,7 +3,7 @@
 
 日期：2026-12-13（北京时间）
 状态：`PREPARED / NOT_DISPATCHED / WAITING_FOR_OWNER_REAL_DEVICE_REVIEW / HIGH_PRIORITY_BUT_DEFERRED`
-路线依据：[EliteSync 产品长期路线图 V4.3](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md)。
+路线依据：[EliteSync 产品长期路线图 V4.4](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_4.md)。
 UI/文案前置任务：[UI/文案两轮优化任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)。
 当前前置任务：[全 APP 页面视觉、文案与字数审计](../product-quality/TASK-ELITESYNC-PRE-COLLEAGUE-UI-COPY-AUDIT-001.md)。
 

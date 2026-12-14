@@ -1,4 +1,6 @@
-# CURRENT WORKFLOW UPDATE 2026-12-14｜R1-04文案矩阵原则接受并正式派发
+# EliteSync 当前工作流 V2.0
+
+## 2026-12-14 更新：R1-04文案矩阵原则接受并正式派发
 
 Owner已原则接受GPT的64项R1-04文案建议矩阵。当前实施任务：[TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)。矩阵CSV SHA-256 `9d46ab6afbe471d8c6a5d0e14f9f4d512af48f6a060a6893b7817e16b7f11030`；XLSX SHA-256 `2becb1b91a47a2c0062dd51334ba82e296535340b59dd02c624ba88a90d5180b`。
 
@@ -9,8 +11,6 @@ R1-01至R1-03视觉修复已获GPT顾问接受；综合回归93 PASS / 1 FAIL，
 **投资人展示新门槛：** R1和R2均完成并接受后，Owner本人真机正常注册和体验，向GPT反馈；之后再讨论是否展示投资人。当前Codex不得代Owner注册、创建演示账号或制作投资人PPT，除非Owner之后另行明确授权。
 
 ---
-
-# EliteSync 当前工作流 V2.0
 
 ## 2026-12-14 Owner 正式派发：UI/文案优化 R1
 

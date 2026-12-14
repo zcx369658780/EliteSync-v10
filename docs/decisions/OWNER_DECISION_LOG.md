@@ -1,4 +1,6 @@
-## 2026-12-14 Owner 决定：R1-04文案矩阵原则接受并授权实施
+# 仍影响后续工作的 Owner 决定
+
+同一事项以较新的决定为准，较早记录保留当时的验收与授权状态。
 
 Owner原则接受GPT顾问提出的64项R1-04文案建议矩阵，允许Codex按Owner原则接受矩阵实施。矩阵文件：`EliteSync_R1-04_Owner_Principle_Accepted_Matrix.xlsx/.csv`；CSV SHA-256 `9d46ab6afbe471d8c6a5d0e14f9f4d512af48f6a060a6893b7817e16b7f11030`，XLSX SHA-256 `2becb1b91a47a2c0062dd51334ba82e296535340b59dd02c624ba88a90d5180b`。
 
