@@ -17,7 +17,7 @@ R2 第一阶段报告：[UI_COPY_REFINEMENT_R2_STAGE_20261214](UI_COPY_REFINEMEN
 SHA-256：`df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`
 
 315 行 = 原始306项 + 9项新增观察。Owner 将通过本地交接提供该 CSV。预期接收路径：
-`D:\\EliteSync\\development\\ui-copy-r2-20261214\\owner-accepted\\EliteSync_R2_Copy_Matrix_OWNER_ACCEPTED_20261214.csv`
+`D:\EliteSync\development\ui-copy-r2-20261214\owner-accepted\EliteSync_R2_Copy_Matrix_OWNER_ACCEPTED_20261214.csv`
 
 Codex 必须先核对文件存在、行数和 SHA-256。若文件缺失或摘要不匹配，停止所有文案源码修改并请求 Owner 重新提供；不得使用早期顾问草稿、未接受的重复 CSV 或自行重建矩阵替代。
 
