@@ -1,5 +1,16 @@
 # EliteSync 当前工作流 V2.0
 
+## 2026-12-14｜R1-04 最终 11 项已实施，QA 更新排序异常待决定
+
+[最终补充回执](../product-quality/R1_04_FINAL_FOLLOWUP_20261214.md) · [授权任务](../product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md)
+
+R1_04_FINAL_FOLLOWUP_READY_FOR_ADVISOR_REVIEW。10 条改写、C056 仅隐藏，原始 JSON 保留。本地源码 00a6185027403056799fe8c4c95395dbe2349151。排序定向核验 QA 6 PASS / 6 FAIL，正式分支本地合成矩阵 12 PASS。QA 依赖服务端标志，缺码或标志矛盾可误报或漏报。未获授权修改策略。待网页 GPT 复核、Owner 决定异常处理与 R1 最终接受。前序失败记录保留。
+
+Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。生产与 TLS 未操作，R2、试用和投资人展示未启动。
+
+---
+
+
 ## 2026-12-14｜R1-04 最终定向收口授权
 
 Owner批准11项候选最终文案（含C051/C055事实确认后的新措辞、C056仅隐藏、C057收窄）及版本排序观察定向核验。详见 [R1-04 最终定向任务单](../product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md)。不改变原始历史记录，不重复全量截图，不清理仓库/工作区，不扩大至R2；排序核验若发现缺陷仅报告。完成后停在GPT复核与Owner R1最终接受；R2另行派发。Owner真机注册体验和投资人讨论仍在两轮验收之后。
