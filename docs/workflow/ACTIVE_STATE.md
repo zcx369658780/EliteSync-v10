@@ -1,10 +1,13 @@
-# CURRENT ENTRY 2026-12-14｜R2 视觉阶段取证完成，文案待顾问与 Owner 决定
+# CURRENT ENTRY 2026-12-14｜R2 文案矩阵 Owner 接受（带门禁）· 文案实施任务已下达
 
-[R2 阶段报告](../product-quality/UI_COPY_REFINEMENT_R2_STAGE_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)
+[R2 文案矩阵 Owner 接受回执](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md) · [R2 文案实施任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md) · [R2 第一阶段报告](../product-quality/UI_COPY_REFINEMENT_R2_STAGE_20261214.md)
 
-R1 带限制接受。R2 为 LOCAL_QA_PARTIAL，尚未终审。78/108 个候选有双主题样本，含 20 个新增，直载不等同自然可达。新旧星盘均已复拍。306 项文案待顾问逐项建议和 Owner 接受，未擅改。399 条 OCR 待核，22 项历史低分待复核。Issue #17 另案。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。未授权生产、外测、代注册或演示。
-
-**接续停点**　ADVISOR_COPY_PENDING / OWNER_DECISION_PENDING。Owner 指定星盘也要统一到 UI-S3 几何构成与适量二次元插画方向，现用盘与旧 SVG 已分开取证，尚未获阶段接受。先核对阶段报告中的 c437c00f 审阅包及新回执。未收到具体决定时保留原候选，不重开 R1 或启动发布。
+- **Owner 决定：** `R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES`。315行矩阵（306项原候选+9项新增观察）已接受；矩阵文件 SHA-256 `df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。142项接受实施、96项保留原文、62项继承R1、5项NOT_VERIFIED暂缓、1项排除、9项有前置门禁。
+- **下一任务：** `TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001` 已正式写入 main，状态 `OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / QA_ONLY`。本地Codex必须先收到Owner提供的接受版CSV并复核SHA，缺失/不匹配不得修改源码。
+- **保留门禁：** R2-C031/C180/C189/C212/C248暂不改写；R2-C270不进入普通用户修改范围且不提升角色；ADD-01至ADD-09按接受回执中的条件执行。正式关系单一ACTIVE规则、真实身份服务/证件采集、真实注销政策均未因此获批。
+- **R2整体状态：** `LOCAL_QA_PARTIAL`，尚未终审。399项OCR仍NOT_VERIFIED，22项历史视觉低分仍待逐项复核；部分授权上下文、密集星盘、低性能设备及全量读屏仍未验收。历史社区测试失败、SKIPPED和静态分析Info保留。
+- **文件精简：** 完整R2审阅ZIP与全量截图仅保留本地权威副本；不再向GitHub或ChatGPT Project重复上传大ZIP/全量截图。当前对话附件无法由本会话工具删除，未删除任何项目源或历史证据。
+- **发布边界：** Stable 10.1.20 / 1012002；10.1.21整版 `RELEASE_BLOCKED`。不操作生产、正式签名/发布、真实用户数据、外部试用、Owner真机注册或投资人展示。Issue #17独立跟踪，不改版本检查/排序。
 
 # CURRENT ENTRY 2026-12-14｜R1 Owner接受（保留限制）· R2全APP UI/文案收口已派发 · Issue #17独立待办
 
