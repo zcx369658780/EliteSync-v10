@@ -27,3 +27,12 @@ Owner 已接受 R1 并保留限制，授权开展 R2 本地 QA，补充要求星
 - 692 张中 70 张为 R1 对照，622 张来自不同 R2 批次。最新 tone 的 68 张仅为定向复验。历史 59 个已拍中本轮复拍 58 个，另补 20 个。未建立双方授权后的关系探索上下文，旧会话拦截不计进入聊天。
 - 按审阅包内 index.html、copy.html、r2_copy_review_matrix.csv、r2_copy_additions.csv、r2_visual_consistency_matrix.csv 分别复核。R2-C031、180、189、212、248 待核。独立追踪 Issue #17 与生产健康，不借 R2 处理。
 - 本地源码增量归档 R2-stage.bundle 依赖上述 R1 基线。专用模拟器已恢复字号并关闭。工作台只保留去敏结论，真实账号、私有材料、制品及完整截图保留本地。下一动作见 [当前工作流](../workflow/CURRENT_WORKFLOW.md)。
+
+
+## 后续 Owner 决定（2026-12-14）
+
+本阶段报告生成后，Owner 已明确接受 GPT 顾问提交的315行文案建议矩阵（原始306项+9项新增观察），状态为 `R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES`。接受版CSV SHA-256：`df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。
+
+接受分布：142项可在核对最新QA实屏后实施；96项保留原文；62项继承R1；5项NOT_VERIFIED暂缓；1项排除且不提升角色；9项新增观察保留行级前置门禁。详情见 [R2文案矩阵Owner接受回执](UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md)。
+
+原报告顶部的 `ADVISOR_COPY_PENDING / OWNER_DECISION_PENDING` 是报告生成时的历史状态，不再代表当前文案审批状态。文案实施任务已正式下达，等待本地Codex ACK；R2整体仍为 `LOCAL_QA_PARTIAL`，尚未完成顾问终审及Owner最终接受。
