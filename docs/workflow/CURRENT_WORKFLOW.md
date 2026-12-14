@@ -1,3 +1,22 @@
+## 2026-12-14｜R2方向性文案接受 · UI收口后核心功能回归任务已派发
+
+Owner接受C189密码规则准确表达、问卷结果去工程术语、资料分享按用途与双方授权状态分项表达的**方向**；该决定不是逐字文案批准。Codex必须核对实际规则与页面上下文，提交精确候选；未经Owner确认不得改源码。实名认证及正式关系文案暂缓无条件接受。八字/紫微技术状态码作为额外候选，不自动实施。
+
+新增报告：群内同事反馈无法注册新账号。此为 `REPORTED_UNVERIFIED`，尚不确认是缺陷。必须先核对当前产品注册政策和QA配置，区分公众注册关闭、受邀注册边界与真实流程故障。
+
+正式任务：[TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001](../product-quality/TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001.md)。
+
+**执行顺序：**
+1. ACK并fresh核验本地工程、main、全部worktree、未提交成果和QA身份；保护所有既有成果。
+2. 形成三组方向性接受文案的精确候选与事实依据，提交Owner确认；实名/正式关系仅调查。图表计算状态码仅列候选。
+3. 在UI-S3冻结合同内完成剩余明确视觉/可访问性修复，不改业务语义、算法、权限或隐私规则。
+4. UI修复及定向回归完成后，固定最终QA源码/APK身份，执行注册完整流程专项与核心正常功能烟雾回归。注册先查预期政策，再用合成QA身份和mock OTP按正常UI路径走通入口、字段校验、验证码、账号创建、session和Onboarding。
+5. 同步检查登录/会话恢复、资料保存、问卷、三盘、匹配资格状态展示、联系/聊天许可、资料分享/撤权、通知和导航，逐路径报告PASS/FAIL/BLOCKED_BY_POLICY/NOT_RUN/UNKNOWN。
+6. 只有本地客户端缺陷且不改变业务/权限/隐私/API契约时，才可在隔离QA做最小修复；涉及生产、真实OTP、后端契约或政策规则必须停止交Owner。
+7. 提交精确文案Owner确认记录、UI证据、注册调查、功能回归表、缺陷清单、测试和SHA-256，停在GPT顾问复核及Owner整体接受门。
+
+不得访问生产、真实手机号/OTP、真实用户资料/私聊或外部身份供应商；不得启用公众注册、OS Push、外部试用或Owner真机注册；不得修改ES-MATCH-V1、关系状态机、好友/联系/聊天许可、版本检查/排序（Issue #17独立）。Stable 10.1.20 / 1012002；10.1.21 RELEASE_BLOCKED。
+
 ## 2026-12-14｜R2 最终收口待顾问复核
 
 [R2 最终收口报告与 Android 选图](../product-quality/r2-final-closeout-20261214/README.md) · [任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md)
