@@ -2,6 +2,12 @@
 
 同一事项以较新的决定为准，较早记录保留当时的验收与授权状态。
 
+## 2026-12-14 Owner决定：R2文案矩阵接受及项目附件精简
+
+Owner接受GPT顾问提交的315行矩阵（原始306项+9项新增观察），状态 `R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES`，接受版CSV SHA-256 `df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。分布为142项核验最新QA实屏后实施、96项保留、62项继承R1、5项NOT_VERIFIED暂缓、1项排除且不提升角色、9项逐行前置门禁。具体限制见 [Owner接受回执](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md)。
+
+Owner授权清理本项目中不再需要的重复/临时附件：确认本地权威副本后，可从ChatGPT Project Sources移除164MB ZIP附件副本、临时拼图、单次审阅PNG和早期重复CSV。保留三份核心Project Sources、最终Owner CSV本地权威副本、完整R2 ZIP/全量截图本地权威副本、GitHub去敏报告、历史设计证据、源码、worktree、未提交成果和唯一验收证据。本次未授权删除本地工程文件、Git历史、worktree或任何唯一证据；GPT会话工具未执行附件删除。手动操作入口为Project > Sources > 打开文件 > Delete；Library文件需在Library单独删除。详见 [会话交接](../workflow/SESSION_HANDOFF_20261214_R2_COPY_MATRIX_ACCEPTED.md)。
+
 
 ## 2026-12-14 Owner决定：接受R2文案矩阵（带门禁）并继续实施
 
