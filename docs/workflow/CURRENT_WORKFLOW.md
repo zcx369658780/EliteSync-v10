@@ -1,3 +1,13 @@
+## 2026-12-14｜R2文案矩阵 Owner 接受 · Codex实施待ACK · 文件精简
+
+本轮Owner接受315行文案矩阵（306项+9项新增观察），状态 `R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES`；唯一矩阵SHA-256为 `df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。142项实施、96项保留、62项继承R1、5项NOT_VERIFIED暂缓、1项排除、9项逐行门禁。权威回执与任务见 [Owner接受回执](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md) 和 [实施任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)。
+
+Codex先ACK并核验本地CSV行数/SHA、QA实屏和共享引用，再在隔离副本实施。不得 clean/stash/reset/checkout/rebase/prune/覆盖/删除既有工作树或未提交成果。5项C031/C180/C189/C212/C248暂缓，C270排除；ADD-01..09逐项过门禁。完成后停在GPT顾问复核，R2整体仍LOCAL_QA_PARTIAL。
+
+文件策略：164MB ZIP和692张全量截图在本地保留一个权威副本；不再向GitHub/ChatGPT Project重复上传。临时拼图、单次审阅PNG、早期重复CSV可在确认不再需要后由Owner从Project Sources手动删除。三份核心Project Sources、历史设计证据、R2-stage.bundle、本地源码、worktree和唯一证据保留。GPT当前不能直接删除Project附件或访问D:本地仓库；本地文档由Codex按 [会话交接](SESSION_HANDOFF_20261214_R2_COPY_MATRIX_ACCEPTED.md) 镜像。
+
+Stable 10.1.20 / 1012002；10.1.21整版RELEASE_BLOCKED。生产/数据库/TLS/版本服务/渠道、正式签名/发布、真实资料、外部试用、Owner真机注册及投资人展示均未授权。Issue #17独立处理。
+
 # EliteSync 当前工作流 V2.0
 
 ## 2026-12-14｜R2 文案矩阵 Owner 接受（带门禁）· 文案实施任务已下达
