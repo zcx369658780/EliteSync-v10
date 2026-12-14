@@ -2,6 +2,18 @@
 
 同一事项以较新的决定为准，较早记录保留当时的验收与授权状态。
 
+## 2026-12-14 Owner决定：接受UI/文案优化R1（保留限制）并继续R2
+
+Owner明确表示：“我接受R1，并将版本更新排序异常作为独立待办（后续可以通过询问旧EliteSync仓库的方法来处理），请继续。”
+
+1. 接受R1三项视觉修复、64项文案矩阵实施及最终11项补充，状态 `UI_COPY_REFINEMENT_ROUND1_OWNER_ACCEPTED_WITH_LIMITATIONS`。历史测试失败和QA范围限制保留；不等于10.1.21发布资格通过。见 [R1 Owner接受回执](../product-quality/UI_COPY_REFINEMENT_R1_OWNER_ACCEPTANCE_20261214.md)。
+2. 版本中心更新排序QA异常独立登记为 [Issue #17](https://github.com/zcx369658780/EliteSync-v10/issues/17)。后续先确认旧EliteSync仓库身份，研究历史实现、服务端响应契约、版本码和来源/渠道语义，再提出建议。当前未授权修改版本逻辑、服务端或生产。
+3. Owner接受R1后指示继续，第二轮R2正式派发，范围见 [R2任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)。R2只限本地源码、合成数据、隔离QA和Debug/QA预览；不正式签名、不占VersionCode、不操作生产。高风险文案经GPT提案及Owner接受后实施。
+4. R2经GPT顾问复核及Owner接受后，由Owner本人真机正常注册体验并反馈，再讨论是否向投资人展示；Codex不得代注册、创建演示账号或提前制作PPT。
+
+正式Stable仍为10.1.20 / 1012002；10.1.21整版RELEASE_BLOCKED。TLS/生产健康独立未结；同事试用、外部邀请测试、投资人展示均未因此获授权。
+
+
 ## 2026-12-14 Owner 决定：R1-04 最终11项定向补充
 
 Owner回复“我同意，请继续清理”，接受顾问上一轮提出的10项遗留版本文案及C057共11项新方案、版本中心更新排序定向核验。具体批准文案以 [R1-04 最终定向任务单](../product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md) 为准，须核验实际历史交付事实；C051/C055的暂缓仅对本次有证据的批准措辞解除，C056仅从普通用户历史隐藏。未证实条目不冒称完成。授权限本地展示层、合成数据及隔离QA；不删除文件/历史，不改业务、版本策略或生产，不授权R2、Owner真机注册或投资人展示。前序视觉与文案限制性接受不等于R1最终接受。

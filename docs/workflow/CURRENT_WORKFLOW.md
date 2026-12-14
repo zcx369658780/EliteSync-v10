@@ -1,5 +1,16 @@
 # EliteSync 当前工作流 V2.0
 
+## 2026-12-14｜R1 Owner接受（保留限制），R2正式派发
+
+Owner接受回执：[R1 Owner阶段接受](../product-quality/UI_COPY_REFINEMENT_R1_OWNER_ACCEPTANCE_20261214.md)。R1三项视觉修复、64项文案矩阵及最终11项补充已接受；QA排序6 PASS/6 FAIL作为独立待办 [Issue #17](https://github.com/zcx369658780/EliteSync-v10/issues/17)，后续先研究旧EliteSync仓库历史更新检查契约，未经授权不改版本策略/服务端/生产。
+
+Owner接受R1后指示继续，第二轮已正式派发：[R2任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)。R2聚焦所有正常用户可达页面的全APP视觉、主题、组件、自然中文和专业详情分层；49个候选先分类，不越权启用管理员/专家/关闭能力。视觉按UI-S3冻结合同；文案先形成顾问建议矩阵，高风险/业务语义文案经Owner接受后实施。按模块提交真实Android截图、文案diff、测试和SHA-256。
+
+R2只允许本地受保护源码、合成数据、隔离模拟器、Debug/QA预览。不得正式Release构建/签名/占VersionCode，不访问生产，不修改数据库、TLS、版本服务、渠道、算法、权限或业务合同。R2完成后停在GPT顾问终审及Owner接受。
+
+R1/R2均接受后，Owner本人真机正常注册体验并反馈；之后才讨论投资人展示。Codex不得代注册、创建演示账号或提前制作PPT。正式Stable 10.1.20 / 1012002；10.1.21整版RELEASE_BLOCKED。
+
+
 ## 2026-12-14｜R1-04 最终 11 项已实施，QA 更新排序异常待决定
 
 [最终补充回执](../product-quality/R1_04_FINAL_FOLLOWUP_20261214.md) · [授权任务](../product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md)

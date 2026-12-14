@@ -4,7 +4,7 @@
 2. [ACTIVE_STATE](docs/workflow/ACTIVE_STATE.md)中的工程停点、阻断与待决授权。
 3. [CURRENT_WORKFLOW](docs/workflow/CURRENT_WORKFLOW.md)中的协作流程和交付证据。
 4. [Owner 决策日志](docs/decisions/OWNER_DECISION_LOG.md)及链接的具名原件。
-5. [当前长期产品路线图 V4.4](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_4.md)（2026-12-14；记录R1-04文案实施授权及Owner真机体验先于投资人展示；V4.3/V4.2/V4.1/V4.0历史保留）。
+5. [当前长期产品路线图 V4.5](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md)（2026-12-14；记录R1-04文案实施授权及Owner真机体验先于投资人展示；V4.3/V4.2/V4.1/V4.0历史保留）。
 6. [UI/文案两轮优化总任务书](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)。
 7. [UI/文案优化 R1 正式派发任务单](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。
 8. [R1-04 Owner原则接受矩阵实施任务](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)（原实施任务与矩阵；后续以最新具名授权为准）。
@@ -20,3 +20,6 @@
 版本候选和历史登记见[版本导航](docs/versions/README.md)。Flutter、Android 与 Laravel 的工程入口见 [README](README.md)。
 
 旧工作流、Project Sources 和早期过程输出按原日期追溯。清理前文档、历史证据和原始清单可从[固定的 V2 树](https://github.com/zcx369658780/EliteSync-v10/tree/6c524965192623a535769adbf82bb08365ae8cdc)查阅。
+
+
+独立待办：[Issue #17 版本中心更新排序与旧EliteSync实现研究](https://github.com/zcx369658780/EliteSync-v10/issues/17)。
