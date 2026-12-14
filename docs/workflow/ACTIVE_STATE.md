@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-14｜R1-04文案实施已获Owner原则接受并正式派发 · R1最终验收待完成 · 投资人展示等待Owner真机体验
+
+- **R1-01至R1-03视觉修复：顾问接受（保留限制）**。三盘灰块、头像对比度、版本中心深色卡片的本轮截图与定向测试已获GPT顾问接受。综合回归93 PASS / 1 FAIL；唯一失败是隐私页测试查找旧标题，原始未修改基线可复现，继续如实保留，不把它改写为94 PASS。
+- **R1-04文案矩阵：Owner原则接受并授权实施**。64项矩阵已原则接受；62项可按矩阵实施/保留，C051/C055因资源原文与屏幕实显不一致暂缓，C064须先核验QA/正式环境映射，C022/C024保持原文。执行 [R1-04独立任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)。矩阵CSV SHA-256 `9d46ab6afbe471d8c6a5d0e14f9f4d512af48f6a060a6893b7817e16b7f11030`；XLSX SHA-256 `2becb1b91a47a2c0062dd51334ba82e296535340b59dd02c624ba88a90d5180b`。完成后交GPT实屏复核及Owner R1最终接受。
+- **投资人展示门槛更新**：UI/文案R1和R2全部完成并经Owner接受后，由Owner本人使用真机正常注册体验并给GPT反馈；之后才讨论是否向投资人展示。Codex当前不得代注册、创建投资人账号、制作PPT或启动展示准备。见 [V4.4路线图](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_4.md) 与更新后的[投资人演示任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)。
+- **当前状态**：R1-04文案实施正在派发；R1整体未最终接受；R2未派发。正式Stable仍10.1.20 / 1012002，10.1.21整版RELEASE_BLOCKED。生产/TLS、正式签名/发布、同事试用、外部用户测试均不因本决定改变。
+
+---
+
 # CURRENT ENTRY 2026-12-14｜UI/文案优化 R1 视觉与候选文案待顾问审阅 · R2 未派发 · COLLEAGUE_TRIAL_PENDING_CONSENSUS · RELEASE_BLOCKED
 
 - **全 APP UI/文案审计 / PRE_COLLEAGUE_UI_COPY_AUDIT_PARTIAL**。[去敏报告](../product-quality/PRE_COLLEAGUE_UI_COPY_AUDIT_20261213.md)。顾问已完成已拍范围审阅：ZIP 1,057 项摘要匹配；59/108候选界面截图，49个未拍；1,333项OCR待核，6,978条仅源码候选不计实际展示。已确认三盘展开灰块、头像图标1.16:1、深色版本卡片及普通页面工程化表达候选。审计作为修复依据，不宣称全量完成。

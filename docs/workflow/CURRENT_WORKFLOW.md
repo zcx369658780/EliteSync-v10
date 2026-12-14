@@ -1,3 +1,15 @@
+# CURRENT WORKFLOW UPDATE 2026-12-14｜R1-04文案矩阵原则接受并正式派发
+
+Owner已原则接受GPT的64项R1-04文案建议矩阵。当前实施任务：[TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)。矩阵CSV SHA-256 `9d46ab6afbe471d8c6a5d0e14f9f4d512af48f6a060a6893b7817e16b7f11030`；XLSX SHA-256 `2becb1b91a47a2c0062dd51334ba82e296535340b59dd02c624ba88a90d5180b`。
+
+执行规则：C001-C050、C052-C054、C056-C064按矩阵状态实施或保留；C022/C024保持原文。C051/C055因资源原文与屏幕实显不一致，禁止直接修改，先核对原始版本事实和显示映射。C064先核验隔离QA数据源映射；QA显示“测试数据源”，正式用户环境来源未知时显示“更新来源暂未确认”，不展示数据库枚举。C038/C042/C046/C047/C048只从普通用户历史展示列表移除，原始JSON/内部版本档案必须保留。C030-C062逐条核对历史交付事实；未经证实的用户功能不写成已交付。保留双方授权、撤权、注销、缓存、资格、计算准确性和未知状态语义。
+
+R1-01至R1-03视觉修复已获GPT顾问接受；综合回归93 PASS / 1 FAIL，唯一失败在原始基线可复现。R1-04实施完成后交GPT复核，Owner最终接受后才可派发R2。
+
+**投资人展示新门槛：** R1和R2均完成并接受后，Owner本人真机正常注册和体验，向GPT反馈；之后再讨论是否展示投资人。当前Codex不得代Owner注册、创建演示账号或制作投资人PPT，除非Owner之后另行明确授权。
+
+---
+
 # EliteSync 当前工作流 V2.0
 
 ## 2026-12-14 Owner 正式派发：UI/文案优化 R1

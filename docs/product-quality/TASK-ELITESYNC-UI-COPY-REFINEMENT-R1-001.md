@@ -2,7 +2,7 @@
 ## 第一轮：三盘图表、头像对比度、版本中心与高置信度文案修复
 
 派发日期：2026-12-14（北京时间）
-状态：`OWNER_AUTHORIZED / R1_DISPATCHED / LOCAL_CODEX_EXECUTION / QA_ONLY`
+状态：`OWNER_AUTHORIZED / R1_01_TO_03_ADVISOR_ACCEPTED_WITH_LIMITATIONS / R1_04_COPY_IMPLEMENTATION_DISPATCHED / QA_ONLY`
 Owner 授权来源：2026-12-14 当前会话明确指令：“我授权正式启动 EliteSync UI/文案优化 R1，请下达任务单。”
 主计划：[TASK-ELITESYNC-UI-COPY-REFINEMENT-001](TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)
 长期路线：[ELITESYNC_V10_PRODUCT_ROADMAP_V4_3](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md)
@@ -13,7 +13,7 @@ Owner 授权来源：2026-12-14 当前会话明确指令：“我授权正式启
 
 Owner 已正式授权开始第一轮 R1。Codex 可在受保护的本地源码工作区实施本任务限定的 UI/主题/文案修复，运行定向测试、静态分析、合成数据验证和本地 Debug/QA 预览构建，并形成证据。无需再次询问是否可以开始 R1-01、R1-02、R1-03 的限定实施。
 
-**R1-04 文案修改保留单独内容确认门槛：** Codex 先提交原文、完整上下文、页面截图、必要语义和出现频次；GPT 顾问提出具体新文案；Owner 接受具体文案矩阵后，Codex 才能把这些准确文本写入源码。Owner 对 R1 的总体授权不等于对尚未审阅的每一条新文案逐字批准。等待文案确认期间，Codex 可以并行完成 R1-01 至 R1-03 的视觉部分和文案候选盘点。
+**R1-04 当前授权状态：** Owner已原则接受64项GPT文案建议矩阵，允许Codex按矩阵实施。具体条目、Owner状态及限制见 [R1-04文案实施任务](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)。C051/C055禁止修改并先做事实核验；C064条件实施；C022/C024保留。R1-01至R1-03视觉修复已由GPT顾问接受，但整体R1仍须完成文案实屏复验、综合回归和Owner最终接受。
 
 本任务不授权全局重设计、不授权第二轮 R2、不授权正式 Release APK/正式签名/VersionCode、不授权生产操作或发布。
 
@@ -107,7 +107,7 @@ Owner 已正式授权开始第一轮 R1。Codex 可在受保护的本地源码�
 - 是否应保留在用户主动展开的专业详情；
 - Codex 备注（不得自行宣称“AI生成”）。
 
-随后停止该条文案的源码修改，交网页 GPT 顾问提出“原文—建议新文—保留语义—详情层级—理由”方案，再交 Owner 接受。Owner 接受具体文案矩阵后，Codex 才能实施被接受的字符串，不得扩大修改范围或自行润色其他文案。
+顾问建议矩阵已由Owner原则接受。Codex按矩阵实施任务中的逐项状态执行，不得扩大修改范围或自行润色其他文案。C051/C055事实未核实前不得修改；C064须先确认QA/正式环境映射。
 
 必须保护的语义：
 - 本人单边选择不等于双方授权成立；
@@ -158,7 +158,7 @@ Owner 已正式授权开始第一轮 R1。Codex 可在受保护的本地源码�
 
 状态只能按真实结果使用 `PASS`、`PASS_WITH_LIMITATION`、`BLOCKED`、`FAIL`、`NOT_RUN`。不能将未运行、无数据或权限关闭的项目标为 PASS。
 
-第一轮最终建议状态：`UI_COPY_REFINEMENT_ROUND1_READY_FOR_ADVISOR_REVIEW`。提交后停止等待 GPT 顾问复核和 Owner 接受；未接受前不得启动 R2。
+第一轮最终建议状态：`UI_COPY_REFINEMENT_ROUND1_READY_FOR_ADVISOR_REVIEW`。R1-04完成后提交截图和文案差异，停止等待GPT顾问复核及Owner最终接受；未接受前不得启动R2。
 
 R1 通过要求：
 - 八字、紫微展开的实际图表内容完整呈现，不再出现大面积异常灰块；
@@ -178,5 +178,7 @@ R1 通过要求：
 - 所有文案提案及 Owner 接受记录；
 - 失败、限制和 NOT_RUN；
 - 明确声明未构建正式 APK、未签名、未占版本号、未访问生产。
+
+R1-04具体实施见 [独立任务单](TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)。Owner原则接受矩阵文件SHA-256：CSV `9d46ab6afbe471d8c6a5d0e14f9f4d512af48f6a060a6893b7817e16b7f11030`；XLSX `2becb1b91a47a2c0062dd51334ba82e296535340b59dd02c624ba88a90d5180b`。
 
 END OF R1 TASK
