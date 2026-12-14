@@ -1,6 +1,28 @@
 # EliteSync 当前工作流 V2.0
 
-## 2026-12-14｜R2 视觉阶段取证完成，文案待顾问与 Owner 决定
+## 2026-12-14｜R2 文案矩阵 Owner 接受（带门禁）· 文案实施任务已下达
+
+Owner接受回执：[R2文案矩阵Owner接受](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md)。正式实施任务：[R2文案实施任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)。
+
+Owner接受315行矩阵（306项原候选+9项新增观察），接受版CSV SHA-256为 `df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。142项允许在核对最新QA实屏后实施；96项保留原文；62项继承R1；5项NOT_VERIFIED暂缓；1项排除且不得提升角色；9项新增观察保留行级事实与授权门禁。
+
+**本地接续顺序：**
+1. Owner将 `EliteSync_R2_Copy_Matrix_OWNER_ACCEPTED_20261214.csv` 放入本地R2工作区 `owner-accepted` 目录；Codex必须复核SHA-256与315行。未收到准确文件不得修改文案源码。
+2. Codex fresh核验本地工程根、remote、branch、HEAD、origin/main、staged/unstaged/untracked、全部worktree及QA APK身份；保全原工程和所有既有成果。
+3. 在隔离副本中逐行核对142项：当前QA实屏、页面/控件、完整上下文、真实可达性、变量和共享引用。历史截图、SOURCE_ONLY或旧包文字不能自动证明当前实显。
+4. 仅实施矩阵标记为 `ACCEPTED_IMPLEMENT` 的行。96项不改，62项R1不重开；C031/C180/C189/C212/C248暂缓，C270排除；ADD-01至ADD-09按接受回执逐项满足门禁。
+5. 受影响页面重新取浅/深主题、必要长页和字号截图；提交文案diff、门禁登记、定向测试、静态分析、APK/源码身份及SHA-256。
+6. 交GPT顾问阶段复核，停止等待后续决定。不得宣告R2整体接受。
+
+**持续开放事项：** 399项OCR NOT_VERIFIED、22项历史视觉低分、部分授权上下文、密集星盘、低性能设备和全量读屏。首页成功状态与头像成功状态须以真实合成QA流程补证，不得伪造成功回执。社区既有失败、SKIPPED及静态分析Info继续保留。
+
+**文件精简：** 完整164MB审阅ZIP和全量截图保留本地一个权威副本；GitHub/ChatGPT Project不再上传重复全量ZIP或全量截图。只提供选定截图、manifest、CSV和去敏阶段报告。不得因此删除原工程文件、历史设计证据、worktree或未提交成果。当前对话附件及Project Sources不能由本会话工具直接删除，需Owner在Project文件管理界面自行移除不再需要的附件。
+
+正式Stable 10.1.20 / 1012002；10.1.21整版 `RELEASE_BLOCKED`。不操作生产、数据库、TLS、版本服务或渠道，不正式签名/发布，不启动试用、Owner真机注册或投资人展示。Issue #17独立处理。
+
+## HISTORICAL ENTRY 2026-12-14｜R2视觉阶段取证完成（Owner接受文案矩阵前的状态快照）
+
+## HISTORICAL ENTRY 2026-12-14｜R2视觉阶段取证完成（Owner接受文案矩阵前的状态快照）
 
 [R2 阶段报告](../product-quality/UI_COPY_REFINEMENT_R2_STAGE_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)
 
@@ -12,6 +34,8 @@ R1 带限制接受。R2 为 LOCAL_QA_PARTIAL，尚未终审。78/108 个候选�
 2. 网页 GPT 按模块审阅实拍，按 R2-C 编号提交具体文案、层级和必要语义。Owner 逐项决定接受、保留或暂缓。新增观察另列，未确认不落码。顾问建议不等于 Owner 接受。
 3. Codex 仅在独立副本实施获接受项，先查共享引用，再复拍受影响页面的双主题、长页和大字状态，记录前后差异、测试、摘要与未覆盖项。新建证据批次，保留历史失败与原包。发现 P0/P1 停止受影响模块并报告。
 4. 核心低分维度逐项修复或由 Owner 接受例外。关键文案获接受且证据完整后再提交顾问终审，由 Owner 最终接受。后续本人真机体验、展示和发布保持各自门禁。
+
+
 
 
 ## 2026-12-14｜R1 Owner接受（保留限制），R2正式派发
