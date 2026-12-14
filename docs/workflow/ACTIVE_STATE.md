@@ -1,3 +1,14 @@
+# CURRENT ENTRY 2026-12-14｜R2方向性文案接受 · UI收口后核心功能回归任务已派发
+
+[新增任务单](../product-quality/TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001.md) · [R2最终收口报告](../product-quality/r2-final-closeout-20261214/README.md) · [前序收口任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md)
+
+- **Owner方向性接受：** 接受C189密码规则如实表达、问卷结果去工程术语、资料分享按用途/双方状态分项表达的方向；不等于逐字接受具体候选文案。Codex须核实事实、提交精确候选，未经Owner确认不得实施。实名认证与正式关系文案暂缓无条件接受。八字/紫微技术状态码另列候选，不视为已批准。
+- **新增功能问题：** 群内同事反馈无法注册新账号，登记为 `REPORTED_UNVERIFIED / FUNCTIONAL_REGRESSION_INVESTIGATION_REQUIRED`。尚未确认注册政策、版本、失败步骤或根因。必须先核实当前注册政策是否允许新账号，再区分预期关闭与实际故障。
+- **新增正式任务：** `TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001`，`OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / QA_ONLY`。先完成剩余UI收口和精确文案Owner确认；UI完成后再对注册、登录、Onboarding、问卷、三盘、匹配状态、联系/聊天许可、资料分享/撤权及导航做合成QA功能回归。
+- **注册专项边界：** 仅本地隔离QA、合成身份和获准测试OTP/mock provider；不得访问生产、使用真实手机号/OTP或启用公众注册。若注册本来被产品政策关闭，报告为 `BLOCKED_BY_POLICY`，不得擅自开放。若问题需生产/真实供应商/后端契约变更，停止并交Owner。
+- **前序R2状态：** `R2_FINAL_CLOSEOUT_READY_FOR_ADVISOR_REVIEW / LOCAL_QA_PARTIAL`。保留原9 FAIL、2 SKIPPED、3条Info；399项OCR中253项有实屏、146项保留原因；22项视觉低分中3项仍失败、1项未复现；TalkBack实际语音UNKNOWN。
+- **发布边界：** Stable 10.1.20 / 1012002；10.1.21整版 `RELEASE_BLOCKED`。不访问生产、不正式签名/发布、不使用真实用户数据、不开展同事/外部试用、不由Codex代Owner真机注册、不制作投资人PPT。Issue #17独立。
+
 # CURRENT ENTRY 2026-12-14｜R2 最终收口待顾问复核
 
 [R2 最终收口报告与 Android 选图](../product-quality/r2-final-closeout-20261214/README.md) · [任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md)
