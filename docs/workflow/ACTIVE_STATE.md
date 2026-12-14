@@ -1,3 +1,12 @@
+# CURRENT ENTRY 2026-12-14｜R1-04 顾问限制性接受 · 最终11项补充修正已授权，待本地派发
+
+- [前序实施回执](../product-quality/R1_04_COPY_IMPLEMENTATION_20261214.md)：64项中54项按原矩阵处理；10项历史文字待核。顾问接受已实施范围，保留QA直接预览、未真实账号端到端、源码未远端可检索等限制。R1尚未最终接受。
+- Owner同意10项遗留历史文案及C057共11项收窄/隐藏方案，并同意版本中心更新排序定向核验。C051/C055仅在新批准措辞有历史事实证据时修改；C056仅隐藏、不删原记录；未证实项仍待决。执行 [R1-04 最终定向任务单](../product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md)。状态 OWNER_AUTHORIZED / OWNER_MANUAL_DISPATCH_PENDING / QA_ONLY，未实施。只提交受影响截图及相关测试。
+- 原R1 93 PASS / 1 FAIL、扩展116 PASS / 2 FAIL及静态分析1原有info（exit 1）限制保留。排序观察尚非已确认缺陷；若发现异常须报告，不擅改策略。
+- R2仍未派发；正式Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。TLS/生产风险独立。R1/R2验收后Owner本人真机正常注册体验及反馈，再另行决定投资人展示；不代注册、不制作PPT、不启动试用或生产。
+
+---
+
 # CURRENT ENTRY 2026-12-14｜R1-04 文案实屏待顾问复核，Owner R1 最终接受待定
 
 [实施回执](../product-quality/R1_04_COPY_IMPLEMENTATION_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)

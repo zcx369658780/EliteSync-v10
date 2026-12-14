@@ -7,7 +7,8 @@
 5. [当前长期产品路线图 V4.4](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_4.md)（2026-12-14；记录R1-04文案实施授权及Owner真机体验先于投资人展示；V4.3/V4.2/V4.1/V4.0历史保留）。
 6. [UI/文案两轮优化总任务书](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-001.md)。
 7. [UI/文案优化 R1 正式派发任务单](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-001.md)。
-8. [R1-04 Owner原则接受矩阵实施任务](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)（已派发；C051/C055暂缓、C064条件实施）。
+8. [R1-04 Owner原则接受矩阵实施任务](docs/product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)（原实施任务与矩阵；后续以最新具名授权为准）。
+   - [当前R1-04最终定向任务](docs/product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md)（Owner已授权，待本地派发）。
 9. [V4.3历史路线图](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_3.md)。
 10. [V4.2历史路线图](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_2.md)。
 11. [V4.1历史路线图](docs/architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_1.md)。

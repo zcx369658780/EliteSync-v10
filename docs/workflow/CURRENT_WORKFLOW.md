@@ -1,5 +1,10 @@
 # EliteSync 当前工作流 V2.0
 
+## 2026-12-14｜R1-04 最终定向收口授权
+
+Owner批准11项候选最终文案（含C051/C055事实确认后的新措辞、C056仅隐藏、C057收窄）及版本排序观察定向核验。详见 [R1-04 最终定向任务单](../product-quality/TASK-ELITESYNC-UI-COPY-R1-04-FINAL-FOLLOWUP-001.md)。不改变原始历史记录，不重复全量截图，不清理仓库/工作区，不扩大至R2；排序核验若发现缺陷仅报告。完成后停在GPT复核与Owner R1最终接受；R2另行派发。Owner真机注册体验和投资人讨论仍在两轮验收之后。
+
+
 ## 2026-12-14｜R1-04 文案实屏待顾问复核，Owner R1 最终接受待定
 
 [实施回执](../product-quality/R1_04_COPY_IMPLEMENTATION_20261214.md) · [任务书](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R1-04-IMPLEMENTATION-001.md)
