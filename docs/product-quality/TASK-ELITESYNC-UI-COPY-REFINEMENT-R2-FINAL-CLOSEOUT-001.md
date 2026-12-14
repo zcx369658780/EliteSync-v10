@@ -33,8 +33,8 @@ Owner 明确表示“我同意接受，请你继续下达任务单，记得让co
 
 在任何删除动作前，Codex 必须：
 1. fresh 核验本地工程根、remote、当前分支/HEAD、main 远端 HEAD、全部 worktree、staged/unstaged/untracked；不得假定历史报告中的数量仍是当前状态。
-2. 核验本地权威证据目录 `D:\\EliteSync\\development\\ui-copy-r2-20261214\\advisor-branch-0238fbbb\\` 是否存在，并核对本地 `SHA256SUMS.txt` 所覆盖文件的摘要。报告所述 1,026 个文件（含清单自身）和 1,025 条被清单覆盖的记录仅作预期值，须以实际目录与清单为准。
-3. 核对本地加密技术附件 `technical-originals.7z` 与本机密钥文件是否仍在 Owner 指定位置；不得读取、输出、复制或上传密钥内容。
+2. 核验本地权威证据目录 `D:\EliteSync\development\ui-copy-r2-20261214\advisor-branch-0238fbbb\` 是否存在，并核对本地 `SHA256SUMS.txt` 所覆盖文件的摘要。报告所述 1,026 个文件（含清单自身）和 1,025 条被清单覆盖的记录仅作预期值，须以实际目录与清单为准。
+3. 核对本地加密技术附件 `technical-originals.7z` 与密钥文件 `D:\EliteSync\development\ui-copy-r2-20261214\advisor-branch-0238fbbb\LOCAL-ONLY-7z-key.txt` 是否仍在 Owner 指定位置；只核验文件存在性，不得读取、输出、复制或上传密钥内容。
 4. 若本地权威副本缺失、摘要不符、文件不完整或无法确认唯一证据已保留，**不得删除远端分支**；立即报告具体缺项。
 5. fresh 读取远端临时分支 HEAD，确认它是本任务指定分支；检查是否有未合并 PR 仍以该分支为 head。若存在相关未合并 PR，先停止并报告，不自行关闭 PR。
 6. 确认远端 `main` 包含本任务单及最新 Owner 状态入口；不得把 main 回退到旧提交。
