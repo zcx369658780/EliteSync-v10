@@ -36,3 +36,12 @@ Owner 已接受 R1 并保留限制，授权开展 R2 本地 QA，补充要求星
 接受分布：142项可在核对最新QA实屏后实施；96项保留原文；62项继承R1；5项NOT_VERIFIED暂缓；1项排除且不提升角色；9项新增观察保留行级前置门禁。详情见 [R2文案矩阵Owner接受回执](UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md)。
 
 原报告顶部的 `ADVISOR_COPY_PENDING / OWNER_DECISION_PENDING` 是报告生成时的历史状态，不再代表当前文案审批状态。文案实施任务已正式下达，等待本地Codex ACK；R2整体仍为 `LOCAL_QA_PARTIAL`，尚未完成顾问终审及Owner最终接受。
+
+
+## 会话交接补记（2026-12-14）
+
+Owner已接受315行文案矩阵（306项+9项新增观察），状态 `R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES`。接受版CSV SHA-256：`df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。142项核实当前QA实屏后实施、96项保留、62项继承R1、5项NOT_VERIFIED暂缓、1项排除、9项行级前置门禁。文案实施任务已下达，等待本地Codex ACK。
+
+Owner另授权精简ChatGPT Project中的重复/临时附件；完整164MB ZIP和全量截图在本地保留唯一权威副本，三份核心Project Sources、GitHub历史设计证据、本地源码/worktree和唯一证据保留。本会话未直接删除Project附件或本地文件。操作边界及下一步见 [会话交接](../workflow/SESSION_HANDOFF_20261214_R2_COPY_MATRIX_ACCEPTED.md)。
+
+本地Windows文档无法由网页GPT直接写入。Owner需将交接文档交给本地Codex，由其在fresh核验和保护工作区后镜像至本地docs并回报SHA/diff。
