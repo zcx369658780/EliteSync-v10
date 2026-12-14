@@ -1,3 +1,9 @@
+## 2026-12-14｜R2 文案已实施 140 项，待顾问阶段复核
+
+[实施报告与选图](../product-quality/r2-copy-20261214/README.md) · [任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)
+
+LOCAL_QA_PARTIAL。已实施 137/142 项及 ADD-01 至 03。C106–109、C263 和 ADD-04 至 09 保持门禁。五项暂缓已补证，不自行改写。由顾问复核当前实拍及差异，Owner 决定后续。未授权生产、发布、真机注册或外测。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。
+
 ## 2026-12-14｜R2文案矩阵 Owner 接受 · Codex实施待ACK · 文件精简
 
 本轮Owner接受315行文案矩阵（306项+9项新增观察），状态 `R2_COPY_MATRIX_OWNER_ACCEPTED_WITH_GATES`；唯一矩阵SHA-256为 `df8269ed8fdc90c7aea4ccb4c9bb1685e2422caf406194174acad10db47f04bd`。142项实施、96项保留、62项继承R1、5项NOT_VERIFIED暂缓、1项排除、9项逐行门禁。权威回执与任务见 [Owner接受回执](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md) 和 [实施任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)。
