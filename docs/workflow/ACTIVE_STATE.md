@@ -1,3 +1,14 @@
+# CURRENT ENTRY 2026-12-14｜R2文案实施阶段 Owner 接受（保留限制）· 最终收口任务已派发
+
+[R2最终收口任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md) · [R2文案实施报告](../product-quality/r2-copy-20261214/README.md) · [Owner接受回执](../product-quality/UI_COPY_REFINEMENT_R2_COPY_MATRIX_OWNER_ACCEPTANCE_20261214.md)
+
+- **Owner决定：** 接受R2文案实施阶段顾问限制性验收结论，授权进入R2最终收口，并授权本地Codex在确认本地证据完整后删除唯一临时分支 `codex/r2-copy-evidence-20261214-0238fbbb`。该接受不等于R2整体接受，也不自动接受新增文案候选。
+- **阶段交付：** 140项实际实施（137项矩阵实施+ADD-01至03），43个页面/子视图；315项覆盖表完整。500张Android截图来自多个批次，最终源码0238fbbb末次本命表单复拍44张；297 PASS / 2 SKIPPED / 9 FAIL（9项与基线失败集合相同），UI-S3专项31 PASS，末次字号专项14 PASS。阶段验收保留限制。
+- **当前任务：** `TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001`，`R2_FINAL_CLOSEOUT_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / QA_ONLY`。先ACK并核验本地工程、全部worktree与证据；本地证据摘要不完整不得删远端临时分支。
+- **最终收口范围：** R2-REVIEW-01至06；C031/C180/C189/C212/C248、C106–C109、C263、ADD-04–09门禁；399项OCR、22项历史视觉低分、首页/头像真实合成成功状态、密集星盘、低性能设备、TalkBack/读屏及最终QA候选身份。新文案候选未经Owner逐项接受不得落码；仅授权任务中列明的2×表单小范围间距修正。
+- **证据分支清理：** 仅删除 `codex/r2-copy-evidence-20261214-0238fbbb` 这一远端ref；须先核验本地权威证据目录、1,025条清单摘要（以实际清单为准）、加密附件/密钥存在性、PR依赖及远端main。不得删除本地证据、其他分支或Git历史。
+- **R2整体仍为** `LOCAL_QA_PARTIAL`；顾问终审和Owner整体接受尚未完成。Stable 10.1.20 / 1012002；10.1.21整版 `RELEASE_BLOCKED`。生产、正式签名/发布、真实资料、外部供应商、外测、Owner真机注册和投资人展示均未授权；Issue #17独立。
+
 # CURRENT ENTRY 2026-12-14｜R2 文案已实施 140 项，待顾问阶段复核
 
 [实施报告与选图](../product-quality/r2-copy-20261214/README.md) · [任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-COPY-IMPLEMENTATION-001.md)
