@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-15｜R2 界面修复与核心功能回归待顾问复核
+
+[阶段报告与选图](../product-quality/r2-ui-core-20261215/README.md) · [逐项登记](../product-quality/r2-ui-core-20261215/r2_core_function_regression.csv) · [注册调查](../product-quality/r2-ui-core-20261215/r2_registration_investigation.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001.md)
+
+- Owner 已按表逐字批准 C189、Q1–Q3、S1–S3。7 项已在隔离源码实施。图表状态码、实名和正式关系措辞未改。最终 QA 1e03e2be，APK 093aff6e1b6e，详见报告。
+- 公众注册保持关闭。Owner 提供的下载文件名匹配 Stable 归档，同事实际原因仍为 REPORTED_UNVERIFIED。已在隔离 QA 修复注册状态读取重复等待。47 项中 27 PASS、2 FAIL、5 BLOCKED_BY_POLICY、9 NOT_RUN、4 UNKNOWN。
+- LOCAL_QA_PARTIAL。请 GPT 顾问复核实拍、问卷失败反馈、读屏及未验证路径。权限与新增文案交 Owner 决定。R2 整体未接受。Stable 10.1.20 / 1012002 不变，10.1.21 继续 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-14｜R2方向性文案接受 · UI收口后核心功能回归任务已派发
 
 [新增任务单](../product-quality/TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001.md) · [R2最终收口报告](../product-quality/r2-final-closeout-20261214/README.md) · [前序收口任务](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md)
