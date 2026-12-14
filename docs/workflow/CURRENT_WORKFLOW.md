@@ -1,3 +1,9 @@
+## 2026-12-14｜R2 最终收口待顾问复核
+
+[R2 最终收口报告与 Android 选图](../product-quality/r2-final-closeout-20261214/README.md) · [任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-FINAL-CLOSEOUT-001.md)
+
+`R2_FINAL_CLOSEOUT_READY_FOR_ADVISOR_REVIEW / LOCAL_QA_PARTIAL`。前批唯一临时证据分支核验后已删除，本地证据保留。隔离源码 8f5a9091 只改大字号间距及测试。文案零改动，5 组候选待 Owner 决定。原 399 条 OCR 中 253 条有当前实屏、146 条保留原因。视觉 3 项仍失败、1 项未复现，16 项暂缓或门禁保留。基线与候选同为 298 PASS / 2 SKIPPED / 9 FAIL。先由 GPT 顾问复核，再由 Owner 决定。R2 未整体接受。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED。
+
 ## 2026-12-14｜R2文案实施阶段Owner接受（保留限制）· 最终收口任务已派发
 
 Owner接受R2文案实施阶段顾问限制性验收结论，并授权进入最终收口。Owner同时授权在本地权威证据核验通过后，删除唯一远端临时分支 `codex/r2-copy-evidence-20261214-0238fbbb`。本决定不代表R2整体接受，也不自动接受新增文案建议。
