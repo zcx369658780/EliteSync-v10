@@ -1,3 +1,11 @@
+## 2026-12-15｜受邀注册在隔离 Android 通过，内部走查至审核门
+
+[本轮报告与选图](../product-quality/beta-registration-r2-20261215/README.md) · [任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)
+
+已完成受邀注册、引导、会话、两份问卷、合成资料保存与参与设置走查。原 47 项更新及 15 个新增用例见报告。下一步由顾问与 Owner 复核结果、消息空态和服务限制。历史失败单列。
+
+保留运营审核与身份凭据，未报名或建立双边关系。公众注册仍关闭，Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。未授权真人试用、外部演示或发布。R2 整体待验收。
+
 ## 2026-12-15｜普通受邀自助注册与模拟器验收优先
 
 [注册与主线接续任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)。本地 Codex 先 ACK 并保护工程，按方案 B 解除普通受邀注册对逐人预登记的依赖。核实实际阻断，不改无关权限。隔离 Android APP 正常注册、首次引导、持久化、退出重登与异常场景通过后，自动续做 R2 定向修复和内部演示版走查。受阻时提供失败证据，不以模拟回执替代。保持公众注册关闭、生产与正式发布边界，按 V4.5 保留 Owner 真机体验和对外演示决定。

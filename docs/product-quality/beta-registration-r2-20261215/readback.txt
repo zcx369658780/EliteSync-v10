@@ -1,0 +1,6 @@
+QA 1 user, bound invitation, fixture-terms-2 + fixture-privacy-1, admin/expert/formal denied, active sessions 0
+QA 2 user, bound invitation, fixture-terms-2 + fixture-privacy-1, admin/expert/formal denied, active sessions 0
+QA 3 user, bound invitation, fixture-terms-2 + fixture-privacy-1, admin/expert/formal denied, active sessions 0
+3 users / 3 agreement acceptances / 3 used invitations / 0 active sessions
+0 matching participations, identity assertions, expert or formal grants, connections, messages, data grants, proposals and formal relationships
+2 attempts with 20 answers each. Account C nickname matched after restart and password login. Independent control: 0 accounts.

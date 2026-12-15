@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-15｜受邀注册在隔离 Android 通过，内部走查至审核门
+
+[本轮报告与选图](../product-quality/beta-registration-r2-20261215/README.md) · [任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)
+
+REGISTRATION_E2E_PASS 仅限本地 QA。两台全新模拟器、隔离 Laravel 与专用空库，3 个普通合成账号、3 次邀请消耗、3 条协议接受，最终活跃会话 0。最终 APK 61f1a7b1d573，源码 e4ed7bec，后续 d3a0b0be 仅测试。R2 与内部演示 LOCAL_QA_PARTIAL。问卷失败恢复、设置页额外读取与退出撤销已复测。消息页收到 404 后仍显示空态，保留缺陷。
+
+保留运营审核与身份凭据，未报名或建立双边关系。公众注册仍关闭，Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。未授权真人试用、外部演示或发布。R2 整体待验收。
+
 # CURRENT ENTRY 2026-12-15｜方案 B 受邀注册优先，模拟器通过后续做 R2 与演示版
 
 [注册与主线接续任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md) · [上轮证据](../product-quality/r2-ui-core-20261215/README.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
