@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-15｜受邀注册阶段已接受，R2 最终定向收口已派发
+
+[R2 最终收口任务](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md) · [受邀注册与内部走查](../product-quality/beta-registration-r2-20261215/README.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / QA_ONLY。上轮受邀注册仅隔离 QA 通过，R2 仍为 LOCAL_QA_PARTIAL。优先修复 B13 消息 404 误报空列表，随后处理问卷历史、报名条件、Q06 草稿恢复、B14/B15 和 PHP 8.4 复验。运营审核和身份凭据保留，走查至报名限制。完成后交顾问及 Owner 验收。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-15｜受邀注册在隔离 Android 通过，内部走查至审核门
 
 [本轮报告与选图](../product-quality/beta-registration-r2-20261215/README.md) · [任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)

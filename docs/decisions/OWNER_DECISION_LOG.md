@@ -1,3 +1,11 @@
+## 2026-12-15｜Owner 接受受邀注册阶段成果，授权 R2 最终定向收口
+
+[受邀注册与内部走查](../product-quality/beta-registration-r2-20261215/README.md) · [R2 最终收口任务](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)
+
+Owner 同意顾问的阶段复核结论。受邀注册 REGISTRATION_E2E_PASS 限上轮本地隔离 QA，问卷错误恢复、普通设置页额外读取移除及会话撤销恢复按已验证范围接受。R2 整体及内部演示保留 LOCAL_QA_PARTIAL，未认定原 Stable 反馈已解决。
+
+授权本地 Codex 继续定向修复消息错误空态、问卷历史计数与报名状态表达，排查分享邀请 404 和遥测 422，补测中途草稿恢复与 PHP 8.4 注册。保留运营审核及身份凭据，不授予测试账号额外资格。R2 终审和 Owner 本人真机体验仍待后续，未授权真人试用、对外演示或生产发布。
+
 ## 2026-12-15｜Owner 确认问卷提示，保留运营审核和身份凭据门禁
 
 [本轮报告与选图](../product-quality/beta-registration-r2-20261215/README.md) · [任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)

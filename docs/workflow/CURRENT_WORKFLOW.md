@@ -1,3 +1,9 @@
+## 2026-12-15｜R2 最终体验修复与功能复验
+
+[R2 最终收口任务](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+本地 Codex 先 ACK，保护原工程和证据。在隔离 QA 复现并修复消息错误空态，核对问卷题数、草稿恢复及报名状态，排查分享与遥测异常，使用 PHP 8.4 复验受邀注册。仅对受影响页面定向复拍，原 47 项与新增 15 项继续分表记录。报名处保留运营审核与身份凭据。提交最终 QA 候选供顾问及 Owner 验收，再按 V4.5 接续本人真机体验。未授权生产、签名、真人外测或对外演示。
+
 ## 2026-12-15｜受邀注册在隔离 Android 通过，内部走查至审核门
 
 [本轮报告与选图](../product-quality/beta-registration-r2-20261215/README.md) · [任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)
