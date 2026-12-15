@@ -1,3 +1,7 @@
+## 2026-12-15｜普通受邀自助注册与模拟器验收优先
+
+[注册与主线接续任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md)。本地 Codex 先 ACK 并保护工程，按方案 B 解除普通受邀注册对逐人预登记的依赖。核实实际阻断，不改无关权限。隔离 Android APP 正常注册、首次引导、持久化、退出重登与异常场景通过后，自动续做 R2 定向修复和内部演示版走查。受阻时提供失败证据，不以模拟回执替代。保持公众注册关闭、生产与正式发布边界，按 V4.5 保留 Owner 真机体验和对外演示决定。
+
 ## 2026-12-15｜R2 界面修复与核心功能回归待顾问复核
 
 [阶段报告与选图](../product-quality/r2-ui-core-20261215/README.md) · [逐项登记](../product-quality/r2-ui-core-20261215/r2_core_function_regression.csv) · [注册调查](../product-quality/r2-ui-core-20261215/r2_registration_investigation.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001.md)

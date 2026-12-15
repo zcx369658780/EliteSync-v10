@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-15｜方案 B 受邀注册优先，模拟器通过后续做 R2 与演示版
+
+[注册与主线接续任务单](../product-quality/TASK-ELITESYNC-BETA-REGISTRATION-EMULATOR-AND-R2-RESUME-001.md) · [上轮证据](../product-quality/r2-ui-core-20261215/README.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / REGISTRATION_E2E_NOT_RUN。普通受邀测试者免逐人加白，独立内测池，公众注册保持关闭。先在隔离环境跑通 Android 模拟器注册全链，通过后自动续做 R2 与内部演示版。上轮顾问阶段复核完成，R2 整体待验收。Owner 本人真机体验及对外演示仍按 V4.5。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-15｜R2 界面修复与核心功能回归待顾问复核
 
 [阶段报告与选图](../product-quality/r2-ui-core-20261215/README.md) · [逐项登记](../product-quality/r2-ui-core-20261215/r2_core_function_regression.csv) · [注册调查](../product-quality/r2-ui-core-20261215/r2_registration_investigation.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-UI-FINAL-FIXES-AND-CORE-FUNCTION-REGRESSION-001.md)
