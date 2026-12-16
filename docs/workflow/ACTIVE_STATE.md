@@ -2,7 +2,7 @@
 
 [B4.3 执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
 
-B4.3_TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / DEVICE_VERIFICATION_PENDING。主端仅限本次指定的 Redmi K80 Pro，辅助端使用模拟器。B3 记录为 K80 Ultra，先只读核对，未确认一致不得安装或操作真机。保留 B4.2 原库和撤权终态。B4.4、账号外发和现场展示未启动。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+B4.3_TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / DEVICE_VERIFICATION_PENDING。主端仅限本次指定的 REDMI K80 Ultra，辅助端使用模拟器。Owner 已更正型号，与 B3 记录一致。先只读核对当前连接目标，未确认一致不得安装或操作真机。保留 B4.2 原库和撤权终态。B4.4、账号外发和现场展示未启动。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
 
 # CURRENT ENTRY 2026-12-16｜B4.2 带限制接受，进入 B4.3 方案讨论
 

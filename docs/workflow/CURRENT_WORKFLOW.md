@@ -2,7 +2,7 @@
 
 [B4.3 执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
 
-先 ACK，按 V2.0 LOCAL-FIRST 核对本机工程和指定设备。B3 手机授权不沿用。设备未连、型号不符或不明确时停在真机写入之前，继续独立实例、模拟器及候选准备。核实后仅在本次指定设备上操作独立演示包。用新合成账号完成同一最终构建全流程，落实 B4.2 五项跟进。工程自验后提交去敏实屏及服务证据，停在顾问复核和 Owner 验收。
+先 ACK，按 V2.0 LOCAL-FIRST 核对本机工程及本轮唯一指定的 REDMI K80 Ultra。若已按旧型号暂停，按更正后的型号重新只读核对，确认后从原进度继续。B3 手机授权不沿用。设备未连、型号不符或不明确时停在真机写入之前，继续独立实例、模拟器及候选准备。核实后仅在本次指定设备上操作独立演示包。用新合成账号完成同一最终构建全流程，落实 B4.2 五项跟进。工程自验后提交去敏实屏及服务证据，停在顾问复核和 Owner 验收。
 
 ## 2026-12-16｜B4.2 已接受，B4.3 准备中
 
