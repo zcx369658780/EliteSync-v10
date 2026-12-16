@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜B3 资料与头像定向修复
+
+[本人反馈与修复记录](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [B3 任务](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
+
+Owner 已反馈问卷、历史、昵称、慢约参与设置和消息重试可用。本人专用头像与资料报错保留已完成隔离验证。已对指定手机上的独立 QA 包执行同签名原位更新，安装前后首次安装时间一致，设备端 APK 摘要相符。未卸载或清数据。 保留 QA 服务与 USB 连接供本人复测，未授权对他人展示头像、聊天、匹配或分享。B4 未启动，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜B3 本人已注册，真机体验继续
 
 [本人反馈与准备记录](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
