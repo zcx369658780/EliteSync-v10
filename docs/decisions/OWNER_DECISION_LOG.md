@@ -1,3 +1,7 @@
+## 2026-12-16｜Owner 确认 B4.1 演示状态文案
+
+独立演示包沿用“演示环境 · 合成资料”。Owner 逐字批准“演示身份凭据”“有效（仅限演示）”“未取得或已失效”“演示运营审核”“个人演示条件已满足，当前尚无开放轮次。”。仅指隔离演示条件。阶段验收仍待决定。
+
 ## 2026-12-16｜Owner 批准演示邀请码注册与 B4.1 启动
 
 [B4.1 执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)

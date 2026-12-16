@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜B4.1 待顾问复核和 Owner 验收
+
+[B4.1 验收报告与实拍](../investor-demo/b41-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md)
+
+工程自验 PASS_WITH_LIMITATION。A、B 个人演示条件恢复，C 受限。无轮次、无报名，正式资格未授予。服务和模拟器已停，保留独立环境。会话与分享邀请 404、两项基线测试失败及空头像覆盖限制见报告。下一步仅限 GPT 顾问复核与 Owner 验收。B4.2 及以后未启动。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜B4.1 独立演示环境已派发
 
 [B4.1 执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [Owner 授权](../decisions/OWNER_DECISION_LOG.md)
