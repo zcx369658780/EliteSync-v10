@@ -1,0 +1,38 @@
+﻿实屏键,路径,角色,场景,包序号,去敏,PNG_SHA256
+B-home,android/B-home.png,B,恢复原包，无轮次，分享暂不可核对,0,原屏,fb447d27a1fb8a1afc7cdc8802dd8527e375782c161cee67db2e9591b9165499
+A-before,android/A-before.png,A,准备中且可主动报名,1,原屏,0e35df45b816f23b6965f04903015a5c7c5d19c51a37661eb2114cfdc1be7f03
+A-enroll,android/A-enroll.png,A,已报名,1,原屏,9bf4d2a58a49d75d6c07ecd48e86b6813dda997429158eaac93cf232f0a6324a
+B-alone,android/B-alone.png,B,A 报名后 B 仍未报名,1,原屏,c78eebcdc129eec7531e1dc8d00d5c4cbd69a3a3cfad96e025967dbca4b12725
+B-enroll,android/B-enroll.png,B,B 独立报名,1,原屏,1948f6483d78820c094fbdf91eb3e758f0bf1fc5baeb9dceb0487ad11c79a545
+B-Cdenied,android/B-Cdenied.png,C,C 使用第二端，未报名、拒绝、凭据无效,2,原屏,a827007451297a6e51708d428f5cf4c6f99a032e7520a5d66eee8938452a6c90
+A-result,android/A-result.png,A,揭晓候选,1,原屏,5900f150b112429089628fdeeb6b4c8a67d46416c228850dcbf08039457f758f
+B-result,android/B-result.png,B,揭晓候选,1,原屏,fcdd89f32c9555a8596cedc1f7428730b89e6ae331e3f42a6f0a111d0fae900e
+A-detail,android/A-detail.png,A,尚未回应及可选意向,1,原屏,2b47e9214273451e8a54142b69618635b89de6dc13571246f9693ef5fcaab343
+A-unknown,android/A-unknown.png,A,回执中断后查回，等待对方,1,原屏,bf05b8fb461284603055cf7406b29d7d7361858b792644ead93ba61dbf353873
+B-one,android/B-one.png,B,可独立选择，尚未回应,1,原屏,f7ea0dcfc95e75a78c6c9936eb4cce6093d65d64f5b99fcf1a83867a85e11431
+B-contact,android/B-contact.png,B,只同意联系，尚不能聊天,1,原屏,9900f4dda0b6ac38ee6684b2eddff4d344e29bf363e168f1c0c6d8368003932d
+A-request,android/A-request.png,A,请求方等待聊天许可,1,对象代号遮蔽,70ae9041f9e0d37327ec01e5a8ab715b0217f55caa4881927acb426dfedc7b9e
+B-request,android/B-request.png,B,接收方可接受或拒绝,1,对象代号遮蔽,d6eb03bd2d7e5286e5c45d82d11aaebd4f807c7ef965ac8522b73e2e726fd0b7
+B-accepted,android/B-accepted.png,B,许可成立,1,对象代号遮蔽,a3d32a4037a20ed8258c761a146ca503eb0ca2c0b60977e583c813e1e03398ad
+B-empty,android/B-empty.png,B,有权读取，尚无消息,1,原屏,8247c1bf5c257223ecdf61b915b4ff64f44825e0bb363dce62a5610da098d14c
+B-auto,android/B-auto.png,B,自动收到第一条,1,原屏,581205c58d8cda90a024465d9ae8654ed2934127c86097f320c2e5902b746f75
+A-history,android/A-history.png,A,重连重进历史，双向两条,1,原屏,4d6eadc15a01c6d25383799d752538995d2bda55b7f536cac178f353f37fa212
+A-sharing,android/A-sharing.png,A,双方未同意,1,原屏,0c42e9c5aa2e13b4d8f6f5d835bdea07cee59fc1e6af23056a6aacf8ea39aa3f
+A-granted,android/A-granted.png,A,A 已同意，等待 B,1,原屏,295c3cb17708d24280f8205d5d711bf4b7686bbbda9324ce78fa8ce171bb07d5
+B-inbox,android/B-inbox.png,B,首页提示关系探索待办,1,原屏,e9a782bf832273f6ade48970b02f347f956156671efa6e134da6c2d6ba4ec2c2
+B-alerts,android/B-alerts.png,B,通知页站内提醒,1,原屏,c94e47d536d061a70971a4fb2bdff25640b9c277514c0c895c8b3cae1a7440ad
+B-invite,android/B-invite.png,B,收到生活方式邀请，尚未同意,1,原屏,cccc412675b96ae61c3c77adc7fd982c3ad072d72dc19b2291ae8eda8056c37d
+B-both,android/B-both.png,B,B 同意生活方式，人格仍受限,1,原屏,71b4626d505a446a2439196f0ad81adecc292138084c10c1c0bebb76797cf46f
+B-prerevoke,android/B-prerevoke.png,B,报告显示五项生活方式结果,1,对象代号遮蔽,b0c4623307a442dd88877f2e30bbfb2a3080afc56000591db41667cd004894c1
+B-check1,android/B-check1.png,B,原页自动收起，显示权限已变化,1,对象代号遮蔽,fccd6b069845d5f7a85fdda7be0bc51882a0f49b04708ccd9f35164468adc5c2
+B-todo,android/B-todo.png,B,返回待办已空,1,原屏,e6c65def9df87da7c73cace6b000d4b2bd642bb3e4eaf0e35563ca43b864f082
+A-fixed,android/A-fixed.png,A,修订包显示本人已撤回,2,对象代号遮蔽,0e947e8f90a09ebd44b711ec6bafd8c7cc0f6c31c12843ccbbf9098a1e8419ec
+B-offline,android/B-offline.png,B,断网，授权无法确认，隐藏内容,2,原屏,51d0936fecd218ba6dd74f509115dd23d08157f712b238d5cccd4f5ca82d4435
+B-relogged,android/B-relogged.png,B,切回 B 重登，单方选择保留，无法看报告,2,对象代号遮蔽,62e80a1527b3030b03d56f842744062cc8b127f0eecc5fe1528cb169b42443a0
+A-four,android/A-four.png,A,生活方式撤权后独立聊天仍可用,2,对象代号遮蔽,299506456ec72b8e34aec3419faa5f97d6a9441c8fb4c60867eb82256a8bc386
+B-four,android/B-four.png,B,双向四条消息,2,对象代号遮蔽,991ed887b6b61be14ff0a3e91d5333f772d59e22b20351834454eb54853fd4f7
+A-stop,android/A-stop.png,A,撤销聊天许可，保留联系,2,对象代号遮蔽,4f9dceee3b0caccfa8d5fc14f0d2b7ddd8493d1efb1f6dec109fdfa68d5ac7b5
+B-stop,android/B-stop.png,B,原聊天页清除内容和输入框,2,原屏,ea2c960243e683645961e09f2601f6e5c2aa68cebb6586b243715390b8973f65
+B-stopped,android/B-stopped.png,B,重进联系显示许可已撤销,2,对象代号遮蔽,db5138664f5461d1de4c4afd7babf47ac8cc2c75768877b8fad52c719b714829
+A-post,android/A-post.png,A,完全复启后联系保留，聊天已撤销,2,原屏,0fb8836e32b15013945c048a8f7982840447586458682dc0a6944e5e1374aa35
+B-post,android/B-post.png,B,完全复启后联系保留，聊天已撤销,2,原屏,77e981cb09679fc17a1857e2d9d03eb65831c04a054aace447472c0bfd74f0eb

@@ -2,7 +2,7 @@
 ## 投资人现场演示准备：实体手机、正常注册演示账号、全功能实测与演讲 PPT
 
 原稿 2026-12-13 · 2026-12-16（北京时间）分阶段更新
-状态 `B4.1_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.2_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / B4.3–B4.4_PENDING`
+状态 `B4.1_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.2_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK / PASS_WITH_LIMITATION / GPT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING / B4.3–B4.4_PENDING`
 
 [B4.2 当前执行单](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [B4.1 执行单](TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md) · [B3 真机报告](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md)
 
@@ -15,7 +15,7 @@ R1、R2 已带限制接受。Owner 已完成 B3 本人真机体验并给出反�
 | 阶段 | 范围 | 状态 |
 | --- | --- | --- |
 | B4.1 | 独立演示环境、应用内受邀注册、合成账号、审核测试及隔离验证 | Owner 带限制接受 |
-| B4.2 | 完整双人匹配、相识、聊天、关系理解、授权和撤权走查 | 已授权并派发，待本地 Codex ACK |
+| B4.2 | 完整双人匹配、相识、聊天、关系理解、授权和撤权走查 | [带限制完成工程自验](b42-20261216/README.md)，待顾问和 Owner |
 | B4.3 | 指定实体设备、正式演示账号、全流程实测及去敏取证 | 待后续决定 |
 | B4.4 | 演讲材料及现场手册 | 待后续决定 |
 

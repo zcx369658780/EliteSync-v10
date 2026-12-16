@@ -1,3 +1,9 @@
+## 2026-12-16｜B4.2 停在体验复核和 Owner 验收
+
+[B4.2 报告与双端证据](../investor-demo/b42-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md)
+
+顾问按包序号区分首轮与修订包，重点核对单方和双方、撤权前后、原页与返回栈。最终包未重做完整正向链。待 Owner 决定是否补证。后续按报告用 demo42.ps1 新标签复启原环境，不初始化、不重注册、不自动复签或恢复撤销。原凭据最早于北京时间 2026-12-17 20:42:20 到期。B4.3、B4.4 未启动。
+
 ## 2026-12-16｜执行 B4.2 完整双人互动验证
 
 [B4.2 执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [B4.1 报告与恢复](../investor-demo/b41-20261216/README.md)

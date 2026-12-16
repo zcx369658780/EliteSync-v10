@@ -1,0 +1,27 @@
+﻿编号,类型,页面及角色,操作与预期,实际,结论,实屏键,回读
+01a,App＋服务,首页 A/B,恢复原会话，无轮次,原包双端会话有效，无报名、无关系；两类 404 复现,PASS,B-home,R01
+01b,受控＋App,慢约 A,开轮，显示报名入口,原包隐藏按钮，适配后按服务开放状态出现，未再显示无轮次,PASS,A-before,R02
+01c,App,慢约 A/B,仅 A 报名,A 一条，B 仍可独立选择,PASS,A-enroll B-alone,first
+01d,服务,报名 A/C,重放旧版、拒绝 C,A 409，C 403，均未增加记录,PASS,B-Cdenied,R03
+01e,App,慢约 B,B 再报名,两份独立记录，演示库外无操作，公布时间已过有提示,PASS_WITH_LIMITATION,B-enroll,second
+02a,受控,轮次管理,执行当前默认分配,两名候选一对，未揭晓前零提案,PASS,,frozen
+02b,App,慢约 A/B,同轮可回应,各见同一提案，候选展示资料不可见,PASS_WITH_LIMITATION,A-result B-result A-detail,revealed
+02c,App＋服务,C 在第二端,无候选，无准入,结果已公布，未报名、审核不通过、无有效凭据,PASS,B-Cdenied,R03
+03a,独立事务,拒绝对照,拒绝不推进,DECLINED，联系为零，回滚再读 PENDING；未替代真实回应,PASS,,R04
+03b,App＋故障,A 意向,丢失成功回执后先查结果,自动查回，无再次提交，B 仍待定,PASS,A-unknown B-one,one R05
+03c,App,B 仅联系,联系不自动成立聊天,一条联系，两项许可均待 B，无好友及正式关系,PASS,B-contact A-request B-request,cn
+04a,服务,A 发送,许可未齐不可发送,404，零消息,PASS,,cn
+04b,App,B 接受许可,双向聊天可用,许可均生效，进入消息后有权空历史,PASS,B-accepted B-empty,accepted R06
+04c,App,A/B 双向文字,对端可见，断线恢复后可读,自动轮询，重进两条；修订包再往返两条，四条唯一且已读,PASS,B-auto A-history A-four B-four,sent R06
+04d,服务,C 跨读写,会话、消息、分享、报告均不可读写,会话详情、消息读写、分享及探索读取均 404,PASS,,mutual
+05a,App,A/B 分享,未同意不可看,双方模块未授权,PASS,A-sharing,accepted
+05b,App,A 选择生活方式,仅发出邀请,A 等待，B 首页待办、站内通知和邀请入口，未自动同意,PASS,A-granted B-inbox B-alerts B-invite,grant1
+05c,App＋服务,B 同意,只看生活方式,五项偏好实显，请求中人格无有效授权，返回仅生活方式,PASS,B-both B-prerevoke,mutual R07
+05d,服务,其余用途,保留未开放状态,兴趣缺可见已审标签，人格无确认结果，命盘未开放,INTENTIONALLY_UNAVAILABLE,A-fixed,R07
+06a,App,A 撤权，B 留页,自动收起,B 原页自动收起；A 原包提示不准，修订后明确已撤回,PASS_WITH_LIMITATION,B-check1 A-fixed,revoked R08
+06b,App＋服务,B 返回、断网、冷启、重登,旧授权不可复用,旧凭据零章节，待办清空，重登仅本人单方选择,PASS,B-todo B-offline B-relogged,R08
+06c,App＋服务,A 撤销聊天，B 留页,不可继续在线读写,双方读写 404，B 输入与消息收起，联系保留，库内四条,PASS,A-stop B-stop B-stopped,terminal R09
+06d,App＋服务,完全停启,不自动恢复任何授权,两端会话复核 200，联系有效，聊天已撤销，分享未恢复,PASS,A-post B-post,restart
+X1,隔离对照,服务绑定,错配不能获权,关闭开关、错签名、错实例、缺实例均拒绝；C 不获权,PASS,,R10
+X2,测试,后端准备度基线,保留失败,原两项仍失败，未降低断言,FAIL,,R11
+X3,边界,非空头像、TalkBack 语音,不扩大权限,未执行，语音未知,NOT_RUN,,R11
