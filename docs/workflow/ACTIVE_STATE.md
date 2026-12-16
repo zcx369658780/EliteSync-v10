@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜B4.1 独立演示环境已派发
+
+[B4.1 执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [Owner 授权](../decisions/OWNER_DECISION_LOG.md)
+
+B4.1_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING。演示注册使用邀请码，无强制短信 OTP。下一步由本地 Codex 建立独立环境，验证普通合成账号注册、受控审核、资格失效和隔离。实现及验收尚待本地回报。B4.2 及后续未启动。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜B3 本人反馈完成，进入 B4 方案讨论
 
 [Owner 反馈](../decisions/OWNER_DECISION_LOG.md) · [B3 固定报告](https://github.com/zcx369658780/EliteSync-v10/blob/f35d9403a01ff1fee96eae91ee24c2fdaa61043b/docs/product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md)

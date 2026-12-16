@@ -1,3 +1,12 @@
+## 2026-12-16｜Owner 批准演示邀请码注册与 B4.1 启动
+
+[B4.1 执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
+
+1. 演示版沿用 APP 内受邀注册，取消原演示任务书强制短信 OTP 和专用 SIM 的前置要求。保留有效邀请、协议确认、账号登录和其他独立授权条件。仅调整隔离演示环境。
+2. 授权本地 Codex 启动 B4.1，建立独立演示环境、合成辅助账号与受控审核测试流程，为完整双人互动做准备。原有审核与身份要求保留，演示凭据仅在隔离环境生效。
+
+后续完整互动、实体机演示、材料制作与对外展示均待后续决定。未扩大 B3 设备权限或生产及发布范围。
+
 ## 2026-12-16｜B3 本人真机反馈与 B4 展示讨论
 
 [B3 固定报告](https://github.com/zcx369658780/EliteSync-v10/blob/f35d9403a01ff1fee96eae91ee24c2fdaa61043b/docs/product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md)

@@ -1,3 +1,9 @@
+## 2026-12-16｜B4.1 开始，受邀注册与审核分开验证
+
+[B4.1 执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [Owner 授权](../decisions/OWNER_DECISION_LOG.md)
+
+本地 Codex 先 ACK，核对工程与隔离目标，接续 B3 已验修复。按执行单完成独立服务、合成普通账号、受控审核及失效复验。可用模拟器，不依赖真实 SIM、短信或 B3 手机。完成后提交去敏证据并停在 B4.1 复核，保留后续真机和展示验收要求，不提前对外展示或制作 PPT。
+
 ## 2026-12-16｜B4 讨论阶段，展示准备尚未派发
 
 [Owner 反馈](../decisions/OWNER_DECISION_LOG.md) · [原演示任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
