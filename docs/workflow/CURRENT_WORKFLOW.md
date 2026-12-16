@@ -1,3 +1,9 @@
+## 2026-12-16｜B4 讨论阶段，展示准备尚未派发
+
+[Owner 反馈](../decisions/OWNER_DECISION_LOG.md) · [原演示任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
+
+R2 已带限制接受，B3 本人真机体验与反馈已完成。下一步讨论展示范围及邀请注册与原 OTP 要求的取舍，按 Owner 后续决定更新任务书。当前不重复执行 B3，不启动演示制作。动画引导为后续候选，保留原审核与权限边界。
+
 ## 2026-12-16｜B3 本人真机体验报告已出具
 
 [任务书四节验收报告](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [B3 任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)

@@ -1,3 +1,12 @@
+## 2026-12-16｜B3 本人真机反馈与 B4 展示讨论
+
+[B3 固定报告](https://github.com/zcx369658780/EliteSync-v10/blob/f35d9403a01ff1fee96eae91ee24c2fdaa61043b/docs/product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md)
+
+- Owner 认可当前外观，认为现有功能足以向投资人介绍产品理念。沿用注册后可自由探索的体验，不强制用户在注册或首次引导时填写问卷。报名所需问卷、身份凭据及运营审核条件保持独立。
+- Owner 认为介绍页过于简单，建议后续试用动画演示功能入口，首先解决“在哪里找到问卷”。顾问建议用可跳过、可重播的短引导，给出直达入口和稍后再看的选择。此项为后续体验候选，未启动制作。
+- Owner 确认主动卸载手机上的旧版 Stable。B3 报告中后续未检测到 Stable 的原因已由本人说明，该观察关闭。原始报告保留当时核验结果，无须为此检查或重装手机应用。
+- 本人真机体验及反馈已完成，进入 B4 方案讨论。将演示注册从原短信 OTP 方案改为受邀注册仍待 Owner 决定。未授权启动投资人专项、使用设备、创建演示账号、制作 PPT 或对外展示。保留 B3 已知限制和隐私核查事项。
+
 ## 2026-12-16｜Owner 接受 R2 整体并授权 B3 指定手机测试
 
 [R2 整体验收回执](../product-quality/UI_COPY_REFINEMENT_R2_OWNER_ACCEPTANCE_20261216.md) · [B3 真机准备任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
