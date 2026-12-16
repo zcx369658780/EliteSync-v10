@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜B4.1 已带限制接受，B4.2 双人互动已派发
+
+[B4.2 执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [B4.1 报告与恢复](../investor-demo/b41-20261216/README.md)
+
+B4.1_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.2_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING。B4.1 停机时 A、B 满足个人演示条件，C 拒绝且撤证，无轮次、无报名。原凭据最早于北京时间 2026-12-17 20:42:20 到期。保留会话和分享邀请 404、两条后端基线失败及非空头像未测等限制。双端互动待实测，完成后停在 B4.2 顾问复核及 Owner 验收。B4.3、B4.4 未授权。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜B4.1 顾问带限制通过，等待 Owner 决定
 
 [会话交接与验收](SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md) · [固定证据](https://github.com/zcx369658780/EliteSync-v10/tree/8a186e382963b76616c4318464981dbf781a5f5b/docs/investor-demo/b41-20261216)

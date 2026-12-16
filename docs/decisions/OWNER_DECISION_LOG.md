@@ -1,3 +1,9 @@
+## 2026-12-16｜Owner 带限制接受 B4.1，授权 B4.2
+
+[B4.2 执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [B4.1 顾问复核与限制](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md)
+
+Owner 正式带限制接受 B4.1，授权进入 B4.2 完整双人互动验证，允许必要的隔离环境工程适配及自然到期凭据受控复签。沿用原演示环境、A/B 和 C 负对照，不重复初始化或注册。仅 A/B 自然到期且审核与绑定仍有效时可受控复签，C 仍拒绝且撤证。原有 404、基线失败及未验证项保留。B4.3、B4.4、对外展示、生产与发布未授权。
+
 ## 2026-12-16｜B4.1 复核后归档，后续派单留至新会话
 
 Owner 要求顾问验收后保存任务进度、Owner 决策与工作流并交接。后续任务单留至下一会话。本次顾问带限制接受 B4.1，Owner 对 B4.1 的最终接受仍待决定，未新增 B4.2 执行授权。见[交接记录](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md)。

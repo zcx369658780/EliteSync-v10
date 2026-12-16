@@ -2,11 +2,11 @@
 ## 投资人现场演示准备：实体手机、正常注册演示账号、全功能实测与演讲 PPT
 
 原稿 2026-12-13 · 2026-12-16（北京时间）分阶段更新
-状态 `B4.1_OWNER_AUTHORIZED / B4.1_TASK_ISSUED / LOCAL_CODEX_ACK / PASS_WITH_LIMITATION / ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_ACCEPTANCE_PENDING / B4.2–B4.4_PENDING`
+状态 `B4.1_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.2_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / B4.3–B4.4_PENDING`
 
-[当前执行单](TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md) · [B3 真机报告](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md)
+[B4.2 当前执行单](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [B4.1 执行单](TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md) · [B3 真机报告](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md)
 
-[2026-12-16 工程回执与复核材料](b41-20261216/README.md) · [顾问复核与交接](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md) · 未启动 B4.2。
+[2026-12-16 工程回执与复核材料](b41-20261216/README.md) · [顾问复核与交接](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md) · Owner 已带限制接受 B4.1 并授权 B4.2。
 
 ## 0. 已完成的前置与本次范围
 
@@ -14,12 +14,12 @@ R1、R2 已带限制接受。Owner 已完成 B3 本人真机体验并给出反�
 
 | 阶段 | 范围 | 状态 |
 | --- | --- | --- |
-| B4.1 | 独立演示环境、应用内受邀注册、合成账号、审核测试及隔离验证 | 按当前执行单开展 |
-| B4.2 | 完整双人匹配、相识、聊天、关系理解、授权和撤权走查 | 待后续决定 |
+| B4.1 | 独立演示环境、应用内受邀注册、合成账号、审核测试及隔离验证 | Owner 带限制接受 |
+| B4.2 | 完整双人匹配、相识、聊天、关系理解、授权和撤权走查 | 已授权并派发，待本地 Codex ACK |
 | B4.3 | 指定实体设备、正式演示账号、全流程实测及去敏取证 | 待后续决定 |
 | B4.4 | 演讲材料及现场手册 | 待后续决定 |
 
-下列各节保留完整演示的最终交付标准。B4.1 可使用本地 Android 模拟器和独立测试账号，无须等待指定演示手机、真实 SIM 或短信服务。通过 B4.1 只说明具备继续双端验证的基础。其余阶段、对外交付和展示均未启动。
+下列各节保留完整演示的最终交付标准。B4.1 可使用本地 Android 模拟器和独立测试账号，无须等待指定演示手机、真实 SIM 或短信服务。通过 B4.1 只说明具备继续双端验证的基础。B4.2 复用原环境和原账号，允许必要的隔离环境工程适配及自然到期凭据受控复签。B4.3、B4.4、对外交付和展示均未启动。
 
 ## 1. 目标交付
 

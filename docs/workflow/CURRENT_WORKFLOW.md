@@ -1,3 +1,11 @@
+## 2026-12-16｜执行 B4.2 完整双人互动验证
+
+[B4.2 执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [B4.1 报告与恢复](../investor-demo/b41-20261216/README.md)
+
+按 V2.0 LOCAL-FIRST 先 ACK，核对本机工程和最新授权，保护原工作树与未提交成果。复启原隔离环境并查 A/B/C，不重跑初始化、不重复注册。允许必要的隔离工程适配，仅对自然到期且审核和绑定有效的 A/B 受控复签，不恢复主动撤销或给 C 授权。
+
+由本地 Codex 连续执行报名、匹配、双方回应、联系、聊天许可与收发、关系理解、分项授权及撤权复验。单列两项 404 的真实结果。交付去敏双端实屏、服务回读与工程结论后停机，留原库和恢复工具。顾问复核体验，Owner 最终接受。不得启动真机、外部演示、材料制作或发布。
+
 ## 2026-12-16｜B4.1 顾问复核完成，会话交接
 
 [会话交接与验收](SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
