@@ -1,3 +1,11 @@
+## 2026-12-16｜Owner 逐字确认 R2 收口提示
+
+[本轮报告、实拍与逐项记录](../product-quality/r2-final-ux-20261216/README.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)
+
+Owner 批准消息“暂时无法读取会话，请刷新重试。”“重试”。问卷历史“本次已完成 {n} 题”“本次答题数暂无法核实”“版本详情”“版本信息暂不可用”。报名分列“必要问卷”“匹配资料”“生活方式”“身份凭据”“运营审核”，仅据实显示“已完成”“还需完成 {n} 题”“可补充”“已确认”“等待审核”“已通过”“暂无法核实”“当前未接入身份核验服务”。分享读取失败用“暂时无法核对资料分享邀请，其他已核实的互动仍可查看。”
+
+保留运营审核、身份凭据和既有权限边界。R2 整体待验收。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 ## 2026-12-15｜Owner 接受受邀注册阶段成果，授权 R2 最终定向收口
 
 [受邀注册与内部走查](../product-quality/beta-registration-r2-20261215/README.md) · [R2 最终收口任务](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)

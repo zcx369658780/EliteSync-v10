@@ -1,3 +1,11 @@
+## 2026-12-16｜R2 最终 QA 候选待顾问与 Owner 复核
+
+[本轮报告、实拍与逐项记录](../product-quality/r2-final-ux-20261216/README.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)
+
+本轮完成隔离模拟器复验，原 47 项与 15 项保留历史列并附本轮观察。下一步由 GPT 顾问和 Owner 复核体验及保留限制。本人真机需另行确认设备、安装候选和可达的独立 QA 服务。
+
+保留运营审核、身份凭据和既有权限边界。R2 整体待验收。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 ## 2026-12-15｜R2 最终体验修复与功能复验
 
 [R2 最终收口任务](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)

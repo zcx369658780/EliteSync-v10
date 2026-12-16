@@ -1,0 +1,23 @@
+﻿suite,existing
+fixed-tests.log,features/profile/presentation/pages/about_update_page_test.dart: R104 ordering absent production=false [E]
+fixed-tests.log,features/profile/presentation/pages/about_update_page_test.dart: R104 ordering aliasTrue production=false [E]
+fixed-tests.log,features/profile/presentation/pages/about_update_page_test.dart: R104 ordering equalTrue production=false [E]
+fixed-tests.log,features/profile/presentation/pages/about_update_page_test.dart: R104 ordering higherFalse production=false [E]
+fixed-tests.log,features/profile/presentation/pages/about_update_page_test.dart: R104 ordering invalid production=false [E]
+fixed-tests.log,features/profile/presentation/pages/about_update_page_test.dart: R104 ordering lowerTrue production=false [E]
+fixed-tests.log,features/profile/presentation/pages/settings_page_test.dart: AboutUpdatePage explains current version and support entry [E]
+fixed-tests.log,features/profile/presentation/pages/settings_page_test.dart: Settings replay opens the common flow without resetting state [E]
+fixed-tests.log,features/profile/sanction_appeal_card_test.dart: Actual Me entry loads only owner endpoint and does not grant permissions [E]
+fixed-static.log,info - Statements in an if should be enclosed in a block - lib\features\chat\presentation\pages\live_chat_page.dart:2332:25 - curly_braces_in_flow_control_structures
+fixed-static.log,info - Statements in an if should be enclosed in a block - lib\features\profile\presentation\widgets\operational_status_card.dart:190:23 - curly_braces_in_flow_control_structures
+fixed-static.log,info - Use the null-aware marker '?' rather than a null check via an 'if' - lib\features\chat\presentation\pages\live_chat_page.dart:1273:11 - use_null_aware_elements
+support,test/app/router/first_use_onboarding_router_integration_test.dart: authenticated home AppShell opens E2 and skip suppresses a new session
+support,test/app/router/first_use_onboarding_router_integration_test.dart: authenticated shell reaches four target destinations and Match child
+support,test/app/router/home_progress_guard_refresh_test.dart: Home Progress Match Connection use actual UI entries
+support,test/features/profile/presentation/pages/about_update_page_test.dart: R104 ordering absent production=false
+support,test/features/profile/presentation/pages/about_update_page_test.dart: R104 ordering aliasTrue production=false
+support,test/features/profile/presentation/pages/about_update_page_test.dart: R104 ordering equalTrue production=false
+support,test/features/profile/presentation/pages/about_update_page_test.dart: R104 ordering higherFalse production=false
+support,test/features/profile/presentation/pages/about_update_page_test.dart: R104 ordering invalid production=false
+support,test/features/profile/presentation/pages/about_update_page_test.dart: R104 ordering lowerTrue production=false
+support,test/features/relationships_v1011/immediate_logout_test.dart: immediate logout receipts remain truthful across account changes

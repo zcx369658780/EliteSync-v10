@@ -1,0 +1,6 @@
+QA 1 user, bound invitation, fixture-terms-1 + fixture-privacy-1, admin/expert/formal denied, active sessions 0
+QA 2 user, bound invitation, fixture-terms-2 + fixture-privacy-1, admin/expert/formal denied, active sessions 0
+QA 3 user, bound invitation, fixture-terms-2 + fixture-privacy-1, admin/expert/formal denied, active sessions 0
+3 synthetic users / 3 agreements / 3 consumed invitations / 0 active sessions
+0 matching participations, identity assertions, expert or formal grants, connections, messages, data grants, proposals or formal relationships
+B and C each submitted once with 20 answers, 137 enabled questions, no retained draft.

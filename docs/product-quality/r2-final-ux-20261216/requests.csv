@@ -1,0 +1,56 @@
+﻿stage,method,operation,status,source,relay,reason,count,R16
+previous_apk,GET,auth/registration-agreement,200,Laravel,not withheld by relay,,1,0001
+previous_apk,POST,auth/invitation,200,Laravel,not withheld by relay,,1,0002
+previous_apk,POST,auth/register,201,Laravel,not withheld by relay,created,1,0003
+previous_apk,POST,auth/login,200,Laravel,not withheld by relay,ordinary login,1,0004
+previous_apk,GET,user-state,200,Laravel,not withheld by relay,,1,0005
+previous_apk,GET,journey,200,Laravel,not withheld by relay,,1,0006
+previous_apk,GET,scoped-sharing/invitations,404,Laravel,not withheld by relay,,1,0007
+previous_apk,GET,social,200,Laravel,not withheld by relay,,1,0008
+previous_apk,GET,social/contacts,200,Laravel,not withheld by relay,,1,0009
+previous_apk,GET,conversations,404,Laravel,not withheld by relay,,9,0010 0011 0012 0013 0014 0015 0016 0021 0022
+previous_apk,GET,profile/showcase/draft,200,Laravel,not withheld by relay,,1,0017
+previous_apk,GET,expert-review,404,Laravel,not withheld by relay,,1,0018
+previous_apk,GET,profile/basic,200,Laravel,not withheld by relay,,1,0019
+previous_apk,GET,avatars/{id},200,Laravel,not withheld by relay,,1,0020
+previous_apk,POST,auth/logout,200,Laravel,not withheld by relay,,1,0023
+final,GET,auth/registration-agreement,503,refusal,not withheld by relay,,1,0024
+final,GET,auth/registration-agreement,200,Laravel,not withheld by relay,,6,0025 0027 0031 0272 0274 0277
+final,POST,auth/invitation,403,Laravel,not withheld by relay,,3,0026 0030 0273
+final,POST,auth/invitation,200,Laravel,not withheld by relay,,4,0028 0032 0275 0278
+final,POST,auth/register,409,Laravel,not withheld by relay,,1,0029
+final,POST,auth/register,201,Laravel,not withheld by relay,created,1,0033
+final,POST,auth/login,200,Laravel,not withheld by relay,ordinary login,3,0034 0280 0329
+final,GET,user-state,200,Laravel,not withheld by relay,,21,0035 0041 0050 0079 0089 0090 0094 0095 0212 0244 0262 0282 0319 0331 0343 0352 0362 0385 0396 0406 0413
+final,GET,journey,200,Laravel,not withheld by relay,,27,0036 0042 0051 0080 0083 0091 0096 0103 0213 0221 0245 0263 0283 0290 0320 0332 0339 0344 0353 0357 0386 0390 0391 0397 0401 0407 0414
+final,GET,scoped-sharing/invitations,404,Laravel,not withheld by relay,,22,0037 0043 0052 0081 0084 0088 0097 0214 0246 0264 0284 0321 0333 0345 0354 0358 0387 0398 0402 0408 0411 0415
+final,GET,social,200,Laravel,not withheld by relay,,20,0038 0044 0053 0082 0086 0098 0215 0247 0265 0285 0322 0334 0346 0355 0360 0388 0399 0404 0409 0416
+final,GET,social/contacts,200,Laravel,not withheld by relay,,18,0039 0045 0054 0087 0216 0248 0266 0286 0323 0335 0347 0356 0361 0389 0400 0405 0410 0417
+final,POST,auth/session/verify,200,Laravel,not withheld by relay,,8,0040 0211 0243 0261 0318 0342 0395 0412
+final,GET,conversations,404,Laravel,not withheld by relay,,30,0046 0047 0048 0049 0055 0056 0072 0073 0077 0078 0092 0249 0250 0363 0364 0365 0367 0368 0369 0370 0371 0372 0373 0375 0376 0377 0378 0383 0384 0392
+final,GET,conversations,200,controlled-empty,not withheld by relay,,6,0057 0058 0059 0065 0066 0071
+final,GET,conversations,200,controlled-invalid,not withheld by relay,,2,0060 0061
+final,GET,conversations,503,controlled-error,not withheld by relay,,3,0062 0063 0064
+final,GET,conversations,403,controlled-denied,not withheld by relay,,3,0067 0068 0069
+final,GET,conversations,200,controlled-busy,not withheld by relay,,2,0070 0374
+final,GET,notifications,200,Laravel,not withheld by relay,,1,0074
+final,GET,notifications/unread-count,200,Laravel,not withheld by relay,,1,0075
+final,POST,telemetry/events,422,Laravel,not withheld by relay,event_name,13,0076 0085 0205 0224 0241 0242 0292 0295 0317 0341 0359 0394 0403
+final,GET,formal-relationships,200,Laravel,not withheld by relay,,1,0093
+final,GET,profile/showcase/draft,200,Laravel,not withheld by relay,,9,0099 0217 0251 0267 0287 0324 0336 0348 0418
+final,GET,expert-review,404,Laravel,not withheld by relay,,9,0100 0218 0252 0268 0288 0325 0337 0349 0419
+final,GET,profile/basic,200,Laravel,not withheld by relay,,12,0101 0219 0253 0255 0258 0260 0269 0281 0326 0330 0350 0420
+final,GET,avatars/{id},200,Laravel,not withheld by relay,,12,0102 0220 0254 0256 0259 0270 0289 0327 0338 0351 0366 0421
+final,GET,questionnaire/questions,200,Laravel,not withheld by relay,20 questions,4,0201 0203 0222 0293
+final,GET,questionnaire/draft,404,refusal,not withheld by relay,,1,0202
+final,GET,questionnaire/draft,200,Laravel,not withheld by relay,,3,0204 0223 0294
+final,POST,questionnaire/draft,200,Laravel,not withheld by relay,,38,0206 0207 0208 0209 0210 0225 0226 0227 0228 0229 0230 0231 0232 0233 0234 0235 0236 0237 0238 0296 0297 0298 0299 0300 0301 0302 0303 0304 0305 0306 0307 0308 0309 0310 0311 0312 0313 0314
+final,POST,questionnaire/answers,429,refusal,not withheld by relay,,1,0239
+final,POST,questionnaire/answers,200,Laravel,not withheld by relay,,1,0240
+final,POST,profile/nickname,200,Laravel,not withheld by relay,,1,0257
+final,POST,auth/logout,200,Laravel,not withheld by relay,,3,0271 0328 0422
+final,POST,auth/register,422,Laravel,not withheld by relay,,1,0276
+final,POST,auth/register,201,Laravel,withheld,created,1,0279
+final,GET,questionnaire/history,200,Laravel,not withheld by relay,,4,0291 0316 0340 0393
+final,POST,questionnaire/answers,200,Laravel,withheld,,1,0315
+final,GET,conversations,200,controlled-timeout,delayed beyond timeout,,4,0379 0380 0381 0382
