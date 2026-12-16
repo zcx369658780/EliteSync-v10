@@ -1,3 +1,9 @@
+## 2026-12-16｜B3 两项修复本人复测通过，本轮测试已收尾
+
+[真机反馈与收尾记录](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [B3 任务](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
+
+Owner 确认资料报错保留、头像更换与刷新通过。无剩余可用邀请，专用服务和本轮 USB 转发已关闭，应用及数据保留。既有工程限制与资格门禁不变。B4 待另行授权。Stable 10.1.20 / 1012002 版本基线不变，10.1.21 RELEASE_BLOCKED。
+
 ## 2026-12-16｜B3 资料与头像定向修复
 
 [本人反馈与修复记录](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [B3 任务](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
