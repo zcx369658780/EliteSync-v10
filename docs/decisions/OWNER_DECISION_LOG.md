@@ -1,3 +1,9 @@
+## 2026-12-16｜Owner 指定 B4.3 唯一真机，继续内部彩排
+
+[B4.3 执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [B4.2 五项跟进](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md)
+
+Owner 指定 Redmi K80 Pro 作为目前唯一真机并要求继续。沿用前述内部彩排方案，模拟器承担另一端。本次指定仅适用于内部彩排的独立演示包安装或更新、USB/ADB 本地联调、App 操作和去敏取证，不延伸至其他应用、本人数据或设备对外交付。B3 的 K80 Ultra 记录不改写，实际型号及目标须先只读核对。不一致时暂停真机操作并向 Owner 核实。B4.2 原环境和撤销决定保留。B4.4、投资人账号交付、对外展示、生产及发布另行决定。
+
 ## 2026-12-16｜Owner 带限制接受 B4.2，进入 B4.3 方案讨论
 
 [顾问复核与五项跟进](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
