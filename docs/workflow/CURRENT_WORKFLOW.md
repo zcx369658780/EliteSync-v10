@@ -1,8 +1,12 @@
 ## 2026-12-16｜B4.1 工程自验完成，保留隔离环境
 
-[B4.1 验收报告与实拍](../investor-demo/b41-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md)
+[B4.1 验收报告与实拍](../investor-demo/b41-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
 
-工程自验 PASS_WITH_LIMITATION。A、B 个人演示条件恢复，C 受限。无轮次、无报名，正式资格未授予。服务和模拟器已停，保留独立环境。会话与分享邀请 404、两项基线测试失败及空头像覆盖限制见报告。下一步仅限 GPT 顾问复核与 Owner 验收。B4.2 及以后未启动。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+执行 V2.0 LOCAL-FIRST。演示注册改用一次性邀请和主动确认协议，无强制短信 OTP 或专用 SIM。首次引导可跳过，注册不强制答题。参与仍分别核验问卷、匹配资料、生活方式、演示身份和运营审核。正常 App 操作、合成服务输入与受控夹具分列，正式权限保持关闭。
+
+1. 接续时先 ACK，fresh 核对 GitHub main、本地根与 remote、分支、HEAD、暂存区、未提交成果和全部工作树。读 AGENTS、两个当前入口、V2.0 规则和本轮任务与报告即可。
+2. 先查新增顾问回执、Owner 决定及具名任务。若无新增授权，保持停机，停在 B4.1 复核门。若明确要求补证，只复验受影响部分，按报告核对环境绑定和凭据时效，不重建库或重新注册，不自动恢复撤销决定。
+3. B4.2 完整互动待单独决定。届时先核实会话和分享邀请的可用条件，区分 404、权限不足和有效空列表。B3 真机及私有头像授权不沿用。对外展示、交付、PPT 和发布均未启动。
 
 ## 2026-12-16｜B4.1 开始，受邀注册与审核分开验证
 
