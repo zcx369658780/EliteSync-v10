@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜R2 整体接受，B3 本人真机体验准备已派发
+
+[R2 整体验收回执](../product-quality/UI_COPY_REFINEMENT_R2_OWNER_ACCEPTANCE_20261216.md) · [B3 真机准备任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
+
+R2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_TASK_ISSUED / LOCAL_CODEX_ACK_PENDING。集中 UI 修改结束，保留 LOCAL_QA_PARTIAL 工程记录。下一步由本地 Codex 在指定手机完成独立 QA 安装、连通及注册前测试，私下交付未使用的邀请，保持服务可用，停在登录页交 Owner 本人注册。当前尚无真机就绪或本人注册结论。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜R2 最终 QA 候选待顾问与 Owner 复核
 
 [本轮报告、实拍与逐项记录](../product-quality/r2-final-ux-20261216/README.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)

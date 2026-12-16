@@ -1,3 +1,9 @@
+## 2026-12-16｜Owner 接受 R2 整体并授权 B3 指定手机测试
+
+[R2 整体验收回执](../product-quality/UI_COPY_REFINEMENT_R2_OWNER_ACCEPTANCE_20261216.md) · [B3 真机准备任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
+
+Owner 接受 R2 整体成果，已知限制保留。授权本地 Codex 在此前指定的 REDMI K80 Ultra 准备独立 QA 服务、安装测试包、配置连接、实测注册前流程并私下交付一次性邀请。测试完成后由 Owner 本人注册。不得代注册、变更 Stable 或放宽运营审核和身份凭据。真机体验结果和 B4 仍待后续。
+
 ## 2026-12-16｜Owner 逐字确认 R2 收口提示
 
 [本轮报告、实拍与逐项记录](../product-quality/r2-final-ux-20261216/README.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)

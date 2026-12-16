@@ -1,3 +1,9 @@
+## 2026-12-16｜B3 真机测试后交由 Owner 本人注册
+
+[R2 整体验收回执](../product-quality/UI_COPY_REFINEMENT_R2_OWNER_ACCEPTANCE_20261216.md) · [B3 真机准备任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
+
+本地 Codex 先 ACK，核实指定设备和候选，准备隔离服务，验证注册前体验。保持必要连接，回报 READY_FOR_OWNER_REGISTRATION 后停止手机自动操作，由 Owner 本人注册并体验。未就绪时如实说明阻断。保留审核和身份要求。体验结束后按任务单收尾，等待 Owner 反馈后再讨论 B4。无正式发布或对外展示授权。
+
 ## 2026-12-16｜R2 最终 QA 候选待顾问与 Owner 复核
 
 [本轮报告、实拍与逐项记录](../product-quality/r2-final-ux-20261216/README.md) · [任务单](../product-quality/TASK-ELITESYNC-R2-FINAL-UX-AND-FUNCTION-CLOSEOUT-001.md)
