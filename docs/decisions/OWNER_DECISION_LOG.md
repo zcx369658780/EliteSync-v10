@@ -1,3 +1,7 @@
+## 2026-12-16｜B4.1 复核后归档，后续派单留至新会话
+
+Owner 要求顾问验收后保存任务进度、Owner 决策与工作流并交接。后续任务单留至下一会话。本次顾问带限制接受 B4.1，Owner 对 B4.1 的最终接受仍待决定，未新增 B4.2 执行授权。见[交接记录](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md)。
+
 ## 2026-12-16｜Owner 确认 B4.1 演示状态文案
 
 [执行结果与复核材料](../investor-demo/b41-20261216/README.md) · [当前工作流](../workflow/CURRENT_WORKFLOW.md)

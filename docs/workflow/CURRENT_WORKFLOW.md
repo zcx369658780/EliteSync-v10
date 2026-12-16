@@ -1,3 +1,9 @@
+## 2026-12-16｜B4.1 顾问复核完成，会话交接
+
+[会话交接与验收](SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+本轮仅归档。下次先确认 Owner 最终接受与后续授权。保留本地演示库及工具，不重跑初始化，不自动复签。B4.2 双端互动、B4.3 真机和 B4.4 材料未派发。新会话按交接文档核对固定证据与最新状态。
+
 ## 2026-12-16｜B4.1 工程自验完成，保留隔离环境
 
 [B4.1 验收报告与实拍](../investor-demo/b41-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
