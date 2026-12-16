@@ -1,3 +1,9 @@
+## 2026-12-16｜Owner 带限制接受 B4.2，进入 B4.3 方案讨论
+
+[顾问复核与五项跟进](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
+
+Owner 同意 B4.2 顾问带限制验收结论，不单开 B4.2-R1。候选资料可见性、同一最终构建完整正向复验、复启后实屏、聊天撤权提示及有差异的合成画像纳入 B4.3。保留原环境和撤权决定。此次接受未指定真机，不沿用 B3 设备授权，不授权外部展示、账号交付、生产或发布。
+
 ## 2026-12-16｜Owner 带限制接受 B4.1，授权 B4.2
 
 [B4.2 执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [B4.1 顾问复核与限制](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md)

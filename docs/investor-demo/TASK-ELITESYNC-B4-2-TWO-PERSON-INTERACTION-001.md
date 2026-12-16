@@ -2,11 +2,25 @@
 
 ## B4.2｜完整双人互动验证
 
-2026-12-16（北京时间） · OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK / PASS_WITH_LIMITATION / GPT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING
+2026-12-16（北京时间） · OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK / PASS_WITH_LIMITATION / ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_ACCEPTED_WITH_LIMITATIONS
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [演示总任务书](TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.1 固定报告](https://github.com/zcx369658780/EliteSync-v10/blob/8a186e382963b76616c4318464981dbf781a5f5b/docs/investor-demo/b41-20261216/README.md) · [顾问复核与交接](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md)
 
 [工程回执、双端实屏与服务证据](b42-20261216/README.md) · 保留 B4.1 限制，终态已停机。
+
+### 2026-12-16 顾问复核与 Owner 接受
+
+[固定交付 ca406b68](https://github.com/zcx369658780/EliteSync-v10/tree/ca406b6871a4d0f7c98c187c8b6ccf62698f4c9a/docs/investor-demo/b42-20261216) 由顾问按 GitHub 公开证据复核。41 项摘要与 37 张实屏索引相符。26 项矩阵中 20 通过、3 带限制通过、1 有意未开放、1 失败、1 未跑。25 条回读中，终态与复启业务快照一致。未在本轮独立操作本地 APK 或原库。
+
+双端确有独立报名、回应、聊天许可和双向收发，双方同意后显示五项生活方式比较。撤回比较后聊天仍可用，随后撤销聊天，联系保留。会话和分享邀请在获权路径可用，无权时的 404 不代表空列表。两人一对只证明匹配流程运行。前台轮询、未开放用途、两条后端基线失败、非空头像、TalkBack 语音、遥测 422 和 Issue #17 等原限制保留。
+
+Owner 已带限制接受，不单开 B4.2-R1。以下五项由 B4.3 承接，保留原始终态与证据。
+
+1. [候选详情](b42-20261216/android/A-detail.png) 未显示对方资料。核实谁授权了哪些候选可见内容，验证可见与不可见两种状态。不得扩大默认公开范围。
+2. 正向过程和撤权复验跨构建，首轮服务无独立中间提交。用同一最终候选与固定服务版本补全注册至撤权，按摘要区分相同版本号的包。
+3. [A 端复启图](b42-20261216/android/A-post.png) 仅显示加载中，[B 端](b42-20261216/android/B-post.png) 已显示终态。后续双端取证待加载完成，原 A 端图仍按加载中解读。
+4. [聊天原页](b42-20261216/android/B-stop.png) 已收起消息与输入框，原因提示含糊。能确认撤权时明确联系仍保留、在线读写已关闭。单凭 404 不推断对方行为。
+5. [五项比较](b42-20261216/android/B-prerevoke.png) 全部一致。后续用有共同点和差异的合成画像观察实际比较及交流建议，不预置结果。
 
 ### 一、目标与授权
 

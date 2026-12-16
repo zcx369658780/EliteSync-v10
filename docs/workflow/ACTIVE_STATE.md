@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜B4.2 带限制接受，进入 B4.3 方案讨论
+
+[顾问复核与五项跟进](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+B4.2_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.3_PLANNING。不单开 B4.2-R1。[原证据](https://github.com/zcx369658780/EliteSync-v10/tree/ca406b6871a4d0f7c98c187c8b6ccf62698f4c9a/docs/investor-demo/b42-20261216) 保留。A/B 联系有效，聊天许可已撤销，生活方式比较关闭，C 仍拒绝且撤证。服务和模拟器已停。B4.3 真机及账号范围待确认，B4.4、对外展示和发布未启动。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜B4.2 双人互动工程自验完成
 
 [B4.2 报告与双端证据](../investor-demo/b42-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md)

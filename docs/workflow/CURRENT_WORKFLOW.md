@@ -1,3 +1,9 @@
+## 2026-12-16｜B4.2 已接受，B4.3 准备中
+
+[顾问复核与五项跟进](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)
+
+V2.0 LOCAL-FIRST。B4.2 保持停机，不重建、不重复注册、不自动复签或恢复撤销。原演示凭据最早于北京时间 2026-12-17 20:42:20 到期，无须为延期讨论而续期。B3 手机权限不沿用。先确认 B4.3 指定设备、专用账号及操作范围，再派本地 Codex。B4.4 与对外交付另行决定。
+
 ## 2026-12-16｜B4.2 停在体验复核和 Owner 验收
 
 [B4.2 报告与双端证据](../investor-demo/b42-20261216/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md)
