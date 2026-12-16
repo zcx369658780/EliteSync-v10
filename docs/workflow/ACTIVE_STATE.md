@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-16｜B3 已移交本人注册体验
+
+[真机准备与边界](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md) · [任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
+
+READY_FOR_OWNER_REGISTRATION。指定 REDMI 已独立安装 R2 原 QA 包并完成注册前测试。移交时 0 用户、0 协议接受、0 邀请消耗，邀请已私下交付。保留本机服务和 USB 转发，停止手机自动操作，等 Owner 本人反馈或结束通知。保留审核及身份凭据，未进入 B4。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-16｜R2 整体接受，B3 本人真机体验准备已派发
 
 [R2 整体验收回执](../product-quality/UI_COPY_REFINEMENT_R2_OWNER_ACCEPTANCE_20261216.md) · [B3 真机准备任务单](../product-quality/TASK-ELITESYNC-B3-OWNER-REAL-DEVICE-EXPERIENCE-PREP-001.md)
