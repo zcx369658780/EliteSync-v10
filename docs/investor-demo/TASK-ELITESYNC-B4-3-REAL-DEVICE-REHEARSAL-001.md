@@ -2,9 +2,9 @@
 
 ## B4.3｜单台真机与模拟器双端内部彩排
 
-2026-12-16（北京时间） · OWNER_DESIGNATED_DEVICE / TASK_ISSUED / LOCAL_CODEX_ACK / DEVICE_VERIFIED / BLOCKED
+2026-12-16（北京时间） · OWNER_DESIGNATED_DEVICE / TASK_ISSUED / LOCAL_CODEX_ACK / DEVICE_VERIFIED / PASS_WITH_LIMITATION / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING
 
-2026-12-17 · [阶段回执、矩阵与辅助端证据](b43-20261217/README.md)。指定设备核实通过，系统拒绝安装，待 Owner 在场处理安装提示。未完成真机或双端验收。
+2026-12-17 · [工程自验、功能矩阵、双端实屏与服务回读](b43-20261217/README.md)。安装阻断已解除。双端主流程与停启复验完成，保留限制，等待顾问与 Owner 验收。
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [演示总任务书](TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.2 顾问复核及五项跟进](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [固定证据](https://github.com/zcx369658780/EliteSync-v10/tree/ca406b6871a4d0f7c98c187c8b6ccf62698f4c9a/docs/investor-demo/b42-20261216)
 

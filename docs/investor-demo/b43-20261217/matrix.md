@@ -1,38 +1,46 @@
-# B4.3 功能矩阵 · 2026-12-17
+# 功能与双端验收矩阵
 
-版本、签名与环境统一见[工程回执](README.md)。以下为本表场景和页面编号。A 为指定真机，D 为辅助模拟器，B 为预检模拟器账号，C 为拒绝对照。除预检外均指同一最终 APK。真机安装阻断后各行仅记录待验步骤与辅助端观察。证据名见[实屏索引](screens.md)，业务状态见[服务回读](readback.json)。
+每行共用[工程报告](README.md)的 APK、签名、源码和环境。编号为本表页面场景号。A 为真机，D 为辅助端，B 和 C 为预检和负对照。默认列出真机实测，双端项明确列出双方，服务对照不代替真机。末列英文名对应[实屏](screens.md)中的场景后缀，另见[服务时间线](readback.json)。
 
-| 功能 / 页面 | 操作与预期 | 真机 A | 辅助端或服务实测 |
-|---|---|---|---|
-| F01 / 安装 | 核对绑定，安装独立包并核摘要 | BLOCKED | PASS 模拟器已核包。真机安装受限，恢复条件见回执 |
-| F02 / 注册 | 验证一次性邀请、主动同意、密码登录 | NOT_RUN | PASS D 正常入口注册 201，登录 200，协议关联有效 |
-| F03 / 引导 | 首次进入并跳过 | NOT_RUN | PASS_WITH_LIMITATION 预检 C 已跳过，D 沿用设备状态 |
-| F04 / 账号 | 退出、重登、切换后核对隔离 | NOT_RUN | PASS_WITH_LIMITATION D 退出重登，跨账号切换仅预检 |
-| F05 / 问卷 | 中断后重入、提交完整答案 | NOT_RUN | PASS Dresume、Dqcomplete，第 2 题恢复，20 题提交 200 |
-| F06 / 匹配准备 | 确认资料、回答五场景、查看审核 | NOT_RUN | PASS Dlife、DserviceBack，五项准备完成 |
-| F07 / 个人中心与设置 | 打开资料、设置、隐私范围 | NOT_RUN | PASS_WITH_LIMITATION Dprivacy，核对入口，未测非空头像 |
-| F08 / 展示草稿 | 默认关闭，手动选候选、送审并发布 | NOT_RUN | PASS blocked 为 B 预检失败，Dprivate、Dscope、Dpub 为修复后结果 |
-| F09 / 访问范围 | 未获权者不应读到展示 | NOT_RUN | PASS B、C 跨读均 404，未核已匹配路径 |
-| F10 / 首页与通知 | 刷新待办、通知、历史，查看偏好 | NOT_RUN | PASS_WITH_LIMITATION Dtodo、Dprefs，站内空态及开关可见，未发系统通知 |
-| F11 / 报名揭晓 | 双方报名、拒绝对照、按计划执行与揭晓 | NOT_RUN | NOT_RUN 无轮次，C 仅核拒绝状态 |
-| F12 / 候选详情 | 回应前核公开内容及私有字段 | NOT_RUN | NOT_RUN 无提案 |
-| F13 / 回应与联系 | 单方回应、双方回应、分辨联系好友与正式关系 | NOT_RUN | NOT_RUN |
-| F14 / 聊天许可 | 仅联系与愿意聊天分开选择，再补同意 | NOT_RUN | NOT_RUN |
-| F15 / 聊天历史 | 中文双向收发、已读、断线与历史一致 | NOT_RUN | NOT_RUN |
-| F16 / 关系理解 | 未授权、单方邀请、双方授权及其他用途 | NOT_RUN | NOT_RUN |
-| F17 / 生活方式比较 | 查看共同点、差异和交流建议 | NOT_RUN | NOT_RUN |
-| F18 / 撤回比较 | D 撤回，A 收起，旧票据失效，聊天保留 | NOT_RUN | NOT_RUN |
-| F19 / 撤销聊天 | 原页收起、拒绝读写、保留联系，核 A 入口与反馈 | NOT_RUN | NOT_RUN 仅专项测试 |
-| F20 / 恢复 | 离线重试、返回栈、重登、服务停启查终态 | NOT_RUN | PASS_WITH_LIMITATION Doffline、DserviceBack、readiness，仅准备阶段 |
-| F21 / 回执丢失 | 核对已提交结果与重试幂等性 | NOT_RUN | NOT_RUN |
-| F22 / 出生资料 | 保存合成输入，重读确认版本 | NOT_RUN | PASS_WITH_LIMITATION 503 后补齐依赖、补全输入，版本 2 回读成功 |
-| F23 / 八字 | 打开合成四柱 | NOT_RUN | PASS_WITH_LIMITATION 可见，含推算日期的原图留本机 |
-| F24 / 紫微 | 切换并查看宫位 | NOT_RUN | PASS_WITH_LIMITATION DpurpleOK，独立核验待完成 |
-| F25 / 西占 | 切换查看盘面 | NOT_RUN | PASS_WITH_LIMITATION DwestOK，独立核验待完成 |
-| F26 / 搭子 | 打开列表与发现页 | NOT_RUN | PASS_WITH_LIMITATION 仅空状态 |
-| F27 / 社区动态 | 发布仅自己可见内容，核跨读 | NOT_RUN | PASS D 发布 201，SELF，B、C 不可见 |
-| F28 / 作品与好友动态 | 查看作品、好友范围与可用操作 | NOT_RUN | NOT_RUN 尚无好友正例 |
-| F29 / 评论 | 核对评论策略与可用入口 | NOT_RUN | PASS_WITH_LIMITATION 本条 OFF，仅核关闭状态 |
-| F30 / 真机适配 | 字号、键盘、滚动、底栏、返回和主按钮 | NOT_RUN | NOT_RUN 模拟器不能判定真机 |
-| F31 / 未开放范围 | OS Push、真实资料、完整双人命盘、生产及公众注册 | INTENTIONALLY_UNAVAILABLE | INTENTIONALLY_UNAVAILABLE 当前未开放 |
-| F32 / 遥测 | 记录内部事件校验 | NOT_RUN | FAIL event_name 422，保留原限制 |
+PASS 22，PASS_WITH_LIMITATION 12，INTENTIONALLY_UNAVAILABLE 2，FAIL 1，NOT_RUN 1。
+
+| 编号 | 页面 | 操作与预期 | 结论 | 实际结果与证据 |
+|---|---|---|---|---|
+| F01 / P01 | 安装 | 核绑定与摘要后安装独立包 | PASS | Owner 确认后安装成功，应用冷启，既有包未变。Entry |
+| F02 / P02 | 受邀注册 | 验证邀请、主动勾选协议、完成注册 | PASS | A 和 D 各一次注册 201，四账号协议均与已用邀请关联。Agree |
+| F03 / P03 | 首次引导 | 首次登录跳过，进入首页 | PASS | A 可跳过，D 沿用模拟器首次状态。Guide |
+| F04 / P04 | 账号切换 | 双方退出重登，A 切 B 再切回 | PASS | B 未报名，A 和 D 的联系保留，聊天撤销。Logout、Relog、SwitchMatch、BackA |
+| F05 / P05 | 问卷 | 第 1 题退出后恢复并提交 | PASS | 两端从第 2 题继续，20 题完整提交。Resume、Q20 |
+| F06 / P06 | 匹配资料 | 编辑、核对、确认、受控签发审核 | PASS | 输入法小写转数字，提交前改大写，两端保存城市均为 shanghai，未获正式资格。Confirm |
+| F07 / P07 | 生活方式 | 分别选择五场景并确认 | PASS | 居家等四项相同，旅行不同。LifeDone、Dlife |
+| F08 / P08 | 个人中心 | 打开编辑页、查看设置和隐私 | PASS_WITH_LIMITATION | 可见昵称、头像空态及资料入口，未访问相册。Settings、Privacy |
+| F09 / P09 | 展示与发布 | 确认默认关闭，手选候选、送审、发布 | PASS | 预检拒存已修。A 与 D 均只发布至演示候选。Default、Scope、Pending、Pub |
+| F10 / P10 | 报名 | 独立点击报名，对照不能入池 | PASS | 两端 ACTIVE，C 服务拒绝 403，B 未报名。Enroll |
+| F11 / P11 | 揭晓 | 等待计划时刻并打开候选 | PASS | 2 人 1 对，时间换算一致。Round、Wait、Detail |
+| F12 / P12 | 候选详情 | 回应前对照彼此简介兴趣与私密字段 | PASS | 显示授权内容，未见生日、私密履历等。Detail、CurrentScope |
+| F13 / P13 | 回应与丢回执 | A 仅联系，丢一次成功回应并查回 | PASS | 单方无联系，结果查询 200，D 同意聊天后建立联系。First、D-Both |
+| F14 / P14 | 聊天许可 | 双方许可未齐时拒绝，A 再单独接受 | PASS | 读写先拒绝再生效。NoChat、ChatApproved |
+| F15 / P15 | 双向消息 | 选中文短句、点发送、查收与已读 | PASS | 两端对话内容一致，三条服务已读。Read1、D-Read2、StillChat |
+| F16 / P16 | 断线 | 仅断 A 转发后 D 回复，恢复并点重读 | PASS_WITH_LIMITATION | A 离线只读，旧消息已读标记暂显示已发送，重连恢复已读并收到回复。Offline、Reconnect |
+| F17 / P17 | 分项分享 | 从联系进入，单方邀请再双方同意 | PASS | 单方不可读，双方仅生活方式 ready。Share、ShareOne、D-InviteD、Mutual |
+| F18 / P18 | 关系理解 | 对照双方输入和报告建议 | PASS | 四同一异，双方视角相反，建议可见。Report |
+| F19 / P19 | 撤回比较 | D 撤回，观察 A，重用旧票据 | PASS | A 收起报告，旧票据零章节，A 自行撤回后第三条聊天仍送达。LifeStopped、OwnWithdraw、StillChat |
+| F20 / P20 | 撤销聊天 | D 确认，A 原页收起并重试 | PASS | 原页无消息和输入，明确原因，服务双方拒读写，联系保留。StopDialog、Stopped、Contact、录像 |
+| F21 / P21 | 关系边界 | 查联系、好友、正式关系及当前资料 | PASS | 一条联系，好友和正式关系均零，四项资料不可见。CurrentScope |
+| F22 / P22 | 恢复 | 返回、重登、完整停启、冷启重读 | PASS | 双端均加载完毕，业务快照一致。BackA、Restart |
+| F23 / P23 | 通知与待办 | 切换通知、待办、历史并标记一条已读 | PASS_WITH_LIMITATION | 未读 2 降为 1，待办空，历史有通知已不可用。Todo、Notices、Marked、History |
+| F24 / P24 | 通知偏好 | 查看开关和系统状态 | PASS_WITH_LIMITATION | 未申请系统权限，未验证推送。Prefs |
+| F25 / P25 | 八字 | 手填合成时间坐标后保存 | PASS_WITH_LIMITATION | 四柱可见，精度待核验。Bazi |
+| F26 / P26 | 紫微 | 切换宫位图 | PASS_WITH_LIMITATION | 可见，精度待核验。Purple |
+| F27 / P27 | 西占 | 切换西方本命盘 | PASS_WITH_LIMITATION | 可见，精度待核验。West |
+| F28 / P28 | 搭子 | 打开我的搭子及发现 | PASS_WITH_LIMITATION | 接收关闭时提示先开启，未建邀请。Buddy、Discover |
+| F29 / P29 | 社区 | 发布仅自己可见动态并互查 | PASS | A、D 各自仅见自己的作品，服务 SELF。Community、Post |
+| F30 / P30 | 作品和收藏 | 打开作品详情、收藏再回读 | PASS | 收藏中可见合成作品。Comments、Fav |
+| F31 / P31 | 评论 | 核对关闭策略 | PASS_WITH_LIMITATION | OFF 时明确不能发表评论，未测开放评论。Comments |
+| F32 / P32 | 好友动态与专题 | 切换好友频道、官方专题 | PASS_WITH_LIMITATION | 无好友正例，无开放专题。Works、Topics |
+| F33 / P33 | 平台合成活动 | 打开并刷新 | INTENTIONALLY_UNAVAILABLE | 本轮库不开放，连续 404，页面仅提示重试。ActivityRetry |
+| F34 / P34 | 消息列表 | 撤权后重登打开消息并重试 | PASS_WITH_LIMITATION | 404 安全拒绝，列表仅提示重试，联系详情可查原因。MessagesRetry、Contact |
+| F35 / P35 | 真机适配 | 核对默认字号、键盘、底栏、滚动与返回 | PASS_WITH_LIMITATION | 主按钮可达，合成中文经短句菜单发送，未验自由中文输入和 TalkBack 语音 |
+| F36 / P36 | 遥测 | 回读事件结果 | FAIL | event_name 仍返回 422 |
+| F37 / P37 | 非空头像和媒体 | 仅在获准路径补验 | NOT_RUN | 没有媒体路径，未读取私人媒体 |
+| F38 / P38 | 其他用途 | 查看未同意项，不强开 | INTENTIONALLY_UNAVAILABLE | 人格未授权，完整双人命盘、真实数据、OS Push 和生产当前未开放 |

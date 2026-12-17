@@ -1,93 +1,1311 @@
 {
-  "round": [],
-  "enroll": [],
-  "run": [],
-  "proposal": [],
-  "contact": [],
-  "consent": [],
-  "text": [],
-  "life": [],
-  "notices": [],
-  "counts": {
-    "friendships": 0,
-    "conversations": 0,
-    "formal_relationships": 0,
-    "formal_participation_grants": 0,
-    "scoped_disclosures": 0,
-    "notification_delivery_attempts": 0
-  },
-  "users": 3,
-  "review": {
-    "C": "rejected",
-    "B": "approved",
-    "D": "approved"
-  },
-  "credentialsUTC": {
-    "B": [
-      "2026-12-17 23:46:29",
-      true
-    ],
-    "D": [
-      "2026-12-17 23:55:38",
-      true
-    ]
-  },
-  "published": [
-    [
-      "D",
-      "published",
-      [
-        "demo_candidate"
-      ],
-      false
-    ]
-  ],
-  "natal": [
-    [
-      "D",
-      2,
-      2,
-      "COMPUTED_UNVERIFIED"
-    ]
-  ],
-  "post": [
-    [
-      "D",
-      "SELF",
-      "OFF"
-    ]
-  ],
-  "timezone": "Asia/Shanghai",
-  "checked": "2026-12-17 08:15:58",
-  "sameBeforeAndAfterShutdown": true,
-  "linkedAgreements": 3,
+  "snapshotTimeZone": "Asia/Shanghai",
   "credentialsFormat": "[expiry UTC, not revoked]",
-  "publishedFormat": "[role, state, audiences, matchingScoringEligible]",
-  "natalFormat": "[role, inputRevision, resultRevision, status]",
-  "postFormat": "[role, audience, comments]",
-  "Djourney": {
-    "answers": 20,
-    "eligible": true,
-    "formal": false,
-    "round": "no_round",
-    "participation": "NOT_ENROLLED"
+  "roles": {
+    "A": "phone",
+    "D": "emulator",
+    "B": "preflight",
+    "C": "rejected"
   },
-  "http": {
-    "preflight save": 422,
-    "D save, submit, publish": [
-      200,
-      200,
-      200
+  "revealUTC": "2026-12-17T00:40:56Z",
+  "dispatchUTC": "2026-12-17T00:40:56.200909Z",
+  "agreementsLinked": 4,
+  "phoneRegistration201": 1,
+  "Cenroll": 403,
+  "preRevealRead404": [
+    "A to D",
+    "D to A",
+    "C to A",
+    "B to A"
+  ],
+  "pendingBothReadWrite404": true,
+  "decisionResponseWithheldOnce": true,
+  "lookup": 200,
+  "postRevocationBothReadWrite404": true,
+  "restartedBothReadWrite404": true,
+  "unavailable": {
+    "platformEvents": 404,
+    "conversationsAfterRevoke": 404,
+    "telemetry": 422
+  },
+  "timeline": [
+    {
+      "at": "2026-12-17T08:35:56",
+      "step": "pre",
+      "round": [],
+      "enroll": [],
+      "run": [],
+      "proposal": [],
+      "contact": [],
+      "consent": [],
+      "text": [],
+      "life": []
+    },
+    {
+      "at": "2026-12-17T08:36:36",
+      "step": "enroll",
+      "round": [
+        [
+          "preparing",
+          1
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [],
+      "proposal": [],
+      "contact": [],
+      "consent": [],
+      "text": [],
+      "life": []
+    },
+    {
+      "at": "2026-12-17T08:40:42",
+      "step": "waiting",
+      "round": [
+        [
+          "waiting",
+          3
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [],
+      "contact": [],
+      "consent": [],
+      "text": [],
+      "life": []
+    },
+    {
+      "at": "2026-12-17T08:41:29",
+      "step": "detail",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "PENDING",
+          "PENDING",
+          "PENDING",
+          null,
+          null,
+          1
+        ]
+      ],
+      "contact": [],
+      "consent": [],
+      "text": [],
+      "life": []
+    },
+    {
+      "at": "2026-12-17T08:41:40",
+      "step": "one",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "ACCEPTED_BY_ONE",
+          "PENDING",
+          "ACCEPTED",
+          null,
+          "accept_contact",
+          2
+        ]
+      ],
+      "contact": [],
+      "consent": [],
+      "text": [],
+      "life": []
+    },
+    {
+      "at": "2026-12-17T08:41:53",
+      "step": "both",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_PENDING",
+          1
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_PENDING",
+          1
+        ]
+      ],
+      "text": [],
+      "life": [],
+      "ASend": 404,
+      "BSend": 404,
+      "CSend": 404
+    },
+    {
+      "at": "2026-12-17T08:43:41",
+      "step": "chat",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_ACTIVE",
+          2
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_ACTIVE",
+          2
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ]
+      ],
+      "life": [],
+      "A": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "ungranted",
+          "personality": "ungranted"
+        }
+      },
+      "D": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "ungranted",
+          "personality": "ungranted"
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T08:44:26",
+      "step": "invite",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_ACTIVE",
+          2
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_ACTIVE",
+          2
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ]
+      ],
+      "A": {
+        "enabled": [
+          "lifestyle"
+        ],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "waiting",
+          "personality": "ungranted"
+        }
+      },
+      "D": {
+        "enabled": [],
+        "incoming": [
+          [
+            "lifestyle"
+          ]
+        ],
+        "modules": {
+          "lifestyle": "invited",
+          "personality": "ungranted"
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T08:44:39",
+      "step": "mutual",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_ACTIVE",
+          2
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_ACTIVE",
+          2
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "GRANTED",
+          1
+        ]
+      ],
+      "A": {
+        "enabled": [
+          "lifestyle"
+        ],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "ready",
+          "personality": "ungranted"
+        }
+      },
+      "D": {
+        "enabled": [
+          "lifestyle"
+        ],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "ready",
+          "personality": "ungranted"
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T08:45:30",
+      "step": "withdraw",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_ACTIVE",
+          2
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_ACTIVE",
+          2
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "REVOKED",
+          2
+        ]
+      ],
+      "A": {
+        "enabled": [
+          "lifestyle"
+        ],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "waiting",
+          "personality": "ungranted"
+        }
+      },
+      "oldSections": 0,
+      "D": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "revoked",
+          "personality": "ungranted"
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T08:47:04",
+      "step": "stopped",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_REVOKED",
+          3
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_REVOKED",
+          3
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ],
+        [
+          "A",
+          "D",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "REVOKED",
+          2
+        ],
+        [
+          "A",
+          "REVOKED",
+          2
+        ]
+      ],
+      "ASend": 404,
+      "BSend": 404,
+      "Bmessages": 404,
+      "Bconversations": 404,
+      "Bscoped-sharing": 404,
+      "Brelationship-exploration": 404,
+      "CSend": 404,
+      "Cmessages": 404,
+      "Cconversations": 404,
+      "Cscoped-sharing": 404,
+      "Crelationship-exploration": 404,
+      "A": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "revoked",
+          "personality": "ungranted"
+        }
+      },
+      "oldSections": 0,
+      "D": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "revoked",
+          "personality": "ungranted"
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T08:56:28",
+      "step": "beforeRestart",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_REVOKED",
+          3
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_REVOKED",
+          3
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ],
+        [
+          "A",
+          "D",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "REVOKED",
+          2
+        ],
+        [
+          "A",
+          "REVOKED",
+          2
+        ]
+      ]
+    },
+    {
+      "at": "2026-12-17T08:58:03",
+      "step": "afterRestart",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_REVOKED",
+          3
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_REVOKED",
+          3
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ],
+        [
+          "A",
+          "D",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "REVOKED",
+          2
+        ],
+        [
+          "A",
+          "REVOKED",
+          2
+        ]
+      ],
+      "ASend": 404,
+      "BSend": 404,
+      "Bmessages": 404,
+      "Bconversations": 404,
+      "Bscoped-sharing": 404,
+      "Brelationship-exploration": 404,
+      "CSend": 404,
+      "Cmessages": 404,
+      "Cconversations": 404,
+      "Cscoped-sharing": 404,
+      "Crelationship-exploration": 404,
+      "A": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "revoked",
+          "personality": "ungranted"
+        }
+      },
+      "oldSections": 0,
+      "D": {
+        "enabled": [],
+        "incoming": [],
+        "modules": {
+          "lifestyle": "revoked",
+          "personality": "ungranted"
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T08:58:29",
+      "step": "final",
+      "round": [
+        [
+          "revealed",
+          4
+        ]
+      ],
+      "enroll": [
+        [
+          "D",
+          "ACTIVE",
+          1,
+          1
+        ],
+        [
+          "A",
+          "ACTIVE",
+          1,
+          1
+        ]
+      ],
+      "run": [
+        [
+          2,
+          1,
+          "questionnaire_bilateral_v1017"
+        ]
+      ],
+      "proposal": [
+        [
+          "D",
+          "A",
+          "MUTUALLY_ACCEPTED",
+          "ACCEPTED",
+          "ACCEPTED",
+          "accept_chat",
+          "accept_contact",
+          3
+        ]
+      ],
+      "contact": [
+        [
+          "D",
+          "A",
+          "CN_ACTIVE",
+          2
+        ]
+      ],
+      "consent": [
+        [
+          "D",
+          "CONVERSATION_LIVE_READ",
+          "MC_REVOKED",
+          3
+        ],
+        [
+          "D",
+          "CONVERSATION_LIVE_SEND",
+          "MC_REVOKED",
+          3
+        ]
+      ],
+      "text": [
+        [
+          "A",
+          "D",
+          1
+        ],
+        [
+          "D",
+          "A",
+          1
+        ],
+        [
+          "A",
+          "D",
+          1
+        ]
+      ],
+      "life": [
+        [
+          "A",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "GRANTED",
+          1
+        ],
+        [
+          "D",
+          "REVOKED",
+          2
+        ],
+        [
+          "A",
+          "REVOKED",
+          2
+        ]
+      ]
+    }
+  ],
+  "final": {
+    "notices": [
+      [
+        "D",
+        "consent_connection",
+        1
+      ],
+      [
+        "D",
+        "consent_message",
+        1
+      ],
+      [
+        "D",
+        "match_decision",
+        1
+      ],
+      [
+        "D",
+        "matching_round",
+        1
+      ],
+      [
+        "D",
+        "message",
+        2
+      ],
+      [
+        "A",
+        "consent_connection",
+        1
+      ],
+      [
+        "A",
+        "consent_message",
+        2
+      ],
+      [
+        "A",
+        "match_decision",
+        1
+      ],
+      [
+        "A",
+        "matching_round",
+        1
+      ],
+      [
+        "A",
+        "message",
+        1
+      ]
     ],
-    "B and C read D": [
-      404,
-      404
+    "counts": {
+      "friendships": 0,
+      "conversations": 1,
+      "formal_relationships": 0,
+      "formal_participation_grants": 0,
+      "scoped_disclosures": 0,
+      "notification_delivery_attempts": 0
+    },
+    "users": 4,
+    "review": {
+      "C": "rejected",
+      "B": "approved",
+      "D": "approved",
+      "A": "approved"
+    },
+    "credentialsUTC": {
+      "B": [
+        "2026-12-17 23:46:29",
+        true
+      ],
+      "D": [
+        "2026-12-17 23:55:38",
+        true
+      ],
+      "A": [
+        "2026-12-18 00:29:22",
+        true
+      ]
+    },
+    "published": [
+      [
+        "D",
+        "published",
+        [
+          "demo_candidate"
+        ],
+        false
+      ],
+      [
+        "A",
+        "published",
+        [
+          "demo_candidate"
+        ],
+        false
+      ]
     ],
-    "D self post": 201,
-    "D natal first, revised, reread": [
-      503,
-      200,
-      200
+    "natal": [
+      [
+        "D",
+        2,
+        2,
+        "COMPUTED_UNVERIFIED"
+      ],
+      [
+        "A",
+        1,
+        1,
+        "COMPUTED_UNVERIFIED"
+      ]
+    ],
+    "post": [
+      [
+        "D",
+        "SELF",
+        "OFF"
+      ],
+      [
+        "A",
+        "SELF",
+        "OFF"
+      ]
     ]
-  }
+  },
+  "restartBusinessStateEqual": true,
+  "messageTimesUTC": [
+    [
+      "2026-12-17 00:42:55",
+      "2026-12-17 00:42:57"
+    ],
+    [
+      "2026-12-17 00:43:16",
+      "2026-12-17 00:43:27"
+    ],
+    [
+      "2026-12-17 00:46:12",
+      "2026-12-17 00:46:13"
+    ]
+  ]
 }
