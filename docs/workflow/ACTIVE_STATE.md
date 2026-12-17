@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-17 · B4.3 · LOCAL_CODEX_ACK / DEVICE_VERIFIED / BLOCKED
+
+[工程回执与矩阵](../investor-demo/b43-20261217/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)
+
+REDMI K80 Ultra 绑定通过，独立包安装被系统拒绝，真机无本包与本轮转发。原隔离库保留，辅助 D 准备完成，未开轮。服务及模拟器已停。待 Owner 在场处理安装提示，复核目标和时效后续接。真机注册、双人互动、真机全功能走查及顾问和 Owner 验收未完成。B4.4、外发和发布未启动。
+
 # CURRENT ENTRY 2026-12-16｜B4.3 真机内部彩排已派发，待核实指定设备
 
 [B4.3 执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md)

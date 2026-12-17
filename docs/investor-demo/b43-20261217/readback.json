@@ -1,0 +1,93 @@
+{
+  "round": [],
+  "enroll": [],
+  "run": [],
+  "proposal": [],
+  "contact": [],
+  "consent": [],
+  "text": [],
+  "life": [],
+  "notices": [],
+  "counts": {
+    "friendships": 0,
+    "conversations": 0,
+    "formal_relationships": 0,
+    "formal_participation_grants": 0,
+    "scoped_disclosures": 0,
+    "notification_delivery_attempts": 0
+  },
+  "users": 3,
+  "review": {
+    "C": "rejected",
+    "B": "approved",
+    "D": "approved"
+  },
+  "credentialsUTC": {
+    "B": [
+      "2026-12-17 23:46:29",
+      true
+    ],
+    "D": [
+      "2026-12-17 23:55:38",
+      true
+    ]
+  },
+  "published": [
+    [
+      "D",
+      "published",
+      [
+        "demo_candidate"
+      ],
+      false
+    ]
+  ],
+  "natal": [
+    [
+      "D",
+      2,
+      2,
+      "COMPUTED_UNVERIFIED"
+    ]
+  ],
+  "post": [
+    [
+      "D",
+      "SELF",
+      "OFF"
+    ]
+  ],
+  "timezone": "Asia/Shanghai",
+  "checked": "2026-12-17 08:15:58",
+  "sameBeforeAndAfterShutdown": true,
+  "linkedAgreements": 3,
+  "credentialsFormat": "[expiry UTC, not revoked]",
+  "publishedFormat": "[role, state, audiences, matchingScoringEligible]",
+  "natalFormat": "[role, inputRevision, resultRevision, status]",
+  "postFormat": "[role, audience, comments]",
+  "Djourney": {
+    "answers": 20,
+    "eligible": true,
+    "formal": false,
+    "round": "no_round",
+    "participation": "NOT_ENROLLED"
+  },
+  "http": {
+    "preflight save": 422,
+    "D save, submit, publish": [
+      200,
+      200,
+      200
+    ],
+    "B and C read D": [
+      404,
+      404
+    ],
+    "D self post": 201,
+    "D natal first, revised, reread": [
+      503,
+      200,
+      200
+    ]
+  }
+}
