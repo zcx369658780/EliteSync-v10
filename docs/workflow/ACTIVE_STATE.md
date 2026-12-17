@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-17｜B4.4-C2-R2 工程交付
+
+R1 顾问限定通过已获 Owner 接受。R2 已完成一次性内存 SQLite、进程内 HTTP、个人中心诊断、业务导航和两场模拟补证。身份校验拒绝与替身条件通过分别记录，原失败保留。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
+B4.4-C2-R2_ADVISOR_REVIEW_PENDING / C3_NOT_STARTED
+
 # CURRENT ENTRY 2026-12-17｜B4.4-C2-R1 离线工程交付
 
 已完成专用彩排配置下的在线更新隔离与离线工程验证。已补测撤权代次、资格变化和场次衔接。未构建或联机验收。Issue #17 保持开放，历史失败保留。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
