@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-18｜B4.4-C3-S1 工程交付
+
+**B4.4-C3-S1_ADVISOR_REVIEW_PENDING**。Owner 已接受 C2-R2、C2-R3 和 C3 两场正式彩排的顾问限定通过结论。C3 已完成 2/2。S1 是另一次独立补验，工程自验 PASS_WITH_LIMITATION，等待顾问复核及 Owner 决定。
+
+同一 Debug 1012106 完成双端候选互见、资料重确认、昵称回读、分项撤权和换账号交接。已收场。先看[阶段报告](../versions/b44-c3-s1/CODEX_REPORT.md)和[本轮决定](../decisions/OWNER_DECISION_LOG.md)。发布与撤回确认偶发未生效，资料提示和撤权后导航待评估。未授权同事试用、分发或下一阶段。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED，Issue #17 保持开放。
+
+以下为历史快照，旧停点不再作为当前指令。
+
+---
+
 # CURRENT ENTRY 2026-12-17｜B4.4-C2-R2 工程交付
 
 R1 顾问限定通过已获 Owner 接受。R2 已完成一次性内存 SQLite、进程内 HTTP、个人中心诊断、业务导航和两场模拟补证。身份校验拒绝与替身条件通过分别记录，原失败保留。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
