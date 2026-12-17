@@ -1,3 +1,9 @@
+## 2026-12-17｜Owner 带限制接受 B4.3，进入 B4.4-A
+
+[演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.3 验收与收尾项](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)
+
+Owner 正式带限制接受 B4.3，剩余问题统一并入正式展示前的收尾工作。进入 B4.4-A，先讨论投资人演讲的内容和逻辑。尚未批准最终演讲稿、商业假设或对外展示，不扩大设备、账号、生产或发布授权。
+
 ## 2026-12-16｜Owner 指定 B4.3 唯一真机，继续内部彩排
 
 [B4.3 执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [B4.2 五项跟进](../investor-demo/TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md)

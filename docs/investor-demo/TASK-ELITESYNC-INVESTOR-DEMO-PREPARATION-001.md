@@ -2,9 +2,9 @@
 ## 投资人现场演示准备：实体手机、正常注册演示账号、全功能实测与演讲 PPT
 
 原稿 2026-12-13 · 2026-12-16（北京时间）分阶段更新
-状态 `B4.1_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.2_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.3_TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / DEVICE_VERIFICATION_PENDING / B4.4_PENDING`
+状态 `B4.1–B4.3_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.4-A_DISCUSSION / B4.4-B_C_PENDING`
 
-[B4.3 当前执行单](TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [B4.2 复核及执行单](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [B4.1 执行单](TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md) · [B3 真机报告](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md)
+[B4.3 验收与收尾项](TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [B4.2 复核及执行单](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [B4.1 执行单](TASK-ELITESYNC-B4-1-ISOLATED-DEMO-ENVIRONMENT-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [V4.5 路线](../architecture/ELITESYNC_V10_PRODUCT_ROADMAP_V4_5.md) · [B3 真机报告](../product-quality/B3_OWNER_REAL_DEVICE_PREP_20261216.md)
 
 [2026-12-16 工程回执与复核材料](b41-20261216/README.md) · [顾问复核与交接](../workflow/SESSION_HANDOFF_20261216_B41_ADVISOR_REVIEW.md) · Owner 已带限制接受 B4.1 并授权 B4.2。
 
@@ -16,14 +16,16 @@ R1、R2 已带限制接受。Owner 已完成 B3 本人真机体验并给出反�
 | --- | --- | --- |
 | B4.1 | 独立演示环境、应用内受邀注册、合成账号、审核测试及隔离验证 | Owner 带限制接受 |
 | B4.2 | 完整双人匹配、相识、聊天、关系理解、授权和撤权走查 | [工程自验](b42-20261216/README.md)、顾问及 Owner 均带限制通过 |
-| B4.3 | 指定实体设备、专用演示账号、全流程实测及去敏取证 | 内部彩排已派发，待本地 ACK 和设备核对 |
-| B4.4 | 演讲材料及现场手册 | 待后续决定 |
+| B4.3 | 指定实体设备、专用演示账号、全流程实测及去敏取证 | 工程、顾问及 Owner 均带限制通过 |
+| B4.4-A | 投资人演讲内容与逻辑 | 讨论中，未定稿 |
+| B4.4-B | 演示文稿、PDF 与讲稿 | 待后续决定 |
+| B4.4-C | 展示前收尾、现场彩排与手册 | 待后续决定 |
 
 下列各节保留完整演示的最终交付标准。B4.1 可使用本地 Android 模拟器和独立测试账号，无须等待指定演示手机、真实 SIM 或短信服务。通过 B4.1 只说明具备继续双端验证的基础。B4.2 原库和撤权终态保留，后续不自动复签或恢复授权。
 
-### B4.3 内部真机彩排（已派发）
+### B4.3 内部真机彩排与 B4.4-A 讨论
 
-本轮仅用 Owner 指定的 REDMI K80 Ultra 作为普通用户主端，模拟器作为辅助端。实际设备须先核实。使用独立演示实例和全新合成账号，经 App 分别受邀注册。保留 B4.2 原环境。先确认候选可见内容，再完整走完报名、匹配、回应、联系、聊天、关系理解、撤权与停启。按第 4 节覆盖其他已开放页面，落实 [B4.2 五项跟进](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md)。只做内部彩排，账号对外交付、展示及 B4.4 另行决定。
+2026-12-17，Owner 带限制接受 [B4.3 真机彩排](b43-20261217/README.md)。[剩余问题](TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) 合并至正式展示前收尾。B4.4-A 只讨论演讲内容与逻辑。第 1 至 7 节为最终交付目标，各项按后续决定启动。当前证据来自受控合成账号，不能据此推断真人转化、匹配质量、市场需求或收入。
 
 ## 1. 目标交付
 
@@ -144,7 +146,7 @@ R1、R2 已带限制接受。Owner 已完成 B3 本人真机体验并给出反�
 
 ## 8. 明确未授权事项
 
-B4.1、B4.2 已带限制接受。具体执行范围以各阶段具名决定为准，以下事项均未授权。
+B4.1 至 B4.3 已带限制接受。具体执行范围以各阶段具名决定为准，以下事项均未授权。
 - 生产部署、生产数据库迁移/写入、生产服务或版本渠道修改；
 - 生产账号创建、生产真实用户内容读取或生产通知投递；
 - 公众注册开放、公开 APK 下载/发布、正式 Stable 渠道切换；

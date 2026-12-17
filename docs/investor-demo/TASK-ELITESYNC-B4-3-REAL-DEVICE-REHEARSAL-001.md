@@ -2,11 +2,21 @@
 
 ## B4.3｜单台真机与模拟器双端内部彩排
 
-2026-12-16（北京时间） · OWNER_DESIGNATED_DEVICE / TASK_ISSUED / LOCAL_CODEX_ACK / DEVICE_VERIFIED / PASS_WITH_LIMITATION / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING
+2026-12-16（北京时间） · OWNER_DESIGNATED_DEVICE / TASK_ISSUED / LOCAL_CODEX_ACK / DEVICE_VERIFIED / PASS_WITH_LIMITATION / ADVISOR_ACCEPTED_WITH_LIMITATIONS / OWNER_ACCEPTED_WITH_LIMITATIONS
 
-2026-12-17 · [工程自验、功能矩阵、双端实屏与服务回读](b43-20261217/README.md)。安装阻断已解除。双端主流程与停启复验完成，保留限制，等待顾问与 Owner 验收。
+2026-12-17 · [工程自验、功能矩阵、双端实屏与服务回读](b43-20261217/README.md)。安装阻断已解除。双端主流程与停启复验完成，顾问与 Owner 已带限制接受。
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [演示总任务书](TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.2 顾问复核及五项跟进](TASK-ELITESYNC-B4-2-TWO-PERSON-INTERACTION-001.md) · [固定证据](https://github.com/zcx369658780/EliteSync-v10/tree/ca406b6871a4d0f7c98c187c8b6ccf62698f4c9a/docs/investor-demo/b42-20261216)
+
+### 2026-12-17 顾问复核与 Owner 决定
+
+[固定证据 cfd28b06](https://github.com/zcx369658780/EliteSync-v10/tree/cfd28b0669b361dd4823a864a2079c4ae68e0a73/docs/investor-demo/b43-20261217) 的 95 个 Git 文件和 91 项摘要均核验一致。顾问依据 85 张实屏、两段录像抽帧、38 项矩阵及 14 个时间点的服务回读复核。主路径覆盖候选互看、独立回应、聊天许可、生活方式四同一异、分项撤权及停启恢复。最终包与源码身份依工程记录，排盘运行配置有变。矩阵原有失败、未跑及限制不改写。
+
+Owner 带限制接受本次内部彩排，剩余事项合并至正式展示前收尾。
+
+- 复核撤权后消息列表提示、联系与好友称谓、平台活动关闭提示和离线已读状态，避免把权限状态一概显示为重试。
+- 补验真机中文自由输入及键盘。聊天证据仅覆盖手选短句后发送。保留非空媒体、TalkBack 语音及其他未覆盖路径，按既有授权处理。
+- 保留排盘原输入复验和精度边界、遥测 422、两项后端基线失败、Issue #17 以及矩阵其余限制。正式展示前逐项复验或披露，不能将当前接受解释为可对外交付。
 
 ### 1. 目标及责任
 

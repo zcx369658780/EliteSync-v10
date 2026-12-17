@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-17｜B4.3 已带限制接受，进入 B4.4-A 演讲内容讨论
+
+[演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.3 验收与收尾项](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+B4.3_OWNER_ACCEPTED_WITH_LIMITATIONS / B4.4-A_DISCUSSION。剩余问题合并至正式展示前收尾。当前仅讨论投资人演讲内容与逻辑，未派发材料制作、现场复验、账号交付或对外展示。真机保留应用与数据，服务及模拟器维持停机，既有撤权决定有效。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
 # CURRENT ENTRY 2026-12-17 · B4.3 · LOCAL_CODEX_ACK / DEVICE_VERIFIED / PASS_WITH_LIMITATION / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING
 
 [工程回执与矩阵](../investor-demo/b43-20261217/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)

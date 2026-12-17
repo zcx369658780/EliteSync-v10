@@ -1,3 +1,9 @@
+## 2026-12-17｜B4.4-A 讨论范围
+
+[演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.3 验收与收尾项](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)
+
+Owner 与网页 GPT 先讨论面向谁、解决什么问题、真机证据能支持什么结论，以及希望投资人如何参与。区分隔离演示事实、待验证假设及未开放功能。未定稿的商业判断留在讨论中。B4.4-B 材料制作和 B4.4-C 现场准备另行决定。本轮不启动工程、不复签、不恢复撤权或操作设备。
+
 ## 2026-12-17 · B4.3 · LOCAL_CODEX_ACK / DEVICE_VERIFIED / PASS_WITH_LIMITATION / ADVISOR_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING
 
 [工程回执与矩阵](../investor-demo/b43-20261217/README.md) · [执行单](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)
