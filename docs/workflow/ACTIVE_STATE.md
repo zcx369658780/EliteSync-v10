@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-17｜B4.4-C2-R1 离线工程交付
+
+已完成专用彩排配置下的在线更新隔离与离线工程验证。已补测撤权代次、资格变化和场次衔接。未构建或联机验收。Issue #17 保持开放，历史失败保留。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
+B4.4-C2-R1_ADVISOR_REVIEW_PENDING / C3_NOT_STARTED
+
 # CURRENT ENTRY 2026-12-17｜B4.4-C2 离线工程复核待审
 
 C1 顾问复核 PASS_WITH_LIMITATION。C2 已完成限定范围的离线修复与自验，等待工程复核。版本入口隔离仍阻断，历史两项后端失败保留。未生成新包，未进行设备或联机验证。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
