@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-17｜B4.4-C1 体验盘点
+
+已按 Owner 本轮授权完成离线体验盘点。B4.3 历史 38 项结论不变，另列 38 个检查场景。完整矩阵和内部材料留本机。消息列表、关系称谓、关闭提示、离线已读、中文输入与历史失败保留待复核。未运行候选、未分发，既有撤权不变。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。
+
+B4.4-C1_ADVISOR_REVIEW_PENDING / C2_NOT_STARTED
+
 # CURRENT ENTRY 2026-12-17｜B4.3 已带限制接受，进入 B4.4-A 演讲内容讨论
 
 [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.3 验收与收尾项](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)

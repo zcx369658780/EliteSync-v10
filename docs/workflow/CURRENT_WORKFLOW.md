@@ -1,3 +1,9 @@
+## 2026-12-17｜B4.4-C1 体验盘点
+
+按 [B4.3 固定证据](https://github.com/zcx369658780/EliteSync-v10/tree/cfd28b0669b361dd4823a864a2079c4ae68e0a73/docs/investor-demo/b43-20261217) 区分历史运行、静态推断和待实测。顾问复核本机 C1 材料后由 Owner 决定下一阶段。未授权启动 C2、实际试用、交付账号、设备操作或发布。
+
+B4.4-C1_ADVISOR_REVIEW_PENDING / C2_NOT_STARTED
+
 ## 2026-12-17｜B4.4-A 讨论范围
 
 [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.3 验收与收尾项](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)

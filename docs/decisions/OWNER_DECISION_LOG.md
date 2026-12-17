@@ -1,3 +1,9 @@
+## 2026-12-17｜B4.4-C1 体验盘点
+
+Owner 确认 B4.1–B4.3 均带限制接受，前期讨论及材料初稿已完成。本轮仅批准 B4.4-C1 离线盘点及准备方案。保持历史环境和撤权状态，后续工程与实际试用分别决定。
+
+B4.4-C1_ADVISOR_REVIEW_PENDING / C2_NOT_STARTED
+
 ## 2026-12-17｜Owner 带限制接受 B4.3，进入 B4.4-A
 
 [演示总任务书](../investor-demo/TASK-ELITESYNC-INVESTOR-DEMO-PREPARATION-001.md) · [B4.3 验收与收尾项](../investor-demo/TASK-ELITESYNC-B4-3-REAL-DEVICE-REHEARSAL-001.md)
