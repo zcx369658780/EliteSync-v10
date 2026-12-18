@@ -1,3 +1,15 @@
+# CURRENT ENTRY 2026-12-18｜C3-R2 Owner 带限制接受；同事体验方案讨论
+
+**C3-R2_STAGE2_OWNER_ACCEPTED_WITH_LIMITATION / B4.4_COLLEAGUE_FEEDBACK_DISCUSSION**。Owner 明确接受 1012110 的 C3-R2 顾问限定通过，结束本轮定向修复与正式彩排工作。保留[固定工程交付](https://github.com/zcx369658780/EliteSync-v10/blob/afca9f1a4ccc6bdc0d06122328401206cffe5e43/docs/versions/b44-c3-r2/CODEX_REPORT.md)和[顾问复核](https://github.com/zcx369658780/EliteSync-v10/blob/2a54d28d87b0811c76e8c3bfc5a1dd8f08502cc5/docs/workflow/ACTIVE_STATE.md)。同一候选正式双端彩排 2/2；历史限制不因阶段接受而消失。
+
+独立遗留待办：F09 历史偶发异常完整原因、输入法隔离范围、版本排序、Issue #17、原个人中心及后端失败、遥测和其他已记录限制，沿用各自原结论；不要求为完成 C3 重新彩排，不擅自关闭问题。输入法与交机隔离仍为相关体验方式的门禁。
+
+下一步仅讨论同事体验方式、用户旅程、反馈目标和安全边界。尚未批准现场运行、实际试用、交机、账号交付、分发、生产或新工程任务。旧环境、旧授权终态及 Stable 10.1.20 / 1012002 保持不变，10.1.21 RELEASE_BLOCKED。遵守[工作流](CURRENT_WORKFLOW.md)及[Owner 决定](../decisions/OWNER_DECISION_LOG.md)。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-18｜C3-R2 第二阶段顾问带限制通过
 
 **C3-R2_STAGE2_ADVISOR_ACCEPTED_WITH_LIMITATION / OWNER_ACCEPTANCE_PENDING**。顾问仅按[产品任务单](../versions/b44-c3-r2/TASK-ELITESYNC-B4-4-C3-R2-001-STAGE2.md)核对[固定交付报告及四张去敏实屏](https://github.com/zcx369658780/EliteSync-v10/blob/afca9f1a4ccc6bdc0d06122328401206cffe5e43/docs/versions/b44-c3-r2/CODEX_REPORT.md)，未接管工程自验。本机报告同一演示候选 1012110 完成正式 2/2 与各场安全清零。
