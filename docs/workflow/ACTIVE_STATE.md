@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-18｜C3-R2 第二阶段已授权
+
+**C3-R2_STAGE2_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING**。本机报告 C3-R1 新候选两场正式彩排已完成，带限制；C3-R2 离线定向排查已提交，顾问带限制接受离线结果。实际新候选尚待构建及运行验收，历史偶发问题仍保留，暂缓交机。
+
+Owner 已批准 [C3-R2 第二阶段](../versions/b44-c3-r2/TASK-ELITESYNC-B4-4-C3-R2-001-STAGE2.md)：新候选、定向实机复验、满足门禁后同一最终候选两场独立彩排。恢复 GitHub 任务单和进度交接，恢复 V2.0 产品目标验收与 Codex 自主工程分工。参见[工作流](CURRENT_WORKFLOW.md)及[Owner 决定](../decisions/OWNER_DECISION_LOG.md)。阶段运行和工程事实以本机回报为准。无同事试用、分发或生产授权；Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED，Issue #17 OPEN；历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-18｜B4.4-C3-S1 工程交付
 
 **B4.4-C3-S1_ADVISOR_REVIEW_PENDING**。Owner 已接受 C2-R2、C2-R3 和 C3 两场正式彩排的顾问限定通过结论。C3 已完成 2/2。S1 是另一次独立补验，工程自验 PASS_WITH_LIMITATION，等待顾问复核及 Owner 决定。
