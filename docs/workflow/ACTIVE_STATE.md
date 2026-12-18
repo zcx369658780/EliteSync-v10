@@ -1,3 +1,15 @@
+# CURRENT ENTRY 2026-12-18｜C3-R2 第二阶段工程交付
+
+**C3-R2_STAGE2_ADVISOR_REVIEW_PENDING**。同一演示候选 1012110 已完成定向复验和两场独立正式双端彩排，工程自验带限制通过。两场已退出、撤权并收回本轮临时环境。
+
+退出表单状态隔离与展示确认回调已修复。双端确认发布、撤回和回读一致。重新发布未恢复旧候选权限。新聊天许可产生空会话，跨场换号和退出已验证。详细体验、候选摘要与保留限制见[阶段报告](../versions/b44-c3-r2/CODEX_REPORT.md)。
+
+等待顾问复核和 Owner 接受。暂缓交机和同事试用。Stable 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，Issue #17 保持开放。授权任务见[第二阶段任务单](../versions/b44-c3-r2/TASK-ELITESYNC-B4-4-C3-R2-001-STAGE2.md)。
+
+以下为历史记录。
+
+---
+
 # CURRENT ENTRY 2026-12-18｜C3-R2 第二阶段已授权
 
 **C3-R2_STAGE2_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING**。本机报告 C3-R1 新候选两场正式彩排已完成，带限制；C3-R2 离线定向排查已提交，顾问带限制接受离线结果。实际新候选尚待构建及运行验收，历史偶发问题仍保留，暂缓交机。
