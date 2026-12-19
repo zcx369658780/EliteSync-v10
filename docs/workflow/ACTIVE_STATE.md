@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C4 本地预交付，等待顾问复核
+
+**C4_REMOTE_TRIAL_PREP_ADVISOR_REVIEW_PENDING / REMOTE_DEPLOYMENT_OWNER_APPROVAL_PENDING**。本地 10.1.21-c4-prep / 1012111 已编译并在新建隔离模拟器安装、冷启和卸载。展示及撤权修复已整合至正常产品路径；当前包只用于本地安装与启动检查，正式账号端到端和外网体验待验证。[工程报告](../versions/b44-c4/CODEX_REPORT.md)记录实际覆盖与限制。
+
+APK、中文使用手册、远程体验方案、反馈表及去敏体验材料均由 Owner 本机审核。部署、账号、费用和同事试用待 Owner 分别决定。C3-R2 既有接受与限制、Issue #17、Stable 10.1.20 / 1012002 和 10.1.21 RELEASE_BLOCKED 保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C4 产品版本更新与远程同事体验准备
 
 **C4_REMOTE_TRIAL_PREP_OWNER_AUTHORIZED / TASK_ISSUED / REMOTE_DEPLOYMENT_OWNER_APPROVAL_PENDING**。Owner 要求同事亲手使用 APP 而非观看录像，已确认展示功能与修复落实到正常产品版本更新，不另造演示专用替代功能。仅批准准备编译好的 APK、中文使用手册、远程方案及相应产品更新准备；[执行任务](../versions/b44-c4/TASK-ELITESYNC-B4-4-C4-REMOTE-TRIAL-PREP-001.md)。
