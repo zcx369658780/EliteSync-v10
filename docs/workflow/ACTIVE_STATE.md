@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C6 同事试用前最终放行验收已授权
+
+**C6_FINAL_TRIAL_READINESS_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已批准[本轮任务](../versions/b44-c6/TASK-ELITESYNC-B4-4-C6-FINAL-TRIAL-READINESS-001.md)：仅现有阿里云 C5 测试环境，Owner REDMI K80 Ultra 真机网络和内部独立模拟器来源；一次运行窗口开放至关闭最长 3 小时，仅两套新内部邀请码/账号。零新增费用，结束前撤权回收、停机、恢复 443；不得自动延长或再次开启。C5 已带限制接受，1012113 最终候选真实冷装普通网络核心旅程及换号后消息列表成功加载/隔离待验证；只进行一次最终放行验收、不重复 C3 彩排。未授权同事实际试用、向同事发号或分发、生产或发布。真实设备/UAC 等遵守已有边界；若无法安全回退、费用或权限扩大、窗口不足，收口并报告 Owner。
+
+Stable 10.1.20 / 1012002 不变、10.1.21 RELEASE_BLOCKED、Issue #17 OPEN 及历史限制继续保留。V2.0 顾问仅验收产品目标，Codex 自主工程实施与自验；仅提交公开安全状态/简明交付，私有制品本机保留。任务已发布，等待 ACK，不视为已启动服务或开工。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C5 内部真实远程验收 Owner 带限制接受；同事试用前放行准备
 
 **C5_REMOTE_INTERNAL_ACCEPTANCE_OWNER_ACCEPTED_WITH_LIMITATION / C6_FINAL_TRIAL_READINESS_AUTHORIZATION_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已接受 C5 顾问带限制通过并继续。固定[工程报告](https://github.com/zcx369658780/EliteSync-v10/blob/2c5ff26e495963d86d851ceda43db09b5c24daab/docs/versions/b44-c5/CODEX_REPORT.md)。顾问核验 15 项材料完整、报告 Blob 一致、12 张标明版本的实屏及 3 页中文手册。1012112 普通网络完整旅程；1012113 双端升级复验关系报告及撤权，最终 APK 全程冷安装主旅程、真机和输入法范围未验证。换号后消息实屏为暂时无法读取会话，能证明该时点未展示旧消息但不足以验证正常成功加载；下一轮补验。报名到揭晓延迟为非阻断观察。备份、回收及停机、恢复 443 和 Stable 版本响应以工程报告为准；无新增采购但无独立账单增量回执，顾问未直接检查服务器或 APK。
