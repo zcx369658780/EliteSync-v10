@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C5 内部真实远程验收 Owner 带限制接受；同事试用前放行准备
+
+**C5_REMOTE_INTERNAL_ACCEPTANCE_OWNER_ACCEPTED_WITH_LIMITATION / C6_FINAL_TRIAL_READINESS_AUTHORIZATION_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已接受 C5 顾问带限制通过并继续。固定[工程报告](https://github.com/zcx369658780/EliteSync-v10/blob/2c5ff26e495963d86d851ceda43db09b5c24daab/docs/versions/b44-c5/CODEX_REPORT.md)。顾问核验 15 项材料完整、报告 Blob 一致、12 张标明版本的实屏及 3 页中文手册。1012112 普通网络完整旅程；1012113 双端升级复验关系报告及撤权，最终 APK 全程冷安装主旅程、真机和输入法范围未验证。换号后消息实屏为暂时无法读取会话，能证明该时点未展示旧消息但不足以验证正常成功加载；下一轮补验。报名到揭晓延迟为非阻断观察。备份、回收及停机、恢复 443 和 Stable 版本响应以工程报告为准；无新增采购但无独立账单增量回执，顾问未直接检查服务器或 APK。
+
+下一阶段拟仅安排一次最终候选真实普通网络的真机+模拟器核心旅程及换号消息读取补验；不重复 C3 彩排。C5 已停机、内部邀请/账户/会话归零，下一次开放需 Owner 具名批准访问来源、时间窗口、内部账号范围；同事发号/试用/分发另行授权。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 OPEN 与历史限制保持。V2.0 产品目标与 Codex 自主工程分工不变。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C5 内部远程验收带限制完成，等待顾问复核
 
 **C5_REMOTE_INTERNAL_ACCEPTANCE_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。已复用现有阿里云测试资源，并通过经 Owner 另行授权、仅对验收来源开放的独立 443 路由完成实测。1012112 双端普通网络注册、报名、匹配、双方同意、消息/已读及重连；1012113 双端原位升级后，复验关系报告、分项撤权、展示撤回与再发布的旧权限隔离及换号。完整旅程未在最终 APK 上重跑。APK、中文手册和必要实屏留 Owner 本机，见[简明工程报告](../versions/b44-c5/CODEX_REPORT.md)。
