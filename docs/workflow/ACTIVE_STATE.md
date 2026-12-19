@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C5 现有阿里云测试服务升级与远程内部验收
+
+**C5_REMOTE_INTERNAL_ACCEPTANCE_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已确定复用现有阿里云服务器，无需同时运行两个测试版本；具名授权停止现有 EliteSync 测试服务、保护旧服务并备份与可回退、部署新版后端、邀请码自主注册、配套 APK 构建和内部实际远程验收；[C5 任务单](../versions/b44-c5/TASK-ELITESYNC-B4-4-C5-REMOTE-DEPLOY-INTERNAL-ACCEPTANCE-001.md)。零新增费用，不触及其他服务或生产，不发放同事账号/邀请、组织同事实际试用或对外分发。Codex 先核实目标与资源，遇到费用、权限扩大、生产/他项目冲突或无法安全回退则停相关操作并提报 Owner。
+
+C4 1012111 及 C3-R2 已带限制接受，不重复原彩排；以新候选实际普通网络主旅程及隐私控制为内部验收目标。正式身份与受邀体验资格区分；未开放能力保持关闭。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED，Issue #17 OPEN 和所有历史限制独立保留。V2.0 顾问产品目标验收与 Codex 自主工程分工不变。任务已下达，不将授权或 GitHub 同步视为实际开工、部署或验收完成。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C4 本地预交付 Owner 带限制接受；远程体验方案讨论
 
 **C4_REMOTE_TRIAL_PREP_OWNER_ACCEPTED_WITH_LIMITATION / REMOTE_TRIAL_PLAN_DISCUSSION / REMOTE_DEPLOYMENT_OWNER_APPROVAL_PENDING**。Owner 已接受 1012111 的 C4 顾问带限制通过结论，结束本地准备阶段；[固定工程报告](https://github.com/zcx369658780/EliteSync-v10/blob/40ae415bafaeeffa61bce08da5c9d64f6f409943/docs/versions/b44-c4/CODEX_REPORT.md)。顾问复核材料包完整、报告 Blob 一致、5 张实屏、3 页 PDF 手册、远程方案及反馈表。1012111 实屏仅冷启登录；候选与撤回、空聊天实屏为历史 1012110；APK 签名安装以 Codex 自验为准，正式普通账号完整旅程及外网可达未验证。最终远程候选须明确体验账号提示、资格依据和隔离，手册随最终版本更新；不要求重复 C3 彩排，不另开本地修复轮次。
