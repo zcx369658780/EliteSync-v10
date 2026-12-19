@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C5 内部远程验收带限制完成，等待顾问复核
+
+**C5_REMOTE_INTERNAL_ACCEPTANCE_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。已复用现有阿里云测试资源，并通过经 Owner 另行授权、仅对验收来源开放的独立 443 路由完成实测。1012112 双端普通网络注册、报名、匹配、双方同意、消息/已读及重连；1012113 双端原位升级后，复验关系报告、分项撤权、展示撤回与再发布的旧权限隔离及换号。完整旅程未在最终 APK 上重跑。APK、中文手册和必要实屏留 Owner 本机，见[简明工程报告](../versions/b44-c5/CODEX_REPORT.md)。
+
+内部邀请码、账号和会话已收回，C5 停机，原 443 配置恢复。旧 Beta 冷备重新核对通过，继续冷停。Stable 10.1.20 / 1012002 版本检查前后及收场一致。真实同事发号、试用和分发继续等 Owner 批准，10.1.21 RELEASE_BLOCKED，Issue #17 和历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C5 现有阿里云测试服务升级与远程内部验收
 
 **C5_REMOTE_INTERNAL_ACCEPTANCE_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已确定复用现有阿里云服务器，无需同时运行两个测试版本；具名授权停止现有 EliteSync 测试服务、保护旧服务并备份与可回退、部署新版后端、邀请码自主注册、配套 APK 构建和内部实际远程验收；[C5 任务单](../versions/b44-c5/TASK-ELITESYNC-B4-4-C5-REMOTE-DEPLOY-INTERNAL-ACCEPTANCE-001.md)。零新增费用，不触及其他服务或生产，不发放同事账号/邀请、组织同事实际试用或对外分发。Codex 先核实目标与资源，遇到费用、权限扩大、生产/他项目冲突或无法安全回退则停相关操作并提报 Owner。
