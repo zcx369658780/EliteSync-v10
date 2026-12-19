@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C4 本地预交付 Owner 带限制接受；远程体验方案讨论
+
+**C4_REMOTE_TRIAL_PREP_OWNER_ACCEPTED_WITH_LIMITATION / REMOTE_TRIAL_PLAN_DISCUSSION / REMOTE_DEPLOYMENT_OWNER_APPROVAL_PENDING**。Owner 已接受 1012111 的 C4 顾问带限制通过结论，结束本地准备阶段；[固定工程报告](https://github.com/zcx369658780/EliteSync-v10/blob/40ae415bafaeeffa61bce08da5c9d64f6f409943/docs/versions/b44-c4/CODEX_REPORT.md)。顾问复核材料包完整、报告 Blob 一致、5 张实屏、3 页 PDF 手册、远程方案及反馈表。1012111 实屏仅冷启登录；候选与撤回、空聊天实屏为历史 1012110；APK 签名安装以 Codex 自验为准，正式普通账号完整旅程及外网可达未验证。最终远程候选须明确体验账号提示、资格依据和隔离，手册随最终版本更新；不要求重复 C3 彩排，不另开本地修复轮次。
+
+Owner 要求先讨论远程体验账号准入和服务器部署，尚未授权新工程实施、远程资源/费用、新供应商、部署启动、发号、对外开放、实际同事试用和分发或生产。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED；C3-R2 原限制、Issue #17 及全部历史遗留保留。V2.0 产品顾问与 Codex 自主工程分工继续有效。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C4 本地预交付，等待顾问复核
 
 **C4_REMOTE_TRIAL_PREP_ADVISOR_REVIEW_PENDING / REMOTE_DEPLOYMENT_OWNER_APPROVAL_PENDING**。本地 10.1.21-c4-prep / 1012111 已编译并在新建隔离模拟器安装、冷启和卸载。展示及撤权修复已整合至正常产品路径；当前包只用于本地安装与启动检查，正式账号端到端和外网体验待验证。[工程报告](../versions/b44-c4/CODEX_REPORT.md)记录实际覆盖与限制。
