@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-19｜C4 产品版本更新与远程同事体验准备
+
+**C4_REMOTE_TRIAL_PREP_OWNER_AUTHORIZED / TASK_ISSUED / REMOTE_DEPLOYMENT_OWNER_APPROVAL_PENDING**。Owner 要求同事亲手使用 APP 而非观看录像，已确认展示功能与修复落实到正常产品版本更新，不另造演示专用替代功能。仅批准准备编译好的 APK、中文使用手册、远程方案及相应产品更新准备；[执行任务](../versions/b44-c4/TASK-ELITESYNC-B4-4-C4-REMOTE-TRIAL-PREP-001.md)。
+
+Codex 按 V2.0 自主实现与工程自验，顾问只验收产品目标。先交 Owner 本人，远程服务部署、对外开放、发放账号、实际同事试用与分发另行批准；不能将准备包称为已经具备远程可用性。C3-R2 1012110 带限制接受，历史遗留独立保留，不重跑已接受的整场彩排。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED。原环境及旧授权终态保持。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-18｜远程同事产品评审方案讨论
 
 **C3-R2_STAGE2_OWNER_ACCEPTED_WITH_LIMITATION / B4.4_REMOTE_PRODUCT_REVIEW_DISCUSSION**。Owner 明确同事只能远程参与，主要评价整体体验和可行性。顾问推荐远程引导评审与独立反馈，异步去敏实际录屏可作备选，详见[讨论稿](../investor-demo/COLLEAGUE_REMOTE_PRODUCT_REVIEW_PLAN.md)。
