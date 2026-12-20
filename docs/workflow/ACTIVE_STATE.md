@@ -1,8 +1,8 @@
-# CURRENT ENTRY 2026-12-20｜C7 Android 整合与 Owner 独立体验，暂缓同事试用
+# CURRENT ENTRY 2026-12-20｜C7 Android 本地自验完成，待产品顾问复核
 
-**C7_ANDROID_INTEGRATION_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_PAUSED**。Owner 已调整团队协作预期，按一人可参与推进。以[C7 任务单](../versions/b44-c7/TASK-ELITESYNC-B4-4-C7-ANDROID-INTEGRATION-001.md)取代原同事试用讨论方案。鸿蒙设备到货前先做 Android 本地整合与产品完善，不等待第二台真机或外部参与。[开发路线](ROADMAP_C7_C12_20261220.md)中 C8 至 C12 为后续规划。
+**C7_ANDROID_INTEGRATION_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_PAUSED**。Android 本地候选 1012114 已在两台隔离模拟器完成受邀入场、等待与揭晓、先联系后聊天、消息恢复、分项撤权与双端换号。APK、单人双端说明和去敏实屏留本机。见[C7 工程报告](../versions/b44-c7/CODEX_REPORT.md)。[开发路线](ROADMAP_C7_C12_20261220.md)中 C8 至 C12 为后续规划。
 
-C6-R1 离线已接受，接续本机 6eac7853。1012113 不含该修复，保留封存。新候选须优先验证联系意愿与聊天准入分离，完善慢约等待与揭晓反馈，保护撤权及换号隔离。仅本地推进。C6 云服务停机、443 恢复、旧授权回收终态不变。不续开云端或真机窗口，不发放同事邀请、不分发、不新增费用。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED，Issue #17 及历史限制保留。
+C6-R1 已整合，本机源码固定为 `96512c88e46d26042dda495f1e838a4a51fe8c0c`。C7 本机帐号与邀请已回收，回环服务和模拟器已关闭。C6 云服务停机及旧授权回收终态保持。未续开云端或真机窗口，未发放同事邀请、分发或新增费用。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 及历史限制保留。
 
 以下为历史记录，不作为当前执行指令。
 
