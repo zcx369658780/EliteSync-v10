@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-20｜C6 最终候选内部验收结束，等待顾问复核
+
+**C6_FINAL_TRIAL_READINESS_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。最终 1012113 在 Owner REDMI K80 Ultra 与独立模拟器各自冷安装，以普通网络完成一次受邀注册、报名匹配、双向聊天、消息和已读、重连、关系报告、各项撤权与交叉换号。两端换号后均成功加载正常空列表；再次取得双方许可后，两端新列表实际显示本代新消息。模拟器合成账号经 Owner 同意重置过密码后重新登录。见[工程报告](../versions/b44-c6/CODEX_REPORT.md)。
+
+仅一次内部运行窗口，37 分 59 秒，恰用两套新邀请及账号。两端退出并卸载，账号、邀请和会话归零，C6 停机、443 恢复、入口关闭，Stable 10.1.20 / 1012002 响应一致。APK、中文使用手册、反馈表和去敏实屏均留本机交 Owner。无同事发号、试用、分发或生产放行；10.1.21 RELEASE_BLOCKED、Issue #17 与历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-19｜C6 同事试用前最终放行验收已授权
 
 **C6_FINAL_TRIAL_READINESS_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已批准[本轮任务](../versions/b44-c6/TASK-ELITESYNC-B4-4-C6-FINAL-TRIAL-READINESS-001.md)：仅现有阿里云 C5 测试环境，Owner REDMI K80 Ultra 真机网络和内部独立模拟器来源；一次运行窗口开放至关闭最长 3 小时，仅两套新内部邀请码/账号。零新增费用，结束前撤权回收、停机、恢复 443；不得自动延长或再次开启。C5 已带限制接受，1012113 最终候选真实冷装普通网络核心旅程及换号后消息列表成功加载/隔离待验证；只进行一次最终放行验收、不重复 C3 彩排。未授权同事实际试用、向同事发号或分发、生产或发布。真实设备/UAC 等遵守已有边界；若无法安全回退、费用或权限扩大、窗口不足，收口并报告 Owner。
