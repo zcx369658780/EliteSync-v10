@@ -1,8 +1,8 @@
-# CURRENT ENTRY 2026-12-20｜C6 带限制接受，C6-R1 离线定向修复已授权
+# CURRENT ENTRY 2026-12-20｜C6-R1 离线自验完成，待产品顾问复核
 
-**C6_R1_OFFLINE_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已带限制接受 1012113 的 C6 内部远程验收。真机和模拟器同包冷装完成主旅程，换号后列表与新会话获限定认可。真机空列表第 08 张仍在加载，正常空态结合工程回报及后续新预览判断。无独立账单增量回执。C5/C6 摘要漏字已更正，见[补充报告](../versions/b44-c6/OFFLINE_FOLLOWUP.md)。
+**C6_R1_OFFLINE_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。[C6-R1 工程报告](../versions/b44-c6-r1/CODEX_REPORT.md)记录联系与聊天准入分离、资格提示、双方同意及撤权的离线定向验证。源码留本机，提交 `6eac7853a7981f3ce5270dbefdb15772032a3503`。新 APK、真机及远程复验未在本轮执行。
 
-当前仅执行[C6-R1 离线任务](../versions/b44-c6-r1/TASK-ELITESYNC-B4-4-C6-R1-OFFLINE-CONTACT-001.md)。符合联系条件的内部体验者在未获聊天准入时应可独立表达联系意愿，双方同意仅建立联系，聊天仍须独立准入与双方许可。资格不足时提供中性说明和下一步。此 P1 待修复，未放行同事试用。
+Owner 已带限制接受 1012113 的 C6 内部验收，其历史限制见[工程报告](../versions/b44-c6/CODEX_REPORT.md)及[补充核查](../versions/b44-c6/OFFLINE_FOLLOWUP.md)。C6-R1 工程结果待顾问复核，后续由 Owner 决定。
 
 C6 一次窗口已结束，保持云端停机、443 已恢复及邀请、账号、会话回收终态。不重启云服务、不追加运行窗口、不发号、不分发、不新增费用。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 和其他历史限制保留。
 
