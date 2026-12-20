@@ -1,3 +1,15 @@
+# CURRENT ENTRY 2026-12-20｜C6 带限制接受，C6-R1 离线定向修复已授权
+
+**C6_R1_OFFLINE_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。Owner 已带限制接受 1012113 的 C6 内部远程验收。真机和模拟器同包冷装完成主旅程，换号后列表与新会话获限定认可。真机空列表第 08 张仍在加载，正常空态结合工程回报及后续新预览判断。无独立账单增量回执。C5/C6 摘要漏字已更正，见[补充报告](../versions/b44-c6/OFFLINE_FOLLOWUP.md)。
+
+当前仅执行[C6-R1 离线任务](../versions/b44-c6-r1/TASK-ELITESYNC-B4-4-C6-R1-OFFLINE-CONTACT-001.md)。符合联系条件的内部体验者在未获聊天准入时应可独立表达联系意愿，双方同意仅建立联系，聊天仍须独立准入与双方许可。资格不足时提供中性说明和下一步。此 P1 待修复，未放行同事试用。
+
+C6 一次窗口已结束，保持云端停机、443 已恢复及邀请、账号、会话回收终态。不重启云服务、不追加运行窗口、不发号、不分发、不新增费用。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 和其他历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-20｜C6 最终候选内部验收结束，等待顾问复核
 
 **C6_FINAL_TRIAL_READINESS_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。最终 1012113 在 Owner REDMI K80 Ultra 与独立模拟器各自冷安装，以普通网络完成一次受邀注册、报名匹配、双向聊天、消息和已读、重连、关系报告、各项撤权与交叉换号。两端换号后均成功加载正常空列表；再次取得双方许可后，两端新列表实际显示本代新消息。模拟器合成账号经 Owner 同意重置过密码后重新登录。见[工程报告](../versions/b44-c6/CODEX_REPORT.md)。
