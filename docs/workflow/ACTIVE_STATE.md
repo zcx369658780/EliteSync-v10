@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-20｜C7 Android 整合与 Owner 独立体验，暂缓同事试用
+
+**C7_ANDROID_INTEGRATION_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_PAUSED**。Owner 已调整团队协作预期，按一人可参与推进。以[C7 任务单](../versions/b44-c7/TASK-ELITESYNC-B4-4-C7-ANDROID-INTEGRATION-001.md)取代原同事试用讨论方案。鸿蒙设备到货前先做 Android 本地整合与产品完善，不等待第二台真机或外部参与。[开发路线](ROADMAP_C7_C12_20261220.md)中 C8 至 C12 为后续规划。
+
+C6-R1 离线已接受，接续本机 6eac7853。1012113 不含该修复，保留封存。新候选须优先验证联系意愿与聊天准入分离，完善慢约等待与揭晓反馈，保护撤权及换号隔离。仅本地推进。C6 云服务停机、443 恢复、旧授权回收终态不变。不续开云端或真机窗口，不发放同事邀请、不分发、不新增费用。Stable 10.1.20 / 1012002 不变，10.1.21 RELEASE_BLOCKED，Issue #17 及历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-20｜C6-R1 离线验收已接受，C7 同事独立体验方案讨论
 
 **C6_R1_OFFLINE_OWNER_ACCEPTED / C7_COLLEAGUE_TRIAL_DISCUSSION / COLLEAGUE_TRIAL_OWNER_APPROVAL_PENDING**。顾问按[C6-R1 固定报告](https://github.com/zcx369658780/EliteSync-v10/blob/7064090deb1d0d116c080b10bb2dd41b817e773e/docs/versions/b44-c6-r1/CODEX_REPORT.md)中的等效交互证据认可本轮离线结果，Owner 已接受。联系与聊天准入分离、双方独立同意、资格提示和撤权保护已离线验证。源码为本机 6eac7853。新 APK 尚未生成，1012113 不含本轮修复。放行前仍需在配套新候选上验证实际效果。
