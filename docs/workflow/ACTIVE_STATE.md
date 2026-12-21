@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-21｜C7-R1 真机联合体验完成，待产品顾问复核
+
+**C7_R1_DEVICE_EXPERIENCE_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_PAUSED**。Owner 使用 REDMI K80 Ultra 与独立 Android 模拟器，通过 1012114 完成真机联系和聊天分别确认、消息恢复、关系报告及撤权、合成账号换号。APP 实屏及顾问包保留本机。见[C7-R1 工程简报](../versions/b44-c7-r1/CODEX_REPORT.md)。
+
+本地会话已回收。云服务继续停机，同事试用和鸿蒙工程仍暂停。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 及历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-20｜C7 Android 本地自验完成，待产品顾问复核
 
 **C7_ANDROID_INTEGRATION_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_PAUSED**。Android 本地候选 1012114 已在两台隔离模拟器完成受邀入场、等待与揭晓、先联系后聊天、消息恢复、分项撤权与双端换号。APK、单人双端说明和去敏实屏留本机。见[C7 工程报告](../versions/b44-c7/CODEX_REPORT.md)。[开发路线](ROADMAP_C7_C12_20261220.md)中 C8 至 C12 为后续规划。
