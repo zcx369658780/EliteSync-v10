@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-22｜C7-R6 家庭经济规则已确认，讨论非市场劳动与生育影响
+
+**C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**。方案 C 及 E-D1 至 E-D6 见[Owner 决策记录](../decisions/OWNER_DECISION_LOG.md)。婚后非市场劳动用于规划和双人解读，暂不作匹配硬筛选。估值与职业收入情景仍在讨论。保留 1012120 基线和现行规则。
+
+新机到货后按具名授权优先由本地 Codex 双真机实测。UX-03 待验，云端继续停机，同事试用和分发暂停。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 及历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-22｜C7-R6 经济匹配方向已选方案 C，继续产品讨论
 
 **C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**。见[Owner 决策记录](../decisions/OWNER_DECISION_LOG.md)。用户自主选择独立比较、综合比较及不可补偿条件。人格和玄学暂不参与匹配。具体参数、问卷和授权细则待讨论，保留 1012120 基线及现行规则。
