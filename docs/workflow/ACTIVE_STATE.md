@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-22｜C7-R5 带限制接受，进入 C7-R6 产品规则讨论
+
+**C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**。Owner 已接受 [C7-R5](../versions/b44-c7-r5/CODEX_REPORT.md) 的带限制结论。保留 1012120 为本地基线。当前由 Owner 与 GPT 产品顾问讨论人格测评和关系理解，具体规则未定，未派发 C7-R6 工程任务。
+
+第二部手机到货后优先由本地 Codex 按具名授权开展双真机实测，UX-03 待验。云端继续停机，同事试用和分发暂停。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 及历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-22｜C7-R5 人格计分与排盘核验待顾问复核
 
 **C7_R5_CALCULATION_REVIEW_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_PAUSED**。1012120 本地候选完成分项对照和 APP 定向复验。简版计分一致性、同分处理、私有盘和历史版次等结果见[C7-R5 工程简报](../versions/b44-c7-r5/CODEX_REPORT.md)。专业精度和产品规则取舍按报告边界处理。
