@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-22｜C7-R4 带限制接受，进入 C7-R5，新机到货优先双真机
+
+**C7_R5_CALCULATION_REVIEW_OWNER_AUTHORIZED / TASK_ISSUED / LOCAL_CODEX_ACK_PENDING / COLLEAGUE_TRIAL_PAUSED**。按[C7-R5 任务单](../versions/b44-c7-r5/TASK-ELITESYNC-B4-4-C7-R5-CALCULATION-REVIEW-001.md)从 1012118 开展本地人格计分与排盘核验。Owner 通知第二部手机到货后，保留专项进度，优先由本地 Codex 按[路线](ROADMAP_C7_C12_20261220.md)安排双真机体验，无须等核验全部结束。设备操作遵守具名授权。
+
+本机隔离、合成资料。保持云端停机，不启动同事试用、分发、付费、鸿蒙移植或正式发布。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 和历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-22｜C7-R4 自我了解与关系探索待顾问复核
 
 **C7_R4_SELF_EXPLORATION_ADVISOR_REVIEW_PENDING / COLLEAGUE_TRIAL_PAUSED**。本机 Android 候选 1012118 已复验 MBTI、三盘及动态盘可读结果，核对双方授权、分项撤回、换号隔离和搭子当地时间。根因、逐项结果及证据版本见[C7-R4 工程简报](../versions/b44-c7-r4/CODEX_REPORT.md)。双边命盘分享及关系比较准入沿用既有规则，UX-03 真机场景待具名授权。
