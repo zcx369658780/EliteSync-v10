@@ -1,3 +1,15 @@
+# CURRENT ENTRY 2026-12-22｜C7-R6 收入模型讨论交接
+
+**C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**
+
+首读[本轮交接](SESSION_HANDOFF_20261222_C7_R6_INCOME.md)。Owner 基本同意 Y-D1 至 Y-D20，十年为默认匹配参考，二十年为可选家庭规划参考。下一会话先讨论五险一金、个税、可支配收入及跨城市生活成本。参数尚未校准，未启用新匹配规则。详见[决策记录](../decisions/OWNER_DECISION_LOG.md)。
+
+C7-R5 带限制接受，1012120 为本地候选。新机到货且具名授权后本地 Codex 双真机优先，UX-03 待验。云服务停机，同事试用和分发暂停。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 及历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-22｜C7-R6 已确认非市场劳动估值原则，继续讨论养育意愿
 
 **C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**。方案 C、E-D1 至 E-D6、N-D1 至 N-D4 见[Owner 决策记录](../decisions/OWNER_DECISION_LOG.md)。生育与恢复负担单独记录，暂不货币化。养育意愿题目及匹配规则待讨论。保留 1012120 基线和现行规则。
