@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-22｜C7-R6 经济匹配方向已选方案 C，继续产品讨论
+
+**C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**。见[Owner 决策记录](../decisions/OWNER_DECISION_LOG.md)。用户自主选择独立比较、综合比较及不可补偿条件。人格和玄学暂不参与匹配。具体参数、问卷和授权细则待讨论，保留 1012120 基线及现行规则。
+
+新机到货后按具名授权优先由本地 Codex 双真机实测。UX-03 待验，云端继续停机，同事试用和分发暂停。Stable 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 及历史限制保留。
+
+以下为历史记录，不作为当前执行指令。
+
+---
+
 # CURRENT ENTRY 2026-12-22｜C7-R5 带限制接受，进入 C7-R6 产品规则讨论
 
 **C7_R6_PRODUCT_RULES_DISCUSSION / NO_ENGINEERING_TASK / COLLEAGUE_TRIAL_PAUSED**。Owner 已接受 [C7-R5](../versions/b44-c7-r5/CODEX_REPORT.md) 的带限制结论。保留 1012120 为本地基线。当前由 Owner 与 GPT 产品顾问讨论人格测评和关系理解，具体规则未定，未派发 C7-R6 工程任务。
