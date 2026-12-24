@@ -1,3 +1,15 @@
+## 2026-12-24｜Internal V1 规划收束 · 当前唯一入口
+
+**C7_R6_INTERNAL_V1_PLANNING_CONSOLIDATED / NO_ENGINEERING_TASK**
+
+Fresh live main。先读根 AGENTS.md 全文 → ACTIVE_STATE 最新 CURRENT ENTRY → 本入口 → [PR、IV、UI-A 基线](../decisions/C7_R6_INTERNAL_V1_20261224.md)全文 → [IA 一致性盘点](../decisions/C7_R6_INTERNAL_V1_AUDIT_20261224.md)全文。涉及视觉再读[统一规范与专题](../decisions/C7_R6_VISUAL_INTERACTION_20261224.md)。其他原始规则和证据按主题追溯，不递归读旧交接。旧 UI-A 待审和旧预算仅代表早期状态。
+
+沿用[项目运行规则 V2.0](PROJECT_OPERATING_RULES_V2.md)。GPT 负责产品规划、流程与实际体验复核；本地 Codex 在具名范围内自主实施、自验和交付；Owner 决定取舍、接受及授权。若将来授权，首次先核验本机根、远端、分支、HEAD、工作区及暂存区。三批 C8.1–2、3–4、5–7 分别授权，首批后重估，第三批中途体验与最终接受分开。C8-D 双真机另行具名。实际 APP 方案尚未制作或选定。当前只归档，不下工程任务单，不启动云、试点、分发或发布。
+
+---
+
+<details><summary>历史工作流条目，仅供按需追溯，不改变上方权限。</summary>
+
 ## 2026-12-24｜Internal V1 交接
 
 **C7_R6_INTERNAL_V1_HANDOFF / UI_A_REVIEW_PENDING / NO_ENGINEERING_TASK**
@@ -640,3 +652,5 @@ Owner 已接受冻结候选 1011823 并启动 10.1.19 发布资格补验。R1–
 ## 2026-12-01 历史阶段执行约定
 
 Owner 已同意冻结 UI 设计。已完成的 P1–P5 不重复重构；F1–F4 顾问接受与 F5 发布资格 PARTIAL 分开记录。下一任务在新会话具名下达，仅进行发布前资格补验。网页 GPT 不接管本地工程，不恢复日常源码审核；仅使用简明实际体验证据。稳定配套源码备份与正式发布仍依 Owner 决定。详见[当前交接](SESSION_HANDOFF_20261201_UI_FREEZE_RELEASE_READINESS.md)。
+
+</details>

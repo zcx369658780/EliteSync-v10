@@ -1,3 +1,15 @@
+# CURRENT ENTRY 2026-12-24｜C7-R6 Internal V1 产品规划收束
+
+**C7_R6_INTERNAL_V1_PLANNING_CONSOLIDATED / OWNER_SCOPE_AGREED_IN_PRINCIPLE / NO_ENGINEERING_TASK**
+
+[产品基线](../decisions/C7_R6_INTERNAL_V1_20261224.md) · [一致性盘点与 IA 决定](../decisions/C7_R6_INTERNAL_V1_AUDIT_20261224.md) · [视觉交互及实机评审](../decisions/C7_R6_VISUAL_INTERACTION_20261224.md)。Owner 基本同意 IA-R1–10、IA-D1–5、UI-A 后续专题、统一 UI-V 及比稿方式。三批七阶段仅规划；估算 104–168 有效工程人日和增量内容 62–110 小时，首批后重估。当前停在是否另行授权第一批 C8.1–2，未派单、未实施、未验收新版。
+
+上次工程状态未变。C7-R5 本地 1012120 带限制接受，稳定 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，Issue #17 独立。云停机、试用及分发暂停。第二机到货、兼容且具名授权后优先 C8-D 和 UX-03，不假设鸿蒙可装 APK。Windows 工程同步尚未直接核验。仅文档交接，不产生其他权限。
+
+---
+
+<details><summary>以下为历史记录，非当前入口。保留原时点决定与限制，无需递归阅读。</summary>
+
 # CURRENT ENTRY 2026-12-24｜Internal V1 规划交接
 
 **C7_R6_INTERNAL_V1_HANDOFF / UI_A_REVIEW_PENDING / NO_ENGINEERING_TASK**
@@ -1117,3 +1129,5 @@ R1_04_COPY_IMPLEMENTATION_READY_FOR_ADVISOR_REVIEW。等待网页 GPT 核读与 
 - **SWAS。** R2 阶段性交付获顾问接受，数据库独立只读身份、当前数据库与私有媒体配对恢复、固定候选隔离验收和容量资格仍待闭合。配对恢复为 `CURRENT_MATCHED_RESTORE_NOT_VERIFIED`，生产切换为 `NOT_AUTHORIZED`。[R2 报告](../versions/v2/cloud-r0-20261121/first-android-release-20261128/swas-cutover-preparation-r2-20261129/V2_SWAS_BACKEND_DIAGNOSTIC_R2_REPORT.md)
 - **产品和发布。** Owner 接受 UI-S4 实际体验，工程验收仍为 `PARTIAL`，D01、D10 和剩余覆盖继续记录。首发暂缓 RTC 和原生语音留言，文字、图片、聊天历史及既有权限保留。路线版本 `10.1.18`，候选 `1011804` 待批准。正式 APK `NOT_BUILT`，封闭内测和生产 `NO_GO`。[Owner 决定](../decisions/OWNER_V2_SWAS_BACKEND_REPLACEMENT_AND_TLS_SCOPE_20261129.md) · [UI-S4 最终报告](../versions/v2/cloud-r0-20261121/ui-s4-20261128/V2_UI_S4_QUANTITATIVE_UX_ACCEPTANCE_REPORT.md)
 - **下一停点。** 以隔离通信验收对应的 GitHub `main` 配套源码为后续开发基线。旧工作区的未提交产品差异继续保留，待逐项裁定。
+
+</details>
