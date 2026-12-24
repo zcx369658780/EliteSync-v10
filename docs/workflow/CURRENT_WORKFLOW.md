@@ -1,3 +1,11 @@
+## 2026-12-24｜Internal V1 交接
+
+**C7_R6_INTERNAL_V1_HANDOFF / UI_A_REVIEW_PENDING / NO_ENGINEERING_TASK**
+
+Fresh main 后依次读 AGENTS.md、ACTIVE_STATE 最新条目、本入口、[Internal V1](../decisions/C7_R6_INTERNAL_V1_20261224.md)。V2.0 不变。GPT 负责产品与实际体验复核，本地 Codex 在具名范围内自主工程自验，Owner 最终接受与授权。先评审视觉方案，三批为规划，未授权执行。
+
+---
+
 ## 2026-12-24｜C7-R6 第五模块收束 · 全产品路线图复盘
 
 **C7_R6_PRODUCT_PLANNING / PRODUCT_ROADMAP_REVIEW / NO_ENGINEERING_TASK**

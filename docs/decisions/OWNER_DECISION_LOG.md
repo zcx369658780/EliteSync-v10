@@ -1,3 +1,9 @@
+## 2026-12-24｜C7-R6 Internal V1
+
+Owner 已认可西洋占星累计 195 项、综合探索 45 项及 [PR、IV 共 30 项](./C7_R6_INTERNAL_V1_20261224.md)。各系列来源、重叠与优先级见该页。选择方向 A 讨论界面，UI-A 明细待审。未授权 C8 开工或变更运行边界。
+
+---
+
 ## 2026-12-24｜C7-R6 第五模块 · 西洋占星方向 A
 
 **C7_R6_PRODUCT_PLANNING / WESTERN_PLANETS_SIGNS_NEXT / NO_ENGINEERING_TASK**
