@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-24｜C7-R6 西洋占星 · 比较盘已讨论
+
+**C7_R6_PRODUCT_PLANNING / WESTERN_COMPOSITE_NEXT / NO_ENGINEERING_TASK**
+
+Owner 已同意推进至比较盘，见[本命、动态、比较盘八组 120 项](../decisions/C7_R6_WA_NATAL_TRANSITS_SYNASTRY_20261224.md)，加此前 WA-D、WA-DB 共 150 项。下一议题为组合中点盘、时空中点盘与双人动态，尚待决策。V2.0 不变，1012120 带限制接受，Windows 同步未核验。人格玄学不入匹配、无总分，双人独立授权与撤回，经济默认关闭，学历学籍认证预留。云停机、试用分发暂停，第二部手机到货且具名授权后优先双真机及 UX-03。
+
+---
+
 # CURRENT ENTRY 2026-12-24｜C7-R6 第五模块 · 西洋占星方向 A
 
 **C7_R6_PRODUCT_PLANNING / WESTERN_PLANETS_SIGNS_NEXT / NO_ENGINEERING_TASK**
