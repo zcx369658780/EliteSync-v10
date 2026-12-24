@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-24｜v10.2.0 Internal V1 第一批
+
+**C8_B1_AUTHORIZED / TASK_ISSUED / AWAITING_LOCAL_ACK**
+
+Owner 已授权本地 C8.1–2 首次参与、视觉基础、多人分配与每周慢约。[路线图](../versions/v10.2.0/ROADMAP.md) · [任务单](../versions/v10.2.0/B1_TASK.md) · [同步 prompt](../versions/v10.2.0/B1_SYNC.md)。Windows 同步、实际构建及验收待本地回报。1012120 带限制接受，稳定 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，#17 独立。云停机，试用、分发及发布暂停。Mate 70 Pro 到货及兼容性待核，C8-D 与原生鸿蒙另授。首批交付后产品复核、Owner 接受及重估。
+
+---
+
+<details><summary>历史入口，仅供追溯</summary>
+
 # CURRENT ENTRY 2026-12-24｜C7-R6 Internal V1 产品规划收束
 
 **C7_R6_INTERNAL_V1_PLANNING_CONSOLIDATED / OWNER_SCOPE_AGREED_IN_PRINCIPLE / NO_ENGINEERING_TASK**
@@ -7,8 +17,6 @@
 上次工程状态未变。C7-R5 本地 1012120 带限制接受，稳定 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，Issue #17 独立。云停机、试用及分发暂停。第二机到货、兼容且具名授权后优先 C8-D 和 UX-03，不假设鸿蒙可装 APK。Windows 工程同步尚未直接核验。仅文档交接，不产生其他权限。
 
 ---
-
-<details><summary>以下为历史记录，非当前入口。保留原时点决定与限制，无需递归阅读。</summary>
 
 # CURRENT ENTRY 2026-12-24｜Internal V1 规划交接
 

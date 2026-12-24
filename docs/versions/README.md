@@ -1,3 +1,9 @@
+## 2026-12-24｜当前内部建设 v10.2.0
+
+[版本路线图](v10.2.0/ROADMAP.md) · [第一批任务](v10.2.0/B1_TASK.md) · [同步 prompt](v10.2.0/B1_SYNC.md)。历史同号条件计划已由此版本安排更新。Stable 与发布阻断不变。以下为历史导航。
+
+---
+
 # EliteSync V2 版本导航
 **2026-12-14 当前：** 正式 Stable 10.1.20 / 1012002；10.1.21整版 RELEASE_BLOCKED。R1已由Owner接受（保留限制），见[接受回执](../product-quality/UI_COPY_REFINEMENT_R1_OWNER_ACCEPTANCE_20261214.md)。版本更新排序QA 6 PASS / 6 FAIL独立登记为[Issue #17](https://github.com/zcx369658780/EliteSync-v10/issues/17)，后续先研究旧EliteSync仓库历史实现，不在R2顺带修改。R2已正式派发，见[R2任务单](../product-quality/TASK-ELITESYNC-UI-COPY-REFINEMENT-R2-001.md)，只限本地源码及QA预览。R2经GPT/Owner接受后由Owner本人真机注册体验，再讨论投资人展示。TLS/生产健康独立未结；不操作生产、不正式签名、不占VersionCode、不启动同事或外部试用。
 

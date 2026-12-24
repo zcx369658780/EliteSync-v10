@@ -1,3 +1,9 @@
+## 2026-12-24｜Internal V1 第一批正式授权
+
+Owner 授权 C8.1–2，委托顾问定版并派单。顾问确定 v10.2.0 Internal V1。[路线图](../versions/v10.2.0/ROADMAP.md) · [任务单](../versions/v10.2.0/B1_TASK.md) · [同步 prompt](../versions/v10.2.0/B1_SYNC.md)。本次更新 IV-D1 版本安排及此前待授权状态。任务与最终 APP 体验验收走 GitHub，截图不能上传可由 Owner 转交 ZIP。算法与工程细节由本地 Codex 自主处理。第二机为 Mate 70 Pro，预计 12 月 25 日到货，兼容性未核。双真机、原生鸿蒙与后两批仍独立。
+
+---
+
 ## 2026-12-24｜C7-R6 Internal V1 规划收束 · 最新
 
 Owner 基本同意[统一视觉、交互及评审方式](C7_R6_VISUAL_INTERACTION_20261224.md)和[IA-R1–10、IA-D1–5](C7_R6_INTERNAL_V1_AUDIT_20261224.md)。沿用[PR/IV、UI-A](C7_R6_INTERNAL_V1_20261224.md)。S3＋A2 温暖生活、结构注意与二次元极简，广场/我的/我们各采用本专题 B。将来获准后以实际 APP 三案四屏比较，优选方案复核。仅范围与方式获认可，未选定成品画面。

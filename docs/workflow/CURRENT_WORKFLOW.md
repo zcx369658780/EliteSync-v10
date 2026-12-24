@@ -1,3 +1,13 @@
+## 2026-12-24｜v10.2.0 第一批 · 当前唯一入口
+
+**C8_B1_AUTHORIZED / TASK_ISSUED / AWAITING_LOCAL_ACK**
+
+Fresh main → AGENTS.md 全文 → ACTIVE_STATE 最新条目 → 本入口 → [路线图](../versions/v10.2.0/ROADMAP.md) · [任务单](../versions/v10.2.0/B1_TASK.md) · [同步 prompt](../versions/v10.2.0/B1_SYNC.md) → PR/IV、IA 及视觉全文。沿用 [V2.0](PROJECT_OPERATING_RULES_V2.md)。本地先核对工程根、remote、分支、HEAD、工作区及暂存区，ACK 后自主连续实施 C8.1–2。GitHub 派单、交付与验收，截图无法上传由 Owner 转去敏 ZIP。GPT 仅验最终 APP 体验，算法及工程自验由本地 Codex 负责，Owner 最终接受。后两批、设备、生产与分发权限不随首批开放。
+
+---
+
+<details><summary>历史入口，仅供追溯</summary>
+
 ## 2026-12-24｜Internal V1 规划收束 · 当前唯一入口
 
 **C7_R6_INTERNAL_V1_PLANNING_CONSOLIDATED / NO_ENGINEERING_TASK**
@@ -7,8 +17,6 @@ Fresh live main。先读根 AGENTS.md 全文 → ACTIVE_STATE 最新 CURRENT ENT
 沿用[项目运行规则 V2.0](PROJECT_OPERATING_RULES_V2.md)。GPT 负责产品规划、流程与实际体验复核；本地 Codex 在具名范围内自主实施、自验和交付；Owner 决定取舍、接受及授权。若将来授权，首次先核验本机根、远端、分支、HEAD、工作区及暂存区。三批 C8.1–2、3–4、5–7 分别授权，首批后重估，第三批中途体验与最终接受分开。C8-D 双真机另行具名。实际 APP 方案尚未制作或选定。当前只归档，不下工程任务单，不启动云、试点、分发或发布。
 
 ---
-
-<details><summary>历史工作流条目，仅供按需追溯，不改变上方权限。</summary>
 
 ## 2026-12-24｜Internal V1 交接
 
