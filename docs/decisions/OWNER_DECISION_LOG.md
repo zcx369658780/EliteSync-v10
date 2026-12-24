@@ -1,3 +1,11 @@
+## 2026-12-24｜C7-R6 第五模块 · 八字与紫微阶段收束
+
+**C7_R6_PRODUCT_PLANNING / WESTERN_ASTROLOGY_RESEARCH_NEXT / NO_ENGINEERING_TASK**
+
+Owner 基本同意[八字后续两组](../decisions/C7_R6_BAZI_TP_20261224.md)及[紫微九组](../decisions/C7_R6_ZIWEI_20261224.md)，大运选 C，双人探索卡共用。早期四组按可恢复要点重整，非逐条原文。另见[关系样例与分级](../decisions/C7_R6_ZIWEI_CASES_20261224.md)和[知识附录](../decisions/C7_R6_ZIWEI_KNOWLEDGE_20261224.md)。新双人飞化与现行规则分开。下议题为西洋占星开源、授权及离线报告。V2.0 不变，C7-R5 1012120 带限制接受。规划非实施，人格和玄学不入匹配，经济默认关闭，学历认证预留。云停机、试用分发暂停，第二部手机到货且具名授权后优先双真机与 UX-03。无采购、上线、工程或数据授权变化。
+
+---
+
 ## 2026-12-23｜C7-R6 产品规则整理完成，待对照现有 APP
 
 Owner 已确认 E、N，同意 W、MM、RL，基本同意 Y、M、A、F、P、Q、SM、TS。特别明确 TS-D3 学历及学籍认证暂不接入，仅预留能力，以本人声明区分核验状态。详见[独立产品规则](C7_R6_PRODUCT_RULES_170_20261223.md)及[交接](../workflow/SESSION_HANDOFF_20261223_C7_R6_RULES.md)。参数、原型和示例保留待校准性质，未替代 C7-R5 已接受工程基线。

@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-24｜C7-R6 第五模块 · 八字与紫微阶段收束
+
+**C7_R6_PRODUCT_PLANNING / WESTERN_ASTROLOGY_RESEARCH_NEXT / NO_ENGINEERING_TASK**
+
+Owner 基本同意[八字后续两组](../decisions/C7_R6_BAZI_TP_20261224.md)及[紫微九组](../decisions/C7_R6_ZIWEI_20261224.md)，大运选 C，双人探索卡共用。早期四组按可恢复要点重整，非逐条原文。另见[关系样例与分级](../decisions/C7_R6_ZIWEI_CASES_20261224.md)和[知识附录](../decisions/C7_R6_ZIWEI_KNOWLEDGE_20261224.md)。新双人飞化与现行规则分开。下议题为西洋占星开源、授权及离线报告。V2.0 不变，C7-R5 1012120 带限制接受。规划非实施，人格和玄学不入匹配，经济默认关闭，学历认证预留。云停机、试用分发暂停，第二部手机到货且具名授权后优先双真机与 UX-03。无采购、上线、工程或数据授权变化。
+
+---
+
 # CURRENT ENTRY 2026-12-23｜C7-R6 第五模块 · 神煞规划已同意
 
 **C7_R6_PRODUCT_PLANNING / BAZI_DYNAMIC_DISCUSSION_NEXT / NO_ENGINEERING_TASK**
