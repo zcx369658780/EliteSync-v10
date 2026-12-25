@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-25｜第三批 1020014 工程与证据回交
+
+**B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_1020014_PARTIAL_VERIFICATION / H1_DEBUG_SIGNING_PENDING / C8_D_WLAN_TRANSPORT_VERIFIED**
+
+第三批 1020014 已验证双人报告、旧页撤权、广场受众收窄、换号与合成举报。五个受控周完成配套服务核对。V01–20 已对照，C8.7 同版完整实测仍待补。[工程报告](../versions/v10.2.0/B3_CODEX_REPORT.md) · [证据](../versions/v10.2.0/B3_EVIDENCE.md)
+
+[H1](../versions/v10.2.0/H1_REPORT.md) 保留未签名业务包和安全存储探针，等待 Mate 调试签名。[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 双机 WLAN 调试已回读，卓易通登录阻断继续单列。云停机。
+
+---
+
 # CURRENT ENTRY 2026-12-25｜第三批探索中途体验已回交
 
 **B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_MID_REVIEW_DELIVERED / B3_ENGINEERING_IN_PROGRESS / H1_DEBUG_SIGNING_PENDING / C8_D_WLAN_TRANSPORT_VERIFIED**

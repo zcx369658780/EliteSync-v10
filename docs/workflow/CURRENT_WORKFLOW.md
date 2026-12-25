@@ -1,3 +1,11 @@
+## 2026-12-25｜第三批 1020014 工程与证据回交
+
+Fresh main 后以[工程报告](../versions/v10.2.0/B3_CODEX_REPORT.md)和[证据矩阵](../versions/v10.2.0/B3_EVIDENCE.md)核对当前 APK、配套服务和各旅程实际证据。继续补同版端到端的前两批、治理、辅助体验与跨模块联动。已交画面可供 GPT 顾问复核，最终复核与 Owner 接受待 C8.7 补齐。[中途体验](../versions/v10.2.0/B3_MID_REVIEW.md)
+
+H1 Mate 调试签名和 C8-D 卓易通登录各自跟进。两台手机优先 WLAN，以当前设备页面与命令回读为准。正式签名、试点、分发、发布分别授权。云停机。[H1 报告](../versions/v10.2.0/H1_REPORT.md) · [C8-D 报告](../versions/v10.2.0/C8_D_RECHECK.md)
+
+---
+
 ## 2026-12-25｜第三批探索中途体验已回交
 
 **B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_MID_REVIEW_DELIVERED / B3_ENGINEERING_IN_PROGRESS / H1_DEBUG_SIGNING_PENDING / C8_D_WLAN_TRANSPORT_VERIFIED**

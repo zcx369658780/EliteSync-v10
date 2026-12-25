@@ -37,3 +37,5 @@ Mate 70 Pro 的 HDC WLAN 调试已连接，能按无线目标执行型号和 API
 - 生成 H1 专用测试 CA 和回环 IP 服务器证书。用 Windows 本地真实 TLS 握手验证三项预期结果，正确 IP 加受信 CA 接受、错误 IP 拒绝、缺信任锚拒绝。本次监听均关闭。业务 HAP 已编入公开 CA，私钥留本机。CA＋偏好插件未签名 HAP SHA-256 为 `f61ba45bbccd895bd38de6bd1967f94a477b2dcdfc3570962ac9b2ae3ba35a29`。
 - 在 H1 副本固定 CPF `shared_preferences` 2.5.4 OHOS 分支 `143d83e7669a359a1ab1ee6558c4a2e4f7f4c53f`，BSD-3-Clause，编译和插件注册通过。用途限普通偏好。实际读写仍待设备验证。[CPF 插件分支](https://gitcode.com/CPF-Flutter/flutter_packages/tree/br_shared_preferences-v2.5.4_ohos)
 - HarmonyOS Asset Store Kit 独立探针已打包，SHA-256 为 `7fa877c6167d462697f7af64935ce89bc4747c5337289c9903545222c4679b20`。探针用固定合成值执行写入、读回和删除，要求设备设置锁屏密码、解锁后访问，禁用跨设备同步。设备实测、生产会话绑定及最多 512 KiB 私有缓存的兼容方案仍待验证。业务 HAP 的安全存储接入和实际登录仍待完成。[Asset Store Kit](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/asset-store-kit)
+
+第三批 1020014 工程回交时再次通过 WLAN 回读 Mate 型号。签名等待状态持续，探针和业务 HAP 的设备运行均待验证。先用受控合成值验证探针的写入、读回、删除及锁屏行为，再据设备证据决定业务会话安全存储的整合和缓存范围。后续设备操作优先 WLAN。[C8-D 传输回执](C8_D_RECHECK.md)
