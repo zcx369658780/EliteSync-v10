@@ -1,3 +1,11 @@
+## 2026-12-25｜第三批 1020014 阶段材料已审，C8.7 继续
+
+**B3_PARTIAL_EVIDENCE / C8_7_INCOMPLETE / FINAL_ACCEPTANCE_PENDING**
+
+[顾问阶段复核与续验范围](../versions/v10.2.0/B3_PRODUCT_REVIEW.md) · [原任务](../versions/v10.2.0/B3_TASK.md) · [矩阵](../versions/v10.2.0/B3_EVIDENCE.md)。沿用 V2.0，在原授权内继续同版 V01–20，补实际画面与服务版本对应。整批未接受。H1 待 Mate 调试签名，C8-D 优先 WLAN，卓易通登录仍阻断。分线回交，云停机，稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+
+---
+
 ## 2026-12-25｜第三批 1020014 工程与证据回交
 
 Fresh main 后以[工程报告](../versions/v10.2.0/B3_CODEX_REPORT.md)和[证据矩阵](../versions/v10.2.0/B3_EVIDENCE.md)核对当前 APK、配套服务和各旅程实际证据。继续补同版端到端的前两批、治理、辅助体验与跨模块联动。已交画面可供 GPT 顾问复核，最终复核与 Owner 接受待 C8.7 补齐。[中途体验](../versions/v10.2.0/B3_MID_REVIEW.md)
