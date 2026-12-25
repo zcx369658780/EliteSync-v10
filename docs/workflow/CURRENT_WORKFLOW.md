@@ -1,3 +1,11 @@
+## 2026-12-25｜第三批五周续验与 1020016 定向复验回交
+
+Fresh main 后核对[工程报告](../versions/v10.2.0/B3_CODEX_REPORT.md)、[V01–V20 矩阵](../versions/v10.2.0/B3_EVIDENCE.md)和[顾问范围](../versions/v10.2.0/B3_PRODUCT_REVIEW.md)。1020014 是五周贯通实测，1020015 与 1020016 为新增搭子入口、授权撤回、举报对象及广场内容的定向复验。最新 APK 与配套服务按矩阵标识，早期实屏按原候选继承。GPT 复核实物，Owner 最终决定；未测组合继续保留。
+
+H1 与 C8-D 分线记录，Mate 原生调试签名待配置，卓易通 APP 登录仍受阻。云停机，正式签名、试点、分发及发布各自授权。[H1](../versions/v10.2.0/H1_REPORT.md) · [C8-D](../versions/v10.2.0/C8_D_RECHECK.md)
+
+---
+
 ## 2026-12-25｜第三批 1020014 实屏补审完成，C8.7 继续
 
 **B3_1020014_SCREENS_REVIEWED / C8_7_INCOMPLETE / FINAL_ACCEPTANCE_PENDING**

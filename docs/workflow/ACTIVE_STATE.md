@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-25｜第三批五周续验与 1020016 定向复验回交
+
+**B3_1020016_TARGETED_RECHECK_DELIVERED / C8_7_REMAINING_COVERAGE / FINAL_ACCEPTANCE_PENDING**
+
+1020014 贯通五个受控周并验证跨周、双向中文、失权、恢复、专注和伴侣退出。1020015 验证广场搭子入口，1020016 验证举报对象、批量撤权和中文广场旧链接。各版本对应的实屏、服务及残余缺口见[工程报告](../versions/v10.2.0/B3_CODEX_REPORT.md)与[V01–V20 矩阵](../versions/v10.2.0/B3_EVIDENCE.md)。GPT 产品复核及 Owner 接受未完成。
+
+H1 扩展安全存储探针已生成未签名 HAP，Mate 仍待本机调试签名。两机优先 WLAN，卓易通内 EliteSync 登录阻断另记。云停机。[H1](../versions/v10.2.0/H1_REPORT.md) · [C8-D](../versions/v10.2.0/C8_D_RECHECK.md)
+
+---
+
 # CURRENT ENTRY 2026-12-25｜第三批 1020014 实屏补审完成，C8.7 继续
 
 **B3_1020014_SCREENS_REVIEWED / C8_7_INCOMPLETE / FINAL_ACCEPTANCE_PENDING**
