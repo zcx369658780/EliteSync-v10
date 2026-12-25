@@ -1,3 +1,11 @@
+## 2026-12-25｜C8 第一批匿名视觉初评完成，产品待补证
+
+**B1_VISUAL_REVIEWED / PRODUCT_EVIDENCE_PENDING / OWNER_ACCEPTANCE_PENDING**
+
+[产品复核](../versions/v10.2.0/B1_PRODUCT_REVIEW.md) · [交付证据](../versions/v10.2.0/B1_EVIDENCE.md)。1020004 材料复核，匿名方向建议 80，Owner 未定稿。先核去敏 ZIP 和双端授权证据，未签发整批通过。沿用 V2.0，工程自验归本地 Codex。第二批、真机、鸿蒙、试用及发布未授权，云保持停机，稳定 10.1.20、10.1.21 RELEASE_BLOCKED、#17 独立。
+
+---
+
 ## 2026-12-25｜v10.2.0 第一批 · 等待产品体验复核
 
 **C8_B1_CODEX_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**
