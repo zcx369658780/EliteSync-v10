@@ -1,3 +1,14 @@
+## 2026-12-25｜第二批 APP 产品复核 · 当前入口
+
+Fresh 获取 GitHub main，核对 Owner 的最新决定和 [ACTIVE_STATE](ACTIVE_STATE.md)。各线分别回读与复核。
+
+- 第二批 1020009 进入 GPT 实际 APP 体验复核，随后由 Owner 决定是否接受。[工程报告](../versions/v10.2.0/B2_CODEX_REPORT.md) · [候选与实屏](../versions/v10.2.0/B2_EVIDENCE.md)
+- C8-D 已补验红米真实键盘与换号，Mate 登录与双机联动保持待定。原生 HarmonyOS 单列评估，实施待具名授权。[双机复验](../versions/v10.2.0/C8_D_RECHECK.md) · [可行性评估](../versions/v10.2.0/HARMONY_FEASIBILITY.md)
+
+停在产品复核与 Owner 接受。保持云停机，第三批、试用、真实用户试点、分发和发布按各自授权。
+
+---
+
 ## 2026-12-25｜第二批与独立专项交接 · 当前入口
 
 Fresh GitHub live main，对照交接提交检查增量及新 Owner 决定。依次读根 AGENTS.md 全文、[ACTIVE_STATE](ACTIVE_STATE.md) 最新 CURRENT ENTRY、本入口、[Owner 记录](../decisions/OWNER_DECISION_LOG.md)最新决定、[路线图](../versions/v10.2.0/ROADMAP.md)及[第二批任务单](../versions/v10.2.0/B2_TASK.md)。需要时查任务单所引 IA 和视觉规范。无需递归历史。原[本地同步 prompt](../versions/v10.2.0/B2_SYNC.md)供查阅。

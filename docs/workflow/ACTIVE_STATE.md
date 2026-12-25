@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-25｜第二批候选交付，分线产品复核
+
+**B2_CODEX_DELIVERED_WITH_LIMITATIONS / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL**
+
+- 第二批本地候选 1020009，主视觉为已定稿的 80 号 A2 平衡。[工程报告](../versions/v10.2.0/B2_CODEX_REPORT.md) · [运行证据](../versions/v10.2.0/B2_EVIDENCE.md)
+- 红米 UX-03 真实软键盘前缀及换号通过。Mate 兼容 APP 登录仍阻断，双真机业务待复验。[C8-D 复验](../versions/v10.2.0/C8_D_RECHECK.md)
+- 原生鸿蒙可行性评估已单线交回。稳定 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，Issue #17 独立。云停机，第三批、原生实施、真实试点、试用、分发和发布均待授权。[鸿蒙评估](../versions/v10.2.0/HARMONY_FEASIBILITY.md)
+
+---
+
 # CURRENT ENTRY 2026-12-25｜v10.2.0 第二批已派单，分线待验
 
 **B1_OWNER_ACCEPTED_WITH_LIMITATIONS / B2_ISSUED / C8_D_PARTIAL / HARMONY_FEASIBILITY_ONLY**
