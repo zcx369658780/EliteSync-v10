@@ -1,8 +1,8 @@
-## 2026-12-25｜第三批 1020014 阶段材料已审，C8.7 继续
+## 2026-12-25｜第三批 1020014 实屏补审完成，C8.7 继续
 
-**B3_PARTIAL_EVIDENCE / C8_7_INCOMPLETE / FINAL_ACCEPTANCE_PENDING**
+**B3_1020014_SCREENS_REVIEWED / C8_7_INCOMPLETE / FINAL_ACCEPTANCE_PENDING**
 
-[顾问阶段复核与续验范围](../versions/v10.2.0/B3_PRODUCT_REVIEW.md) · [原任务](../versions/v10.2.0/B3_TASK.md) · [矩阵](../versions/v10.2.0/B3_EVIDENCE.md)。沿用 V2.0，在原授权内继续同版 V01–20，补实际画面与服务版本对应。整批未接受。H1 待 Mate 调试签名，C8-D 优先 WLAN，卓易通登录仍阻断。分线回交，云停机，稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+[顾问阶段复核与续验范围](../versions/v10.2.0/B3_PRODUCT_REVIEW.md) · [原任务](../versions/v10.2.0/B3_TASK.md) · [矩阵](../versions/v10.2.0/B3_EVIDENCE.md)。13 张去敏实屏已核。V18–20 部分画面认可，优先核对举报对象与展示权限、撤权文案及旧入口。沿用 V2.0 继续原任务同版 V01–20，保留服务版本对应。整批未接受。H1 待 Mate 调试签名，C8-D 优先 WLAN，卓易通登录仍阻断。分线回交，云停机，稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
 
 ---
 
