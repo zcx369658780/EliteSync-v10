@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-25｜第一批 ZIP 补充验收完成，待定向复验
+
+**B1_REVIEW_COMPLETE / TARGETED_RECHECK_REQUIRED / OWNER_ACCEPTANCE_PENDING**
+
+[验收记录及三组复验范围](../versions/v10.2.0/B1_PRODUCT_REVIEW.md)。1020004 报名主线带限制认可，候选展示与撤照、回应保密与混合意愿、补位结果待复验。匿名 80 为顾问推荐，Owner 待决定。按 V2.0 通过 GitHub 回交，私有截图可由 Owner 转交。第二批、设备、鸿蒙、试用与分发未授权，云停机，稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+
+---
+
 # CURRENT ENTRY 2026-12-25｜C8 第一批匿名视觉初评完成，产品待补证
 
 **B1_VISUAL_REVIEWED / PRODUCT_EVIDENCE_PENDING / OWNER_ACCEPTANCE_PENDING**
