@@ -1,6 +1,6 @@
 # EliteSync v10.2.0 · Internal V1 版本路线图
 
-2026-12-24 北京时间 · C8 · 第一批已获 Owner 授权，后两批待分别决定。基线 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
+2026-12-25 北京时间 · C8 · 第一批带限制接受，第二批与 C8-D 并行获授权，第三批待决。基线 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
 ## 版本与范围
 
@@ -36,6 +36,6 @@
 
 ## 交付与独立事项
 
-[首批任务单](B1_TASK.md)及[同步 prompt](B1_SYNC.md)已发。GitHub 记录派单、交付和体验验收。GPT 仅按实际 APP 成果评审，Owner 最终接受。本地 Codex 自主负责工程及自验。云停机，试用、分发、真实数据、付费、外部服务和发布均未开放。
+[第一批 1020005](B1_PRODUCT_REVIEW.md) 已带限制接受。80 号 A2 平衡确定为主视觉。[第二批任务单](B2_TASK.md)及[同步 prompt](B2_SYNC.md)已发。GitHub 记录派单、交付和体验验收。GPT 仅按实际 APP 成果评审，Owner 最终接受。本地 Codex 自主负责工程及自验。云停机，试用、分发、真实数据、付费、外部服务和发布均未开放。
 
-C8-D 独立预留 2–4 人日。第二机 Mate 70 Pro 预计 2026-12-25 到货。到货、确认系统与可用安装途径、取得设备具名授权后优先插入，先看 REDMI K80 Ultra 中文输入换号丢 ASCII 前缀 UX-03，再核对两端文字、权限与换号。记录直接安装或兼容环境、实际启动及本地联通结果。Android APK 兼容测试与原生 HarmonyOS HAP 分开，后者另估另授。兼容受阻继续模拟器首批，不宣称双机已通过。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。
+C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。继续真实双端及红米 UX-03，与第二批并行。原生鸿蒙仅做可行性评估，实施另授。第三批仍需 Owner 决定。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。

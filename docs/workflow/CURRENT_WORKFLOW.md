@@ -1,3 +1,13 @@
+## 2026-12-25｜v10.2.0 第二批已派单
+
+**B1_OWNER_ACCEPTED_WITH_LIMITATIONS / B2_ISSUED / C8_D_CONTINUE / HARMONY_FEASIBILITY_ONLY / AWAITING_LOCAL_ACK**
+
+[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [第二批任务单](../versions/v10.2.0/B2_TASK.md) · [同步 prompt](../versions/v10.2.0/B2_SYNC.md)。首批 1020005 带限制接受，80 号 A2 平衡定稿为主视觉。C8.3–4 与双真机并行，Mate 兼容登录、双机联动与红米账户真实手输待验。原生鸿蒙仅做可行性评估。
+
+Fresh main，首读 AGENTS.md、ACTIVE_STATE 和 CURRENT_WORKFLOW 最新入口、Owner 决定、[路线图](../versions/v10.2.0/ROADMAP.md)及 B2_TASK。按 V2.0 核对现场，ACK 后自主执行，使用本地 UI 指南审阅改进。分线回交 GitHub，GPT 复核实际 APP，Owner 最终接受。云停机，第三批、试用、分发和发布未授权。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+
+---
+
 ## 2026-12-25｜首批顾问带限制通过，C8-D 部分完成
 
 **B1_ADVISOR_PASS_WITH_LIMITATION / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL**

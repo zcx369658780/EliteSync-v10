@@ -1,3 +1,9 @@
+## 2026-12-25｜Owner 最终决定
+
+正式带限制接受第一批 1020005，确定 80 号 A2 平衡为主视觉。C8-D 保留部分完成状态，与第二批并行。[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)更新以下历史待决状态。
+
+---
+
 # 第一批定向复核与 C8-D 分项结论 · 2026-12-25
 
 **B1_ADVISOR_PASS_WITH_LIMITATION / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL**
