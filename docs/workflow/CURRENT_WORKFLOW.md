@@ -1,3 +1,9 @@
+## 2026-12-25｜第二批定向补验回交 · 当前入口
+
+Fresh 核对 GitHub main、[ACTIVE_STATE](ACTIVE_STATE.md)及最新 Owner 决定。回读 [1020011 定向补验](../versions/v10.2.0/B2_TARGETED_RECHECK.md)、[独立双机记录](../versions/v10.2.0/C8_D_RECHECK.md)和[鸿蒙可行性](../versions/v10.2.0/HARMONY_FEASIBILITY.md)。第二批停在 GPT 实际产品复核与 Owner 接受，双机及原生适配继续按各自授权。云服务保持停机。
+
+---
+
 ## 2026-12-25｜第二批准入与跨周体验待定向补验
 
 **B2_TARGETED_RECHECK_REQUIRED / C8_D_PARTIAL / HARMONY_ASSESSMENT_REVIEWED / OWNER_ACCEPTANCE_PENDING**

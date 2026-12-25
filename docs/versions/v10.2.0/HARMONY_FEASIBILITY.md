@@ -2,7 +2,7 @@
 
 **建议先做获准的定点验证，再决定是否采用 Flutter 鸿蒙适配。** Mate 70 Pro 已在 HarmonyOS 7/API 26 通过卓易通兼容入口安装 Android APK。兼容启动不能证明当前 APK 能进入本地业务，也不足以估计原生工程的复用比例。[兼容实测](C8_D_REPORT.md) · [华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)
 
-本机 DevEco Studio `26.0.1.450` 自带 HarmonyOS SDK，HDC `3.2.0f` 已读取 Mate 70 Pro 的型号及 API 级别。当前候选源码是 Flutter module、Android Host 和 Laravel，未查到本项目的 `ohos`、Hvigor 或 HAP 工程。Flutter 上游部署清单与 OpenHarmony 社区移植属于不同维护线。社区适配仓库提供 BSD 许可证文本，使用前须锁定 fork 版本并逐项审核引擎、工具和插件许可证。[DevEco 安装说明](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-software-install) · [Flutter 官方支持平台](https://docs.flutter.dev/reference/supported-platforms) · [OpenHarmony Flutter 适配仓库](https://gitee.com/openharmony-sig/flutter_flutter)
+本机 DevEco Studio `26.0.1.450` 自带 HarmonyOS SDK，HDC `3.2.0f` 已读取 Mate 70 Pro 的型号及 API 级别。当前候选源码是 Flutter module、Android Host 和 Laravel，未查到本项目的 `ohos`、Hvigor 或 HAP 工程。Flutter 上游部署清单与 OpenHarmony 社区移植属于不同维护线。社区适配的现行入口为 CPF-Flutter，补验时远端 HEAD 回读为 `d03b3f393d7f58c3c251934854d1ce8229dec95f`。原 Gitee 仓作为历史材料保留。采用适配前须固定版本并逐项审核引擎、工具和插件许可证。[DevEco 安装说明](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-software-install) · [Flutter 官方支持平台](https://docs.flutter.dev/reference/supported-platforms) · [CPF-Flutter 现行仓库](https://gitcode.com/CPF-Flutter/flutter_flutter)
 
 | 路径 | 可复用与关键差距 | 基础工程估计 |
 |---|---|---:|

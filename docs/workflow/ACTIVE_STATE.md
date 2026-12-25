@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-25｜第二批定向补验回交
+
+**B2_TARGETED_RECHECK_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL**
+
+最终本地候选 1020011。已区分 WebSocket 前台到达、自动补收与手动刷新，回交关系与专注、撤权和普通退出实屏。红米 1020009 的普通软键盘前缀补验通过，Mate 卓易通仍未打通本地登录。原生鸿蒙适配引用现行 CPF-Flutter 仓库，实施另授。云停机，稳定 10.1.20、10.1.21 RELEASE_BLOCKED、#17 独立。第三批、试用、分发和发布待授权。[第二批定向补验](../versions/v10.2.0/B2_TARGETED_RECHECK.md) · [C8-D](../versions/v10.2.0/C8_D_RECHECK.md)
+
+---
+
 # CURRENT ENTRY 2026-12-25｜第二批准入与跨周体验待定向补验
 
 **B2_TARGETED_RECHECK_REQUIRED / C8_D_PARTIAL / HARMONY_ASSESSMENT_REVIEWED / OWNER_ACCEPTANCE_PENDING**
