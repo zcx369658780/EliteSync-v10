@@ -1,6 +1,6 @@
 # EliteSync v10.2.0 · Internal V1 版本路线图
 
-2026-12-25 北京时间 · C8 · 第一批带限制接受，第二批与 C8-D 并行获授权，第三批待决。基线 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
+2026-12-25 北京时间 · C8 · 前两批带限制接受，第三批与 H1、C8-D 并行获授权。基线 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
 ## 版本与范围
 
@@ -36,6 +36,6 @@
 
 ## 交付与独立事项
 
-[第一批 1020005](B1_PRODUCT_REVIEW.md) 已带限制接受。80 号 A2 平衡确定为主视觉。[第二批任务单](B2_TASK.md)及[同步 prompt](B2_SYNC.md)已发。GitHub 记录派单、交付和体验验收。GPT 仅按实际 APP 成果评审，Owner 最终接受。本地 Codex 自主负责工程及自验。云停机，试用、分发、真实数据、付费、外部服务和发布均未开放。
+[第一批 1020005](B1_PRODUCT_REVIEW.md) 已带限制接受。80 号 A2 平衡确定为主视觉。[第二批 1020011](B2_PRODUCT_REVIEW.md) 已带限制接受。[第三批任务单](B3_TASK.md)及[同步 prompt](B3_SYNC.md)已发，中途体验与最终接受分开。GitHub 记录派单、交付和体验验收。GPT 仅按实际 APP 成果评审，Owner 最终接受。本地 Codex 自主负责工程及自验。云停机，试用、分发、真实数据、付费、外部服务和发布均未开放。
 
-C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。红米 UX-03 已按范围复核，双机联动待验。[Flutter 鸿蒙最小验证](H1_TASK.md)已授权，与 C8-D 和第二批收尾并行。完整移植另授。第三批仍需 Owner 决定。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。
+C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。红米 UX-03 已按范围复核，双机联动待验。[Flutter 鸿蒙最小验证](H1_TASK.md)已授权，与 C8-D 和第三批并行。[H1 业务 HAP](H1_REPORT.md) 未签名，安装及业务待验。完整移植另授。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。

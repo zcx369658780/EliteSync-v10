@@ -1,3 +1,9 @@
+## 2026-12-25｜Owner 最终决定
+
+正式带限制接受第二批 1020011。以下顾问复核的限制及原始验收事实保留，待决定状态由[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)更新。[第三批](B3_TASK.md)已授权并行推进。
+
+---
+
 # 第二批定向验收 · 2026-12-25
 
 **B2_ADVISOR_PASS_WITH_LIMITATIONS / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL**

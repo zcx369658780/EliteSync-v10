@@ -1,3 +1,13 @@
+## 2026-12-25｜第二批带限制接受，第三批与 H1、C8-D 并行
+
+**B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_ISSUED_AWAITING_LOCAL_ACK / H1_UNSIGNED_BUILD_VERIFIED / C8_D_PARTIAL**
+
+[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [第三批任务单](../versions/v10.2.0/B3_TASK.md) · [本地同步 prompt](../versions/v10.2.0/B3_SYNC.md)。1020011 正式带限制接受。第三批 C8.5–7 先回交探索中途体验，再用同一最终候选复核 V01–20。按 V2.0 Fresh main，首读 AGENTS、当前状态与工作流、最新决定、[路线图](../versions/v10.2.0/ROADMAP.md)及 B3_TASK。Codex 自主实施，GitHub 分线回交，GPT 复核体验，Owner 最终接受。
+
+[H1](../versions/v10.2.0/H1_REPORT.md) 待 Mate 调试签名、本轮 CA 与安全存储，真机未验。[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 卓易通登录受阻，红米 UX-03 已验范围收口。三线互不等待。云停机，完整鸿蒙移植、试用、分发和发布未授权。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+
+---
+
 ## 2026-12-25｜第二批顾问带限制通过，Flutter 鸿蒙最小验证已派单
 
 [本机会话交接](SESSION_HANDOFF_20261225_C8_B2_H1.md)记录第二批补验、C8-D 和 H1 派单的衔接，后续以 Fresh main 与具名 Owner 决定为准。
