@@ -1,3 +1,11 @@
+## 2026-12-25｜第二批准入与跨周体验待定向补验
+
+**B2_TARGETED_RECHECK_REQUIRED / C8_D_PARTIAL / HARMONY_ASSESSMENT_REVIEWED / OWNER_ACCEPTANCE_PENDING**
+
+[顾问复核和两组补验范围](../versions/v10.2.0/B2_PRODUCT_REVIEW.md) · [任务单](../versions/v10.2.0/B2_TASK.md)。1020009 伴侣页部分认可，按原范围补联系开聊及撤聊、第三人和跨周实屏。区分自动到达、手动补收与 WebSocket。红米手输据 1020005 操作记录，Mate 兼容登录仍阻断。鸿蒙初评已复核，实施另授。V2.0，分线 GitHub 回交，Owner 最终接受。云停机，第三批、试用、分发及发布未授权，稳定 10.1.20、10.1.21 RELEASE_BLOCKED、#17 独立。
+
+---
+
 ## 2026-12-25｜第二批 APP 产品复核 · 当前入口
 
 Fresh 获取 GitHub main，核对 Owner 的最新决定和 [ACTIVE_STATE](ACTIVE_STATE.md)。各线分别回读与复核。
