@@ -1,3 +1,11 @@
+## 2026-12-25｜C8-D 双真机补验部分完成
+
+**C8_D_PARTIAL / MATE_COMPAT_APP_LOCAL_LOGIN_BLOCKED / B1_PRODUCT_REVIEW_PENDING**
+
+查阅 [C8-D 报告](../versions/v10.2.0/C8_D_REPORT.md)。两机继续用命令行操作。重新补验时先核华为兼容环境内 APP 的回环 HTTPS 和登录，再测双机文字、权限及换号。第一批仍按[定向补验交付](../versions/v10.2.0/B1_TARGETED_RECHECK.md)等待 GPT 产品体验复核和 Owner 接受。云保持停机，原生鸿蒙及第二批按各自授权。
+
+---
+
 ## 2026-12-25｜第一批定向补验交付
 
 **B1_TARGETED_RECHECK_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**

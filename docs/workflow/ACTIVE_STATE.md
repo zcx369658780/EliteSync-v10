@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-25｜C8-D 双真机补验部分完成
+
+**C8_D_PARTIAL / MATE_COMPAT_APP_LOCAL_LOGIN_BLOCKED / B1_PRODUCT_REVIEW_PENDING**
+
+两机均可由命令行息屏、唤醒并运行本地 APK 1020005。红米中文聊天、键事件与粘贴前缀、换号隔离及撤权通过已验范围。华为 HarmonyOS 7 兼容 APP 无法连通当前本地候选的登录入口。双真机业务与红米账号软键盘逐键复验待完成。[C8-D 报告](../versions/v10.2.0/C8_D_REPORT.md) · [第一批补验](../versions/v10.2.0/B1_TARGETED_RECHECK.md)。云停机，第一批待 GPT 产品复核和 Owner 接受，原生鸿蒙、第二批、试用、分发和发布按各自授权。
+
+---
+
 # CURRENT ENTRY 2026-12-25｜第一批定向补验交付
 
 **B1_TARGETED_RECHECK_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**
