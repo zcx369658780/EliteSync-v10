@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-25｜v10.2.0 Internal V1 第一批交付
+
+**C8_B1_CODEX_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**
+
+C8.1–2 最终本地候选 1020004。五个受控周轮次、最终版跨周报名复验、匿名实屏与限制见[工程报告](../versions/v10.2.0/B1_CODEX_REPORT.md)和[体验证据](../versions/v10.2.0/B1_EVIDENCE.md)。GPT 复核实际 APP，Owner 决定视觉、接受及下一批。云停机，试用和分发暂停。C8-D 和原生鸿蒙另授。稳定 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED、Issue #17 延续。
+
+---
+
 # CURRENT ENTRY 2026-12-24｜v10.2.0 Internal V1 第一批
 
 **C8_B1_AUTHORIZED / TASK_ISSUED / AWAITING_LOCAL_ACK**

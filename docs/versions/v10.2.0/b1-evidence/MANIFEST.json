@@ -1,0 +1,62 @@
+{
+  "FINAL-HOME-58.png": {
+    "sha256": "62040b2402fabda541abb259396ddeefb29bb4b888ec3673d8daf7b1cad9bbff",
+    "scene": "临期首页",
+    "build": 1020004
+  },
+  "FINAL-HOME-80.png": {
+    "sha256": "a387d65acc493ddab5b9dca9ced1f94f0ae9b061c1a833dd351d7e5fbabcdb9f",
+    "scene": "临期首页",
+    "build": 1020004
+  },
+  "FINAL-HOME-92.png": {
+    "sha256": "24b6f3f38ca29d9903e3e0e8f5ba8f6a7a98091389b5ed85f6322ffcf655d5fe",
+    "scene": "临期首页",
+    "build": 1020004
+  },
+  "ORIGINAL-1012120-HOME.png": {
+    "sha256": "efa67e39bc3cfa0acfcfc23ef931c3ac1576ef2efd88dbc7bc5d6395b9667b2f",
+    "scene": "临期首页",
+    "build": 1012120
+  },
+  "BUILD4-NO-PHOTO-58.png": {
+    "sha256": "ca9caabd2c73b29f30ff03a379c272c12c6d005e1744e5af6e224d7b863069f9",
+    "scene": "无照候选",
+    "build": 1020004
+  },
+  "BUILD4-NO-PHOTO-80.png": {
+    "sha256": "c4883d1354d65a5d64f398cea993d686c20db61d91e362e2b4aca354546d29aa",
+    "scene": "无照候选",
+    "build": 1020004
+  },
+  "BUILD4-NO-PHOTO-92.png": {
+    "sha256": "3355c859cb186de3d9a412499f9882e694fd6661a93ea27ffec58cf1c4e234e2",
+    "scene": "无照候选",
+    "build": 1020004
+  },
+  "ORIGINAL-1012120-NO-PHOTO-FINAL-FIXTURE.png": {
+    "sha256": "baa5b48e0645cc55e344108cd2ace63f762160911e691a55737fbef076b6c57f",
+    "scene": "无照候选",
+    "build": 1012120
+  },
+  "BUILD4-CHAT-ZH-58.png": {
+    "sha256": "8b610a9639da5b476ab392bd1ee39a7ba02e9749856ee326f88f1df5773f1047",
+    "scene": "简体中文拼音键盘展开",
+    "build": 1020004
+  },
+  "BUILD4-CHAT-ZH-80.png": {
+    "sha256": "c270827928d2fc77bd022d6d8a7a26e16498f871a00776b79da08f35b8514c3d",
+    "scene": "简体中文拼音键盘展开",
+    "build": 1020004
+  },
+  "BUILD4-CHAT-ZH-92.png": {
+    "sha256": "f3e896aed870e12af7c37e60090a20e941ccf40e62f96ff718667df7ebca19e8",
+    "scene": "简体中文拼音键盘展开",
+    "build": 1020004
+  },
+  "ORIGINAL-1012120-CHAT-ZH.png": {
+    "sha256": "0602c7971523b070ab1db569d364044560dc300e9f1d0aa829ec05e653c61f1c",
+    "scene": "简体中文拼音键盘展开",
+    "build": 1012120
+  }
+}

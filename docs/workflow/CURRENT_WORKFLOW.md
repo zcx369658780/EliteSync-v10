@@ -1,3 +1,11 @@
+## 2026-12-25｜v10.2.0 第一批 · 等待产品体验复核
+
+**C8_B1_CODEX_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**
+
+复核[工程报告](../versions/v10.2.0/B1_CODEX_REPORT.md)及[匿名体验证据](../versions/v10.2.0/B1_EVIDENCE.md)。GPT 顾问按真实运行体验、去敏画面及限制作结论。Owner 最终决定视觉、接受和后续授权。阶段复核前保留匿名映射。后续批次、设备、云、分发和正式发布按原范围。
+
+---
+
 ## 2026-12-24｜v10.2.0 第一批 · 当前唯一入口
 
 **C8_B1_AUTHORIZED / TASK_ISSUED / AWAITING_LOCAL_ACK**
