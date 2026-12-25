@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-25｜首批顾问带限制通过，C8-D 部分完成
+
+**B1_ADVISOR_PASS_WITH_LIMITATION / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL**
+
+[顾问复核](../versions/v10.2.0/B1_PRODUCT_REVIEW.md) · [双机报告](../versions/v10.2.0/C8_D_REPORT.md)。1020005 首批待 Owner 接受及 80 号 A2 平衡定稿。按 V2.0 保持双机独立，先核 Mate 兼容 APP 实际登录，再验双机文字、撤权与换号。红米 UX-03 真实键盘手输待验。云停机，第二批及原生鸿蒙另授，试用、分发和发布暂停。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+
+---
+
 # CURRENT ENTRY 2026-12-25｜C8-D 双真机补验部分完成
 
 **C8_D_PARTIAL / MATE_COMPAT_APP_LOCAL_LOGIN_BLOCKED / B1_PRODUCT_REVIEW_PENDING**
