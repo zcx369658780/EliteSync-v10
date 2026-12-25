@@ -38,4 +38,4 @@
 
 [第一批 1020005](B1_PRODUCT_REVIEW.md) 已带限制接受。80 号 A2 平衡确定为主视觉。[第二批任务单](B2_TASK.md)及[同步 prompt](B2_SYNC.md)已发。GitHub 记录派单、交付和体验验收。GPT 仅按实际 APP 成果评审，Owner 最终接受。本地 Codex 自主负责工程及自验。云停机，试用、分发、真实数据、付费、外部服务和发布均未开放。
 
-C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。继续真实双端及红米 UX-03，与第二批并行。原生鸿蒙仅做可行性评估，实施另授。第三批仍需 Owner 决定。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。
+C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。红米 UX-03 已按范围复核，双机联动待验。[Flutter 鸿蒙最小验证](H1_TASK.md)已授权，与 C8-D 和第二批收尾并行。完整移植另授。第三批仍需 Owner 决定。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。
