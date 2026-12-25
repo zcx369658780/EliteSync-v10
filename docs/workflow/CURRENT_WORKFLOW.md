@@ -1,10 +1,18 @@
-## 2026-12-25｜第二批带限制接受，第三批与 H1、C8-D 并行
+## 2026-12-25｜第三批、H1 和 C8-D 验收入口
 
-**B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_ISSUED_AWAITING_LOCAL_ACK / H1_UNSIGNED_BUILD_VERIFIED / C8_D_PARTIAL**
+Fresh live main，核对交接后增量和最新具名授权。依次读根 AGENTS.md 全文、[ACTIVE_STATE](ACTIVE_STATE.md) 最新 CURRENT ENTRY、本入口、[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md)、[路线图](../versions/v10.2.0/ROADMAP.md)、[B3 任务单](../versions/v10.2.0/B3_TASK.md)、[H1 任务单](../versions/v10.2.0/H1_TASK.md)。按需追溯 IA、视觉、大五和 IR 决策，不递归旧交接。
 
-[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [第三批任务单](../versions/v10.2.0/B3_TASK.md) · [本地同步 prompt](../versions/v10.2.0/B3_SYNC.md)。1020011 正式带限制接受。第三批 C8.5–7 先回交探索中途体验，再用同一最终候选复核 V01–20。按 V2.0 Fresh main，首读 AGENTS、当前状态与工作流、最新决定、[路线图](../versions/v10.2.0/ROADMAP.md)及 B3_TASK。Codex 自主实施，GitHub 分线回交，GPT 复核体验，Owner 最终接受。
+按 [V2.0](PROJECT_OPERATING_RULES_V2.md) 执行。任务已发，[本地同步 prompt](../versions/v10.2.0/B3_SYNC.md)供查。Codex 自主工程实施和自验，GPT 按实际产品旅程复核，Owner 最终决定。GitHub 分线交付，哪条先到先验，缺件具体列明。无新增交付则报告状态，不重复派单。
 
-[H1](../versions/v10.2.0/H1_REPORT.md) 待 Mate 调试签名、本轮 CA 与安全存储，真机未验。[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 卓易通登录受阻，红米 UX-03 已验范围收口。三线互不等待。云停机，完整鸿蒙移植、试用、分发和发布未授权。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+| 线路 | docs/versions/v10.2.0/ 下的回执 | 复核重点 |
+|---|---|---|
+| C8.5 中途 | B3_MID_REVIEW.md | 四区入口、自愿快速大五、基础报告、12 卡、双人授权撤回、独立约定与回顾。无生辰仍可用。中途意见不暂停其他已授权工作。 |
+| C8.6–7 终验 | B3_CODEX_REPORT.md、B3_EVIDENCE.md | 社交受众、治理、旧页、第三人和换号隔离、80 号 UI 改进、同候选 V01–20，标明跨版本继承及未测项。 |
+| H1 | [H1_REPORT.md](../versions/v10.2.0/H1_REPORT.md)及后续 | 调试签名、真实业务 HAP 安装启动、有效 HTTPS 与会话、安全存储、中文互发及补收、撤聊和换号。签名等待期间继续独立项。 |
+| C8-D | [C8_D_RECHECK.md](../versions/v10.2.0/C8_D_RECHECK.md)及后续 | 卓易通 APP 登录及同构建 APK 双机联动；区分实时、自动补收和刷新。宿主响应、模拟对端或 HAP 不代替此项。 |
+
+按实际构建、角色和设备区分亲测、截图、工程回读和未验证。必要私有截图由 Owner 转交去敏 ZIP。复核结论和进度写回 GitHub，保留其余线路最新状态，固定回读。中途回执不作最终接受，独立专项不阻塞主线。
+
 
 ---
 

@@ -1,10 +1,16 @@
-# CURRENT ENTRY 2026-12-25｜第二批带限制接受，第三批与 H1、C8-D 并行
+# CURRENT ENTRY 2026-12-25｜Internal V1 第三批、H1 与 C8-D 分线交接
 
-**B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_ISSUED_AWAITING_LOCAL_ACK / H1_UNSIGNED_BUILD_VERIFIED / C8_D_PARTIAL**
+**B2_OWNER_ACCEPTED_WITH_LIMITATIONS / B3_ISSUED / H1_UNSIGNED_BUILD_VERIFIED / C8_D_PARTIAL**
 
-[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [第三批任务单](../versions/v10.2.0/B3_TASK.md) · [本地同步 prompt](../versions/v10.2.0/B3_SYNC.md)。1020011 正式带限制接受。第三批 C8.5–7 先回交探索中途体验，再用同一最终候选复核 V01–20。按 V2.0 Fresh main，首读 AGENTS、当前状态与工作流、最新决定、[路线图](../versions/v10.2.0/ROADMAP.md)及 B3_TASK。Codex 自主实施，GitHub 分线回交，GPT 复核体验，Owner 最终接受。
+[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [工作流](CURRENT_WORKFLOW.md) · [第三批派单 ac8acc88](https://github.com/zcx369658780/EliteSync-v10/commit/ac8acc88bc909b0ce46d1266ae39cd87081074d6)。交接前 main 与派单提交一致。Owner 将交本地 Codex 执行，尚未从远端核实本地 ACK 或第三批新交付，不重复派单。
 
-[H1](../versions/v10.2.0/H1_REPORT.md) 待 Mate 调试签名、本轮 CA 与安全存储，真机未验。[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 卓易通登录受阻，红米 UX-03 已验范围收口。三线互不等待。云停机，完整鸿蒙移植、试用、分发和发布未授权。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+- 第一批 1020005、[第二批 1020011](../versions/v10.2.0/B2_PRODUCT_REVIEW.md) 均已由 Owner 带限制接受。80 号 A2 平衡定稿为主视觉。第二批分构建、受控时间、旧聊天基线失败及辅助体验限制继续保留。
+- [第三批](../versions/v10.2.0/B3_TASK.md) 全批已授权。C8.5 统一探索先交中途体验，C8.6 广场、我的及治理继续推进，C8.7 同一最终候选复核 V01–20。中途体验与最终接受分开。
+- [H1](../versions/v10.2.0/H1_REPORT.md) 复用 1020011 Flutter 源码已打包未签名业务 HAP。Mate 调试签名待 Owner 本机确认，测试 CA、安全存储及平台依赖待验证。未安装运行，未验证登录或双机业务。
+- [C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 红米 1020009 真实软键盘前缀已复验，UX-03 按范围收口。Mate 卓易通 1020005 登录仍报连接错误，宿主可达，服务端登录请求无增量。双真机联动未通过。
+
+三线并行。云停机，稳定 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，Issue #17 独立。未授权完整鸿蒙移植、新费用、同事试用、真实用户试点、正式签名、分发或发布。
+
 
 ---
 
