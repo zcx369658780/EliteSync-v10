@@ -1,0 +1,52 @@
+{
+  "01-A-gave-chat-intent.png": {
+    "build": 1020005,
+    "scene": "甲单方愿聊",
+    "sha256": "dcfb8ffceb6d0173fa2f65bcfeb45c062ce356e4232765ca596456eabbea2c60"
+  },
+  "02-B-still-pending.png": {
+    "build": 1020005,
+    "scene": "乙仍只见本人待回应",
+    "sha256": "de1ed8526a9304ce8af5b1b11585ea95e3af46c4856e7c5f49ca9dae8542e4a8"
+  },
+  "04-B-contact-only.png": {
+    "build": 1020005,
+    "scene": "乙端仅联系",
+    "sha256": "94db37b0beabbb269e1b788776264fa15c686cdf3ac03fc061b101c37a9a3d0c"
+  },
+  "05-A-approved-text-no-photo.png": {
+    "build": 1020005,
+    "scene": "甲端正常文字候选，无照",
+    "sha256": "7db2383688f85d87422f047c3fb67803f34d4cd6ca6d09df16cef322fb9a2cc7"
+  },
+  "07-B-open-photo-page-clears.png": {
+    "build": 1020005,
+    "scene": "甲撤回后乙原页自动收起",
+    "sha256": "edfbf0fea4c89365173812e8ffc52cd50c1e8a95e584d817a73ba39362c3e1ac"
+  },
+  "13-A-supplement-no-candidate.png": {
+    "build": 1020005,
+    "scene": "补位发布后暂无候选",
+    "sha256": "fe52e87e5320107c91132bf2c6a88bf8b28d91e2a25546e58a23160bf7ee3aa0"
+  },
+  "14-A-week-ended.png": {
+    "build": 1020005,
+    "scene": "本周已经结束",
+    "sha256": "3f3fe5e6829ed1df93e6932677b79f26d4c42970364bc3d7a856dcf6b29b761a"
+  },
+  "15-A-next-week-opt-in.png": {
+    "build": 1020005,
+    "scene": "下周报名开放并需主动确认",
+    "sha256": "2ae7b71bec3aea7410147faae79b3356f8b6079614ff23b529846cdc946da515"
+  },
+  "16-positive-old-candidate-closed.png": {
+    "build": 1020005,
+    "scene": "成功补位案例的旧候选先关闭",
+    "sha256": "3d6c4a4b6041f8cd4b4352e90815a632b31d0352b8d5a09e75f58c4af5656d7f"
+  },
+  "17-positive-new-supplement-candidate.png": {
+    "build": 1020005,
+    "scene": "同一参与者收到新补位候选",
+    "sha256": "69ca45b894c1595af1d18576a4bfb995b443b25261fc070964c293cc153b72b5"
+  }
+}

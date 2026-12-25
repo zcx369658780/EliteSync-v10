@@ -1,3 +1,11 @@
+## 2026-12-25｜第一批定向补验交付
+
+**B1_TARGETED_RECHECK_DELIVERED / GPT_PRODUCT_REVIEW_PENDING / OWNER_ACCEPTANCE_PENDING**
+
+从[定向补验报告及实屏](../versions/v10.2.0/B1_TARGETED_RECHECK.md)开始复核 1020005。完整去敏 ZIP 由 Owner 转交，原始记录留本机。GPT 复核第一批实际产品体验，Owner 决定接受和视觉定稿。第二台手机到货及具名授权前，C8-D 与原生鸿蒙保持待办。云继续停机，后续批次、试用与分发按各自授权。
+
+---
+
 ## 2026-12-25｜第一批 ZIP 补充验收完成，待定向复验
 
 **B1_REVIEW_COMPLETE / TARGETED_RECHECK_REQUIRED / OWNER_ACCEPTANCE_PENDING**
