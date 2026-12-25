@@ -1,5 +1,7 @@
 ## 2026-12-25｜第二批顾问带限制通过，Flutter 鸿蒙最小验证已派单
 
+[本机会话交接](SESSION_HANDOFF_20261225_C8_B2_H1.md)记录第二批补验、C8-D 和 H1 派单的衔接，后续以 Fresh main 与具名 Owner 决定为准。
+
 **B2_ADVISOR_PASS_WITH_LIMITATIONS / OWNER_ACCEPTANCE_PENDING / C8_D_PARTIAL / H1_ISSUED**
 
 [顾问复核](../versions/v10.2.0/B2_PRODUCT_REVIEW.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [H1 任务单](../versions/v10.2.0/H1_TASK.md)。1020011 分构建复核完成，待 Owner 最终接受。红米 UX-03 已验范围收口，Mate 卓易通登录仍阻断。H1 与 C8-D、第二批收尾并行，分别交付。按 V2.0 Fresh main，先读 AGENTS、当前状态与工作流、Owner 最新决定和 H1 任务。仅最小调试 HAP 验证，完整移植及第三批未授权。云停机，试用、分发、发布暂停。稳定 10.1.20、10.1.21 RELEASE_BLOCKED、#17 独立。
