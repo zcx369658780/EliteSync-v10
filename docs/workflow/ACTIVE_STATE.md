@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-25｜第三批 1020016 定向复核完成，继续同版续验
+
+**B3_1020016_TARGETED_REVIEWED / C8_7_INCOMPLETE / OWNER_ACCEPTANCE_PENDING**
+
+[顾问续验](../versions/v10.2.0/B3_PRODUCT_REVIEW.md)已核 42 张实屏。1020014 五周、1020015 搭子及缺答、1020016 定向结果分开保留。沿用[第三批原任务](../versions/v10.2.0/B3_TASK.md)，先核关系切换、换号隔离、探索及辅助体验，再固定最终候选贯通 [V01–20](../versions/v10.2.0/B3_EVIDENCE.md)。GPT 整批终审和 Owner 接受待定。
+
+[H1](../versions/v10.2.0/H1_REPORT.md) 待 Mate 本机调试签名，[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 卓易通登录阻断。优先 WLAN，云停机，试点、分发与发布未授权。
+
+---
+
 # CURRENT ENTRY 2026-12-25｜第三批五周续验与 1020016 定向复验回交
 
 **B3_1020016_TARGETED_RECHECK_DELIVERED / C8_7_REMAINING_COVERAGE / FINAL_ACCEPTANCE_PENDING**
