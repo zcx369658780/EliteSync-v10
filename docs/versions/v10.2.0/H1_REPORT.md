@@ -29,3 +29,11 @@ CPF-Flutter 正式标签 `3.44.9+ohos-1.0.0`（`fda3a43c32421c5cba9bcd5488b82903
 原锁文件在新 SDK 上需重解 `meta`、`test`、`test_api`、`test_core`，变更仅在 H1 副本。当前业务包未注册 OHOS 平台插件。本机已核到 CPF 有 `shared_preferences` 适配候选。公开 `flutter_secure_storage_ohos` 1.0.0 要求 Dart 2.x。核对的 `9.2.4` OHOS 源码虽然可进入 Dart 3 范围，但其实现把相关密钥材料保存在 Preferences，未引入 H1。需验证满足平台安全存储和既有私有缓存容量的方案，同时定点检查应用元数据、系统返回、中文输入及现有会话流程。媒体、推送、LiveKit/WebRTC 与其他平台通道未适配和验证。[CPF 插件仓库](https://gitcode.com/CPF-Flutter/flutter_packages) · [安全存储适配候选](https://gitcode.com/openharmony-sig/fluttertpc_flutter_secure_storage/tree/br_v9.2.4_ohos)
 
 建议继续 H1 的定向启动验证，先由 Owner 在 DevEco 为 `com.elitesync.h1debug` 配置设备调试签名，再验证安全存储与 HTTPS 后执行双机旅程。剩余成本受签发和安全存储实测影响，现有证据不足以重估原 6–10 人日或决定完整移植。Owner 已收到本机签名操作指引。运行截图待产生，去敏摘要只记录本次打包与测试。第二批仍待 Owner 最终接受，C8-D 卓易通仍为独立部分完成，云保持停机。[调试签名指南](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing) · [C8-D](C8_D_RECHECK.md)
+
+## 第三批并行进展 · 2026-12-25
+
+Mate 70 Pro 的 HDC WLAN 调试已连接，能按无线目标执行型号和 API 查询。红米也经 ADB WLAN 回读通过。仅验证了调试传输，Mate 调试签名仍待 Owner 配置。[C8-D 传输回执](C8_D_RECHECK.md)
+
+- 生成 H1 专用测试 CA 和回环 IP 服务器证书。用 Windows 本地真实 TLS 握手验证三项预期结果，正确 IP 加受信 CA 接受、错误 IP 拒绝、缺信任锚拒绝。本次监听均关闭。业务 HAP 已编入公开 CA，私钥留本机。CA＋偏好插件未签名 HAP SHA-256 为 `f61ba45bbccd895bd38de6bd1967f94a477b2dcdfc3570962ac9b2ae3ba35a29`。
+- 在 H1 副本固定 CPF `shared_preferences` 2.5.4 OHOS 分支 `143d83e7669a359a1ab1ee6558c4a2e4f7f4c53f`，BSD-3-Clause，编译和插件注册通过。用途限普通偏好。实际读写仍待设备验证。[CPF 插件分支](https://gitcode.com/CPF-Flutter/flutter_packages/tree/br_shared_preferences-v2.5.4_ohos)
+- HarmonyOS Asset Store Kit 独立探针已打包，SHA-256 为 `7fa877c6167d462697f7af64935ce89bc4747c5337289c9903545222c4679b20`。探针用固定合成值执行写入、读回和删除，要求设备设置锁屏密码、解锁后访问，禁用跨设备同步。设备实测、生产会话绑定及最多 512 KiB 私有缓存的兼容方案仍待验证。业务 HAP 的安全存储接入和实际登录仍待完成。[Asset Store Kit](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/asset-store-kit)
