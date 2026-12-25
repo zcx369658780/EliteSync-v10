@@ -1,10 +1,14 @@
-## 2026-12-25｜v10.2.0 第二批已派单
+## 2026-12-25｜第二批与独立专项交接 · 当前入口
 
-**B1_OWNER_ACCEPTED_WITH_LIMITATIONS / B2_ISSUED / C8_D_CONTINUE / HARMONY_FEASIBILITY_ONLY / AWAITING_LOCAL_ACK**
+Fresh GitHub live main，对照交接提交检查增量及新 Owner 决定。依次读根 AGENTS.md 全文、[ACTIVE_STATE](ACTIVE_STATE.md) 最新 CURRENT ENTRY、本入口、[Owner 记录](../decisions/OWNER_DECISION_LOG.md)最新决定、[路线图](../versions/v10.2.0/ROADMAP.md)及[第二批任务单](../versions/v10.2.0/B2_TASK.md)。需要时查任务单所引 IA 和视觉规范。无需递归历史。原[本地同步 prompt](../versions/v10.2.0/B2_SYNC.md)供查阅。
 
-[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [第二批任务单](../versions/v10.2.0/B2_TASK.md) · [同步 prompt](../versions/v10.2.0/B2_SYNC.md)。首批 1020005 带限制接受，80 号 A2 平衡定稿为主视觉。C8.3–4 与双真机并行，Mate 兼容登录、双机联动与红米账户真实手输待验。原生鸿蒙仅做可行性评估。
+沿用 [V2.0](PROJECT_OPERATING_RULES_V2.md)。本地 Codex 自主实施、自验，使用 ui-ux-pro-max 审阅改进。GPT 复核最终 APP 可见成果，不审具体算法、源码或测试套件。Owner 最终决定。按 docs/versions/v10.2.0/ 下实际到达的材料分线复核，不相互等待。
 
-Fresh main，首读 AGENTS.md、ACTIVE_STATE 和 CURRENT_WORKFLOW 最新入口、Owner 决定、[路线图](../versions/v10.2.0/ROADMAP.md)及 B2_TASK。按 V2.0 核对现场，ACK 后自主执行，使用本地 UI 指南审阅改进。分线回交 GitHub，GPT 复核实际 APP，Owner 最终接受。云停机，第三批、试用、分发和发布未授权。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+1. B2_CODEX_REPORT.md、B2_EVIDENCE.md。绑定候选身份、设备和角色，核对 V09–11、V14–17、V19、跨周第三人隔离、撤权和 80 号实屏改进。区分亲测、画面、工程报告及未测。
+2. C8_D_RECHECK.md。对照[原报告](../versions/v10.2.0/C8_D_REPORT.md)，分别判定兼容 APP 登录、双机文字与补收、实时到达、双方撤聊、换号及红米 UX-03。宿主响应、API 对端不能代替真机联动。
+3. HARMONY_FEASIBILITY.md。复核兼容 APK、Flutter 适配、原生 HAP 的依据、成本、未知项、最小验证与待决事项。评估不授予实施权限。
+
+派单、交付及复核结论走 GitHub，必要去敏 ZIP 由 Owner 转交。缺证据仅列具体缺口，不以旧结果替代。分线回写结论并固定回读，保留新进度，停在 Owner 接受与下一步授权。
 
 ---
 

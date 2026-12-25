@@ -1,10 +1,12 @@
-# CURRENT ENTRY 2026-12-25｜v10.2.0 第二批已派单
+# CURRENT ENTRY 2026-12-25｜v10.2.0 第二批已派单，分线待验
 
-**B1_OWNER_ACCEPTED_WITH_LIMITATIONS / B2_ISSUED / C8_D_CONTINUE / HARMONY_FEASIBILITY_ONLY / AWAITING_LOCAL_ACK**
+**B1_OWNER_ACCEPTED_WITH_LIMITATIONS / B2_ISSUED / C8_D_PARTIAL / HARMONY_FEASIBILITY_ONLY**
 
-[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md) · [第二批任务单](../versions/v10.2.0/B2_TASK.md) · [同步 prompt](../versions/v10.2.0/B2_SYNC.md)。首批 1020005 带限制接受，80 号 A2 平衡定稿为主视觉。C8.3–4 与双真机并行，Mate 兼容登录、双机联动与红米账户真实手输待验。原生鸿蒙仅做可行性评估。
+[Owner 五项决定](../decisions/OWNER_DECISION_LOG.md) · [验收工作流](CURRENT_WORKFLOW.md) · [正式派单 ed0178e7](https://github.com/zcx369658780/EliteSync-v10/commit/ed0178e700b0f4bf0e5c2f27c253cfe345ecd0fb)。交接前 main 与派单一致。Owner 将由本地 Codex 执行，尚未从远端核实本机 ACK 或新交付。保持原任务，不重复派单。
 
-Fresh main，首读 AGENTS.md、ACTIVE_STATE 和 CURRENT_WORKFLOW 最新入口、Owner 决定、[路线图](../versions/v10.2.0/ROADMAP.md)及 B2_TASK。按 V2.0 核对现场，ACK 后自主执行，使用本地 UI 指南审阅改进。分线回交 GitHub，GPT 复核实际 APP，Owner 最终接受。云停机，第三批、试用、分发和发布未授权。稳定 10.1.20，10.1.21 RELEASE_BLOCKED，#17 独立。
+- [首批 1020005](../versions/v10.2.0/B1_PRODUCT_REVIEW.md) 已带限制接受，80 号 A2 平衡为主视觉。第二批 C8.3 联系与文字聊天、C8.4 跨周关系与伴侣空间已授权。
+- [C8-D](../versions/v10.2.0/C8_D_REPORT.md) 并行。红米中文发送、按键及粘贴前缀、换号隔离和 API 对端撤聊已有记录，UX-03 真实软键盘逐键输入待验。Mate 70 Pro 兼容安装启动成功，宿主 HTTPS 可达，兼容 APP 登录仍报连接错误，服务端未见请求，根因未定。双真机业务未通过。
+- 原生鸿蒙仅评估可行性。稳定 10.1.20 / 1012002，10.1.21 RELEASE_BLOCKED，Issue #17 独立。云停机，第三批、原生实施、试用、分发和发布均未授权。
 
 ---
 
