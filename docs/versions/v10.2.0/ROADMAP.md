@@ -16,7 +16,7 @@
 
 ### 当前执行范围
 
-按[最新同步提示](INTERNAL_V1_SYNC.md)接续已核验的[配对审查及顾问复核](INTERNAL_V1_MATCH_SYNC_AUDIT.md)图 01–25，自主完成[第二、三场](INTERNAL_V1_EXPERIENCE.md)。第一场按实记载，第二场从本人未找到聊天入口处接续。先查原状态，分清尚未建立联系、状态未更新与入口难找。无法恢复时单列预置场景。三场结束汇总问题、影响和可观察的验收结果，再由 Owner 确认实施范围。
+第二、三场自主评测及[54 帧复核](INTERNAL_V1_SCENES_REVIEW.md)完成。连同[首包审查](INTERNAL_V1_MATCH_SYNC_AUDIT.md)作为对照。[R1–R5 产品任务单](INTERNAL_V1_POLISH_R1_R5.md)待 Owner 确认实施范围，尚未启动。
 
 ### 五轮打磨及验收目标
 
