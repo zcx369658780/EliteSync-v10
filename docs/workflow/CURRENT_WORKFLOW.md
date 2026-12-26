@@ -1,3 +1,9 @@
+## 2026-12-26｜续办本人体验与独立走查
+
+先读[体验报告](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE_REPORT.md)，从第二场的原候选继续。通知只给当前体验目标。Codex 配合对端，按进度切换第三场，并分别记录本人反馈、实际操作与技能独立走查。图 01–25 去敏 ZIP 由 Owner 转交顾问。依照[路线图](../versions/v10.2.0/ROADMAP.md)先完成体验记录，五轮打磨与后续外部体验待安排。
+
+---
+
 ## 2026-12-26｜顾问复核已记录，接续本人体验
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [五轮打磨与后续体验顺序](../versions/v10.2.0/ROADMAP.md) · [配对复核](../versions/v10.2.0/INTERNAL_V1_MATCH_SYNC_AUDIT.md) · [当前同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
