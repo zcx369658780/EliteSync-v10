@@ -8,15 +8,15 @@
 
 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md)固定首个完整内部体验基线。Android `com.elitesync.c7local / 10.2.0-c8-b3-local / 1020019`，APK SHA-256 `83514f993b6de7ba0d35d1d6d08a83f4c4a483b888feb7ac3d3228444e15dfb9`。客户端 `7c70fe880e2d5c496d87785643196e8b051e8e0c`，Laravel `cca7f9d990d098769fa2f5d47362117cf908ef3a`，服务树 `8f9c141c3f3a9a5db1dc2530b878b05b2c9fe2e6`。身份来自[固定工程回执](https://github.com/zcx369658780/EliteSync-v10/blob/5fe2c801507f2387bff0610ccbf07790bc34fb2b/docs/versions/v10.2.0/B3_CODEX_REPORT.md)。[终审与限制](B3_PRODUCT_REVIEW.md) · [矩阵](B3_EVIDENCE.md)。
 
-保留原制品、源码和配套运行材料。后续修订另记构建，内部基线不替换正式稳定备份。H1 与 C8-D 独立继续，按[完整 APP 评审计划](INTERNAL_V1_EXPERIENCE.md)收集实际体验，再确定具体改动范围和编号。沿用 80 号 A2 平衡。下列人日为历史规划估算。
+保留原制品、源码和配套运行材料。后续修订另记构建，内部基线不替换正式稳定备份。H1 与 C8-D 独立继续，按[正式任务单](INTERNAL_V1_POLISH_R1_R5.md)连续打磨并以[三场计划](INTERNAL_V1_EXPERIENCE.md)复验。沿用 80 号 A2 平衡。下列人日为历史规划估算。
 
 ## 2026-12-26 更新｜Internal V1 后续构建与对外体验
 
-[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)将现有功能打磨排在扩建之前。先由本地 Codex 按技能补齐剩余内部评测，再在 Internal V1 后续内部构建中分轮落实。每轮可反复修订，保留 1020019 作对照。正式版本号和工程开工另定。
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)将现有功能打磨排在扩建之前。本地 Codex 已获授权在 Internal V1 后续内部构建中连续落实五轮打磨。每轮可反复修订，保留 1020019 作对照。正式发布版本号另定。
 
 ### 当前执行范围
 
-第二、三场自主评测及[54 帧复核](INTERNAL_V1_SCENES_REVIEW.md)完成。连同[首包审查](INTERNAL_V1_MATCH_SYNC_AUDIT.md)作为对照。[R1–R5 产品任务单](INTERNAL_V1_POLISH_R1_R5.md)待 Owner 确认实施范围，尚未启动。
+第二、三场自主评测及[54 帧复核](INTERNAL_V1_SCENES_REVIEW.md)完成。连同[首包审查](INTERNAL_V1_MATCH_SYNC_AUDIT.md)作为对照。[R1–R5 产品任务单](INTERNAL_V1_POLISH_R1_R5.md)已正式下达，待本地 ACK。Owner 已带限制接受第二、三场自主评测。逐轮交付后自主继续，R5 后统一终审，部署和外部体验另决。
 
 ### 五轮打磨及验收目标
 

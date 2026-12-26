@@ -1,4 +1,20 @@
-# 当前执行｜2026-12-26 自主续评
+# 当前执行｜2026-12-26 R1–R5 正式派单
+
+[Owner 授权](../../decisions/OWNER_DECISION_LOG.md) · [正式任务单](INTERNAL_V1_POLISH_R1_R5.md)
+
+```text
+接续 EliteSync-v10，Fresh 读取 GitHub live main。按 AGENTS.md、ACTIVE_STATE、CURRENT_WORKFLOW、OWNER_DECISION_LOG 最新入口及 docs/versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md 正式执行 TASK-ELITESYNC-10.2.0-POLISH-R1-R5。
+
+Owner 已带限制接受第二、三场自主评测，并授权连续实施 R1–R5。核对本机现场，保全 1020019、独立工作树和原证据，简短 ACK 后直接开工。先解决双端开聊状态，核查暂停关系后的导航与报名资格，再完成中文、视觉与可访问性、操作与恢复、同版整体验收。
+
+按 AGENTS.md 使用 ui-ux-pro-max 和 product-design:audit，自主实现、双端实测、修订、复验。逐轮向 GitHub 回交并回读，普通工程事项不等待逐轮批准。重大取舍或新增权限单列，继续不受影响的工作。R5 后统一交最终候选身份、报告、限制及本机去敏实屏 ZIP 供顾问终审。云保持停机，不启动部署、外部试用、分发或发布。
+```
+
+---
+
+以下为已完成的历史评测提示，旧版仅评测、暂不改版等约束已由本次正式派单更新。
+
+# 历史提示｜2026-12-26 自主续评
 
 按 AGENTS.md 及最新决定，在 1020019 双模拟器隔离合成环境读取并使用本机 product-design:audit 与 ui-ux-pro-max Flutter 指南。自主操作双方，先保全现场，第二场完成后直接进入第三场。不再等 Owner 到场。原图 01–25 已复核，不重复打包。
 

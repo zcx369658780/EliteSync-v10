@@ -1,3 +1,9 @@
+## 2026-12-26｜Owner 带限制接受
+
+[决定](../../decisions/OWNER_DECISION_LOG.md)已生效，[五轮正式任务单](INTERNAL_V1_POLISH_R1_R5.md)已下达。以下为决策前复核原文，证据与限制继续有效。
+
+---
+
 # 1020019 第二、三场顾问复核｜2026-12-26
 
 **ADVISOR_REVIEWED_WITH_LIMITATIONS / IMPLEMENTATION_PENDING_OWNER**
