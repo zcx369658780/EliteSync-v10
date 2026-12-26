@@ -1,3 +1,13 @@
+## 2026-12-26｜1020019 第一场体验就绪
+
+**SCENE_1_READY / SCENES_2_3_PREPARED / OWNER_EXPERIENCE_PENDING**
+
+[体验准备报告](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE_REPORT.md)记录 1020019 保全、已开放的第一场起点及第二、三场预置。接续时先核本人体验进度，再按[评审计划](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE.md)与对端配合和切换。本人结果待记。
+
+[H1](../versions/v10.2.0/H1_REPORT.md) 两类未签名包已回读，独立 CA 已核对，待 Mate 调试签名及 WLAN。[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 待两机当前 WLAN 端口，卓易通业务登录阻断独立保留。云停机，体验仅使用隔离合成资料，正式稳定版及更新渠道不变。
+
+---
+
 ## 2026-12-26｜下次顾问接任入口
 
 Fresh main 核对交接后变化，依次首读 AGENTS.md、ACTIVE_STATE 最新条目、本入口及[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md)。按[顾问交接与回交顺序](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE.md)接收 H1、C8-D、完整 APP 体验三线结果。沿用[原同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)，不重复派单。
