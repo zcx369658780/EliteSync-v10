@@ -1,3 +1,9 @@
+## 2026-12-26｜GPT 顾问入口：第二、三场自主续评
+
+先读[评测报告](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE_REPORT.md)和[原配对审查及复核](../versions/v10.2.0/INTERNAL_V1_MATCH_SYNC_AUDIT.md)。结合新增去敏材料，重点复核开聊状态失联、权限撤回和恢复入口、历史与问卷区分，并单列申诉实际入口、读屏及其余证据缺口。按[路线图](../versions/v10.2.0/ROADMAP.md)回建议与可观察的验收条件，等待 Owner 确定后续实施。体验基线仍为 1020019。
+
+---
+
 ## 2026-12-26｜实屏已复核，改由本地 Codex 自主续评
 
 [最新决定](../decisions/OWNER_DECISION_LOG.md) · [执行提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md) · [体验报告](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE_REPORT.md)。1020019 由本地 Codex 按技能连续完成第二场余项与第三场，免逐场等候。原图已复核，补许可生效入口等新增材料。未启动五轮改版。H1、C8-D 和外部授权边界不变。
