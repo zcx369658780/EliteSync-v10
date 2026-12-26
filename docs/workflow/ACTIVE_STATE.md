@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-26｜Internal V1 首个完整内部体验基线 1020019
+
+**B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
+
+[Owner](../decisions/OWNER_DECISION_LOG.md)已带限制接受[第三批](../versions/v10.2.0/B3_PRODUCT_REVIEW.md)。三批集中建设收束，固定[1020019 及配套服务](../versions/v10.2.0/ROADMAP.md)。暂缓大规模扩建。先读[专项续办与体验评审计划](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE.md)、[本地同步](../versions/v10.2.0/INTERNAL_V1_SYNC.md)。体验评审待实测，下一版本未定。
+
+[H1](../versions/v10.2.0/H1_REPORT.md) 待 Mate 本机调试签名；[C8-D](../versions/v10.2.0/C8_D_RECHECK.md) 红米旧 WLAN 端口拒连，Mate 卓易通内业务登录仍阻断。优先 WLAN，独立回交。云停机，试用、试点、分发及发布暂停。10.1.20 / 1012002 稳定，10.1.21 RELEASE_BLOCKED，#17 独立。
+
+---
+
 # CURRENT ENTRY 2026-12-26｜第三批 1020019 产品复核完成，待 Owner 决定
 
 **B3_1020019_ADVISOR_PASS_WITH_LIMITATIONS / OWNER_ACCEPTANCE_PENDING**

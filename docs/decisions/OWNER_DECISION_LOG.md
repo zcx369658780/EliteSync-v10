@@ -1,3 +1,16 @@
+## 2026-12-26｜第三批带限制接受，固定首个完整内部体验基线
+
+**B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
+
+1. Owner 正式带限制接受 C8.5–C8.7。[第三批终审](../versions/v10.2.0/B3_PRODUCT_REVIEW.md)及[矩阵](../versions/v10.2.0/B3_EVIDENCE.md)所列限制继续有效。至此 C8.1–C8.7 三批集中建设收束。
+2. 固定 Android 1020019 与本轮配套服务为 v10.2.0 Internal V1 首个完整内部体验基线。接受范围为受控成年合成资料、双 Android 模拟器、本地隔离服务的关键旅程。构建身份见[路线图](../versions/v10.2.0/ROADMAP.md)。
+3. 继续 H1 Flutter 鸿蒙最小验证和 C8-D 同 APK 双真机专项，独立推进、分别验收，不扩大签名、设备、账号或移植范围。
+4. 暂缓大规模新功能建设，优先[完整 APP 实际使用体验评审](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE.md)，再决定下一版本。[本地同步](../versions/v10.2.0/INTERNAL_V1_SYNC.md)。
+
+不改变稳定版、发布渠道及原有隐私与设备限制。云保持停机，未开放同事试用、真实用户试点、分发及发布。
+
+---
+
 ## 2026-12-25｜第二批正式接受及第三批授权
 
 Owner 正式带限制接受[第二批 1020011](../versions/v10.2.0/B2_PRODUCT_REVIEW.md)，保留跨构建证据、模拟时序、旧聊天基线失败、辅助体验与真机限制。授权第三批 C8.5–7，与既有 H1 最小验证和 C8-D 并行。中途体验与最终接受分开。[第三批任务单](../versions/v10.2.0/B3_TASK.md) · [本地同步 prompt](../versions/v10.2.0/B3_SYNC.md)。

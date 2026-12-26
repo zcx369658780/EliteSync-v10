@@ -1,6 +1,14 @@
 # EliteSync v10.2.0 · Internal V1 版本路线图
 
-2026-12-25 北京时间 · C8 · 前两批带限制接受，第三批与 H1、C8-D 并行获授权。基线 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
+2026-12-26 北京时间 · 三批均已带限制接受。规划起点 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
+
+## 当前基线与下一阶段
+
+**B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
+
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)固定首个完整内部体验基线。Android `com.elitesync.c7local / 10.2.0-c8-b3-local / 1020019`，APK SHA-256 `83514f993b6de7ba0d35d1d6d08a83f4c4a483b888feb7ac3d3228444e15dfb9`。客户端 `7c70fe880e2d5c496d87785643196e8b051e8e0c`，Laravel `cca7f9d990d098769fa2f5d47362117cf908ef3a`，服务树 `8f9c141c3f3a9a5db1dc2530b878b05b2c9fe2e6`。身份来自[固定工程回执](https://github.com/zcx369658780/EliteSync-v10/blob/5fe2c801507f2387bff0610ccbf07790bc34fb2b/docs/versions/v10.2.0/B3_CODEX_REPORT.md)。[终审与限制](B3_PRODUCT_REVIEW.md) · [矩阵](B3_EVIDENCE.md)。
+
+保留原制品、源码和配套运行材料。后续修订另记构建，内部基线不替换正式稳定备份。H1 与 C8-D 独立继续，按[完整 APP 评审计划](INTERNAL_V1_EXPERIENCE.md)收集实际体验，再确定下版范围和编号。沿用 80 号 A2 平衡。下列人日为历史规划估算。
 
 ## 版本与范围
 
@@ -34,8 +42,8 @@
 4. 候选照片跨阶段默认关闭，原明示延续除外。仅拉黑立即阻止互动、暂停共同空间，不自动结束恋爱或恢复求偶。可明确同时结束。停止访问、隐藏历史、删除与安全留存分开。正式注销政策另决。
 5. S3 结构与 A2 温暖生活融合，吸收 A1 秩序和 A3 阅读感，二次元极简、结构注意、减少操作。广场、我的、我们各按本专题 B。仅正式恋爱后第三栏由慢约切换为我们。
 
-## 交付与独立事项
+## 三批原始派单与独立事项沿革
 
 [第一批 1020005](B1_PRODUCT_REVIEW.md) 已带限制接受。80 号 A2 平衡确定为主视觉。[第二批 1020011](B2_PRODUCT_REVIEW.md) 已带限制接受。[第三批任务单](B3_TASK.md)及[同步 prompt](B3_SYNC.md)已发，中途体验与最终接受分开。GitHub 记录派单、交付和体验验收。GPT 仅按实际 APP 成果评审，Owner 最终接受。本地 Codex 自主负责工程及自验。云停机，试用、分发、真实数据、付费、外部服务和发布均未开放。
 
-C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。红米 UX-03 已按范围复核，双机联动待验。[Flutter 鸿蒙最小验证](H1_TASK.md)已授权，与 C8-D 和第三批并行。[H1 业务 HAP](H1_REPORT.md) 未签名，安装及业务待验。完整移植另授。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。
+C8-D 原独立预留 2–4 人日。[双机报告](C8_D_REPORT.md)记录两机已启动 1020005，Mate 70 Pro 兼容 APP 登录受阻。红米 UX-03 已按范围复核，双机联动待验。[Flutter 鸿蒙最小验证](H1_TASK.md)已授权，与 C8-D 继续并行。[H1 业务 HAP](H1_REPORT.md) 未签名，安装及业务待验。完整移植另授。参考[华为 APK 安装说明](https://consumer.huawei.com/cn/support/content/zh-cn16010239/)及[HAP 定义](https://developer.huawei.com/consumer/cn/doc/HarmonyOS-Guides/hap-package/)。

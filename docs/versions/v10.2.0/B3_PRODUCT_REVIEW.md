@@ -1,3 +1,11 @@
+# 2026-12-26｜Owner 正式带限制接受第三批 1020019
+
+**B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
+
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)确认以下终审建议，完整保留限制与证据边界。下方“待决定”为终审当时状态。后续进入[完整 APP 体验评审](INTERNAL_V1_EXPERIENCE.md)，H1 和 C8-D 独立继续。
+
+---
+
 # 第三批 1020019 产品终审意见 · 2026-12-26
 
 **B3_1020019_ADVISOR_PASS_WITH_LIMITATIONS / OWNER_ACCEPTANCE_PENDING**
