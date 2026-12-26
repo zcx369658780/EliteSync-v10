@@ -1,3 +1,11 @@
+## 2026-12-26｜GPT 顾问接任：验收 R1–R5 与同事试用前终审
+
+先比较交接点与 live main，按 AGENTS.md、ACTIVE_STATE、当前入口、[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md)核对新增授权和回交。再读[任务单](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)、[阶段复核](../versions/v10.2.0/INTERNAL_V1_SCENES_REVIEW.md)、[路线图](../versions/v10.2.0/ROADMAP.md)和各轮最新交付，按需查[首包](../versions/v10.2.0/INTERNAL_V1_MATCH_SYNC_AUDIT.md)及[续评](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE_REPORT.md)。
+
+本地 Codex 自主连续实施与复验，不要求 Owner 逐场操作或逐轮批准。GPT 核对实屏和产品体验，不接管工程。部分回交先审已交范围，列明缺口，不阻断其余授权工作。R5 同版材料齐后给出同事试用准备结论、适用设备与环境、必修项、限制和需 Owner 决定的事项。终审意见不自动授权部署或邀请。
+
+---
+
 ## 2026-12-26｜Owner 带限制接受自主评测，正式下达 R1–R5
 
 **OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
