@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
+
+R1–R4 仅认可已完成部分。广场撤权 P0 阻断试用。保全 1020019 与 1020026 证据，继续隐私修复、整体视觉及原单缺项，新候选同版三场后再终审。云停机。
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [顾问复核](../versions/v10.2.0/INTERNAL_V1_POLISH_1020026_REVIEW.md) · [原单续办](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+---
+
 # CURRENT ENTRY 2026-12-26｜Internal V1 R5 部分回交，广场撤权阻断同版终验
 
 [R5 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_REPORT.md) · [五轮任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)。1020019 保留，H1 与 C8-D 分线，云停机。

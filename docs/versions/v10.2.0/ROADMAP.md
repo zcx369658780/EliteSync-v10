@@ -2,6 +2,10 @@
 
 2026-12-26 北京时间 · 三批均已带限制接受。规划起点 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
+## 2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
+
+[复核与修订清单](INTERNAL_V1_POLISH_1020026_REVIEW.md) · [原单续办](INTERNAL_V1_POLISH_R1_R5.md)。R1–R4 已完成部分带限制认可。下一步为隐私撤权修复、整体视觉及其余缺项修订 → 新候选同版三场 → 顾问终审 → Owner 决定。部署及试用未授权。
+
 ## 当前基线与下一阶段
 
 **B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
@@ -16,7 +20,7 @@
 
 ### 当前执行范围
 
-第二、三场自主评测及[54 帧复核](INTERNAL_V1_SCENES_REVIEW.md)完成。连同[首包审查](INTERNAL_V1_MATCH_SYNC_AUDIT.md)作为对照。[R1–R5 产品任务单](INTERNAL_V1_POLISH_R1_R5.md)已正式下达，待本地 ACK。Owner 已带限制接受第二、三场自主评测。逐轮交付后自主继续，R5 后统一终审，部署和外部体验另决。
+第二、三场自主评测及[54 帧复核](INTERNAL_V1_SCENES_REVIEW.md)完成。连同[首包审查](INTERNAL_V1_MATCH_SYNC_AUDIT.md)作为对照。[R1–R5 产品任务单](INTERNAL_V1_POLISH_R1_R5.md)已正式下达，现按上方续办决定执行。Owner 已带限制接受第二、三场自主评测。逐轮交付后自主继续，R5 后统一终审，部署和外部体验另决。
 
 ### 五轮打磨及验收目标
 

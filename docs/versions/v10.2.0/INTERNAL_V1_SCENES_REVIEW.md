@@ -1,3 +1,9 @@
+## 2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
+
+[最新复核](INTERNAL_V1_POLISH_1020026_REVIEW.md) · [续办任务](INTERNAL_V1_POLISH_R1_R5.md)。下文 79 帧仅为 1020019 历史对照。
+
+---
+
 ## 2026-12-26｜从评测转入五轮打磨验收
 
 [Owner 四项决定](../../decisions/OWNER_DECISION_LOG.md)及[正式任务单](INTERNAL_V1_POLISH_R1_R5.md)已在 [049ed38a9](https://github.com/zcx369658780/EliteSync-v10/commit/049ed38a90600d2c8cc7f098076c54b67fb5d622) 固定。Owner 已带限制接受第二、三场评测。两包 25＋54 帧为 1020019 对照材料，不能作为新构建验收证据。后续无需重跑已接受的四个旧轮次。

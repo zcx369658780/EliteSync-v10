@@ -1,3 +1,11 @@
+## 2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [顾问复核](../versions/v10.2.0/INTERNAL_V1_POLISH_1020026_REVIEW.md) · [原单续办](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+本地 Codex 按 V2.0 继续原任务，按实际运行界面自主修订和复验。隐私阻断仅停受影响的非必要操作，允许在原隔离合成环境修复及受控验证。并行推进视觉、文案及恢复。工程回交不等于产品接受。按构建区分旧对照和新证据，顾问终审后由 Owner 另决部署及试用。
+
+---
+
 ## 2026-12-26｜Internal V1 R5 部分回交，广场撤权阻断同版终验
 
 [R5 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_REPORT.md) · [五轮任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)。1020019 保留，H1 与 C8-D 分线，云停机。

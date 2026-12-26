@@ -1,4 +1,18 @@
-# 当前执行｜2026-12-26 R1–R5 正式派单
+# 当前执行｜2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
+
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [续办要求](INTERNAL_V1_POLISH_R1_R5.md) · [复核清单](INTERNAL_V1_POLISH_1020026_REVIEW.md)
+
+```text
+接续 zcx369658780/EliteSync-v10，Fresh 核对 live main、新增决定与本机现场。按 AGENTS.md、ACTIVE_STATE、CURRENT_WORKFLOW、OWNER_DECISION_LOG 最新入口，读 docs/versions/v10.2.0/ 下 INTERNAL_V1_POLISH_R1_R5.md、INTERNAL_V1_POLISH_1020026_REVIEW.md 和 R5 工程报告。
+
+Owner 带限制认可 R1–R4 已完成部分，1020026 R5 正式未通过。继续 TASK-ELITESYNC-10.2.0-POLISH-R1-R5，简短 ACK 后自主修订、实操、复拍、回交，不等逐轮审批。保全 1020019 和 1020026 失败现场。优先修复广场撤权旧页残留并抽查同类敏感界面。并行实质打磨 A2/S3 温暖生活视觉、首页、中文与操作恢复。按复核清单补开放报名资格、首次调度失败、申诉和其余缺项。按 AGENTS.md 使用专项技能，普通工程事项自主决定，重大取舍或新增权限单列，继续无关工作。
+
+用新独立内部构建同版复走三场，关键失败回对应轮修订后再验。GitHub 回交并回读版本、摘要、环境、结果与限制，本机保留去敏实屏 ZIP、时序、索引和校验值供 Owner 转交。GPT 统一终审，Owner 最终决定。云停机，不新增功能、权限或费用，不部署、分发、试用或发布。
+```
+
+---
+
+## 历史派单｜2026-12-26 R1–R5 正式派单
 
 [Owner 授权](../../decisions/OWNER_DECISION_LOG.md) · [正式任务单](INTERNAL_V1_POLISH_R1_R5.md)
 

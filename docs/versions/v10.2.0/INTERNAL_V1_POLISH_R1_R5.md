@@ -1,6 +1,12 @@
 # Internal V1｜R1–R5 产品打磨正式任务单
 
-2026-12-26 · `TASK-ELITESYNC-10.2.0-POLISH-R1-R5` · **OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
+2026-12-26 · `TASK-ELITESYNC-10.2.0-POLISH-R1-R5` · **R1–R4 部分认可 / 1020026 R5 未通过 / 原单续办已授权**
+
+## 2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
+
+依[最新 Owner 决定](../../decisions/OWNER_DECISION_LOG.md)，按[顾问复核及复验清单](INTERNAL_V1_POLISH_1020026_REVIEW.md)继续执行。原验收标准保留。先修广场撤权 P0，并行重整视觉、文案与恢复，补齐未验项。新独立候选同版复走三场，旧构建仅作对照。保护失败证据，普通事项自主修订至复验完成，无需重复派单。
+
+**原任务范围与标准**
 
 [Owner 授权](../../decisions/OWNER_DECISION_LOG.md) · [同步提示](INTERNAL_V1_SYNC.md) · [路线图](ROADMAP.md) · [首包审查](INTERNAL_V1_MATCH_SYNC_AUDIT.md) · [续包复核](INTERNAL_V1_SCENES_REVIEW.md)
 
