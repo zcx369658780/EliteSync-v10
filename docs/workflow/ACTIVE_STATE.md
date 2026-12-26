@@ -1,3 +1,9 @@
+# CURRENT ENTRY 2026-12-26｜Internal V1 R5 部分回交，广场撤权阻断同版终验
+
+[R5 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_REPORT.md) · [五轮任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)。1020019 保留，H1 与 C8-D 分线，云停机。
+
+---
+
 # CURRENT ENTRY 2026-12-26｜Internal V1 R4 工程回交，R5 同版复验继续
 
 [R4 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R4_REPORT.md) · [五轮任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)。1020019 保留，H1 与 C8-D 分线，云停机。
