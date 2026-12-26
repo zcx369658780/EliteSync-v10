@@ -1,3 +1,9 @@
+## 2026-12-26｜1020029 续验回交与剩余范围
+
+从 [1020029 工程实测及缺项](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020029_RECHECK.md) 接手。保全 1020019 与 1020026 失败证据。按原单继续同一候选三场旅程与辅助体验，评审暂停及核验过期的报名资格语义。H1、C8-D 各记，云停机。对外试用、分发和发布须另决。
+
+---
+
 ## 2026-12-26｜1020026 R5 未通过，Owner 授权原单自主修订与复验
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [顾问复核](../versions/v10.2.0/INTERNAL_V1_POLISH_1020026_REVIEW.md) · [原单续办](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
