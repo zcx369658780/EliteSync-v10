@@ -1,3 +1,7 @@
+> [1020029 复核与 Owner 最新决定](INTERNAL_V1_POLISH_1020029_REVIEW.md)已更新广场具体阻断、关系资格及本地合成账号授权。以下保留 1020026 历史事实。
+
+---
+
 # 1020026 产品顾问复核与续验清单
 
 2026-12-26 · [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [正式任务单](INTERNAL_V1_POLISH_R1_R5.md) · [固定工程回交](https://github.com/zcx369658780/EliteSync-v10/blob/961ac73e0b83d67218b7d29e5963285106a94b03/docs/versions/v10.2.0/INTERNAL_V1_POLISH_R5_REPORT.md)
