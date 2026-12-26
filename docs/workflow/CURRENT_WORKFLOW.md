@@ -1,3 +1,9 @@
+## 2026-12-26｜GPT 顾问入口：既有功能体验优先
+
+Fresh main 后先读 [Owner 最新决定](../decisions/OWNER_DECISION_LOG.md)及[配对与首次同步审查](../versions/v10.2.0/INTERNAL_V1_MATCH_SYNC_AUDIT.md)。复核入口、用语、等待反馈和失败恢复，先给出从回应候选到进入聊天的优化范围及验收条件，再排首次准备、照片空态和同步反馈。保留 Owner 实际体验卡点与独立走查的证据边界。后续版本结合顾问复核落实，必要实屏由 Owner 转交。1020019 仍为当前体验基线。
+
+---
+
 ## 2026-12-26｜1020019 第一场体验就绪
 
 **SCENE_1_READY / SCENES_2_3_PREPARED / OWNER_EXPERIENCE_PENDING**

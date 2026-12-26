@@ -12,3 +12,5 @@
 ## Flutter / Android 界面工作
 
 本项目长期启用已安装的 `ui-ux-pro-max` 技能。涉及 Flutter 或 Android 的界面设计、实现或体验复核时，先读取该技能的 `SKILL.md`，按实际问题查询 Flutter 指南。采用最新 Owner 决定以及本项目现行视觉、交互、可访问性与隐私规范。技能建议用于补充设计与自验。
+
+Flutter / Android 的现有产品流程审查启用 `product-design:audit`。按实际运行界面采证，逐步记录入口、反馈、失败恢复及可访问性风险，并给出优化优先级。仅审查任务保留当前产品代码和构建。
