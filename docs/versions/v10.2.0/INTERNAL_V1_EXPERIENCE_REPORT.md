@@ -1,3 +1,9 @@
+# 2026-12-26｜25 帧已复核，第二、三场自主续评待回交
+
+[顾问实屏复核](INTERNAL_V1_MATCH_SYNC_AUDIT.md)已完成。按[新决定](../../decisions/OWNER_DECISION_LOG.md)接续，原现场回读见下文。后续操作归入独立走查，不再等待本人。
+
+---
+
 # Internal V1 实际使用体验续办 · 2026-12-26
 
 **OWNER_SCENE_2_READY / SCENE_3_STAGED / AUDIT_ZIP_READY**
