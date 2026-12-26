@@ -1,3 +1,11 @@
+## 2026-12-26｜下次顾问接任入口
+
+Fresh main 核对交接后变化，依次首读 AGENTS.md、ACTIVE_STATE 最新条目、本入口及[Owner 最新决定](../decisions/OWNER_DECISION_LOG.md)。按[顾问交接与回交顺序](../versions/v10.2.0/INTERNAL_V1_EXPERIENCE.md)接收 H1、C8-D、完整 APP 体验三线结果。沿用[原同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)，不重复派单。
+
+V2.0 分工不变。Codex 负责工程和场景准备，GPT 按实际 APP 与去敏材料复核。Owner 本人体验时先给目标，不提示路径。必要去敏 ZIP 由 Owner 转交。评审后集中讨论下版，继续暂缓大规模扩建、试用、分发和发布。
+
+---
+
 ## 2026-12-26｜Internal V1 首个完整内部体验基线 1020019
 
 **B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
