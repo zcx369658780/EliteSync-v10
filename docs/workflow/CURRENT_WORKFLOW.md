@@ -1,3 +1,9 @@
+## 2026-12-26｜R3 视觉与大字回交，接续 R4 操作恢复
+
+[R3 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R3_REPORT.md) · [五轮任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)。1020019 保留，H1 与 C8-D 分线，云停机。
+
+---
+
 ## 2026-12-26｜R2 中文文案已交，接续 R3 视觉与可访问性
 
 [R2 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R2_REPORT.md) · [五轮任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)。1020019 保留，H1 与 C8-D 分线，云停机。
