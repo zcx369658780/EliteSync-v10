@@ -2,7 +2,13 @@
 
 2026-12-26 北京时间 · 三批均已带限制接受。规划起点 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
-## 2026-12-27｜受邀同事试用准备 · 本地管理员实际能力核验已派单
+## 2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
+
+[顾问复核](INTERNAL_V1_ADMIN_AUDIT_REVIEW.md) · [正式任务单](INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [试用规划](INTERNAL_V1_TRIAL_DECISIONS.md)
+
+Owner 授权本地 Codex 先 ACK，随后自主连续实施 T1 后台必要修订和 T2 独立 Android 候选真机验收，同步准备 T4 简报及相关材料。T3 另行审批。云保持停机，不远程部署、不邀请、不分发 APK 或材料、不正式发布。1020036 内部基线保全。试用仍未开放。回交后待顾问复核及 Owner 决定。
+
+## 历史节点｜2026-12-27｜受邀同事试用准备 · 本地管理员实际能力核验已派单
 
 [T-D1 至 T-D22](INTERNAL_V1_TRIAL_DECISIONS.md) · [后台运营盘点](INTERNAL_V1_ADMIN_INVENTORY.md) · [正式核验单](INTERNAL_V1_ADMIN_AUDIT_TASK.md)
 

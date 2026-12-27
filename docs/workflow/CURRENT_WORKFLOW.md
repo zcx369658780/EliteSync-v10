@@ -1,4 +1,16 @@
-## 2026-12-27｜本地后台能力核验回交与停止点
+## 2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
+
+[顾问复核](../versions/v10.2.0/INTERNAL_V1_ADMIN_AUDIT_REVIEW.md) · [正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [试用规划](../versions/v10.2.0/INTERNAL_V1_TRIAL_DECISIONS.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+Owner 授权本地 Codex 先 ACK，随后自主连续实施 T1 后台必要修订和 T2 独立 Android 候选真机验收，同步准备 T4 简报及相关材料。T3 另行审批。云保持停机，不远程部署、不邀请、不分发 APK 或材料、不正式发布。
+
+核对 live main 与本机实际状态 → ACK → T1 六项修订与复验、T2 新候选实机业务旅程、T4 八件资料同步准备 → 去敏报告推送并固定回读，APK、实屏和材料仅本机交 Owner → GPT 顾问复核 → Owner 决定。无须逐轮审批普通工程。未验平台和 T3 远程独立运行不得标为通过。
+
+---
+
+## 历史节点 2026-12-27｜本地后台能力核验回交与停止点
 
 **TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
 

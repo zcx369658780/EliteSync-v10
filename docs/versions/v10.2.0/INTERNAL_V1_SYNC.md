@@ -1,4 +1,16 @@
-# 当前入口｜2026-12-27｜本地后台能力核验已回交
+# 当前入口｜2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
+
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [顾问复核](INTERNAL_V1_ADMIN_AUDIT_REVIEW.md) · [正式任务单](INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [试用规划](INTERNAL_V1_TRIAL_DECISIONS.md) · [原核验报告](INTERNAL_V1_ADMIN_AUDIT_REPORT.md)
+
+Fresh 核对 live main、AGENTS.md、ACTIVE_STATE、CURRENT_WORKFLOW、最新 Owner 决定及以上本轮文档，保全本机工作。Owner 授权本地 Codex 先 ACK，随后自主连续实施 T1 后台必要修订和 T2 独立 Android 候选真机验收，同步准备 T4 简报及相关材料。T3 另行审批。云保持停机，不远程部署、不邀请、不分发 APK 或材料、不正式发布。
+
+按正式单执行。红米完整真机旅程和 Mate 卓易通兼容结果分列，保留 H1 与 C8-D。设备受阻继续独立项。T4 使用最终候选去敏实机图。公开报告及工作流推送后固定回读，本机交付 APK、去敏实屏 ZIP、校验值和材料。1020036 内部基线保全。试用仍未开放。回交后待顾问复核及 Owner 决定。
+
+---
+
+# 历史提示｜2026-12-27｜本地后台能力核验已回交
 
 **TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
 

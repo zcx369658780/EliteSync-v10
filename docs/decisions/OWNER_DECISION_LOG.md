@@ -1,3 +1,15 @@
+## 2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
+
+[顾问复核](../versions/v10.2.0/INTERNAL_V1_ADMIN_AUDIT_REVIEW.md) · [正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [试用规划](../versions/v10.2.0/INTERNAL_V1_TRIAL_DECISIONS.md)
+
+1. Owner 同意顾问五项建议，正式带限制接受 [A01–A15 工程核验成果](../versions/v10.2.0/INTERNAL_V1_ADMIN_AUDIT_REPORT.md)，关闭 TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001。已复核 38 张去敏实屏。核验结果中的失败及未验项继续保留，未认定七天试用就绪。
+2. 正式下达 TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001。授权本地 Codex 自主实施 T1，限试用所需管理员权限与反馈、广场撤下、申诉结案和时间核对、周匹配自动运行和恢复、邀请及媒体回收、最小状态查询。保留原业务与隐私规则，其他建设后置。
+3. 连续实施 T2，准备独立内部候选 APK，并由本地 Codex 操作 REDMI K80 Ultra 完整验收和 Mate 70 Pro 卓易通兼容验证。最终拟发文件须与实机验收摘要一致，改包复验。H1 原生鸿蒙和 C8-D 分列，模拟器不能代替真机。
+4. 同步准备 T4 图文 PDF 简报、安装说明、两份角色卡、七天日历、反馈表、隐私与退出说明及 Owner 手册，配套 T2 本机候选。材料以最终去敏实机证据更新，仅供 Owner 审阅。普通工程无需逐阶段请示。
+5. T3 另行审批。暂不复云、不远程部署、不邀请同事、不分发 APK 或材料、不正式发布。未新增真实数据、费用、供应商、正式签名或长期值守授权。试用邀请仍须另行决定。
+
+1020036 仍为打磨后内部体验基线。保全 1020019 与历次证据，R1–R5 保持关闭。稳定版 10.1.20 / 1012002、10.1.21 RELEASE_BLOCKED 及 Issue #17 不变。
+
 ## 2026-12-27｜受邀同事试用准备 · 本地管理员实际能力核验已派单
 
 [T-D1 至 T-D22](../versions/v10.2.0/INTERNAL_V1_TRIAL_DECISIONS.md) · [后台运营盘点](../versions/v10.2.0/INTERNAL_V1_ADMIN_INVENTORY.md) · [正式核验单](../versions/v10.2.0/INTERNAL_V1_ADMIN_AUDIT_TASK.md)

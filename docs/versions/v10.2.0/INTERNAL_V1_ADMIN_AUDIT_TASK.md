@@ -1,5 +1,7 @@
 # TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001｜本地后台实际能力核验
 
+**OWNER_ACCEPTED_WITH_LIMITATIONS / CLOSED** · 2026-12-27。Owner 带限制接受 A01–A15 核验成果，原任务正式结束。[顾问复核](INTERNAL_V1_ADMIN_AUDIT_REVIEW.md) · [后续独立任务](INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md)。下文保留签发时的范围与停止点。
+
 **OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK** · 2026-12-27 北京时间 · 签发时状态。后续进度看 [ACTIVE_STATE](../../workflow/ACTIVE_STATE.md)。
 
 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [T-D1 至 T-D22](INTERNAL_V1_TRIAL_DECISIONS.md) · [盘点与证据索引](INTERNAL_V1_ADMIN_INVENTORY.md)
