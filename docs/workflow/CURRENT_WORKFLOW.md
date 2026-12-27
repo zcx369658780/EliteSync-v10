@@ -1,3 +1,11 @@
+## 2026-12-27｜1020035 工程回交，R5 待 GPT 复核与 Owner 接受
+
+[工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020035_RECHECK.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [原单](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)
+
+继续原单。方案 A、敏感内容撤回与三场同版实测见回执。去敏实屏包由 Owner 本地转交。按已验范围复核，保留未验项。1020019 仍为已接受内部基线。云停机，H1、C8-D 独立，不开放部署、外发、试用或发布。
+
+---
+
 ## 2026-12-26｜1020029 定向成果带限制认可，R5 整体未通过，方案 A 生效
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [复核清单](../versions/v10.2.0/INTERNAL_V1_POLISH_1020029_REVIEW.md) · [原任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)

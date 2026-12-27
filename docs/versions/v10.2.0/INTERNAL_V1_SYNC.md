@@ -1,3 +1,9 @@
+# 当前执行｜2026-12-27｜1020035 工程回交，R5 待 GPT 复核与 Owner 接受
+
+核对 live main 新增决定，先读[同版工程回执](INTERNAL_V1_POLISH_R5_1020035_RECHECK.md)和[前次复核](INTERNAL_V1_POLISH_1020029_REVIEW.md)。由 GPT 对照本机去敏实屏和操作分工复核，Owner 另决产品接受及下一阶段。实屏包未外发。较早提示按原日期保留。
+
+---
+
 # 当前执行｜2026-12-26｜1020029 定向成果带限制认可，R5 整体未通过，方案 A 生效
 
 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [复核清单](INTERNAL_V1_POLISH_1020029_REVIEW.md) · [原任务](INTERNAL_V1_POLISH_R1_R5.md)
