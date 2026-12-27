@@ -1,4 +1,14 @@
-# CURRENT ENTRY｜试用准备 T1、T2、T4 本地工程回交
+# CURRENT ENTRY｜2026-12-27｜1020037 复核，原单续办 F01–F10
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · F01_F10_ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
+
+[顾问复核](../versions/v10.2.0/INTERNAL_V1_TRIAL_1020037_REVIEW.md) · [原单追加授权](../versions/v10.2.0/INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [1020037 工程回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T1_T2_T4_REPORT.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+T1 六项带限制接受，1020037 红米真机和辅助模拟器复验成果带限制认可，T2 暂缓最终接受。授权本地 Codex 连续自主完成 F01–F10，本轮本地隔离环境最多两个临时成年合成测试账号。Mate 维持现有权限。T4 待 Owner 上传原件，不阻断收尾。T3 暂不启动，云保持停机，不邀请、不分发。1020036 仍为已接受内部基线。保全 1020037，回交后待顾问复核和 Owner 决定。
+
+---
+
+# 历史入口｜试用准备 T1、T2、T4 本地工程回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
 

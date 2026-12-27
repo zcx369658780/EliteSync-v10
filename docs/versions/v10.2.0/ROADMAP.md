@@ -2,7 +2,13 @@
 
 2026-12-26 北京时间 · 三批均已带限制接受。规划起点 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
-## 2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
+## 2026-12-27｜1020037 复核，原单续办 F01–F10
+
+[顾问复核](INTERNAL_V1_TRIAL_1020037_REVIEW.md) · [原单追加授权](INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [1020037 工程回执](INTERNAL_V1_TRIAL_T1_T2_T4_REPORT.md)
+
+T1 六项带限制接受，1020037 红米真机和辅助模拟器复验成果带限制认可，T2 暂缓最终接受。授权本地 Codex 连续自主完成 F01–F10，本轮本地隔离环境最多两个临时成年合成测试账号。Mate 维持现有权限。T4 待 Owner 上传原件，不阻断收尾。T3 暂不启动，云保持停机，不邀请、不分发。
+
+## 历史节点｜2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
 
 [顾问复核](INTERNAL_V1_ADMIN_AUDIT_REVIEW.md) · [正式任务单](INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [试用规划](INTERNAL_V1_TRIAL_DECISIONS.md)
 
