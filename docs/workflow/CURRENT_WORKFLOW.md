@@ -2,7 +2,7 @@
 
 [工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020035_RECHECK.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [原单](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)
 
-继续原单。方案 A、敏感内容撤回与三场同版实测见回执。去敏实屏包由 Owner 本地转交。按已验范围复核，保留未验项。1020019 仍为已接受内部基线。云停机，H1、C8-D 独立，不开放部署、外发、试用或发布。
+继续原单。方案 A、敏感内容撤回与三场同版实测见回执。去敏实屏包由 Owner 本地转交。 [首次参与与可访问性补验](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020035_FOLLOWUP.md)。按已验范围复核，保留未验项。1020019 仍为已接受内部基线。云停机，H1、C8-D 独立，不开放部署、外发、试用或发布。
 
 ---
 
