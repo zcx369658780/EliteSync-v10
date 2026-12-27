@@ -1,10 +1,28 @@
-# 当前执行｜2026-12-27｜1020035 工程回交，R5 待 GPT 复核与 Owner 接受
+# 当前执行｜2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
+
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [复核清单](INTERNAL_V1_POLISH_1020035_REVIEW.md) · [原任务](INTERNAL_V1_POLISH_R1_R5.md)
+
+```text
+接续 zcx369658780/EliteSync-v10，Fresh 核对 GitHub live main、新增决定和本机现场。先读 AGENTS.md、ACTIVE_STATE、CURRENT_WORKFLOW、OWNER_DECISION_LOG 最新入口，再读 docs/versions/v10.2.0/ 下 INTERNAL_V1_POLISH_R1_R5.md、INTERNAL_V1_POLISH_1020035_REVIEW.md 及 1020035 RECHECK、FOLLOWUP 两份回执。
+
+Owner 带限制认可 1020035 三场工程复验与补验，认可方案 A，R5 暂缓最终接受。按 TASK-ELITESYNC-10.2.0-POLISH-R1-R5 进行最后一次集中收尾。简短 ACK 后连续自主实施、实操、修订与复验，普通工程无需逐轮确认。
+
+优先核实探索卡首次撤回未发请求的原因与反馈，补双端 APP 分项授权及撤回、照片撤回后对端原页自动收起。精简照片流程提示，修复大字切题位置和焦点，分列问卷作答与跳过数量，补共同安排创建、改期和退出，精修工程化文案。按九项清单用同一最终候选复走三场关键旅程。沿用暖白、青绿、A2 平衡和 S3，按 AGENTS.md 使用专项技能，不扩建功能或全局重构。
+
+继续授权在既有本地隔离环境创建必要的临时成年合成测试账号，仅用于从零注册和完整旅程验证。结束后清理本轮临时账号及关联测试数据并核对恢复结果，保全既有账号、基线和证据。不得创建外部账号或使用真实个人资料。
+
+保全 1020019、1020026 失败现场、1020029 和 1020035 证据。GitHub 回交并固定回读构建身份、九项结果、限制与清理记录。本机保留去敏实屏 ZIP、双端时序、索引和摘要供 Owner 转交。重大取舍或新增权限单列，继续无关工作。H1、C8-D 独立，云停机，不部署、外发、试用或发布。交 GPT 最终复核后由 Owner 另决接受及试用准备。
+```
+
+---
+
+# 历史提示｜2026-12-27｜1020035 工程回交，R5 待 GPT 复核与 Owner 接受
 
 核对 live main 新增决定，先读[同版工程回执](INTERNAL_V1_POLISH_R5_1020035_RECHECK.md)和[前次复核](INTERNAL_V1_POLISH_1020029_REVIEW.md)。由 GPT 对照本机去敏实屏和操作分工复核，Owner 另决产品接受及下一阶段。实屏包未外发。 [首次参与与可访问性补验](INTERNAL_V1_POLISH_R5_1020035_FOLLOWUP.md)。较早提示按原日期保留。
 
 ---
 
-# 当前执行｜2026-12-26｜1020029 定向成果带限制认可，R5 整体未通过，方案 A 生效
+# 历史提示｜2026-12-26｜1020029 定向成果带限制认可，R5 整体未通过，方案 A 生效
 
 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [复核清单](INTERNAL_V1_POLISH_1020029_REVIEW.md) · [原任务](INTERNAL_V1_POLISH_R1_R5.md)
 

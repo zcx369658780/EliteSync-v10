@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [顾问复核与九项清单](../versions/v10.2.0/INTERNAL_V1_POLISH_1020035_REVIEW.md) · [原任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+方案 A 已认可。优先补探索、报告和照片三项撤权。保留本地临时成年合成账号授权，最终候选同版三场后交顾问复核。试用准备待 Owner 另决，云停机。
+
+---
+
 # CURRENT ENTRY 2026-12-27｜1020035 工程回交，R5 待 GPT 复核与 Owner 接受
 
 [工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020035_RECHECK.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [原单](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)

@@ -1,3 +1,11 @@
+## 2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [顾问复核与九项清单](../versions/v10.2.0/INTERNAL_V1_POLISH_1020035_REVIEW.md) · [原任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+本地 Codex 简短 ACK 后按九项清单自主连续修订、复验与回交，无需逐轮批准。保留本地临时成年合成账号授权及清理义务。历史未验项独立记录。收尾后 GPT 复核同版材料，由 Owner 决定是否正式接受 R5 及进入受邀同事试用准备。
+
+---
+
 ## 2026-12-27｜1020035 工程回交，R5 待 GPT 复核与 Owner 接受
 
 [工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020035_RECHECK.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [原单](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md)
