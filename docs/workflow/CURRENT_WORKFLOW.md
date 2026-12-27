@@ -1,3 +1,15 @@
+## 当前入口｜试用准备 T1、T2、T4 本地工程回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
+
+T1 六项本地修订与分项复验已回交。独立候选 1020037 在 REDMI K80 Ultra 实测关键链路，辅助端为模拟器。Mate 70 Pro 卓易通兼容安装与部分真机场景待验。T4 八类内部审阅材料及去敏实屏留本机供 Owner 转交。
+
+1020036 仍是已接受的内部体验基线。待 GPT 顾问复核与 Owner 决定。T3 未授权，云保持停机，试用未开放。H1、C8-D 独立记录。
+
+[本轮工程报告](../versions/v10.2.0/INTERNAL_V1_TRIAL_T1_T2_T4_REPORT.md) · [正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md)
+
+---
+
 ## 2026-12-27｜A01–A15 带限制接受并结单，T1、T2 连续实施，T4 同步准备
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
