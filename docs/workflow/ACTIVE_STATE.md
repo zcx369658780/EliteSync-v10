@@ -1,3 +1,13 @@
+# CURRENT ENTRY 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+
+**OWNER_ACCEPTED_WITH_LIMITATIONS / R1_R5_CLOSED / COLLEAGUE_PREPARATION_ONLY**
+
+1020036 固定为 v10.2.0 Internal V1 打磨后内部体验基线。保全 1020019 及历次证据，H1、C8-D 和历史限制独立。目前仅讨论范围、部署选项、设备和反馈机制，无新工程派单。云保持停机，不部署、不发号、不邀请、不分发 APK，不开展实际试用、真实用户试点、投资人体验或正式发布。
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [终审](../versions/v10.2.0/INTERNAL_V1_POLISH_1020036_REVIEW.md) · [已关闭任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [准备讨论稿](../versions/v10.2.0/INTERNAL_V1_COLLEAGUE_PREP.md)
+
+---
+
 # CURRENT ENTRY 2026-12-27｜1020036 集中收尾工程回交，待 GPT 终审与 Owner 接受
 
 [1020036 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020036_FINAL_RECHECK.md)

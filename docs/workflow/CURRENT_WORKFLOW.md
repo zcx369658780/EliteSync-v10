@@ -1,3 +1,11 @@
+## 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [终审](../versions/v10.2.0/INTERNAL_V1_POLISH_1020036_REVIEW.md) · [已关闭任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [准备讨论稿](../versions/v10.2.0/INTERNAL_V1_COLLEAGUE_PREP.md)
+
+先核对 live main 和最新 Owner 决定。原单已关闭，历史 ACK、续验及临时合成账号条款不构成新任务、同事发号或复云授权。GPT 顾问与 Owner 讨论准备方案，各选项尚未批准。现有 H1、C8-D 依原边界独立记录。目前仅讨论范围、部署选项、设备和反馈机制，无新工程派单。云保持停机，不部署、不发号、不邀请、不分发 APK，不开展实际试用、真实用户试点、投资人体验或正式发布。
+
+---
+
 ## 2026-12-27｜1020036 集中收尾工程回交，待 GPT 终审与 Owner 接受
 
 [1020036 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020036_FINAL_RECHECK.md)

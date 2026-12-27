@@ -2,7 +2,13 @@
 
 2026-12-26 北京时间 · 三批均已带限制接受。规划起点 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
-## 2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
+## 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+
+**OWNER_ACCEPTED_WITH_LIMITATIONS / R1_R5_CLOSED / COLLEAGUE_PREPARATION_ONLY**
+
+[终审与构建身份](INTERNAL_V1_POLISH_1020036_REVIEW.md) · [已关闭任务](INTERNAL_V1_POLISH_R1_R5.md) · [下一阶段讨论稿](INTERNAL_V1_COLLEAGUE_PREP.md)。当前打磨后内部体验基线为 1020036。保全首个完整内部基线及历次制品和证据。目前仅讨论范围、部署选项、设备和反馈机制，无新工程派单。云保持停机，不部署、不发号、不邀请、不分发 APK，不开展实际试用、真实用户试点、投资人体验或正式发布。
+
+## 历史节点｜2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
 
 [九项收尾清单](INTERNAL_V1_POLISH_1020035_REVIEW.md) · [原任务](INTERNAL_V1_POLISH_R1_R5.md)。保留方案 A 和暖白青绿视觉，集中修订撤权可靠性及局部体验 → 最终候选同版三场复验 → GPT 产品复核 → Owner 决定是否接受 R5 及进入受邀同事试用准备。临时账号仅限原授权范围，云停机。
 
@@ -14,13 +20,13 @@
 
 [复核与修订清单](INTERNAL_V1_POLISH_1020026_REVIEW.md) · [原单续办](INTERNAL_V1_POLISH_R1_R5.md)。R1–R4 已完成部分带限制认可。下一步为隐私撤权修复、整体视觉及其余缺项修订 → 新候选同版三场 → 顾问终审 → Owner 决定。部署及试用未授权。
 
-## 当前基线与下一阶段
+## 历史基线｜1020019 首个完整内部体验版本
 
 **B3_OWNER_ACCEPTED_WITH_LIMITATIONS / INTERNAL_V1_BASELINE_1020019 / H1_AND_C8_D_CONTINUE**
 
 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md)固定首个完整内部体验基线。Android `com.elitesync.c7local / 10.2.0-c8-b3-local / 1020019`，APK SHA-256 `83514f993b6de7ba0d35d1d6d08a83f4c4a483b888feb7ac3d3228444e15dfb9`。客户端 `7c70fe880e2d5c496d87785643196e8b051e8e0c`，Laravel `cca7f9d990d098769fa2f5d47362117cf908ef3a`，服务树 `8f9c141c3f3a9a5db1dc2530b878b05b2c9fe2e6`。身份来自[固定工程回执](https://github.com/zcx369658780/EliteSync-v10/blob/5fe2c801507f2387bff0610ccbf07790bc34fb2b/docs/versions/v10.2.0/B3_CODEX_REPORT.md)。[终审与限制](B3_PRODUCT_REVIEW.md) · [矩阵](B3_EVIDENCE.md)。
 
-保留原制品、源码和配套运行材料。后续修订另记构建，内部基线不替换正式稳定备份。H1 与 C8-D 独立继续，按[正式任务单](INTERNAL_V1_POLISH_R1_R5.md)连续打磨并以[三场计划](INTERNAL_V1_EXPERIENCE.md)复验。沿用 80 号 A2 平衡。下列人日为历史规划估算。
+保留原制品、源码和配套运行材料。后续修订另记构建，内部基线不替换正式稳定备份。H1 与 C8-D 独立继续，[打磨任务](INTERNAL_V1_POLISH_R1_R5.md)及[三场计划](INTERNAL_V1_EXPERIENCE.md)已按上述范围结单。沿用 80 号 A2 平衡。下列人日为历史规划估算。
 
 ## 2026-12-26 更新｜Internal V1 后续构建与对外体验
 

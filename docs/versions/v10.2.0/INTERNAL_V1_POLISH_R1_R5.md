@@ -1,5 +1,13 @@
 # Internal V1｜R1–R5 产品打磨正式任务单
 
+## 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+
+**OWNER_ACCEPTED_WITH_LIMITATIONS / R1_R5_CLOSED / COLLEAGUE_PREPARATION_ONLY**
+
+`TASK-ELITESYNC-10.2.0-POLISH-R1-R5` 于 2026-12-27 关闭。见[Owner 决定](../../decisions/OWNER_DECISION_LOG.md)、[终审与基线](INTERNAL_V1_POLISH_1020036_REVIEW.md)及[准备讨论稿](INTERNAL_V1_COLLEAGUE_PREP.md)。以下为历史执行记录，保留验收依据，不再据此 ACK、创建账号或继续实施。目前仅讨论范围、部署选项、设备和反馈机制，无新工程派单。云保持停机，不部署、不发号、不邀请、不分发 APK，不开展实际试用、真实用户试点、投资人体验或正式发布。
+
+---
+
 2026-12-27 · `TASK-ELITESYNC-10.2.0-POLISH-R1-R5` · **1020035 带限制认可 / R5 暂缓最终接受 / 集中收尾已授权**
 
 ## 2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
