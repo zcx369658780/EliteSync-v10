@@ -1,4 +1,6 @@
-# 受邀同事试用准备｜首轮讨论稿
+# 受邀同事试用准备｜首轮讨论稿（历史备选）
+
+> 2026-12-27 更新　[T-D1 至 T-D22](INTERNAL_V1_TRIAL_DECISIONS.md) · [后台运营盘点](INTERNAL_V1_ADMIN_INVENTORY.md) · [正式核验单](INTERNAL_V1_ADMIN_AUDIT_TASK.md)。当前按个人手机远程异步七天、自然周慢约评估。下文同场 30–45 分钟和受控推进仅为历史备选。本次仅授权本地 Codex 在隔离副本用现有授权管理员身份逐项实操并回交去敏实屏和报告。不补建、不修复、不复云、不部署、不邀请、不分发。邀请任何同事前必须先由本地 Codex 完成拟发候选真机测试，远程预验另批。
 
 2026-12-27 · [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [内部基线与证据限制](INTERNAL_V1_POLISH_1020036_REVIEW.md)
 

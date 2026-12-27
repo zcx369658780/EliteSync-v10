@@ -1,4 +1,14 @@
-# CURRENT ENTRY 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+# CURRENT ENTRY 2026-12-27｜受邀同事试用准备 · 本地管理员实际能力核验已派单
+
+**TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
+
+[T-D1 至 T-D22](../versions/v10.2.0/INTERNAL_V1_TRIAL_DECISIONS.md) · [后台运营盘点](../versions/v10.2.0/INTERNAL_V1_ADMIN_INVENTORY.md) · [正式核验单](../versions/v10.2.0/INTERNAL_V1_ADMIN_AUDIT_TASK.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+本次仅授权本地 Codex 在隔离副本用现有授权管理员身份逐项实操并回交去敏实屏和报告。不补建、不修复、不复云、不部署、不邀请、不分发。邀请任何同事前必须先由本地 Codex 完成拟发候选真机测试，远程预验另批。1020036 仍为带限制接受的内部体验基线，R1–R5 已关闭。H1、C8-D 及历史限制独立保留。
+
+---
+
+# 历史入口 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
 
 **OWNER_ACCEPTED_WITH_LIMITATIONS / R1_R5_CLOSED / COLLEAGUE_PREPARATION_ONLY**
 

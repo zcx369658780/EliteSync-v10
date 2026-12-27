@@ -1,4 +1,14 @@
-## 2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+## 2026-12-27｜受邀同事试用准备 · 本地管理员实际能力核验已派单
+
+[T-D1 至 T-D22](../versions/v10.2.0/INTERNAL_V1_TRIAL_DECISIONS.md) · [后台运营盘点](../versions/v10.2.0/INTERNAL_V1_ADMIN_INVENTORY.md) · [正式核验单](../versions/v10.2.0/INTERNAL_V1_ADMIN_AUDIT_TASK.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+**TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
+
+核对 live main 和最新 Owner 决定 → 本地 ACK → A01–A15 管理员实操及分项取证 → 本地去敏 ZIP 由 Owner 转交，公开报告推送并固定回读 → GPT 顾问复核 → Owner 决定增补与后续授权。本次仅授权本地 Codex 在隔离副本用现有授权管理员身份逐项实操并回交去敏实屏和报告。不补建、不修复、不复云、不部署、不邀请、不分发。邀请任何同事前必须先由本地 Codex 完成拟发候选真机测试，远程预验另批。
+
+---
+
+## 历史节点｜2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [终审](../versions/v10.2.0/INTERNAL_V1_POLISH_1020036_REVIEW.md) · [已关闭任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [准备讨论稿](../versions/v10.2.0/INTERNAL_V1_COLLEAGUE_PREP.md)
 

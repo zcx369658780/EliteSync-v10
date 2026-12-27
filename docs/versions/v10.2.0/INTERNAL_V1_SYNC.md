@@ -1,4 +1,16 @@
-# 当前入口｜2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
+# 当前入口｜2026-12-27｜受邀同事试用准备 · 本地管理员实际能力核验已派单
+
+**TASK-ELITESYNC-10.2.0-ADMIN-AUDIT-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK**
+
+[Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [T-D1 至 T-D22](INTERNAL_V1_TRIAL_DECISIONS.md) · [后台运营盘点](INTERNAL_V1_ADMIN_INVENTORY.md) · [正式核验单](INTERNAL_V1_ADMIN_AUDIT_TASK.md)
+
+请 Fresh 核对 live main、AGENTS.md、ACTIVE_STATE、CURRENT_WORKFLOW 与最新 OWNER_DECISION_LOG。阅读本轮三份文档，先 ACK 并说明实际版本、隔离条件和授权角色，随后自主连续执行 A01–A15。本次仅授权本地 Codex 在隔离副本用现有授权管理员身份逐项实操并回交去敏实屏和报告。不补建、不修复、不复云、不部署、不邀请、不分发。邀请任何同事前必须先由本地 Codex 完成拟发候选真机测试，远程预验另批。
+
+按子动作分列 Web 实操、用户回读、系统自然触发、受控验证、工程辅助与未验项。本机回交去敏实屏 ZIP、索引、逐图和整包 SHA-256。公开报告 INTERNAL_V1_ADMIN_AUDIT_REPORT.md 与工作流入口推送后固定回读。回交即停，待顾问复核和 Owner 决定。
+
+---
+
+# 历史提示｜2026-12-27｜Owner 带限制接受 1020036，R1–R5 结单，进入受邀同事试用准备
 
 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [终审](INTERNAL_V1_POLISH_1020036_REVIEW.md) · [准备讨论稿](INTERNAL_V1_COLLEAGUE_PREP.md)
 
