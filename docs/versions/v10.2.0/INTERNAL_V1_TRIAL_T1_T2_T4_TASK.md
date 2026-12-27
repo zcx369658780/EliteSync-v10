@@ -1,6 +1,16 @@
 # TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001｜受邀试用本地准备
 
-## 当前追加授权｜2026-12-27｜F01–F10 定向收尾
+## 当前追加授权｜2026-12-27｜T4 首版带限制认可，T4-R1 与 F 收尾并行
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · T4_R1_ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
+
+[T4-R1 十二项与双角色彩排](INTERNAL_V1_TRIAL_T4_R1.md) · [顾问复核](INTERNAL_V1_TRIAL_1020039_T4_REVIEW.md) · [1020039 工程回执](INTERNAL_V1_TRIAL_F01_F10_REPORT.md)
+
+Owner 带限制认可 T4 首版，暂缓正式接受。授权本地 Codex 自主实施 T4-R1，与 F01–F10 剩余补验并行。两线本轮合计最多两个临时成年合成账号，先完成同版双角色普通 APP 独立彩排。1020039 顾问已分项复核，T2 最终接受待 Owner 决定。Mate 权限不变。T3 不启动，云停机，不邀请、不分发。
+
+执行以上 T4-R1 全文。下方 F01–F10 原范围和验收条件保留，最新共享额度、继续执行与报告路径以 T4-R1 为准。原报告保全，已覆盖项不重复派单。
+
+## 前次追加授权｜2026-12-27｜F01–F10 定向收尾
 
 **OWNER_AUTHORIZED / F01_F10_ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
 

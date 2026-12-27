@@ -2,7 +2,13 @@
 
 2026-12-26 北京时间 · 三批均已带限制接受。规划起点 [c124bd58](https://github.com/zcx369658780/EliteSync-v10/tree/c124bd587eded242648d60e236704a36e676742c)。
 
-## 2026-12-27｜1020037 复核，原单续办 F01–F10
+## 2026-12-27｜T4 首版带限制认可，T4-R1 与 F 收尾并行
+
+[T4-R1 十二项与双角色彩排](INTERNAL_V1_TRIAL_T4_R1.md) · [顾问复核](INTERNAL_V1_TRIAL_1020039_T4_REVIEW.md) · [1020039 工程回执](INTERNAL_V1_TRIAL_F01_F10_REPORT.md)
+
+Owner 带限制认可 T4 首版，暂缓正式接受。授权本地 Codex 自主实施 T4-R1，与 F01–F10 剩余补验并行。两线本轮合计最多两个临时成年合成账号，先完成同版双角色普通 APP 独立彩排。1020039 顾问已分项复核，T2 最终接受待 Owner 决定。Mate 权限不变。T3 不启动，云停机，不邀请、不分发。
+
+## 历史节点｜2026-12-27｜1020037 复核，原单续办 F01–F10
 
 [顾问复核](INTERNAL_V1_TRIAL_1020037_REVIEW.md) · [原单追加授权](INTERNAL_V1_TRIAL_T1_T2_T4_TASK.md) · [1020037 工程回执](INTERNAL_V1_TRIAL_T1_T2_T4_REPORT.md)
 

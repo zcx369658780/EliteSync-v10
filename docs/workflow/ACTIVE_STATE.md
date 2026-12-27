@@ -1,4 +1,14 @@
-# CURRENT ENTRY｜2026-12-27｜1020039 F01–F10 本地工程回交
+# CURRENT ENTRY｜2026-12-27｜T4 首版带限制认可，T4-R1 与 F 收尾并行
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · T4_R1_ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
+
+[T4-R1 十二项与双角色彩排](../versions/v10.2.0/INTERNAL_V1_TRIAL_T4_R1.md) · [顾问复核](../versions/v10.2.0/INTERNAL_V1_TRIAL_1020039_T4_REVIEW.md) · [1020039 工程回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_F01_F10_REPORT.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
+
+Owner 带限制认可 T4 首版，暂缓正式接受。授权本地 Codex 自主实施 T4-R1，与 F01–F10 剩余补验并行。两线本轮合计最多两个临时成年合成账号，先完成同版双角色普通 APP 独立彩排。1020039 顾问已分项复核，T2 最终接受待 Owner 决定。Mate 权限不变。T3 不启动，云停机，不邀请、不分发。1020036 仍为已接受内部基线。回交后统一复核。
+
+---
+
+# 历史入口｜2026-12-27｜1020039 F01–F10 本地工程回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
 
