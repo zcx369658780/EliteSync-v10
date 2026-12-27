@@ -1,4 +1,16 @@
-## 当前入口｜2026-12-27｜T4-R1 与 F 补验本地回交
+## 当前入口｜2026-12-27｜T4-R1 与 F 已完成范围带限制接受，Trial-R2 正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
+
+[Trial-R2 十五项正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_R2_TASK.md) · [顾问复核](../versions/v10.2.0/INTERNAL_V1_TRIAL_T4_R1_F_REVIEW.md) · [工程基线](../versions/v10.2.0/INTERNAL_V1_TRIAL_T4_R1_REPORT.md)
+
+[Owner 六项决定](../decisions/OWNER_DECISION_LOG.md)。T2、T4 整体暂缓最终接受。1020036 仍为已接受内部基线，1020039 为工程候选。方案 B 仅赋予指定批次申请聊天资格，独立双方同意不变。试用前解决候选文字展示，不强制公开。
+
+本地 Codex 先 ACK，自主连续实施十五项。本轮合计最多新建两个本地临时成年合成普通账号，先同版空白彩排，后复用专项，重试、换机、换包、交接不重置。不得恢复旧号。清理并核失效后回交 INTERNAL_V1_TRIAL_R2_REPORT.md，固定回读，停待顾问和 Owner。T3 不启动，云停机，不邀请、不分发、不发布。Mate、双真机、H1 和 C8-D 独立。
+
+---
+
+## 历史入口｜2026-12-27｜T4-R1 与 F 补验本地回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
 
