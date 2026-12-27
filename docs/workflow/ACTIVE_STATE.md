@@ -1,3 +1,11 @@
+# CURRENT ENTRY 2026-12-27｜1020036 集中收尾工程回交，待 GPT 终审与 Owner 接受
+
+[1020036 工程回执](../versions/v10.2.0/INTERNAL_V1_POLISH_R5_1020036_FINAL_RECHECK.md)
+
+同版三场、开放窗口五态及三项撤权均已回测，按证据范围交最终产品复核。去敏实屏 ZIP 由 Owner 本地转交。1020019 为已接受内部基线。H1、C8-D 独立，云停机。
+
+---
+
 # CURRENT ENTRY 2026-12-27｜1020035 带限制认可，R5 暂缓最终接受，原单集中收尾
 
 [Owner 决定](../decisions/OWNER_DECISION_LOG.md) · [顾问复核与九项清单](../versions/v10.2.0/INTERNAL_V1_POLISH_1020035_REVIEW.md) · [原任务](../versions/v10.2.0/INTERNAL_V1_POLISH_R1_R5.md) · [同步提示](../versions/v10.2.0/INTERNAL_V1_SYNC.md)
