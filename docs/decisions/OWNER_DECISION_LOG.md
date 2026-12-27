@@ -1,3 +1,9 @@
+## 2026-12-27｜会话交接，最新回交下次验收
+
+[会话交接](../versions/v10.2.0/INTERNAL_V1_TRIAL_HANDOFF_20261227.md) · [执行中的任务](../versions/v10.2.0/INTERNAL_V1_TRIAL_T4_R1.md)
+
+Owner 已安排本地 Codex 执行。最新任务报告及新证据留到下一会话统一验收。本次交接不重派、不重置两线共享的两名账号额度，不启动 T3。T2 与 T4 最终接受仍待决定。原授权内工作继续，不复云、不邀请、不分发。
+
 ## 2026-12-27｜T4 首版带限制认可，T4-R1 与 F 收尾并行
 
 [T4-R1 十二项与双角色彩排](../versions/v10.2.0/INTERNAL_V1_TRIAL_T4_R1.md) · [顾问复核](../versions/v10.2.0/INTERNAL_V1_TRIAL_1020039_T4_REVIEW.md) · [1020039 工程回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_F01_F10_REPORT.md)

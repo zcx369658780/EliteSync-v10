@@ -2,11 +2,13 @@
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T1-T2-T4-001 · T4_R1_ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
 
-[T4-R1 十二项与双角色彩排](INTERNAL_V1_TRIAL_T4_R1.md) · [顾问复核](INTERNAL_V1_TRIAL_1020039_T4_REVIEW.md) · [1020039 工程回执](INTERNAL_V1_TRIAL_F01_F10_REPORT.md) · [Owner 决定](../../decisions/OWNER_DECISION_LOG.md)
+[会话交接](INTERNAL_V1_TRIAL_HANDOFF_20261227.md) · [T4-R1 十二项与双角色彩排](INTERNAL_V1_TRIAL_T4_R1.md) · [顾问复核](INTERNAL_V1_TRIAL_1020039_T4_REVIEW.md) · [1020039 工程回执](INTERNAL_V1_TRIAL_F01_F10_REPORT.md) · [Owner 决定](../../decisions/OWNER_DECISION_LOG.md)
 
 Owner 带限制认可 T4 首版，暂缓正式接受。授权本地 Codex 自主实施 T4-R1，与 F01–F10 剩余补验并行。两线本轮合计最多两个临时成年合成账号，先完成同版双角色普通 APP 独立彩排。1020039 顾问已分项复核，T2 最终接受待 Owner 决定。Mate 权限不变。T3 不启动，云停机，不邀请、不分发。
 
 核对 live main、AGENTS.md、工作流、最新决定与原单顶部追加授权。先 ACK。先空白注册再共用账号补验。禁止预填，记录帮助和失败。按 T4-R1 回交 INTERNAL_V1_TRIAL_T4_R1_REPORT.md、私有分包和实屏，清理、固定回读后停止。
+
+Owner 已安排本地 Codex 执行。最新任务报告及新证据留到下一会话统一验收。本次交接不重派、不重置两线共享的两名账号额度，不启动 T3。
 
 ---
 
