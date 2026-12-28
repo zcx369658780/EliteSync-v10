@@ -1,4 +1,14 @@
-# 当前入口｜2026-12-28｜T2 本地候选带限制接受，后续统一单 ZIP 回交
+# 当前入口｜2026-12-28｜T4 内部材料带限制接受，Trial-R2 结单，T3 仅讨论
+
+**TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · CLOSED_WITH_LIMITATIONS / T3_NOT_STARTED / TRIAL_BLOCKED**
+
+Owner 已带限制接受 T2 本地 Android 1020040 及 T4 内部体验材料，Trial-R2 已关闭。1020036 打磨基线不变。保留 A 发放前材料（含手机图片版及实开）、B 未来远程预验、C 常规优化、D 独立平台。后续仍按单一总 ZIP 回交。
+
+[复核与四类待办](INTERNAL_V1_TRIAL_R2_CLOSEOUT.md) · [Owner 决定](../../decisions/OWNER_DECISION_LOG.md)。无在执行的 Trial-R2 任务，不续发账号、不启动 Trial-R3。T3 仅讨论方案、预算和运营。云停机，不探测、不部署、不新增费用、不邀请、不分发、不试点、不发布。
+
+---
+
+# 历史入口｜2026-12-28｜T2 本地候选带限制接受，后续统一单 ZIP 回交
 
 **T2_LOCAL_ACCEPTED_WITH_LIMITATIONS / T4_OWNER_PENDING / TRIAL_BLOCKED**
 
