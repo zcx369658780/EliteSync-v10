@@ -6,6 +6,8 @@ Owner 已带限制接受 T2 本地 Android 1020040 及 T4 内部体验材料，T
 
 [复核与四类待办](../versions/v10.2.0/INTERNAL_V1_TRIAL_R2_CLOSEOUT.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)。无在执行的 Trial-R2 任务，不续发账号、不启动 Trial-R3。T3 仅讨论方案、预算和运营。云停机，不探测、不部署、不新增费用、不邀请、不分发、不试点、不发布。
 
+[本次会话交接](SESSION_HANDOFF_20261228_TRIAL_R2_1020040.md)
+
 ---
 
 # 历史入口｜2026-12-28｜T2 本地候选带限制接受，后续统一单 ZIP 回交
