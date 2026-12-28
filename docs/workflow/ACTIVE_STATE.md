@@ -1,4 +1,14 @@
-# CURRENT ENTRY｜2026-12-28｜T3-A-R2 部分完成并回交
+# CURRENT ENTRY｜2026-12-28｜T3-A-R2 已完成范围带限制接受，T3-A-R3 正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R3-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
+
+[R2 顾问复核及七项决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R2_REVIEW.md) · [R3 正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R3_TASK.md)
+
+Owner 确认 R2 单次只读授权，现已结束。R3 采用方案 B，Owner 手动提供去敏材料，本地 Codex 先 ACK，自主离线核自动续费、独立收费产品、域名及证书，新增费用上限 0 元。历史账单、成交金额、C5/C6 分时对照转财务待办。保留 v1–v3，单一完整去敏 v4 ZIP 回交即停。T3-A 待 Owner 决定，T3-B 及后续冻结。
+
+---
+
+# 历史入口｜2026-12-28｜T3-A-R2 部分完成并回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R2-001 · PARTIAL / ADVISOR_OWNER_REVIEW_PENDING / T3_B_AND_LATER_BLOCKED**
 

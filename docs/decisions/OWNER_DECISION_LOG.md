@@ -1,3 +1,19 @@
+## 2026-12-28｜T3-A-R2 已完成范围带限制接受，T3-A-R3 正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R3-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
+
+[R2 顾问复核及七项决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R2_REVIEW.md) · [R3 正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R3_TASK.md)
+
+1. Owner 正式带限制接受 T3-A-R2 已完成成果及 v3 交付。T3-A 暂未关闭。
+2. Owner 确认 R2 本地追加授权，仅限已完成的 H1 套餐及流量只读查看。授权至此结束，R3 不继承登录会话或账户访问权限。
+3. H1 套餐流量新增应付、现金均为 0 元仅作 C 级条件测算，前提为沿用同套餐、流量确由套餐覆盖且无需另购或增配。硬额度和限速未知。
+4. 存量主机优先，17 天为主情景。北京时间 2027-02-20 21:00 为初步最晚规划起点，实际时窗未定。
+5. 采用定向补核方案 B。Owner 手动提供去敏材料，授权本地 Codex 自主实施 T3-A-R3 零新增费用离线补核，仅核自动续费、独立收费产品、域名及证书三项。
+6. 完整历史账单、订单成交金额和 C5/C6 分时消费对照转为财务核算待办，不再单独阻断 T3-A。其他条件满足后可由 Owner 带限制关闭，R3 回交不自动结单。
+7. 优先按零新增费用复用存量资源。300 元仅为备用增量目标，任何实际支出另批。T3-B 及后续阶段继续冻结。
+
+---
+
 ## 2026-12-28｜T3-A-R1 已完成范围带限制接受，T3-A-R2 正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R2-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
