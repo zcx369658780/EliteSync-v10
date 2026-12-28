@@ -1,4 +1,12 @@
-# CURRENT ENTRY｜2026-12-28｜T3-A 首轮带限制接受，T3-A-R1 正式派单
+# CURRENT ENTRY｜2026-12-28｜会话交接，下次验收 T3-A-R1
+
+[交接与验收清单](../versions/v10.2.0/INTERNAL_V1_TRIAL_HANDOFF_20261228.md) · [已下达的 T3-A-R1](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R1_TASK.md)
+
+Owner 安排本地 Codex 继续执行原单，下一会话复核核价成果。交接前 main e76c98e6 尚未见后续 ACK 或回交。T3-A 首轮已完成范围带限制接受，整体待补核。仅限零新增费用只读核查，单一去敏总 ZIP 回交后停止。沿用原授权，不重复派单。T3-B 及后续未授权。
+
+---
+
+# 历史入口｜2026-12-28｜T3-A 首轮带限制接受，T3-A-R1 正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R1-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
 
