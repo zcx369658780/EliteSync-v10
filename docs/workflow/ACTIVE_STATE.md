@@ -4,7 +4,7 @@
 
 轻量套餐、自动续订、当前独立收费范围及域名已补核。实际入口 TLS 方案、有效覆盖和费用仍待定，建议暂缓关闭 T3-A。[R3 去敏回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R3_REPORT.md)。核查增量 0 元，完整去敏 v4 本机回交，v1–v3 已保全。
 
-等待顾问及 Owner 决定。T3-B 及后续未授权。Trial-R2 保持结单。
+[本次会话交接](SESSION_HANDOFF_20261228_T3_A_R3.md) · 等待顾问及 Owner 决定。T3-B 及后续未授权。Trial-R2 保持结单。
 
 ---
 
