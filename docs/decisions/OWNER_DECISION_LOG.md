@@ -1,3 +1,18 @@
+## 2026-12-28｜T3-A-R1 已完成范围带限制接受，T3-A-R2 正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R2-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
+
+[顾问复核与六项决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R1_REVIEW.md) · [R2 正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R2_TASK.md)
+
+1. Owner 正式带限制接受 T3-A-R1 已完成的成果，T3-A 暂缓关闭。账户费用及容量缺口继续保留。
+2. 优先复用现有上海轻量应用服务器，暂缓考虑新增 ECS。保全 Stable 和原环境回退能力。
+3. 保留 17 天平衡方案和 300 元增量规划目标。示例计划 408 小时，自然周对齐后日历跨度 411 小时。未授权任何支出。
+4. 北京时间 2027-02-20 21:00 作为初步最晚规划起点，实际日期另定。未预约、未批准试用窗口。
+5. 采用核价方案 B。Owner 手动提供去敏材料，授权本地 Codex 自主实施 T3-A-R2 零新增费用离线补核。仅用已提供及已有获准项目材料，不继续方案 A。
+6. R2 回交即停，重新提交顾问复核和 Owner 决定。T3-B 及后续阶段继续冻结，即使预测零增量也不自动推进。
+
+---
+
 ## 2026-12-28｜会话交接，下次验收 T3-A-R1
 
 [交接与验收清单](../versions/v10.2.0/INTERNAL_V1_TRIAL_HANDOFF_20261228.md) · [已下达的 T3-A-R1](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R1_TASK.md)
