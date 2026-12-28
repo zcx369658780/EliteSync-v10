@@ -1,4 +1,12 @@
-# 当前入口｜2026-12-28｜T3-B 正式派单，待本地 ACK
+# 当前入口｜2026-12-28｜T3-B 已接任，工程准入进行中
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · LOCAL_ACK / IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
+
+[工程 ACK 与回执](INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。现核对 1020040 构建树和本地复用能力，待核 H1 职责、隔离恢复、零新增费用及安全收口。授权至北京时间 2027-01-18 00:00 前。
+
+---
+
+# 历史入口｜2026-12-28｜T3-B 正式派单，待本地 ACK
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_C_AND_LATER_BLOCKED**
 
