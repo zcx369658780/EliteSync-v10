@@ -1,4 +1,14 @@
-# CURRENT ENTRY｜2026-12-28｜T3-A 零新增费用只读核价正式派单
+# CURRENT ENTRY｜2026-12-28｜T3-A 部分完成并回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-001 · PARTIAL / ADVISOR_OWNER_REVIEW_PENDING / T3_B_AND_LATER_BLOCKED**
+
+历史部署、停服与公开计费规则已核，账户及账单未验。12、17、27 天条件模型及证据覆盖见[核价回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_REPORT.md)。本轮核查新增费用 0 元，私有审阅材料本机单一 ZIP 回交。
+
+等待顾问复核及 Owner 决定。T3-B 及后续未授权，Trial-R2 保持结单。
+
+---
+
+# 历史入口｜2026-12-28｜T3-A 零新增费用只读核价正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
 
