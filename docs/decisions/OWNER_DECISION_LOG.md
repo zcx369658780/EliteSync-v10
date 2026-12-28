@@ -1,3 +1,17 @@
+## 2026-12-28｜T3-B 正式派单，待本地 ACK
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_C_AND_LATER_BLOCKED**
+
+[唯一正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_TASK.md) · [追加 42 项决定与一致性复核](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_DECISIONS.md) · [原 83 项](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REGISTER.md) · [验收表](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_ACCEPTANCE.md)
+
+Owner 已授权本地 Codex 连续自主实施 B1–B6。仅 H1，新增应付和新增现金上限均为 0 元。按任务 §3–6 执行 A01–20、Stable 职责分支、具名窗口和失联收口。派单日计第 1 日，最迟北京时间 2027-01-18 00:00 失效，提前完成或撤销即停。W2 最多 3×180 分钟，W3 最多 2×90 分钟并计入 W2。每次关窗执行方案 C。不得把本次授权视为已登录、已开窗、已核价或已验收。
+
+Owner 先后基本同意 12 项范围收束和 15 项资源建议，随后同意 15 项授权及维护安排并正式要求派单。采用白天可联系的首个高影响窗口、获准范围内开窗仅告知、普通工程自动继续、人工协助合并、重大风险立即上报。允许现有 SSH、限定历史保全及隔离恢复、免费 DNS 与 Let's Encrypt、已有免费基础监控等具名操作，按任务约束，不授予私人内容浏览权。UAC 仍须本人当场具名批准。21 日是有效期上限，估算及未来排期不扩权。此前“仅规划”记录保留为历史。
+
+先核 live main 与本机并去敏 ACK，完整总 ZIP 回交即停。Trial-R2、T3-A 保持结单。无 T3-C/D/E、真机、真人、发放、投资人或发布授权。
+
+---
+
 ## 2026-12-28｜T3-B 五组规划归档，未派单
 
 **T3_A_CLOSED_WITH_LIMITATIONS / T3_B_PLANNING_ONLY / NO_ACTIVE_TASK**

@@ -1,4 +1,16 @@
-## 当前入口｜2026-12-28｜T3-B 五组规划归档，未派单
+## 当前入口｜2026-12-28｜T3-B 正式派单，待本地 ACK
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_C_AND_LATER_BLOCKED**
+
+[唯一正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_TASK.md) · [追加 42 项决定与一致性复核](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_DECISIONS.md) · [原 83 项](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REGISTER.md) · [验收表](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_ACCEPTANCE.md)
+
+Owner 已授权本地 Codex 连续自主实施 B1–B6。仅 H1，新增应付和新增现金上限均为 0 元。按任务 §3–6 执行 A01–20、Stable 职责分支、具名窗口和失联收口。派单日计第 1 日，最迟北京时间 2027-01-18 00:00 失效，提前完成或撤销即停。W2 最多 3×180 分钟，W3 最多 2×90 分钟并计入 W2。每次关窗执行方案 C。不得把本次授权视为已登录、已开窗、已核价或已验收。
+
+先核 live main 与本机并去敏 ACK，完整总 ZIP 回交即停。Trial-R2、T3-A 保持结单。无 T3-C/D/E、真机、真人、发放、投资人或发布授权。
+
+---
+
+## 历史入口｜2026-12-28｜T3-B 五组规划归档，未派单
 
 **T3_A_CLOSED_WITH_LIMITATIONS / T3_B_PLANNING_ONLY / NO_ACTIVE_TASK**
 
