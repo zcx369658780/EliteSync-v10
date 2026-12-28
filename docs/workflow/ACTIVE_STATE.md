@@ -1,8 +1,8 @@
-# CURRENT ENTRY｜2026-12-28｜T3-B 已接任，工程准入进行中
+# CURRENT ENTRY｜2026-12-28｜T3-B 本地建设与 W1 只读盘点
 
-**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · LOCAL_ACK / IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · LOCAL_BUILD_AND_W1_IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
 
-[工程 ACK 与回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。现核对 1020040 构建树和本地复用能力，待核 H1 职责、隔离恢复、零新增费用及安全收口。授权至北京时间 2027-01-18 00:00 前。
+[工程 ACK 与回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。已核 H1 单点容量及 Stable 下载、版本入口，保留原服务。继续本地建设，离机保全、隔离恢复、免费性及失联收口待证。授权至北京时间 2027-01-18 00:00 前。
 
 ---
 
