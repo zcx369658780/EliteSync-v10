@@ -1,3 +1,20 @@
+## 2026-12-28｜T3-A 带限制关闭，T3-B 仅讨论
+
+**T3_A_R3_COMPLETED_SCOPE_ACCEPTED_WITH_LIMITATIONS / T3_A_CLOSED_WITH_LIMITATIONS / T3_B_DISCUSSION_ONLY / NO_ACTIVE_TASK**
+
+[R3 顾问复核、八项决定与核价结单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_CLOSEOUT.md)
+
+1. Owner 正式带限制接受 T3-A-R3 已完成成果及 v4 总包，保留未证范围。
+2. 确认 R3 在本地追加的 Edge 只读核查授权，仅限本轮已完成的项目相关查看。该授权结束，不延续到后续阶段。
+3. 正式带限制关闭 T3-A，不再安排 R4 核价。历史财务待办保留。
+4. 开发服务器暂不续租。试用如获批，须在现有资源到期前完成试用和回收。域名是否续费单独决定。
+5. 优先评估 Let's Encrypt 免费 DV 证书。实际签发、部署及覆盖验证移交未来另行授权的 T3-B。本次不授权接入、申请或变更。
+6. 首选执行预算为新增费用 0 元。300 元仅为备用增量规划目标，任何实际新增支出均须另批。
+7. 同事及投资人评估后再决定继续开发或暂时搁置。正式服务器、商业证书、软著等长期投入延后决定。未批准邀请、发放或投资人体验。
+8. 下一步仅讨论 T3-B 建设范围、工程授权、回退条件和验收标准。不下达工程任务单，不开展部署或后续阶段。
+
+---
+
 ## 2026-12-28｜T3-A-R2 已完成范围带限制接受，T3-A-R3 正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R3-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**

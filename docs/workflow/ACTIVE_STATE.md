@@ -1,4 +1,14 @@
-# CURRENT ENTRY｜2026-12-28｜T3-A-R3 部分完成并回交
+# CURRENT ENTRY｜2026-12-28｜T3-A 带限制关闭，T3-B 仅讨论
+
+**T3_A_R3_COMPLETED_SCOPE_ACCEPTED_WITH_LIMITATIONS / T3_A_CLOSED_WITH_LIMITATIONS / T3_B_DISCUSSION_ONLY / NO_ACTIVE_TASK**
+
+[R3 顾问复核、八项决定与核价结单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_CLOSEOUT.md)
+
+Owner 带限制接受 R3 已完成范围及 v4，确认并结束本轮 Edge 只读追加授权。T3-A 已关闭，无 R4。开发服务器暂不续租，域名续费另定。零新增费用仅为条件规划，TLS 实际覆盖、隔离和回退仍待另批验证。此前待验交接保留为历史记录。无在执行任务，不启用云端、证书、切换、试用或发放。
+
+---
+
+# 历史入口｜2026-12-28｜T3-A-R3 部分完成并回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R3-001 · PARTIAL / ADVISOR_OWNER_REVIEW_PENDING / T3_B_AND_LATER_BLOCKED**
 
