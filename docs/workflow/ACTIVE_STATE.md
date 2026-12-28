@@ -1,4 +1,16 @@
-# CURRENT ENTRY｜2026-12-27｜T4-R1 与 F 已完成范围带限制接受，Trial-R2 正式派单
+# CURRENT ENTRY｜2026-12-28｜Trial-R2 1020040 本地工程回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
+
+1020040 在红米与同版辅助模拟器完成指定批次聊天、候选文字发布与撤回、双角色 APP 注册报名及受控自动揭晓。红米实际中文输入、断线恢复、账号切换、登出及申诉的验收边界见工程报告。两端周日只观察新周，周一新窗另作专项。三套内部材料、五页简报和去敏证据留本机。
+
+T2、T4 等待 GPT 实物复核及 Owner 最终决定。1020036 仍为已接受内部基线，T3 暂不启动，云停机，试用未开放。Mate、双真机、H1 和 C8-D 独立。
+
+[Trial-R2 工程回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_R2_REPORT.md) · [正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_R2_TASK.md)
+
+---
+
+# 历史入口｜2026-12-27｜T4-R1 与 F 已完成范围带限制接受，Trial-R2 正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
 
