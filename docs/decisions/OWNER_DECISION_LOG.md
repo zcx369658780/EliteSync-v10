@@ -1,3 +1,21 @@
+## 2026-12-28｜T3-B 五组规划归档，未派单
+
+**T3_A_CLOSED_WITH_LIMITATIONS / T3_B_PLANNING_ONLY / NO_ACTIVE_TASK**
+
+[83 项规划](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REGISTER.md) · [范围、冲突与授权草案](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_PLAN.md) · [60 项验收分工](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_ACCEPTANCE.md)
+
+Owner 依次基本同意以下五组规划，原编号、限制和条件见登记表，明确采用回交方案 C。
+
+1. D01–15 建设与验收。复用存量、隔离与离机恢复，交付时停止新增试用服务和入口，保留可恢复环境。
+2. P01–15 权限。未来倾向一次性范围授权和例外上报，保留费用、真实数据、不可逆操作和重大风险裁决。
+3. N01–17 访问及无人值守。普通用户自由换网、受邀访问、Stable 优先无影响，必要维护窗口另批，异常时可安全收口。
+4. DATA01–19 退出及保留。真人自愿操作虚构角色，分开处理失效、删除、核验及必要受限保留，搁置不自动删除历史资产。
+5. OPS01–17 日常运营。复用 T1 手机 Web，正常日一分钟巡视，最少信息、统一待办和回收回读，保护双人隐私。
+
+本轮仅批准归档与规划讨论。顾问新增的合并分工、排期、估算和补缺建议不作为已批准的执行参数。T3-A 及 Trial-R2 保持结单。既有权限未续用，证书、SSH、费用、设备、合成账号、自动任务、维护和试用窗口均未开通。T3-B 至 E、真人及投资人体验、发放和发布须另批。
+
+---
+
 ## 2026-12-28｜T3-A 带限制关闭，T3-B 仅讨论
 
 **T3_A_R3_COMPLETED_SCOPE_ACCEPTED_WITH_LIMITATIONS / T3_A_CLOSED_WITH_LIMITATIONS / T3_B_DISCUSSION_ONLY / NO_ACTIVE_TASK**

@@ -1,4 +1,14 @@
-# 当前入口｜2026-12-28｜T3-A 带限制关闭，T3-B 仅讨论
+# 当前入口｜2026-12-28｜T3-B 五组规划归档，未派单
+
+**T3_A_CLOSED_WITH_LIMITATIONS / T3_B_PLANNING_ONLY / NO_ACTIVE_TASK**
+
+[83 项规划](INTERNAL_V1_TRIAL_T3_B_REGISTER.md) · [范围、冲突与授权草案](INTERNAL_V1_TRIAL_T3_B_PLAN.md) · [60 项验收分工](INTERNAL_V1_TRIAL_T3_B_ACCEPTANCE.md)
+
+Owner 基本同意 建设 15、权限 15、网络 17、数据 19、运营 17 共 83 项方向并选择回交方案 C。具体范围、权限、维护时段和工期为顾问收束草案。T3-A、Trial-R2 已结单。当前不 ACK 开工，不启用 SSH、云资源、证书、账号、设备、自动运行或维护窗口，不邀请、不分发、不发布。
+
+---
+
+# 历史入口｜2026-12-28｜T3-A 带限制关闭，T3-B 仅讨论
 
 **T3_A_R3_COMPLETED_SCOPE_ACCEPTED_WITH_LIMITATIONS / T3_A_CLOSED_WITH_LIMITATIONS / T3_B_DISCUSSION_ONLY / NO_ACTIVE_TASK**
 
