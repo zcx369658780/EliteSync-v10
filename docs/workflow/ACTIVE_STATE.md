@@ -1,4 +1,14 @@
-# CURRENT ENTRY｜2026-12-28｜会话交接，下次验收 T3-A-R1
+# CURRENT ENTRY｜2026-12-28｜T3-A-R1 部分完成并回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R1-001 · PARTIAL / ADVISOR_OWNER_REVIEW_PENDING / T3_B_AND_LATER_BLOCKED**
+
+轻量主机管理面部分核实，账单与订单仍待去敏材料。条件复算和限制见[R1 回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R1_REPORT.md)。本轮核查新增费用 0 元，单一去敏 v2 总包留本机，v1 已保全。
+
+T3-A 保持开放，等待顾问及 Owner。T3-B 及后续未授权。Trial-R2 保持结单。
+
+---
+
+# 历史入口｜2026-12-28｜会话交接，下次验收 T3-A-R1
 
 [交接与验收清单](../versions/v10.2.0/INTERNAL_V1_TRIAL_HANDOFF_20261228.md) · [已下达的 T3-A-R1](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R1_TASK.md)
 
