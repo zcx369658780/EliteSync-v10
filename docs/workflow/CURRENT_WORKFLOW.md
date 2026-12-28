@@ -1,4 +1,16 @@
-## 当前入口｜2026-12-28｜T3-A 部分完成并回交
+## 当前入口｜2026-12-28｜T3-A 首轮带限制接受，T3-A-R1 正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R1-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
+
+[顾问复核及六项决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_REVIEW.md) · [T3-A-R1 正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R1_TASK.md) · [Owner 决定](../decisions/OWNER_DECISION_LOG.md)
+
+Owner 同意六项建议，带限制接受 T3-A 已完成成果，暂缓关闭。优先核存量轻量主机，按量 ECS 备选。17 天为主，300 元仅为增量规划目标，无支出授权。账户实价、容量与隔离仍待证。
+
+授权本地 Codex 先 ACK 后自主补核。方案 A 由 Owner 本机手动登录阿里云，Codex 仅用获准既有会话免费只读核查项目。方案 B 备用，由 Owner 提供去敏材料离线分析。补续费归因、日期窗口、回收后第 1/7/30 天费用及复算完整性。核查新增费用上限 0 元，不启停服务、不改配置、不增权限、不探测业务。单一去敏总 ZIP 回交即停。T3-B 及后续未授权，Trial-R2 保持结单。
+
+---
+
+## 历史入口｜2026-12-28｜T3-A 部分完成并回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-001 · PARTIAL / ADVISOR_OWNER_REVIEW_PENDING / T3_B_AND_LATER_BLOCKED**
 
