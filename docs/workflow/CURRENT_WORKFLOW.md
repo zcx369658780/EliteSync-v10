@@ -1,4 +1,14 @@
-## 当前入口｜2026-12-28｜T3-A-R2 已完成范围带限制接受，T3-A-R3 正式派单
+## 当前入口｜2026-12-28｜T3-A-R3 部分完成并回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R3-001 · PARTIAL / ADVISOR_OWNER_REVIEW_PENDING / T3_B_AND_LATER_BLOCKED**
+
+轻量套餐、自动续订、当前独立收费范围及域名已补核。实际入口 TLS 方案、有效覆盖和费用仍待定，建议暂缓关闭 T3-A。[R3 去敏回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_R3_REPORT.md)。核查增量 0 元，完整去敏 v4 本机回交，v1–v3 已保全。
+
+等待顾问及 Owner 决定。T3-B 及后续未授权。Trial-R2 保持结单。
+
+---
+
+## 历史入口｜2026-12-28｜T3-A-R2 已完成范围带限制接受，T3-A-R3 正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-A-R3-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
 
