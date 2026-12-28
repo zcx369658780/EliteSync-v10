@@ -1,3 +1,15 @@
+## 2026-12-28｜T3-A 零新增费用只读核价正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
+
+[T3-A 正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_TASK.md) · [十项规划及十二项核价决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_DECISIONS.md)
+
+Owner 基本同意 T3-D1 至 D10，确认 T3-A-D1 至 D12，正式授权本地 Codex 自主实施本单。原“T3 仅讨论”仅对 T3-A 核价更新。先本地历史资料，再按需以既有合法身份只读核对项目资源及账单，仅限确认不会产生新增费用的查询，最后离线测算。未确认免费或权限不足即跳过该路径，不扩大权限。核查新增费用上限 0 元。17 天为主，12、27 天对照。300 元仅为未来增量参考目标，无支出授权。
+
+不启动、停止或改动服务器，不探测业务、不修改配置、不新增权限或费用。单一去敏 ZIP 回交，核价完成后停止。T3-B 至 E 及后续阶段均未授权，不部署、不邀请、不分发、不试点、不发布。Trial-R2 保持结单，旧权限不续用。
+
+---
+
 ## 2026-12-28｜T4 内部材料带限制接受，Trial-R2 结单，T3 仅讨论
 
 [顾问复核与四类保留待办](../versions/v10.2.0/INTERNAL_V1_TRIAL_R2_CLOSEOUT.md)

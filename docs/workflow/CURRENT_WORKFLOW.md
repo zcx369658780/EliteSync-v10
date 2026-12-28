@@ -1,4 +1,16 @@
-## 当前入口｜2026-12-28｜T4 内部材料带限制接受，Trial-R2 结单，T3 仅讨论
+## 当前入口｜2026-12-28｜T3-A 零新增费用只读核价正式派单
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-A-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_AND_LATER_BLOCKED**
+
+[T3-A 正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_A_TASK.md) · [十项规划及十二项核价决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_DECISIONS.md)
+
+[Owner 决定](../decisions/OWNER_DECISION_LOG.md)。本地 Codex 先 ACK，再自主执行 A0 离线核查、A1 必要的既有权限免费只读管理查询、A2 离线测算。收费不明或无权限的路径跳过，保留缺口。核查增量费用上限 0 元，300 元仅为未来试用参考。17 天为主，12 与 27 天作对照。
+
+不启停服务器、不探测业务、不修改配置、不新增权限或费用。单一去敏总 ZIP 与 INTERNAL_V1_TRIAL_T3_A_REPORT.md 回交后停止。T3-B 及后续未授权，不部署、不邀请、不分发、不试点、不发布。Trial-R2 已关闭，四类待办不自动启动。
+
+---
+
+## 历史入口｜2026-12-28｜T4 内部材料带限制接受，Trial-R2 结单，T3 仅讨论
 
 **TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · CLOSED_WITH_LIMITATIONS / T3_NOT_STARTED / TRIAL_BLOCKED**
 
