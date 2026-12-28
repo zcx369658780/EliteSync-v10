@@ -1,4 +1,14 @@
-# 当前入口｜2026-12-28｜Trial-R2 1020040 本地工程回交
+# 当前入口｜2026-12-28｜T2 本地候选带限制接受，后续统一单 ZIP 回交
+
+**T2_LOCAL_ACCEPTED_WITH_LIMITATIONS / T4_OWNER_PENDING / TRIAL_BLOCKED**
+
+Owner 带限制接受 T2 本地 1020040（红米真机及同版模拟器、受控周历）。1020036 打磨基线不变。T4 三包审阅仍待 Owner 最终决定。T3 未启动，云停机，不邀请、不分发、不发布。未追加工程任务或账号授权。
+
+**本地 Codex 后续每轮只交一个完整审阅总 ZIP**，含全部可交付材料、独立子包、去敏实屏、清单、回执与校验信息。Owner 无需自行拼包。详见[运行规则 §7.3](../../workflow/PROJECT_OPERATING_RULES_V2.md) · [Owner 决定](../../decisions/OWNER_DECISION_LOG.md) · [Trial-R2 回执](INTERNAL_V1_TRIAL_R2_REPORT.md)。
+
+---
+
+# 历史入口｜2026-12-28｜Trial-R2 1020040 本地工程回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · ENGINEERING_HANDOFF / TRIAL_BLOCKED / GPT_OWNER_REVIEW_PENDING**
 

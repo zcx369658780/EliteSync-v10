@@ -1,3 +1,9 @@
+## 2026-12-28｜T2 本地候选带限制接受，后续统一单 ZIP 回交
+
+Owner 正式带限制接受 T2 本地 Android 1020040，范围为 REDMI K80 Ultra 和同版辅助模拟器、本地隔离服务、受控周历。1020036 仍为已接受打磨基线。T4 暂缓最终接受。Mate 卓易通、双真机、H1、C8-D 独立保留。T3 暂不启动，云停机，不邀请、不分发、不试点、不发布。
+
+Owner 要求本地 Codex 今后每轮将所有审阅材料压缩至一个 ZIP。执行[项目运行规则 §7.3](../workflow/PROJECT_OPERATING_RULES_V2.md)，保留各受众隔离和原有私有材料边界。[工程回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_R2_REPORT.md)。此次仅同步决定及交付方式，不新增任务、账号或权限。
+
 ## 2026-12-27｜T4-R1 与 F 已完成范围带限制接受，Trial-R2 正式派单
 
 **TASK-ELITESYNC-10.2.0-TRIAL-R2-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / TRIAL_BLOCKED**
