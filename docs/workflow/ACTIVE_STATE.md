@@ -2,7 +2,7 @@
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · LOCAL_BUILD_AND_W1_IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
 
-[工程 ACK 与回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。Stable 三个固定镜像已加密离机并通过隔离导入。原数据库镜像和已识别媒体已通过部件隔离恢复，保留原服务。Owner 已批准固定公网 IP 的可信 HTTPS/WSS，现有域名排除。App 接入、WSS、完整应用栈、免费告警及失联收口待证。见 [Owner 决定](../decisions/OWNER_DECISION_LOG.md#2026-12-29t3-b-试用入口改为-h1-固定公网-ip)。授权至北京时间 2027-01-18 00:00 前。
+[工程 ACK 与回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。Stable 三个固定镜像已加密离机并通过隔离导入。原数据库镜像和已识别媒体已通过部件隔离恢复，保留原服务。Owner 已批准固定公网 IP 的可信 HTTPS/WSS，现有域名排除。本地合成监听的独立到期收口已验。H1 实际收口、App 接入、WSS、完整应用栈及符合零新增费用的机外告警待证。见 [Owner 决定](../decisions/OWNER_DECISION_LOG.md#2026-12-29t3-b-试用入口改为-h1-固定公网-ip)。授权至北京时间 2027-01-18 00:00 前。
 
 ---
 
