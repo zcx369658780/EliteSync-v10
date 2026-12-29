@@ -1,3 +1,15 @@
+## 2026-12-30｜T3-B Stable 使用情况
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_STABLE_USE_CONFIRMED**
+
+Owner 确认，目前测试版本只由本人和 Codex 使用，无其他用户或已知外发、持续运行承诺，并同意按任务单处理相关服务。继续保护 APK 下载和版本检查，逐项核对正式 API、数据、媒体、调度和共享依赖。符合分支 B 条件时，仅在具名 W3 维护窗口临时停用已证实非必要的负载，按方案 C 回读恢复。
+
+仍需满足任务单的恢复、零费用、告警、失联收口和开窗条件。当前未启动维护或试用窗口。
+
+[正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_TASK.md)
+
+---
+
 ## 2026-12-29｜T3-B 试用入口改为 H1 固定公网 IP
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_APPROVED_ENTRY_AMENDMENT**
