@@ -1,3 +1,15 @@
+## 2026-12-29｜T3-B 试用入口改为 H1 固定公网 IP
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_APPROVED_ENTRY_AMENDMENT**
+
+Owner 确认现有域名均未备案，本轮排除。Owner 批准将试用入口改为 H1 固定公网 IP 的可信 HTTPS/WSS，取代原专用已备案子域条款。原 A10 的域名和 DNS 操作本轮不适用。复用既有可信 IP 证书须验证精确 IP SAN、系统信任及窗口覆盖。App 接入适用性、真实 HTTPS/WSS、受控来源及旧入口无旁路仍须验证。
+
+既有零新增费用、访问隔离、正式入口保护、W2/W3、失联保护、Stable 恢复和方案 C 条件继续适用。本次批准仅更新入口方案。W2/W3 均未启动。T3-C 及后续未授权。
+
+[正式任务单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_TASK.md) · [工程回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)
+
+---
+
 ## 2026-12-28｜T3-B 正式派单，待本地 ACK
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_C_AND_LATER_BLOCKED**

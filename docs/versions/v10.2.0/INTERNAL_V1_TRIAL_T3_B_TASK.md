@@ -4,6 +4,8 @@
 
 [Owner 日志](../../decisions/OWNER_DECISION_LOG.md) · [42 项决定及冲突复核](INTERNAL_V1_TRIAL_T3_B_DECISIONS.md) · [83 项原规划](INTERNAL_V1_TRIAL_T3_B_REGISTER.md) · [范围依据](INTERNAL_V1_TRIAL_T3_B_PLAN.md) · [60 项验收表](INTERNAL_V1_TRIAL_T3_B_ACCEPTANCE.md) · [核价结单](INTERNAL_V1_TRIAL_T3_A_CLOSEOUT.md) · [运行规则](../../workflow/PROJECT_OPERATING_RULES_V2.md)
 
+2026-12-29 Owner 修订｜采用 H1 固定公网 IP 的可信 HTTPS/WSS。本轮排除现有未备案域名，原 A10 域名与 DNS 操作不适用。涉及试用子域的本机绑定改为唯一固定公网 IP。App 接入适用性、可信连接、覆盖期及原开窗条件仍需验证。见 [Owner 决定](../../decisions/OWNER_DECISION_LOG.md#2026-12-29t3-b-试用入口改为-h1-固定公网-ip)。
+
 ## 1. 效力、ACK 与工作方式
 
 Owner 正式授权本地 Codex 在本单限定对象、影响、时间和零新增费用范围内连续自主完成 B。前次规划的“未派单”仅为历史，原 83 项和验收表按本单仅执行 B 部分。T3-C 及后续阶段均未授权。任务基线 e644db3ff2648c402f7390f8b218b15702cc4ad7。后续更新的具名决定优先。查重，已有 ACK 则续作并沿用台账，不重复开单、重计期限或额度。
