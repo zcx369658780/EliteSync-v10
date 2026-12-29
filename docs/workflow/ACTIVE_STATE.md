@@ -2,7 +2,7 @@
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · LOCAL_BUILD_AND_W1_IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
 
-[工程 ACK 与回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。Stable 数据库与已识别媒体已通过本机部件隔离恢复，保留原服务。完整应用栈、免费告警、子域接入及失联收口待证。授权至北京时间 2027-01-18 00:00 前。
+[工程 ACK 与回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md)。W2、W3 均未使用。Stable 数据库与已识别媒体已通过本机部件隔离恢复，保留原服务。已看到的域名本轮不采用。入口条款待确认，完整应用栈、免费告警及失联收口待证。授权至北京时间 2027-01-18 00:00 前。
 
 ---
 
