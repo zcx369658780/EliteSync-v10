@@ -1,4 +1,14 @@
-# 当前入口｜2026-12-31｜T3-B-R1 工程部分完成回交
+# 当前入口｜2026-12-31｜T3-B-R1 已完成部分带限制接受，B 保持开放，未派新单
+
+**T3_B_R1_ACCEPTED_WITH_LIMITATIONS / T3_B_OPEN / EXECUTION_STOPPED / NO_ACTIVE_TASK / T3_C_AND_LATER_BLOCKED**
+
+[顾问复核与十项决定](INTERNAL_V1_TRIAL_T3_B_R1_REVIEW.md) · [工程回交](INTERNAL_V1_TRIAL_T3_B_R1_REPORT.md) · [原续办单（已停）](INTERNAL_V1_TRIAL_T3_B_R1_TASK.md)
+
+Owner 已带限制接受 R1 已完成部分及 v2 完整性。固定 IP 换证接续未证，单人清理仍为 P0。按职责恢复、零增费独立告警、固定 IP 的 App 接入适用性只讨论，不变更原准入。W2/W3 使用均为零，余额仅留账，原截止不延，首次公网验证及工程权限不恢复。无 R2、T3-C 或后续、真实体验、发放和发布授权。不得据旧单 ACK 开工。
+
+---
+
+# 历史入口｜2026-12-31｜T3-B-R1 工程部分完成回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · PARTIAL_HANDOFF / EXECUTION_STOPPED / T3_B_OPEN**
 
