@@ -1,4 +1,12 @@
-## 当前入口｜2026-12-31｜T3-B-R1 隔离工程验证
+## 当前入口｜2026-12-31｜T3-B-R1 工程部分完成回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · PARTIAL_HANDOFF / EXECUTION_STOPPED / T3_B_OPEN**
+
+[工程部分回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_R1_REPORT.md)。固定 IP 现用证书及 Stable 已回读。原配置全栈恢复及独立零新增费用业务故障发现仍未满足正式准入。W2/W3 均未使用，正式公网回退、远程双模拟器及容量实测未触发。单一去敏 v2 已完成校验，顾问复核和 Owner 最终接受待定。续办及 T3-C 后续须具名授权。
+
+---
+
+## 历史入口｜2026-12-31｜T3-B-R1 隔离工程验证
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · IN_PROGRESS / PUBLIC_WINDOW_BLOCKED**
 
