@@ -1,4 +1,12 @@
-# 当前入口｜2026-12-29｜T3-B 离机保全与恢复准入
+# 当前入口｜2026-12-30｜T3-B 工程部分完成回交
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · PARTIAL_HANDOFF / EXECUTION_STOPPED / OWNER_ACCEPTANCE_PENDING / T3_C_AND_LATER_BLOCKED**
+
+本轮 205 项编号与工程证据集中于本机的一个去敏总包。GitHub 留 [工程部分回交](INTERNAL_V1_TRIAL_T3_B_REPORT.md#2026-12-30工程部分完成回交)。Stable 保持运行，W2/W3 未使用。开窗缺口、顾问复核及 Owner 最终接受均保留。
+
+---
+
+# 历史入口｜2026-12-29｜T3-B 离机保全与恢复准入
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · LOCAL_BUILD_AND_W1_IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
 
