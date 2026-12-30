@@ -1,4 +1,16 @@
-## 当前入口｜2026-12-30｜T3-B 工程部分完成回交
+## 当前入口｜2026-12-30｜T3-B 首轮带限制接受，R1 正式续办
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_OPEN / T3_C_AND_LATER_BLOCKED**
+
+[正式续办单](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_R1_TASK.md) · [首轮顾问复核与 Owner 十项决定](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REVIEW.md) · [首轮回交](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_REPORT.md) · [原任务及修订](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_TASK.md)
+
+Owner 同意十项建议，带限制接受首轮已完成成果及 v1，暂缓关闭 B。正式授权本地 Codex 连续自主实施 R1-01 至 07。先 ACK 并优先核固定 IP 证书连续性，首轮证书记录至北京时间 2027-01-03 21:30:08，未知接续须及时报告。A10 排除。仅 H1，新增应付与现金上限各 0 元，不续租。
+
+首次最小公网失联回退占用一次 W2 及嵌套 W3。沿用原日期、期限和剩余额度，首轮均未用，核账后最多 W2 三次共 540 分钟、W3 两次共 180 分钟。最迟北京时间 2027-01-18 00:00 前失效。每窗方案 C，单一完整去敏 v2 ZIP 回交即停。无 T3-C 及后续、真机、真人、发放或发布授权。
+
+---
+
+## 历史入口｜2026-12-30｜T3-B 工程部分完成回交
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-001 · PARTIAL_HANDOFF / EXECUTION_STOPPED / OWNER_ACCEPTANCE_PENDING / T3_C_AND_LATER_BLOCKED**
 
