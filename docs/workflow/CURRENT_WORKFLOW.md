@@ -1,4 +1,12 @@
-## 当前入口｜2026-12-30｜T3-B 首轮带限制接受，R1 正式续办
+## 当前入口｜2026-12-30｜T3-B-R1 工程 ACK
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · LOCAL_ACK / IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
+
+[续办工程回执](../versions/v10.2.0/INTERNAL_V1_TRIAL_T3_B_R1_REPORT.md)。仅 H1，零新增费用。优先核现行固定 IP 证书及换证连续性。W2/W3 尚未使用，原配置全栈恢复、实际故障机外发现及首次公网前置待实证。
+
+---
+
+## 历史入口｜2026-12-30｜T3-B 首轮带限制接受，R1 正式续办
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · OWNER_AUTHORIZED / ISSUED / AWAITING_LOCAL_ACK / T3_B_OPEN / T3_C_AND_LATER_BLOCKED**
 
