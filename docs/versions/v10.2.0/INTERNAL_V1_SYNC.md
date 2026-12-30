@@ -1,4 +1,12 @@
-# 当前入口｜2026-12-30｜T3-B-R1 工程 ACK
+# 当前入口｜2026-12-31｜T3-B-R1 隔离工程验证
+
+**TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · IN_PROGRESS / PUBLIC_WINDOW_BLOCKED**
+
+[续办工程回执](INTERNAL_V1_TRIAL_T3_B_R1_REPORT.md)。同一次隔离恢复已联合验证 Stable 下载、版本检查和合成队列调度。原配置、真实调度来源及独立零新增费用机外故障发现仍待证。旧库撤权检查、手机视口触控和断网重试已完成本地验证。W2/W3 均未启用。固定 IP 续期仍按既有计时器执行。
+
+---
+
+# 历史入口｜2026-12-30｜T3-B-R1 工程 ACK
 
 **TASK-ELITESYNC-10.2.0-TRIAL-T3-B-R1-001 · LOCAL_ACK / IN_PROGRESS / T3_C_AND_LATER_BLOCKED**
 
