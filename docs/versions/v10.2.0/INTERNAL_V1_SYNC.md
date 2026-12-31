@@ -1,3 +1,11 @@
+# 当前入口｜2026-12-31｜LPR-001-R2 完成首阶段预检，等待红米安装及账号授权
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R2 / R2_WAITING_FOR_DEVICE_OR_OWNER_ACCOUNT_AUTHORIZATION**
+
+[工程记录](INTERNAL_V1_LOCAL_REVIEW_R2_REPORT.md)。1020048 候选配置下原 17 项均已通过。红米 USB 身份已核，安装被手机系统取消。默认模拟器仅完成未登录预检，临时服务和转发已关。R2 批准、创建、可用各 0。待同版双端准备就绪后集中申请，原单接续。旧预览 P0 未关闭，未正式回交。
+
+---
+
 # 当前入口｜2026-12-31｜LPR-001-R2 已接单，先行回归与服务核验
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R2 / ACK / IN_PROGRESS / LOCAL_ONLY / NEW_ACCOUNTS_PENDING_OWNER**
