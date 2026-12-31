@@ -1,3 +1,11 @@
+# 当前入口｜2026-12-31｜R2 同版双端已接通，首组实测与修订
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R2 / IN_PROGRESS / LOCAL_ONLY / OWNER_APPROVED_6 / CREATED_2**
+
+[工程记录](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R2_REPORT.md)。Owner 已具名批准累计最多六个成年合成普通账号，当前已建两个，余四。原轮与 R1 额度不变。首组实测发现限频恢复与首页状态问题，继续修订。独立 P0 未关闭，未回交。
+
+---
+
 # 当前入口｜2026-12-31｜LPR-001-R2 完成首阶段预检，等待红米安装及账号授权
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R2 / R2_WAITING_FOR_DEVICE_OR_OWNER_ACCOUNT_AUTHORIZATION**
