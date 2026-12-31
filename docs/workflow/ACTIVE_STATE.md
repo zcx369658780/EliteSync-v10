@@ -1,3 +1,11 @@
+# 当前入口｜2026-12-31｜R3 方案 A 已接单，先核隔离审核与候选照片窗口
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R3 / ACK / LOCAL_ONLY / PREFLIGHT**
+
+[工程记录](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R3_REPORT.md)。R2 已完成成果带限制接受。R3 普通账号已批六个，临时最小权限审核身份条件额度一个，当前均未新建。设备、审核和回收先行。
+
+---
+
 # 当前入口｜2026-12-31｜R2 已完成成果正式带限制接受，R3 方案 A 正式派单
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R3 / ISSUED / LOCAL_ONLY / AWAITING_LOCAL_CODEX_ACK**
