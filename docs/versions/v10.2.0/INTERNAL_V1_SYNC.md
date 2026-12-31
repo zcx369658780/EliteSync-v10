@@ -1,3 +1,15 @@
+# 当前入口｜2026-12-31｜R1 部分认可，正式下达 LPR-001-R2 方案 A
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R2 / ISSUED / LOCAL_ONLY / AWAITING_LOCAL_CODEX_ACK / NEW_ACCOUNTS_PENDING_OWNER**
+
+[R1 顾问复核与六项决定](INTERNAL_V1_LOCAL_REVIEW_R1_ADVISOR_REVIEW.md) · [R2 集中修订及双端补验正式单](INTERNAL_V1_LOCAL_REVIEW_R2_TASK.md)
+
+Owner 带限制认可 R1 已完成工程修订，R1 和 LPR-001 整体暂缓关闭。1020047 保留为最新工程候选，1020040 仍为已接受本地基线。方案 A 仅启动 R2，授权本地 Codex 在新增应付及现金各 0 元、原权限及 R2 限定内连续自主收束 17 项失败、PHP 环境与最终同版双端补验。旧发送确认框跨账号残留单列 P0，设备实证前不关闭。
+
+Owner 后续恢复红米实测。原轮 6/6 已撤，R1 未建号，R2 当前可用 0。先做无账号工作，指定红米恢复连接并核实双端条件后另向 Owner 申请最多六个新成年合成普通账号，未获明确授权不得建号。原残留隔离和合规清理继续，历史清理暂停。T3-B 保持停止，不启用后续远程阶段、真实同事或投资人体验、对外发放及发布。正式回交即停。
+
+---
+
 # 当前入口｜2026-12-31｜LPR-001-R1 部分回交，待顾问复核
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R1 / PARTIAL_HANDOFF / LOCAL_ONLY / STOPPED / ADVISOR_REVIEW_PENDING**
