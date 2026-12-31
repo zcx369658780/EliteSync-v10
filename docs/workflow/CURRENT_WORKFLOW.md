@@ -1,3 +1,11 @@
+## 当前入口｜2026-12-31｜LPR-001-R2 部分回交，六号全撤，停止执行
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R2 / PARTIAL_HANDOFF / LOCAL_ONLY / REVOKED_6_OF_6 / P0_OPEN / STOPPED**
+
+[工程记录](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R2_REPORT.md)。1020051 已完成指定同版双端补验及合成彩排，v3 总包已私下实解核验。旧预览直接登出或切号、照片正向撤回等仍缺证。账号额度已耗尽，服务、转发和测试实例已回收。等待 GPT 顾问独立实审和 Owner 决定，不自行接受或启动后续。
+
+---
+
 ## 当前入口｜2026-12-31｜R2 累计六号，来源授权与撤答复验
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R2 / IN_PROGRESS / LOCAL_ONLY / CREATED_6_OF_6 / P0_OPEN**
