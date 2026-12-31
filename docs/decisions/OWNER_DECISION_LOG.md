@@ -1,3 +1,13 @@
+## Owner 决定｜2026-12-31｜LPR-001 部分认可，正式下达 R1 方案 B
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R1 / ISSUED / LOCAL_ONLY / AWAITING_LOCAL_CODEX_ACK**
+
+[顾问实审与五项决定](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R1_REVIEW.md) · [集中修订及专项补验正式单](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R1_TASK.md)
+
+Owner 带限制认可原单已完成部分，暂缓整体关闭。1020040 保持已接受本地基线，1020045 为部分回交候选。正式授权本地 Codex 在原权限及 R1 限定内以新增应付和现金各 0 元连续自主实施 R01–10、专项补验及本轮专属残留合规核查清理，历史清理暂停。仅 R1 首次 ACK，不重启原单。原轮 6/6 用尽，R1 当前新增可用 0。红米恢复连接后须另获 Owner 明确授权，最多六个新成年合成普通账号。先做不依赖新号的工作。V02、V06、V13 仍受阻。保持 T3-B 停止及逐人清理 P0，不启动后续远程阶段、真实同事或投资人体验、外发或发布。回交即停。
+
+---
+
 ## 2026-12-31｜LPR-001 顾问会话交接，维持原授权
 
 [LPR-001 顾问交接](../workflow/SESSION_HANDOFF_20261231_LPR_001.md)。Owner 确认本地 Codex 按原单继续执行，下会话核对新增进展并验收实际回交。已有 ACK，不重复派单或重置额度。T3-B 仍停止，不启动真实同事及投资人体验。 交接时 GitHub 最新工程记录为 [接单回执](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_REPORT.md)，尚未最终回交。本条不扩大权限、不预先接受成果。
