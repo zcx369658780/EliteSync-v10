@@ -1,3 +1,11 @@
+# 当前入口｜2026-12-31｜R2 累计六号，来源授权与撤答复验
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R2 / IN_PROGRESS / LOCAL_ONLY / CREATED_6_OF_6 / P0_OPEN**
+
+[工程记录](INTERNAL_V1_LOCAL_REVIEW_R2_REPORT.md)。已累计创建六个获准成年合成普通账号，余额为零。最新同版候选 1020051 已复验报告撤权和 A1，仍在专项补验，未回交。
+
+---
+
 # 当前入口｜2026-12-31｜R2 同版双端已接通，首组实测与修订
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R2 / IN_PROGRESS / LOCAL_ONLY / OWNER_APPROVED_6 / CREATED_2**
