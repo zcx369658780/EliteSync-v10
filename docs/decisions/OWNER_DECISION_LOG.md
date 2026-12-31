@@ -1,3 +1,11 @@
+## 2026-12-31｜Android 模拟器默认 AVD 冷启动
+
+Owner 决定，EliteSync 每次 Android 模拟器测试均使用本机默认 AVD 冷启动，禁用 Quick Boot 快照加载与保存。测试结束不保留为任务创建的虚拟磁盘镜像、RAM 快照、AVD 克隆或运行态副本。默认 AVD 正常启动所需的配置、系统镜像与工作磁盘沿用现有安装。按本次授权启动历史隔离模拟器快照清理，先核实默认设备、当前占用及历史证据。
+
+[项目运行规则 §7.3](../workflow/PROJECT_OPERATING_RULES_V2.md#73-执行与交付)
+
+---
+
 ## 2026-12-31｜T3-B-R1 已完成部分带限制接受，B 保持开放，未派新单
 
 **T3_B_R1_ACCEPTED_WITH_LIMITATIONS / T3_B_OPEN / EXECUTION_STOPPED / NO_ACTIVE_TASK / T3_C_AND_LATER_BLOCKED**

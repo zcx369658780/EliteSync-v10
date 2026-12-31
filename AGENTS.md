@@ -9,6 +9,8 @@
 - **Laravel 长期保留**。重构期间保留现有 GitHub 后端源码及必要材料。成熟组件替换、必要联调和 Owner 接受完成后才更新同一稳定版本的 Flutter、Android Host 和 Laravel 配套备份。
 - 保全未提交成果、暂存区、独立工作树、既有验收标准和原始证据。现行隐私、安全、FD02、UAC、G2/APK/ADB 及具名预算仍按原决定执行。UAC 仍须 Owner 当场确认“我在”并具名授权。公开 GitHub 只同步可公开材料。
 
+- **Android 模拟器**。每次测试使用本机默认 AVD 冷启动，禁用加载和保存快照。测试结束不留存额外虚拟磁盘镜像或 RAM 快照。见[运行规则 §7.3](docs/workflow/PROJECT_OPERATING_RULES_V2.md#73-执行与交付)。
+
 ## Flutter / Android 界面工作
 
 本项目长期启用已安装的 `ui-ux-pro-max` 技能。涉及 Flutter 或 Android 的界面设计、实现或体验复核时，先读取该技能的 `SKILL.md`，按实际问题查询 Flutter 指南。采用最新 Owner 决定以及本项目现行视觉、交互、可访问性与隐私规范。技能建议用于补充设计与自验。
