@@ -1,3 +1,11 @@
+# 当前入口｜2026-12-31｜R3 双端同版，首组审核通过后由本人发布
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R3 / IN_PROGRESS / LOCAL_ONLY**
+
+[工程记录](INTERNAL_V1_LOCAL_REVIEW_R3_REPORT.md)。指定双端 1020051 已核，普通 4/6，受限审核 1/1。已测退回修订及本人发布。照片正向、预览 P0、彩排和回收待验，尚未回交。
+
+---
+
 # 当前入口｜2026-12-31｜R3 方案 A 已接单，先核隔离审核与候选照片窗口
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R3 / ACK / LOCAL_ONLY / PREFLIGHT**
