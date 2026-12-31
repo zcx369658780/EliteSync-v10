@@ -1,4 +1,16 @@
-# 当前入口｜2026-12-31｜优先本地产品价值评审，归档规划，未派单
+# 当前入口｜2026-12-31｜本地产品价值评审准备方案 B 正式派单
+
+**TASK-ELITESYNC-10.2.0-LPR-001 / ISSUED / AWAITING_LOCAL_CODEX_ACK / LOCAL_ONLY / T3_B_EXECUTION_STOPPED / NO_REAL_PARTICIPANTS**
+
+[正式工程单](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_TASK.md) · [六人资料、16 例与计时验收](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_ACCEPTANCE.md) · [Owner 三组 42 项](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_OWNER_42.md)
+
+Owner 基本同意建设范围 12 项并选方案 B，基本同意授权 15 项，同意准备 15 项，正式授权本地 Codex 按完整单一次 ACK 后连续自主实施。限本地隔离、既有内部签名、指定红米和默认冷启动模拟器，Mate 仅限时条件尝试，累计最多六个新普通成年合成账号。新增应付及现金各 0 元。五项报告、12 卡、16 例对照，八例 P0 同版双端，三场合成分练与一次连续总彩排，单一去敏 ZIP 回交即停。尚未 ACK 或验收。
+
+保留最近维护交接、历史资产与 APK 留存决定。1020040 仍为已接受本地基线。T3-B 开放但不恢复，不动 W2/W3，不开启云、监控、T3-C 及后续、真实同事或投资人体验、发放或发布。
+
+---
+
+# 历史入口｜2026-12-31｜优先本地产品价值评审，归档规划，未派单
 
 **LOCAL_REVIEW_PLANNING_ONLY / T3_B_OPEN_EXECUTION_STOPPED / NO_REVIEW_TASK / T3_C_AND_LATER_BLOCKED**
 
