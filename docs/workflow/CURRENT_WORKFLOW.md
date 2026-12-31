@@ -1,3 +1,11 @@
+## 当前入口｜2026-12-31｜LPR-001-R1 已接单，先做无账号修订
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R1 / ACK / IN_PROGRESS / LOCAL_ONLY / NEW_ACCOUNTS_PENDING_OWNER**
+
+[工程记录](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R1_REPORT.md)。原单整体暂缓关闭。独立接续 1020045，先做问卷、隐私和 R01–10 无账号验证。红米未枚举，原轮额度已耗尽，R1 新增可用 0。专属遗留文件保持隔离，未重试被拦截删除。
+
+---
+
 ## 当前入口｜2026-12-31｜LPR-001 部分认可，正式下达 R1 方案 B
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R1 / ISSUED / LOCAL_ONLY / AWAITING_LOCAL_CODEX_ACK**
