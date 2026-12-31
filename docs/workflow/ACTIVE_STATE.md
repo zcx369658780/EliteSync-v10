@@ -1,4 +1,14 @@
-# 当前入口｜2026-12-31｜T3-B-R1 已完成部分带限制接受，B 保持开放，未派新单
+# 当前入口｜2026-12-31｜优先本地产品价值评审，归档规划，未派单
+
+**LOCAL_REVIEW_PLANNING_ONLY / T3_B_OPEN_EXECUTION_STOPPED / NO_REVIEW_TASK / T3_C_AND_LATER_BLOCKED**
+
+[六组方向](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_DECISIONS.md) · [16 组样稿](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_SAMPLES.md) · [范围与验收建议](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_SCOPE.md) · [内容与剧本](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_CONTENT.md)
+
+Owner 同意 R1 后恢复、独立告警和接入讨论的推荐方向，基本同意后续五组，原则允许最多一家免费第三方监控，优先本地产品价值评审。六组按 15＋15＋19＋20＋20＋12 共 101 个原建议位归档，含重叠，16 组为编辑样稿。本轮仅同步规划，新增优先级、分批、验收与人日为顾问提案。未批准具体接入、开窗、工程、账号、设备操作、参与者邀请、材料发放或发布。1020040 保持已接受本地候选；T3-B-R1 限制、单人清理 P0、窗口原期限及独立模拟器清理与 APK 留存决定均保留。
+
+---
+
+# 历史入口｜2026-12-31｜T3-B-R1 已完成部分带限制接受，B 保持开放，未派新单
 
 **T3_B_R1_ACCEPTED_WITH_LIMITATIONS / T3_B_OPEN / EXECUTION_STOPPED / NO_ACTIVE_TASK / T3_C_AND_LATER_BLOCKED**
 
