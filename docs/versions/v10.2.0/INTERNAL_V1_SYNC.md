@@ -1,3 +1,11 @@
+# 当前入口｜2027-01-01｜1020052 双端补验证实撤权后清除输入
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R3 / IN_PROGRESS / LOCAL_ONLY**
+
+[工程记录](INTERNAL_V1_LOCAL_REVIEW_R3_REPORT.md)。两端均已原位更新至 1020052。报告撤权后清除旧发送预览及输入已实测，其他身份失效和专项仍待核。普通 4/6，审核 1/1，尚未回交。
+
+---
+
 # 当前入口｜2026-12-31｜R3 双端同版，首组审核通过后由本人发布
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R3 / IN_PROGRESS / LOCAL_ONLY**
