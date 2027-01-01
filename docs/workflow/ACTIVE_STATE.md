@@ -1,3 +1,15 @@
+# 当前入口｜2027-01-01｜U1 带限制接受，U2 五轮规划归档，继续产品讨论
+
+**U1 ACCEPTED_WITH_LIMITS / U2 PLANNING / NO ENGINEERING DISPATCH**
+
+[U1 八项复核及 U2 五轮 100 项 Owner 决定与冲突表](../versions/v10.2.0/INTERNAL_V1_U2_OWNER_100.md) · [U1 审计回执](../versions/v10.2.0/INTERNAL_V1_U1_UI_AUDIT_REPORT.md)
+
+广场默认首页，过渡四导航 B，长期五导航 C，正式恋爱才将慢约切换为我们。三级原则与唯一管理入口并行。普通慢约双方主动接受后合资格直接开聊，默认一个活跃对象，72 小时为首次交流初案。三模型编辑方案 B 仅规划。慢约动态主卡加固定入口，20 项问卷首次分组引导、后续折叠编辑，不增加强制题。
+
+下一议题为问卷、择偶条件及经济分层。1020052 冻结，LPR-001 整体暂缓关闭。未派单，不 ACK、不实施、不建号、不接新服务、不恢复 T3-B，不启动真实同事及投资人体验。以下为历史记录。
+
+---
+
 # 当前入口｜2027-01-01｜U1 只读审计已回交，待 Owner 与顾问审阅
 
 **TASK-ELITESYNC-10.2.0-U1-UI-AUDIT-001 / AUDIT_HANDOFF / LOCAL_ONLY / ADVISOR_AND_OWNER_REVIEW_PENDING**
