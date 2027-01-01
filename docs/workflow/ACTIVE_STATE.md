@@ -1,3 +1,11 @@
+# 当前入口｜2027-01-01｜R3 工程带限制回交，等待顾问与 Owner
+
+**TASK-ELITESYNC-10.2.0-LPR-001-R3 / HAND_BACK_WITH_LIMITS / LOCAL_ONLY / AWAITING_ADVISOR_AND_OWNER**
+
+[R3 工程回执](../versions/v10.2.0/INTERNAL_V1_LOCAL_REVIEW_R3_REPORT.md)。1020052 指定双端专项、三场分练与两场连续合成彩排已登记，投资人连续场照片正向缺项和 B4 入口限制保留。两类临时身份已撤销，设备、本地服务与专属临时文件已回收。完整去敏 v4 已实解，新增费用为零。旧预览 P0 与产品最终接受等待顾问及 Owner。
+
+---
+
 # 当前入口｜2027-01-01｜隐私补练及投资人分练完成，准备同事组
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R3 / IN_PROGRESS / LOCAL_ONLY**
