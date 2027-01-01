@@ -1,3 +1,15 @@
+# 当前入口｜2027-01-01｜Owner 红米终审方案 A 正式授权并派单
+
+**TASK-ELITESYNC-10.2.0-OWNER-REVIEW-001 / ISSUED / LOCAL_ONLY / AWAITING_LOCAL_CODEX_ACK**
+
+[正式任务单](INTERNAL_V1_OWNER_FINAL_REVIEW_TASK.md) · [执行附件](INTERNAL_V1_OWNER_FINAL_REVIEW_PLAN.md) · [R3 复核](INTERNAL_V1_LOCAL_REVIEW_R3_ADVISOR_REVIEW.md)
+
+Owner 已批准七项决定及 A01–A12。冻结 1020052，零新增费用。Owner 红米操作陈屿，Codex 默认模拟器操作林知夏。累计最多两个新成年合成普通号，已有合法隔离审核能力不可用且登记后另可新增最多一个本地临时最小权限审核身份。红米不自动截图、不录屏录音。
+
+首次 ACK 后连续自主准备，就绪等本人开始，不代操作。结束回收并回交即停。LPR-001 整体暂缓关闭。T3-B 继续停止，不启动后续阶段、真实同事或投资人体验，不外发。以下为历史记录。
+
+---
+
 # 当前入口｜2027-01-01｜R3 正式带限制接受，Owner 红米终审方案 A 待授权
 
 **R3 ACCEPTED_WITH_LIMITS / PREVIEW_P0 CLOSED_WITH_LIMITS / LPR-001 CLOSURE_DEFERRED / OWNER_REVIEW PLAN_ONLY**
