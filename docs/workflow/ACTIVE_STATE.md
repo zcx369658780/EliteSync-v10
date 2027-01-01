@@ -1,3 +1,15 @@
+# 当前入口｜2027-01-01｜红米终审带限制接受，三级界面原则生效，U1 正式派单
+
+**TASK-ELITESYNC-10.2.0-U1-UI-AUDIT-001 / ISSUED / LOCAL_ONLY / AUDIT_ONLY / AWAITING_LOCAL_CODEX_ACK**
+
+[U1 正式任务单与终审复核](../versions/v10.2.0/INTERNAL_V1_U1_UI_AUDIT_TASK.md) · [红米终审回执](../versions/v10.2.0/INTERNAL_V1_OWNER_FINAL_REVIEW_REPORT.md)
+
+Owner 带限制接受 OWNER-REVIEW-001 已完成成果，LPR-001 整体暂缓关闭。冻结 1020052。五个主选项卡为一级，一级一次点击直达二级完成绝大部分常用功能，低频三级仅从二级直接进入，禁止转到其他界面，完成必须回原二级。
+
+仅授权本地 Codex 零新增费用只读审计。首次 ACK 后用 ui-ux-pro-max 及 product-design:audit 盘点全部路径、UI01–14、三级违规与删并候选，专项比较匹配后聊天许可简化方案。现行许可不变。报告回交即停，待 Owner 与顾问讨论。无新号、无产品修改、不恢复 T3-B、不启动真人同事及投资人体验。以下为历史记录。
+
+---
+
 # 当前入口｜2027-01-01｜红米终审工程回交，待顾问复核
 
 **TASK-ELITESYNC-10.2.0-OWNER-REVIEW-001 / HANDOFF_WITH_LIMITS / LOCAL_ONLY / ADVISOR_REVIEW_PENDING**
