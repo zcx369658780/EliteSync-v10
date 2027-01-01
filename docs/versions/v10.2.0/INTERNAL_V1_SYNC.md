@@ -1,3 +1,13 @@
+# 当前入口｜2027-01-01｜R3 正式带限制接受，Owner 红米终审方案 A 待授权
+
+**R3 ACCEPTED_WITH_LIMITS / PREVIEW_P0 CLOSED_WITH_LIMITS / LPR-001 CLOSURE_DEFERRED / OWNER_REVIEW PLAN_ONLY**
+
+[顾问复核及八项决定](INTERNAL_V1_LOCAL_REVIEW_R3_ADVISOR_REVIEW.md) · [终审流程、标准与待批权限](INTERNAL_V1_OWNER_FINAL_REVIEW_PLAN.md)
+
+1020052 为最新本地产品价值评审候选，1020040 保留回退。旧发送预览 P0 带限制关闭，历史逐人清理 P0 保留。Owner 本人将在红米终审。R3 已停，两类身份余额均为零。未派单、无新授权，不 ACK、不建号、不启动设备服务。T3-B 继续停止，不启动后续阶段、真实同事或投资人体验，不外发。以下为历史记录。
+
+---
+
 # 当前入口｜2027-01-01｜R3 工程带限制回交，等待顾问与 Owner
 
 **TASK-ELITESYNC-10.2.0-LPR-001-R3 / HAND_BACK_WITH_LIMITS / LOCAL_ONLY / AWAITING_ADVISOR_AND_OWNER**
