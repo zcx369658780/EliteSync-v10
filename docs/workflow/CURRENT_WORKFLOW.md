@@ -1,6 +1,6 @@
 ## 当前工作流｜2027-01-01｜U2-R9 规划交接
 
-[U2-R6 至 R9 决策与下一会话入口](../versions/v10.2.0/INTERNAL_V1_U2_R6_R9.md) · [前五轮](../versions/v10.2.0/INTERNAL_V1_U2_OWNER_100.md)
+[U2-R6 至 R9 决策与下一会话入口](../versions/v10.2.0/INTERNAL_V1_U2_R6_R9.md) · [前五轮](../versions/v10.2.0/INTERNAL_V1_U2_OWNER_100.md) · [本会话去敏交接](SESSION_HANDOFF_20270101_U1_U2_R9.md)
 
 Owner 基本同意 R6–R9 各轮建议。首次问卷 B（12＋8），R7 修订 20 题，R8 双向匹配 B，R9 择偶条件 B，冷启动 C＋D（本人自调＋集中局部市场）。不自动放宽必要条件，不重复评价，不因规划扩权。下一议题建议为 U2-R10 历史 137 题来源核对与逐题整合，尚未完成。
 
