@@ -1,3 +1,13 @@
+## 2027-01-02｜Owner 决定 · UI 三批已下达，待本地 Codex ACK
+
+[路线图与共同授权](../versions/v10.2.0/UI/ROADMAP.md) · [UI-B1 全局与准备](../versions/v10.2.0/UI/B1.md) · [UI-B2 双人旅程](../versions/v10.2.0/UI/B2.md) · [UI-B3 整合与终验](../versions/v10.2.0/UI/B3.md)
+
+Owner 要求整理新版本路线图，分别下达任务书开始执行，并明确“目前工作流只负责验收成果，不参与codex的执行决策”。Owner 保留超范围授权及最终接受。
+
+一次 ACK，三单按依赖自主连续实施，GPT 仅验收交付成果。Owner 已明确“按 U4-R6 启用上述有限实测额度”，三批共享累计上限，新增费用 0 元。 资源与停止项按本轮路线图。下方为历史记录，U5 的暂不派单已由本轮决定更新，不恢复旧授权。
+
+---
+
 # Owner 决定｜2027-01-02｜U5 正式收束，工程未授权
 
 [U5-R1 二十项决定与审计](../versions/v10.2.0/INTERNAL_V1_U5_R1.md) · [五题逐字稿](../versions/v10.2.0/U5/QUESTIONNAIRE.md) · [补充视觉样稿](../versions/v10.2.0/U5/EliteSync_U5_R1.html) · [U4 母表](../versions/v10.2.0/U4/EliteSync_U4_R7_Audit.xlsx)
