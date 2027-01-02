@@ -1,3 +1,15 @@
+# Owner 决定｜2027-01-02｜U5 正式收束，工程未授权
+
+[U5-R1 二十项决定与审计](../versions/v10.2.0/INTERNAL_V1_U5_R1.md) · [五题逐字稿](../versions/v10.2.0/U5/QUESTIONNAIRE.md) · [补充视觉样稿](../versions/v10.2.0/U5/EliteSync_U5_R1.html) · [U4 母表](../versions/v10.2.0/U4/EliteSync_U4_R7_Audit.xlsx)
+
+Owner 基本同意 U5-R1 二十项建议，问卷采用方案 B，正式收束 U5。U2–U5 产品规划已收束。Member、Hidden、Social 合入既有页面。双人授权、撤回、约定及两类附言按 U5 处理。Q02、Q06、Q12、Q18、Q19 引用 U5 新稿，不冒充 U2 原文。
+
+Owner 原话：“我基本同意上述二十项建议，问卷采用方案B，正式收束U5。” 明确暂不下达工程任务单。四题改义不继承，Q06 仅在原义明确一致有据时复用。其他 R11 缺稿继续后置。
+
+LOCAL-FIRST 与 V2.0 不变。没有任务单，无需 ACK，资源额度未生效。下一步等待 Owner 单独决定是否授权。旧限制及未测保留，包括 429、旧对话提示、照片、两类附言及历史逐人物理清理 P0。持续停止项见 U5 正文。以下仅为历史记录，旧指令不重新生效。
+
+---
+
 # Owner 决定｜2027-01-02｜U4 正式收束，下一会话精简版 U5-R1
 
 [U4-R1 至 R7 正式决定与交付规划](../versions/v10.2.0/INTERNAL_V1_U4_R1_R7.md) · [完整综合审计工作簿，19 表](../versions/v10.2.0/U4/EliteSync_U4_R7_Audit.xlsx)

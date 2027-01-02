@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EliteSync · 消息与授权 | U5-R1</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(10px,3vw,44px);max-width:1060px;background:#f4f0e9;color:#342c29;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid #baada2;margin-bottom:24px;padding-bottom:14px}b,small{font-weight:700}small{letter-spacing:.12em;color:#884235}h1{font-size:clamp(22px,3vw,32px);margin:6px 0}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}button,select,label{font:inherit;min-height:48px;border-radius:14px;padding:8px 12px;background:white;border:1px solid #89776a;color:inherit;cursor:pointer}label{display:inline-flex;align-items:center;gap:6px}input{width:20px;height:20px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3581cc;outline-offset:2px}aside button{display:block;text-align:left;width:100%;margin:8px 0}aside button[aria-pressed=true]{background:#643a33;color:white}p{margin:8px 0 16px}.tools{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}#phone{--bg:#fffaf4;--ink:#312b29;--low:#655954;--hot:#903d30;--paper:white;--pale:#fae9df;--line:#927a6d;background:var(--bg);color:var(--ink);width:390px;max-width:100%;height:748px;overflow:auto;margin:auto;border-radius:24px;box-shadow:0 15px 36px #58372219;outline:1px solid #937e6a;padding:18px;overflow-wrap:anywhere;scrollbar-width:thin}
+#phone.night{--bg:#211f22;--ink:#fff4ea;--low:#d6c6bc;--hot:#ffb399;--paper:#302d30;--pale:#462e2a;--line:#b49789}#phone h2{font-size:1.42em;line-height:1.35;margin:8px 0 18px}#phone button{max-width:100%;white-space:normal;overflow-wrap:anywhere;color:var(--hot);background:var(--paper);border-color:var(--line);margin:4px 0}#phone .on{background:var(--hot);color:var(--bg);border-color:var(--hot);font-weight:700}#phone section{background:var(--paper);padding:15px;margin:14px 0;border-radius:16px}#phone p{color:var(--low);font-size:.94em}#phone .badge{color:var(--hot);background:var(--pale);padding:12px;border-radius:12px;margin:12px 0}nav,footer{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--line)}strong{color:var(--hot);border-bottom:3px solid}footer{justify-content:space-between;border-top:1px solid var(--line);border-bottom:0;margin-top:32px}summary{cursor:pointer;min-height:48px;padding-top:10px}details{margin:14px 0;border-top:1px solid #ad9e92}@media(max-width:740px){main{display:block}#phone{margin:24px auto}aside button{display:inline-block;width:auto;margin:3px}}
+</style>
+<header><small>ELITESYNC　 /　U5–R1　 ·　 01—03</small><h1>消息与授权 · 三组补稿</h1>80 号 A2 平衡　/　虚构人物与独立情境　/　仅供产品审阅，无真实操作</header>
+<main><aside><b>选择场景</b><div id="menu"></div>
+<div class="tools"><select aria-label="样稿宽度" id="width"><option>390</option><option>360</option><option>320</option></select><label><input id="dark" type="checkbox">深色</label><label><input id="big" type="checkbox">两倍字号</label></div>
+<p>点样稿内的按钮可预演状态变化。各情境独立，切换后重置。页签与底栏仅标明位置。窄屏可纵向滚动。</p>
+<details><summary>先看五秒，再回答</summary>① 打开默认已读，原联系人会看到过去的已读吗？<br>② 恢复林舟的会话后，可以看到正文吗？<br>③ 成为普通好友后，能看婚恋资料吗？<br>④ 关聊和解除好友有何不同？<br>⑤ 已失效的请求还能接受吗？</details>
+<details><summary>核对答案与误认风险</summary>① 不会。默认仅用于新会话，既有人选独立。② 不行，聊天仍关闭。③ 不能。④ 关闭聊天保留好友，解除则结束好友关系。⑤ 不能。观察首次点击、误开授权、能否原路返回。此处只有设计检查，没有真人结果。</details>
+<p id="hint"></p></aside><div><div id="phone" role="region" aria-label="交互样稿" tabindex="0"></div></div></main>
+<script>
+const $=id=>document.getElementById(id),phone=$('phone'),names=['01　我的 · 全局默认','01　林舟 · 按人设置','02　会话 · 已隐藏','03　通知 · 好友请求','03　普通好友 · 权限','03　旧通知 · 已失效'];
+let scene=0;
+function btn(t,a,main=false){return '<button class="'+(main?'on':'')+'" onclick="'+a+'">'+t+'</button> '}
+function box(t,p,b=''){return '<section><b>'+t+'</b><p>'+p+'</p>'+b+'</section>'}
+function show(i,state=0){
+scene=i;[...$('menu').children].forEach((e,j)=>e.setAttribute('aria-pressed',i===j));
+let root=i===2||i===3||i===5, title=['隐私与授权','林舟 · 慢约对象','消息','消息','青禾 · 普通好友','消息'][i], nav=['','聊天 了解 约定 权限','会话 联系人 通知','会话 联系人 通知','聊天 资料 权限','会话 联系人 通知'][i],on=['','权限','会话','通知','权限','通知'][i];
+let s='',tip='',flag=t=>'<div role="status" class="badge">'+t+'</div>';
+if(i<2){
+let person=i===1;s=box(person?'与林舟互显已读':'新会话默认互显已读',person?'只影响你和林舟。双方都开启后，仅后续消息互显已读。':'仅用于新会话，已有联系人的选择保持不变。双方都开启后才互显。',btn(state===1?'关闭':'开启','show('+i+','+(state===1?0:1)+')',true)+btn('模拟保存中断','show('+i+',2)'));
+s+=flag(state===2?'设置结果待确认。暂不展示已读。':state===1?(person?'你已开启。当前未互显。':'默认已开启。已有会话不变。'):'已关闭。重开也不补发历史已读。');
+if(state===2)s+=btn('核对当前设置','show('+i+',0)');
+s+=person?box('聊天已开启','关闭聊天仍保留联系，也不会腾出慢约名额。'):box('已分享的内容','可在这里紧急撤回。分享新内容请在对应联系人处操作。');
+tip=person?'从消息点人，切到权限。返回原列表及原人。对方的设置不单独展示。':'从我的进入。返回我的。旧多名额及旧首页开关移除。'}
+if(i===2){s=btn(state===1?'查看已隐藏':'返回全部会话','show(2,'+(state===1?0:1)+')')+flag(state===1?'全部会话 · 已恢复到列表':'已隐藏 · 仅自己可见');
+s+=box('林舟 · 慢约对象',state===2?'正在核对权限。暂不显示内容。':'聊天已关闭。联系仍在，无法查看聊天内容。',state===2?btn('重新核对','show(2)'):state===1?btn('隐藏会话','show(2)'):btn('恢复到会话列表','show(2,1)',true)+btn('模拟权限未知','show(2,2)'));
+s+='<p>隐藏只改变列表展示，不清除记录，也不关闭聊天。</p>';tip='会话内切换筛选。恢复后定位原人。换号后不能见到旧索引。清除记录单独确认范围。'}
+if(i===3||i===5){s=flag('好友请求');s+=i===5?box('这条请求已失效','没有建立新的好友关系。',btn('返回通知列表','show(5,1)')):state===1?box('已成为普通好友','只分享获准的普通资料。本例聊天未开启。',btn('查看好友权限','show(4,1)')):state===2?box('已拒绝','没有建立好友关系。'):state===3?box('处理结果待确认','核对后再操作。',btn('核对结果','show(5)')):box('青禾 · 请求成为好友','来源为已有受控小组。接受后仅成为普通好友，不开放婚恋资料。',btn('拒绝','show(3,2)')+btn('接受','show(3,1)')+btn('模拟结果未知','show(3,3)'));
+if(i===5&&state)s=box('通知','暂无可处理的好友请求。');tip='仅示意已有合法请求。来源无法核实，不提供接受入口。没有新活动、陌生搜索或好友升级。'}
+if(i===4){s=state===3?flag('好友关系已解除。原好友权限已停止。')+btn('返回联系人','show(4,4)'):box(state===1||state===5?'聊天已关闭':'聊天已开启',state===1||state===5?'仍是普通好友。开聊需双方同意。':'关闭后仍是好友，聊天正文和输入将收起。',state===1||state===5?'':btn('关闭聊天','show(4,1)'))+box('好友关系','只能查看已公开的共同兴趣。解除后将停止好友通信。',state===2||state===5?btn('取消','show(4,'+(state===5?1:0)+')')+btn('确认解除好友','show(4,3)'):btn('解除好友','show(4,'+(state===1?5:2)+')'));
+if(state===3)title='联系人';if(state===4){title='消息';nav='会话 联系人 通知';on='联系人';root=true;s=flag('联系人列表已更新。')}tip='好友的聊天、资料、权限共用 M01。解除后移走原行，焦点回列表。举报与拉黑独立保留。'}
+phone.innerHTML='<h2 tabindex="-1">'+title+'</h2>'+(nav?'<nav>'+nav.split(' ').map(t=>t===on?'<strong>'+t+'</strong>':'<span>'+t+'</span>').join('')+'</nav>':'')+s+(root?'<footer>广场　慢约　<strong>消息</strong>　我的</footer>':'');phone.scrollTop=0;$('hint').textContent=tip;
+if(document.activeElement===document.body&&window.ready)phone.querySelector('h2').focus({preventScroll:true})
+}
+$('menu').innerHTML=names.map((n,i)=>btn(n,'show('+i+')')).join('');
+function resize(){phone.classList.toggle('night',$('dark').checked);phone.style.fontSize=$('big').checked?'32px':'16px';phone.style.width=$('width').value+'px';phone.style.height=$('width').value==='320'?'568px':'748px'}
+for(let id of ['width','dark','big'])$(id).onchange=resize;show(0);window.ready=true
+</script></html>
